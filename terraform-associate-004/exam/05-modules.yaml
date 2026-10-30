@@ -1,0 +1,136 @@
+cards:
+- id: mc-module-source
+  type: multiple_choice
+  prompt: Which module argument identifies where code comes from?
+  options:
+  - source
+  - version
+  - providers
+  - path
+  answer: source
+- id: mc-registry-version
+  type: multiple_choice
+  prompt: Which argument pins a registry module version?
+  options:
+  - ref
+  - version
+  - tag
+  - source
+  answer: version
+- id: mc-version-source-type
+  type: multiple_choice
+  prompt: Which source type supports the version argument?
+  options:
+  - Git modules
+  - Local paths
+  - Registry modules
+  - HTTP archives
+  answer: Registry modules
+- id: mc-git-ref
+  type: multiple_choice
+  prompt: How do you pin a Git module to a tag?
+  options:
+  - version = <tag>
+  - tag = <tag>
+  - '#<tag>'
+  - ?ref=<tag>
+  answer: ?ref=<tag>
+- id: mc-child-scope
+  type: multiple_choice
+  prompt: Can a child module read a root variable directly?
+  options:
+  - 'No'
+  - Yes, inherited
+  - Yes, workspace
+  - Only if sensitive
+  answer: 'No'
+- id: mc-module-output-reference
+  type: multiple_choice
+  prompt: How do you read output vpc_id from module network?
+  options:
+  - network.vpc_id
+  - module.network.vpc_id
+  - output.network.vpc_id
+  - var.network.vpc_id
+  answer: module.network.vpc_id
+- id: mc-init-after-source
+  type: multiple_choice
+  prompt: What must you run after changing a module source?
+  options:
+  - terraform validate
+  - terraform fmt
+  - terraform init
+  - terraform state rm
+  answer: terraform init
+- id: mc-module-remove
+  type: multiple_choice
+  prompt: What happens by default when a module block is removed?
+  options:
+  - Resources orphaned
+  - Resources imported
+  - Nothing happens
+  - Resources destroyed
+  answer: Resources destroyed
+- id: mc-module-count
+  type: multiple_choice
+  prompt: A module must be created exactly three times. Which meta-argument sets that?
+  options:
+  - count
+  - for_each
+  - providers
+  - depends_on
+  answer: count
+- id: mc-module-for-each
+  type: multiple_choice
+  prompt: Which meta-argument creates one instance per map member?
+  options:
+  - count
+  - for_each
+  - providers
+  - source
+  answer: for_each
+- id: mc-module-providers
+  type: multiple_choice
+  prompt: Which argument passes alternate provider configurations?
+  options:
+  - provider
+  - aliases
+  - providers
+  - source
+  answer: providers
+- id: mc-module-version-guidance
+  type: multiple_choice
+  prompt: What constraint should a reusable module use?
+  options:
+  - Exact pin
+  - No constraint
+  - Maximum only
+  - Minimum version
+  answer: Minimum version
+- id: mc-terraform-get
+  type: multiple_choice
+  prompt: Which command fetches modules only?
+  options:
+  - terraform get
+  - terraform init
+  - terraform providers
+  - terraform module
+  answer: terraform get
+- id: mc-module-composition
+  type: multiple_choice
+  prompt: What is module composition?
+  options:
+  - Merge into one file
+  - Outputs into inputs
+  - Run in parallel
+  - Publish to registry
+  answer: Outputs into inputs
+- id: mc-local-source
+  type: multiple_choice
+  prompt: Which source points to a module in a sibling directory?
+  options:
+  - hashicorp/network/aws
+  - git::https://example.com/network.git
+  - ../modules/network
+  - https://example.com/network.zip
+  answer: ../modules/network

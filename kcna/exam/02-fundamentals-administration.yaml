@@ -1,0 +1,260 @@
+cards:
+  - id: "x-rbac-role"
+    type: multiple_choice
+    prompt: "Which RBAC object grants permissions inside one namespace?"
+    options:
+      - "ClusterRole"
+      - "RoleBinding"
+      - "Role"
+      - "ServiceAccount"
+    answer: "Role"
+
+  - id: "x-rbac-clusterrolebinding"
+    type: multiple_choice
+    prompt: "Which object grants a ClusterRole to a subject across the whole cluster?"
+    options:
+      - "ClusterRoleBinding"
+      - "RoleBinding"
+      - "Role"
+      - "NetworkPolicy"
+    answer: "ClusterRoleBinding"
+
+  - id: "x-serviceaccount-identity"
+    type: multiple_choice
+    prompt: "Which identity object do Pods use to authenticate to the API server?"
+    options:
+      - "User"
+      - "ServiceAccount"
+      - "Group"
+      - "Role"
+    answer: "ServiceAccount"
+
+  - id: "x-auth-can-i"
+    type: multiple_choice
+    prompt: "What does kubectl auth can-i check?"
+    options:
+      - "Subject permission"
+      - "Node readiness"
+      - "Pod restarts"
+      - "Service endpoints"
+    answer: "Subject permission"
+
+  - id: "x-cordon-effect"
+    type: multiple_choice
+    prompt: "What does kubectl cordon do?"
+    options:
+      - "Evicts all Pods"
+      - "Deletes the node"
+      - "Unschedulable, no eviction"
+      - "Restarts kubelet"
+    answer: "Unschedulable, no eviction"
+
+  - id: "x-drain-purpose"
+    type: multiple_choice
+    prompt: "Why run kubectl drain on a node?"
+    options:
+      - "Evict Pods for maintenance"
+      - "Add a taint"
+      - "Upgrade runtime"
+      - "Scale node pool"
+    answer: "Evict Pods for maintenance"
+
+  - id: "x-etcd-backup"
+    type: multiple_choice
+    prompt: "Which command saves a point-in-time etcd backup?"
+    options:
+      - "etcdctl snapshot save"
+      - "kubectl get etcd"
+      - "kubeadm backup etcd"
+      - "kubectl snapshot create"
+    answer: "etcdctl snapshot save"
+
+  - id: "x-upgrade-order"
+    type: multiple_choice
+    prompt: "During a kubeadm cluster upgrade, which nodes are upgraded first?"
+    options:
+      - "Worker nodes"
+      - "Nodes with the most Pods"
+      - "Nodes running DaemonSets"
+      - "Control plane nodes"
+    answer: "Control plane nodes"
+
+  - id: "x-helm-package"
+    type: multiple_choice
+    prompt: "What is a Helm package called?"
+    options:
+      - "manifest"
+      - "overlay"
+      - "release"
+      - "chart"
+    answer: "chart"
+
+  - id: "x-kustomize-purpose"
+    type: multiple_choice
+    prompt: "Which tool customizes plain YAML with bases and overlays without templates?"
+    options:
+      - "Kustomize"
+      - "Helm"
+      - "Argo CD"
+      - "KEDA"
+    answer: "Kustomize"
+
+  - id: "x-resourcequota"
+    type: multiple_choice
+    prompt: "What does a ResourceQuota limit?"
+    options:
+      - "Per-container only"
+      - "Node capacity"
+      - "PV size only"
+      - "Namespace total consumption"
+    answer: "Namespace total consumption"
+
+  - id: "x-limitrange"
+    type: multiple_choice
+    prompt: "What does a LimitRange set?"
+    options:
+      - "Namespace total quota"
+      - "Node allocatable capacity"
+      - "Per-container defaults and limits"
+      - "Service port range"
+    answer: "Per-container defaults and limits"
+
+  - id: "x-etcd-quorum"
+    type: multiple_choice
+    prompt: "How many members of a three-member etcd cluster must agree for a write to succeed?"
+    options:
+      - "1"
+      - "2"
+      - "3"
+      - "0"
+    answer: "2"
+
+  - id: "x-cluster-autoscaler"
+    type: multiple_choice
+    prompt: "Which component adds or removes nodes when Pods cannot be scheduled?"
+    options:
+      - "HorizontalPodAutoscaler"
+      - "Cluster Autoscaler"
+      - "VerticalPodAutoscaler"
+      - "kube-proxy"
+    answer: "Cluster Autoscaler"
+
+  - id: "x-admission-order"
+    type: multiple_choice
+    prompt: "When does admission control run on an API request?"
+    options:
+      - "Before authentication"
+      - "Before authorization but after persistence"
+      - "After authentication and authorization"
+      - "Only during node scheduling"
+    answer: "After authentication and authorization"
+
+  - id: "x-kubeconfig-context"
+    type: multiple_choice
+    prompt: "What does a kubeconfig context combine?"
+    options:
+      - "Node, Pod, container"
+      - "Service, Ingress, Secret"
+      - "Role, binding, verb"
+      - "Cluster, user, namespace"
+    answer: "Cluster, user, namespace"
+
+  - id: "x-crd-before-cr"
+    type: multiple_choice
+    prompt: "What must exist before you create a custom resource?"
+    options:
+      - "A StorageClass"
+      - "A CustomResourceDefinition"
+      - "A NetworkPolicy"
+      - "A PodDisruptionBudget"
+    answer: "A CustomResourceDefinition"
+
+  - id: "x-apply-k"
+    type: multiple_choice
+    prompt: "Which tool does kubectl apply -k invoke?"
+    options:
+      - "Helm"
+      - "Kubeadm"
+      - "Kubelet"
+      - "Kustomize"
+    answer: "Kustomize"
+
+  - id: "x-scale-command"
+    type: multiple_choice
+    prompt: "Which kubectl command changes a Deployment's replica count?"
+    options:
+      - "kubectl resize"
+      - "kubectl scale"
+      - "kubectl rollout"
+      - "kubectl patch node"
+    answer: "kubectl scale"
+
+  - id: "x-configmap-consumption"
+    type: multiple_choice
+    prompt: "How can a ConfigMap be consumed by a Pod?"
+    options:
+      - "PersistentVolume only"
+      - "Env vars or mounted files"
+      - "Container image only"
+      - "Service only"
+    answer: "Env vars or mounted files"
+
+  - id: "x-etcd-restore"
+    type: multiple_choice
+    prompt: "Which command restores an etcd snapshot to a new data directory?"
+    options:
+      - "etcdctl snapshot save"
+      - "kubectl restore etcd"
+      - "kubeadm etcd restore"
+      - "etcdctl snapshot restore"
+    answer: "etcdctl snapshot restore"
+
+  - id: "x-apply-k-command"
+    type: multiple_choice
+    prompt: "Which command applies a Kustomize directory?"
+    options:
+      - "kubectl apply -k"
+      - "kubectl create -k"
+      - "kubectl kustomize apply"
+      - "kubectl apply -f"
+    answer: "kubectl apply -k"
+
+  - id: "x-explain"
+    type: multiple_choice
+    prompt: "Which command shows documentation for a resource field?"
+    options:
+      - "kubectl describe"
+      - "kubectl explain"
+      - "kubectl get"
+      - "kubectl api-resources"
+    answer: "kubectl explain"
+
+  - id: "x-events-field-selector"
+    type: multiple_choice
+    prompt: "Which flag filters Events for one object?"
+    options:
+      - "--selector"
+      - "--filter"
+      - "--field-selector"
+      - "--where"
+    answer: "--field-selector"
+
+  - id: "x-top-node"
+    type: multiple_choice
+    prompt: "Which command shows node CPU and memory usage?"
+    options:
+      - "kubectl top node"
+      - "kubectl top pod"
+      - "kubectl describe node"
+      - "kubectl get node"
+    answer: "kubectl top node"
+
+  - id: "x-rollout-restart"
+    type: multiple_choice
+    prompt: "Which command restarts a Deployment's Pods without a manifest change?"
+    options:
+      - "kubectl rollout undo"
+      - "kubectl rollout status"
+      - "kubectl rollout restart"
+      - "kubectl rollout history"
+    answer: "kubectl rollout restart"

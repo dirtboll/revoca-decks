@@ -1,0 +1,110 @@
+cards:
+  - id: cac-def
+    type: qa
+    prompt: Which practice manages application and system configuration in machine-readable files under version control?
+    answer: configuration as code
+
+  - id: cac-scope
+    type: fill_blank
+    prompt: Configuration as Code manages application and _____ configuration in version-controlled files.
+    answer: system
+
+  - id: cac-reconcile
+    type: qa
+    prompt: Does Configuration as Code by itself require continuous reconciliation?
+    answer: "No"
+
+  - id: cac-broader
+    type: qa
+    prompt: Which practice versions application configuration but says nothing about reconciliation?
+    answer: Configuration as Code
+
+  - id: iac-def
+    type: qa
+    prompt: Which practice stores infrastructure definitions in files instead of provisioning manually?
+    answer: infrastructure as code
+
+  - id: iac-reproducible
+    type: fill_blank
+    prompt: Infrastructure as Code makes infrastructure disposable and _____.
+    answer: reproducible
+
+  - id: iac-laptop
+    type: qa
+    prompt: Is Terraform applied from a laptop an example of GitOps?
+    answer: "No"
+
+  - id: iac-to-gitops
+    type: fill_blank
+    prompt: IaC becomes GitOps only when changes are pulled automatically and _____.
+    answer: continuously reconciled
+
+  - id: devops-def
+    type: qa
+    prompt: Which methodology has teams own the entire process from application development to production operations?
+    answer: DevOps
+
+  - id: devops-culture
+    type: qa
+    prompt: Is DevOps primarily a tool or a culture and process shift?
+    answer: a culture and process shift
+
+  - id: devsecops-def
+    type: fill_blank
+    prompt: DevSecOps extends DevOps by including _____ priorities with minimal disruption to the developer workflow.
+    answer: security
+
+  - id: devsecops-commit
+    type: fill_blank
+    prompt: GitOps supports DevSecOps because every change becomes a reviewable and auditable _____.
+    answer: commit
+
+  - id: ci-def
+    type: qa
+    prompt: Which practice integrates code changes as regularly as possible?
+    answer: continuous integration
+
+  - id: ci-stage
+    type: qa
+    prompt: In a GitOps workflow, which stage builds, tests and scans the application?
+    answer: CI
+
+  - id: ci-credentials
+    type: qa
+    prompt: In GitOps, should CI hold cluster credentials?
+    answer: "No"
+
+  - id: ci-commit-tag
+    type: qa
+    prompt: After building and pushing an image, what does CI update in the config repository?
+    answer: the image tag
+
+  - id: cd-delivery-target
+    type: fill_blank
+    prompt: The CNCF definition says continuous delivery deploys automatically into an acceptance environment, or in the case of continuous deployment, into _____.
+    answer: production
+
+  - id: cd-deployment-def
+    type: qa
+    prompt: Which practice goes beyond continuous delivery by deploying finished software directly to production?
+    answer: continuous deployment
+
+  - id: cd-rollback
+    type: fill_blank
+    prompt: Continuous delivery includes procedures to test software and a way to _____ changes if needed.
+    answer: rollback
+
+  - id: gitops-replaces-ci
+    type: qa
+    prompt: Does GitOps replace continuous integration?
+    answer: "No"
+
+  - id: gitops-cd-model
+    type: qa
+    prompt: A pipeline deploys automatically to acceptance and waits for approval before production. Which practice is this?
+    answer: continuous delivery
+
+  - id: autosync-not-continuous-deployment
+    type: qa
+    prompt: Does enabling Argo CD automated sync by itself equal continuous deployment?
+    answer: "No"

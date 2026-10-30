@@ -1,0 +1,210 @@
+cards:
+  - id: ex-tool-app-controller
+    type: multiple_choice
+    prompt: Which component compares live and desired state?
+    options:
+      - Repo server
+      - API server
+      - Redis
+      - Application controller
+    answer: Application controller
+
+  - id: ex-tool-repo-server
+    type: multiple_choice
+    prompt: What does the repo server do?
+    options:
+      - Renders manifests
+      - Serves the UI
+      - Stores credentials
+      - Receives webhooks
+    answer: Renders manifests
+
+  - id: ex-tool-prune-default
+    type: multiple_choice
+    prompt: What is the Argo CD default for automated prune?
+    options:
+      - 'true'
+      - 'false'
+      - Project-dependent
+      - Cluster-dependent
+    answer: 'false'
+
+  - id: ex-tool-selfheal-default
+    type: multiple_choice
+    prompt: What is the Argo CD default for automated selfHeal?
+    options:
+      - 'true'
+      - Helm only
+      - 'false'
+      - ApplicationSets only
+    answer: 'false'
+
+  - id: ex-tool-selfheal-effect
+    type: multiple_choice
+    prompt: Which setting reverts manual live changes?
+    options:
+      - prune
+      - allowEmpty
+      - syncWindows
+      - selfHeal
+    answer: selfHeal
+
+  - id: ex-tool-prune-effect
+    type: multiple_choice
+    prompt: Which setting deletes resources removed from Git?
+    options:
+      - prune
+      - selfHeal
+      - retry
+      - CreateNamespace
+    answer: prune
+
+  - id: ex-tool-autosync-rollback
+    type: multiple_choice
+    prompt: Can Argo CD roll back while automated sync is on?
+    options:
+      - 'Yes'
+      - 'No'
+      - Only with prune
+      - Only with selfHeal
+    answer: 'No'
+
+  - id: ex-tool-autosync-condition
+    type: multiple_choice
+    prompt: When does Argo CD automated sync run?
+    options:
+      - Every interval
+      - On manual click
+      - When OutOfSync
+      - After rollback
+    answer: When OutOfSync
+
+  - id: ex-tool-flux-interval
+    type: multiple_choice
+    prompt: Which Flux field sets reconciliation frequency?
+    options:
+      - timeout
+      - prune
+      - dependsOn
+      - interval
+    answer: interval
+
+  - id: ex-tool-flux-ssa
+    type: multiple_choice
+    prompt: Which apply strategy does Flux use?
+    options:
+      - Server-side apply
+      - Client-side apply
+      - Helm install
+      - Direct etcd writes
+    answer: Server-side apply
+
+  - id: ex-tool-argocd-core
+    type: multiple_choice
+    prompt: What is Argo CD Core?
+    options:
+      - A controller-less install
+      - A headless install
+      - A sync-disabled install
+      - A Flux-based install
+    answer: A headless install
+
+  - id: ex-tool-ci-loop
+    type: multiple_choice
+    prompt: After pushing an image, what does CI do?
+    options:
+      - kubectl apply
+      - Restart the controller
+      - Commit the new tag
+      - Delete the old image
+    answer: Commit the new tag
+
+  - id: ex-tool-notifications-role
+    type: multiple_choice
+    prompt: What do outbound GitOps notifications do?
+    options:
+      - Drive reconciliation
+      - Push manifests
+      - Approve syncs
+      - Inform humans
+    answer: Inform humans
+
+  - id: ex-tool-flux-alert
+    type: multiple_choice
+    prompt: Which Flux resources configure notifications?
+    options:
+      - Provider and Alert
+      - Receiver and GitRepository
+      - Kustomization and HelmRelease
+      - ImagePolicy and ImageRepository
+    answer: Provider and Alert
+
+  - id: ex-tool-alternative-engine
+    type: multiple_choice
+    prompt: Which is a commonly cited alternative GitOps engine?
+    options:
+      - Kustomize
+      - Jenkins X
+      - Helm
+      - SOPS
+    answer: Jenkins X
+
+  - id: ex-tool-metrics
+    type: multiple_choice
+    prompt: Which Argo CD metric shows sync and health?
+    options:
+      - argocd_app_sync_total
+      - argocd_app_reconcile
+      - argocd_app_info
+      - argocd_cluster_info
+    answer: argocd_app_info
+
+  - id: ex-tool-prometheus
+    type: multiple_choice
+    prompt: Which project scrapes GitOps controller metrics?
+    options:
+      - Grafana
+      - Alertmanager
+      - Fluent Bit
+      - Prometheus
+    answer: Prometheus
+
+  - id: ex-tool-grafana
+    type: multiple_choice
+    prompt: Which tool builds metric dashboards?
+    options:
+      - Grafana
+      - Prometheus
+      - Alertmanager
+      - OpenTelemetry
+    answer: Grafana
+
+  - id: ex-tool-alertmanager
+    type: multiple_choice
+    prompt: Which component routes Prometheus alerts to Slack?
+    options:
+      - Grafana
+      - Alertmanager
+      - Loki
+      - Jaeger
+    answer: Alertmanager
+
+  - id: ex-tool-traces
+    type: multiple_choice
+    prompt: Which signal follows a request across services?
+    options:
+      - Metrics
+      - Logs
+      - Traces
+      - Events
+    answer: Traces
+
+  - id: ex-tool-logs
+    type: multiple_choice
+    prompt: Which signal explains one failed reconciliation?
+    options:
+      - Metrics
+      - Traces
+      - Alerts
+      - Logs
+    answer: Logs

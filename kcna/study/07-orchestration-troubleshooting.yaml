@@ -1,0 +1,140 @@
+cards:
+  - id: "pending-scheduling-first"
+    type: qa
+    prompt: "A Pod is Pending and no node has been assigned. Which subsystem should you investigate first?"
+    answer: "scheduling"
+
+  - id: "imagepullbackoff-meaning"
+    type: fill_blank
+    prompt: "The status that means the kubelet cannot pull the image is _____."
+    answer: "ImagePullBackOff"
+
+  - id: "crashloopbackoff-meaning"
+    type: fill_blank
+    prompt: "The status for a container that exits and restarts with backoff is _____."
+    answer: "CrashLoopBackOff"
+
+  - id: "oomkilled-meaning"
+    type: fill_blank
+    prompt: "The termination reason for exceeding a memory limit is _____."
+    answer: "OOMKilled"
+
+  - id: "exit-code-137"
+    type: qa
+    prompt: "Which exit code usually indicates SIGKILL, often from an OOM kill?"
+    answer: "137"
+
+  - id: "exit-code-143"
+    type: qa
+    prompt: "Which exit code indicates a process received SIGTERM?"
+    answer: "143"
+
+  - id: "logs-previous-flag"
+    type: fill_blank
+    prompt: "The kubectl logs flag for a previous container instance is _____."
+    answer: "--previous"
+
+  - id: "describe-shows-events"
+    type: qa
+    prompt: "In kubectl describe output, which section shows recent scheduling and image-pull messages?"
+    answer: "Events"
+
+  - id: "service-no-endpoints"
+    type: qa
+    prompt: "A Service has no endpoints. What should you check first?"
+    answer: "selector mismatch"
+
+  - id: "dns-check-coredns"
+    type: qa
+    prompt: "Which add-on should you check when cluster DNS lookups fail?"
+    answer: "CoreDNS"
+
+  - id: "notready-kubelet"
+    type: qa
+    prompt: "Which node agent's health is a common cause of a NotReady node?"
+    answer: "kubelet"
+
+  - id: "kubectl-top-metrics"
+    type: qa
+    prompt: "Which component must run for kubectl top to return data?"
+    answer: "metrics-server"
+
+  - id: "rollout-status-command"
+    type: qa
+    prompt: "Which kubectl command reports whether a Deployment rollout has completed?"
+    answer: "kubectl rollout status"
+
+  - id: "kubectl-debug-command"
+    type: qa
+    prompt: "Which kubectl command adds a temporary debugging container to a running Pod?"
+    answer: "kubectl debug"
+
+  - id: "events-sort-command"
+    type: qa
+    prompt: "Which kubectl command lists Events sorted by creation time?"
+    answer: "kubectl get events --sort-by=.metadata.creationTimestamp"
+
+  - id: "node-logs-journalctl"
+    type: fill_blank
+    prompt: "The command to read kubelet logs is journalctl -u _____."
+    answer: "kubelet.service"
+
+  - id: "liveness-probe-role"
+    type: qa
+    prompt: "Which probe restarts a container when it fails?"
+    answer: "liveness probe"
+
+  - id: "readiness-probe-role"
+    type: qa
+    prompt: "Which probe controls whether a Pod receives Service traffic?"
+    answer: "readiness probe"
+
+  - id: "startup-probe-role"
+    type: qa
+    prompt: "Which probe delays liveness and readiness checks until an application finishes starting?"
+    answer: "startup probe"
+
+  - id: "diskpressure"
+    type: qa
+    prompt: "Which node condition indicates low disk space?"
+    answer: "DiskPressure"
+
+  - id: "memorypressure"
+    type: qa
+    prompt: "Which node condition indicates low memory?"
+    answer: "MemoryPressure"
+
+  - id: "pidpressure"
+    type: qa
+    prompt: "Which node condition indicates too many processes?"
+    answer: "PIDPressure"
+
+  - id: "evicted-pod"
+    type: qa
+    prompt: "A Pod status is Evicted. What usually caused it?"
+    answer: "node resource pressure"
+
+  - id: "apiserver-failure"
+    type: qa
+    prompt: "kubectl commands time out and the API is unreachable. Which control-plane component should you check first?"
+    answer: "kube-apiserver"
+
+  - id: "etcd-failure"
+    type: qa
+    prompt: "The API server is up but writes fail and etcd logs show leader loss. Which component is failing?"
+    answer: "etcd"
+
+  - id: "scheduler-failure"
+    type: qa
+    prompt: "New Pods stay Pending with no node assigned while existing Pods run. Which component is likely down?"
+    answer: "kube-scheduler"
+
+  - id: "controller-failure"
+    type: qa
+    prompt: "A Deployment does not create ReplicaSets. Which control-plane component is likely failing?"
+    answer: "kube-controller-manager"
+
+  - id: "pvc-mount-failure"
+    type: qa
+    prompt: "A Pod is stuck ContainerCreating with a volume mount error. What should you check?"
+    answer: "PVC events"

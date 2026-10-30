@@ -1,0 +1,150 @@
+cards:
+  - id: "x-four-cs"
+    type: multiple_choice
+    prompt: "What are the 4Cs of cloud native security?"
+    options:
+      - "Cloud, cluster, container, code"
+      - "Cloud, compute, cache, code"
+      - "Cluster, container, config, credentials"
+      - "Code, CI, CD, control"
+    answer: "Cloud, cluster, container, code"
+
+  - id: "x-least-privilege"
+    type: multiple_choice
+    prompt: "Which principle grants only the permissions a subject needs?"
+    options:
+      - "Defense in depth"
+      - "Zero downtime"
+      - "Least privilege"
+      - "Immutable infrastructure"
+    answer: "Least privilege"
+
+  - id: "x-encryption-at-rest"
+    type: multiple_choice
+    prompt: "Which feature protects Secret data stored in etcd?"
+    options:
+      - "Base64 encoding"
+      - "Encryption at rest"
+      - "Readiness probes"
+      - "NetworkPolicy"
+    answer: "Encryption at rest"
+
+  - id: "x-pss-restricted"
+    type: multiple_choice
+    prompt: "Which Pod Security Standards level is most restrictive?"
+    options:
+      - "Restricted"
+      - "Baseline"
+      - "Privileged"
+      - "Unconfined"
+    answer: "Restricted"
+
+  - id: "x-psa-enforce"
+    type: multiple_choice
+    prompt: "Which namespace label enforces a Pod Security Standards level?"
+    options:
+      - "security.kubernetes.io/level"
+      - "pod-security.kubernetes.io/enforce"
+      - "pss.kubernetes.io/mode"
+      - "pod-security.kubernetes.io/audit-only"
+    answer: "pod-security.kubernetes.io/enforce"
+
+  - id: "x-runasnonroot"
+    type: multiple_choice
+    prompt: "Which securityContext field requires a non-root user?"
+    options:
+      - "runAsUser"
+      - "fsGroup"
+      - "privileged"
+      - "runAsNonRoot"
+    answer: "runAsNonRoot"
+
+  - id: "x-readonly-root"
+    type: multiple_choice
+    prompt: "Which securityContext field mounts the root filesystem read-only?"
+    options:
+      - "runAsNonRoot"
+      - "allowPrivilegeEscalation"
+      - "readOnlyRootFilesystem"
+      - "procMount"
+    answer: "readOnlyRootFilesystem"
+
+  - id: "x-seccomp"
+    type: multiple_choice
+    prompt: "Which Linux mechanism filters system calls?"
+    options:
+      - "seccomp"
+      - "cgroups"
+      - "namespaces"
+      - "SELinux"
+    answer: "seccomp"
+
+  - id: "x-netpol-segmentation"
+    type: multiple_choice
+    prompt: "Which object restricts Pod-to-Pod traffic?"
+    options:
+      - "ResourceQuota"
+      - "NetworkPolicy"
+      - "PodDisruptionBudget"
+      - "LimitRange"
+    answer: "NetworkPolicy"
+
+  - id: "x-image-scanning"
+    type: multiple_choice
+    prompt: "Which practice finds known vulnerabilities in container images?"
+    options:
+      - "Image signing"
+      - "Image layering"
+      - "Image tagging"
+      - "Image scanning"
+    answer: "Image scanning"
+
+  - id: "x-cosign"
+    type: multiple_choice
+    prompt: "Which tool signs and verifies container images?"
+    options:
+      - "kubectl"
+      - "kubeadm"
+      - "cosign"
+      - "Helm"
+    answer: "cosign"
+
+  - id: "x-automount-token"
+    type: multiple_choice
+    prompt: "Which field stops automatic mounting of a ServiceAccount token?"
+    options:
+      - "automountServiceAccountToken"
+      - "serviceAccountName"
+      - "imagePullSecrets"
+      - "hostNetwork"
+    answer: "automountServiceAccountToken"
+
+  - id: "x-falco"
+    type: multiple_choice
+    prompt: "Which project detects suspicious runtime behavior with system call rules?"
+    options:
+      - "Trivy"
+      - "Kyverno"
+      - "cert-manager"
+      - "Falco"
+    answer: "Falco"
+
+  - id: "x-gatekeeper"
+    type: multiple_choice
+    prompt: "Which policy engine enforces constraints through admission?"
+    options:
+      - "Falco"
+      - "Harbor"
+      - "Gatekeeper"
+      - "KEDA"
+    answer: "Gatekeeper"
+
+  - id: "x-cert-manager"
+    type: multiple_choice
+    prompt: "Which project automates TLS certificate lifecycle?"
+    options:
+      - "cosign"
+      - "cert-manager"
+      - "Trivy"
+      - "Kyverno"
+    answer: "cert-manager"

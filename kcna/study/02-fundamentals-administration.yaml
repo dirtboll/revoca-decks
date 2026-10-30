@@ -1,0 +1,190 @@
+cards:
+  - id: "apply-idempotent"
+    type: qa
+    prompt: "You run kubectl apply twice with an unchanged manifest. What happens?"
+    answer: "No change"
+
+  - id: "default-namespace"
+    type: fill_blank
+    prompt: "If you omit a namespace, kubectl uses the _____ namespace."
+    answer: "default"
+
+  - id: "kube-system-namespace"
+    type: qa
+    prompt: "In which namespace do cluster add-ons such as CoreDNS usually run?"
+    answer: "kube-system"
+
+  - id: "rbac-role"
+    type: fill_blank
+    prompt: "A _____ grants permissions inside one namespace."
+    answer: "Role"
+
+  - id: "rbac-clusterrole"
+    type: fill_blank
+    prompt: "A _____ defines permissions usable cluster-wide."
+    answer: "ClusterRole"
+
+  - id: "rbac-rolebinding"
+    type: qa
+    prompt: "Which object attaches a Role or ClusterRole to subjects within a namespace?"
+    answer: "RoleBinding"
+
+  - id: "rbac-clusterrolebinding"
+    type: qa
+    prompt: "Which binding grants a ClusterRole to a subject across the whole cluster?"
+    answer: "ClusterRoleBinding"
+
+  - id: "serviceaccount-identity"
+    type: fill_blank
+    prompt: "Pods authenticate to the API server using a _____."
+    answer: "ServiceAccount"
+
+  - id: "auth-can-i"
+    type: qa
+    prompt: "Which kubectl command checks whether a subject can perform an action?"
+    answer: "kubectl auth can-i"
+
+  - id: "cordon-node"
+    type: fill_blank
+    prompt: "The kubectl command that marks a node unschedulable is kubectl _____."
+    answer: "cordon"
+
+  - id: "drain-node"
+    type: fill_blank
+    prompt: "The kubectl command that evicts Pods for maintenance is kubectl _____."
+    answer: "drain"
+
+  - id: "uncordon-node"
+    type: qa
+    prompt: "Which kubectl command makes a node schedulable again?"
+    answer: "kubectl uncordon"
+
+  - id: "etcd-snapshot-save"
+    type: qa
+    prompt: "Which etcd command saves a point-in-time backup of cluster state?"
+    answer: "etcdctl snapshot save"
+
+  - id: "upgrade-control-plane-first"
+    type: qa
+    prompt: "During a kubeadm cluster upgrade, which nodes are upgraded first?"
+    answer: "control plane nodes"
+
+  - id: "helm-chart-name"
+    type: fill_blank
+    prompt: "A Helm package is called a _____."
+    answer: "chart"
+
+  - id: "helm-values-file"
+    type: qa
+    prompt: "Which file customizes a Helm chart's default configuration?"
+    answer: "values.yaml"
+
+  - id: "kustomize-overlays"
+    type: qa
+    prompt: "Which Kustomize file lists the resources to include?"
+    answer: "kustomization.yaml"
+
+  - id: "resourcequota-scope"
+    type: qa
+    prompt: "Which object caps total resource consumption in a namespace?"
+    answer: "ResourceQuota"
+
+  - id: "limitrange-scope"
+    type: qa
+    prompt: "Which object sets default and maximum resource requests and limits for containers in a namespace?"
+    answer: "LimitRange"
+
+  - id: "admission-stage"
+    type: qa
+    prompt: "Which API server stage can mutate or reject requests after authentication and authorization?"
+    answer: "admission control"
+
+  - id: "etcd-quorum-three"
+    type: fill_blank
+    prompt: "In a three-member etcd cluster, at least _____ members must agree for a write to succeed."
+    answer: "2"
+
+  - id: "cluster-autoscaler-role"
+    type: qa
+    prompt: "Which component adds or removes nodes when Pods cannot be scheduled?"
+    answer: "Cluster Autoscaler"
+
+  - id: "crd-before-custom-resource"
+    type: qa
+    prompt: "What must exist before you can create a custom resource?"
+    answer: "CustomResourceDefinition"
+
+  - id: "kubeconfig-context"
+    type: qa
+    prompt: "Which kubeconfig section links a cluster, a user, and a namespace?"
+    answer: "context"
+
+  - id: "ha-control-plane"
+    type: qa
+    prompt: "What sits in front of multiple API server instances to provide a highly available control plane endpoint?"
+    answer: "load balancer"
+
+  - id: "velero-backup"
+    type: qa
+    prompt: "Which tool backs up and restores Kubernetes cluster resources and persistent volumes?"
+    answer: "Velero"
+
+  - id: "finalizer-role"
+    type: qa
+    prompt: "Which metadata field delays object deletion until cleanup controllers finish?"
+    answer: "finalizers"
+
+  - id: "deployment-scale-command"
+    type: qa
+    prompt: "Which kubectl command changes a Deployment's replica count?"
+    answer: "kubectl scale"
+
+  - id: "kubectl-api-resources"
+    type: qa
+    prompt: "Which kubectl command lists the resource types the API server supports?"
+    answer: "kubectl api-resources"
+
+  - id: "configmap-volume"
+    type: qa
+    prompt: "Which volume source mounts ConfigMap keys as files in a Pod?"
+    answer: "ConfigMap"
+
+  - id: "secret-volume"
+    type: qa
+    prompt: "Which volume source mounts Secret keys as files in a Pod?"
+    answer: "Secret"
+
+  - id: "etcd-snapshot-restore"
+    type: qa
+    prompt: "Which etcd command restores a snapshot to a new data directory?"
+    answer: "etcdctl snapshot restore"
+
+  - id: "apply-k-command"
+    type: qa
+    prompt: "Which command applies a Kustomize directory?"
+    answer: "kubectl apply -k"
+
+  - id: "kubectl-explain"
+    type: qa
+    prompt: "Which kubectl command shows documentation for a resource field?"
+    answer: "kubectl explain"
+
+  - id: "kubectl-get-yaml"
+    type: qa
+    prompt: "Which kubectl output flag prints an object's full YAML?"
+    answer: "-o yaml"
+
+  - id: "events-field-selector"
+    type: qa
+    prompt: "Which kubectl flag filters Events by a field such as involvedObject.name?"
+    answer: "--field-selector"
+
+  - id: "rollout-restart"
+    type: qa
+    prompt: "Which kubectl command restarts a Deployment's Pods without changing its manifest?"
+    answer: "kubectl rollout restart"
+
+  - id: "top-node"
+    type: qa
+    prompt: "Which kubectl command shows CPU and memory use by node?"
+    answer: "kubectl top node"

@@ -1,0 +1,105 @@
+cards:
+  - id: "three-pillars"
+    type: fill_blank
+    prompt: "Observability's three pillars are metrics, logs, and _____."
+    answer: "traces"
+
+  - id: "prometheus-pull-model"
+    type: fill_blank
+    prompt: "Prometheus collects metrics using a _____ model."
+    answer: "pull"
+
+  - id: "promql-language"
+    type: fill_blank
+    prompt: "The Prometheus query language is _____."
+    answer: "PromQL"
+
+  - id: "alertmanager-role"
+    type: qa
+    prompt: "Which Prometheus component routes, groups, and silences alerts?"
+    answer: "Alertmanager"
+
+  - id: "otel-not-backend"
+    type: qa
+    prompt: "Is OpenTelemetry a storage backend for telemetry?"
+    answer: "No"
+
+  - id: "otlp-protocol"
+    type: fill_blank
+    prompt: "OpenTelemetry exports telemetry with the _____ protocol."
+    answer: "OTLP"
+
+  - id: "slo-definition"
+    type: qa
+    prompt: "What does SLO stand for?"
+    answer: "service level objective"
+
+  - id: "kube-state-metrics-role"
+    type: fill_blank
+    prompt: "_____ exposes Kubernetes object state as Prometheus metrics."
+    answer: "kube-state-metrics"
+
+  - id: "grafana"
+    type: qa
+    prompt: "Which tool visualizes metrics and logs with dashboards?"
+    answer: "Grafana"
+
+  - id: "jaeger"
+    type: qa
+    prompt: "Which CNCF project stores and queries distributed traces?"
+    answer: "Jaeger"
+
+  - id: "fluentbit"
+    type: qa
+    prompt: "Which lightweight log processor forwards container logs?"
+    answer: "Fluent Bit"
+
+  - id: "node-exporter"
+    type: qa
+    prompt: "Which exporter exposes node-level CPU, memory, and filesystem metrics?"
+    answer: "node-exporter"
+
+  - id: "error-budget"
+    type: qa
+    prompt: "What is the allowed amount of unreliability derived from an SLO called?"
+    answer: "error budget"
+
+  - id: "red-method"
+    type: qa
+    prompt: "Which method measures rate, errors, and duration for request-driven services?"
+    answer: "RED"
+
+  - id: "otel-receivers"
+    type: qa
+    prompt: "Which OpenTelemetry Collector component ingests telemetry?"
+    answer: "receivers"
+
+  - id: "sli-sla"
+    type: qa
+    prompt: "Which term is a customer-facing reliability commitment?"
+    answer: "SLA"
+
+  - id: "use-method"
+    type: qa
+    prompt: "Which method measures utilization, saturation, and errors?"
+    answer: "USE"
+
+  - id: "otel-processors"
+    type: qa
+    prompt: "Which Collector component transforms telemetry?"
+    answer: "processors"
+
+  - id: "otel-exporters"
+    type: qa
+    prompt: "Which Collector component sends telemetry to a backend?"
+    answer: "exporters"
+
+  - id: "alert-fatigue"
+    type: qa
+    prompt: "What problem results from too many low-value alerts?"
+    answer: "alert fatigue"
+
+  - id: "metrics-server-vs-ksm"
+    type: qa
+    prompt: "Which component exposes resource usage rather than Kubernetes object state?"
+    answer: "metrics-server"

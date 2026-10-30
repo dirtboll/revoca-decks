@@ -1,0 +1,65 @@
+cards:
+  - id: pat-pd-def
+    type: qa
+    prompt: Which practice gradually exposes a new version to a subset of users with automated analysis?
+    answer: progressive delivery
+
+  - id: pat-pd-ingredients
+    type: fill_blank
+    prompt: Progressive delivery adds automated analysis and automated promote or _____ to a gradual rollout.
+    answer: abort
+
+  - id: pat-pd-not-only-canary
+    type: qa
+    prompt: Is canary the only progressive delivery technique?
+    answer: "No"
+
+  - id: pat-rollouts-nomesh
+    type: qa
+    prompt: Can Argo Rollouts run a canary without a service mesh or traffic router?
+    answer: "Yes"
+
+  - id: pat-rollouts-ratio
+    type: qa
+    prompt: Without a traffic router, how does Argo Rollouts approximate a canary weight?
+    answer: replica ratio
+
+  - id: pat-rollouts-promote
+    type: qa
+    prompt: Which command promotes an Argo Rollout that is paused indefinitely?
+    answer: kubectl argo rollouts promote
+
+  - id: pat-rollouts-autopromotion
+    type: qa
+    prompt: Which Argo Rollouts blueGreen field must be false to require manual promotion?
+    answer: autoPromotionEnabled
+
+  - id: pat-rollouts-central
+    type: qa
+    prompt: Can Argo Rollouts be installed once centrally to manage rollouts in external clusters?
+    answer: "No"
+
+  - id: pat-rollouts-standalone
+    type: qa
+    prompt: Does Argo Rollouts require Argo CD to be installed?
+    answer: "No"
+
+  - id: pat-flagger-l7
+    type: qa
+    prompt: Flagger canary and A/B strategies need a traffic provider at which OSI layer?
+    answer: L7
+
+  - id: pat-flagger-threshold
+    type: qa
+    prompt: In Flagger analysis, what does the threshold count?
+    answer: failed checks
+
+  - id: pat-flagger-target
+    type: qa
+    prompt: Besides a Deployment, which workload kind can a Flagger Canary target?
+    answer: DaemonSet
+
+  - id: pat-pd-metrics
+    type: qa
+    prompt: What signal must exist for automated canary analysis to be meaningful?
+    answer: metrics

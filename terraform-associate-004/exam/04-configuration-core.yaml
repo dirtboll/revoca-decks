@@ -1,0 +1,190 @@
+cards:
+- id: mc-data-block
+  type: multiple_choice
+  prompt: Which block reads objects without managing them?
+  options:
+  - resource
+  - data
+  - module
+  - output
+  answer: data
+- id: mc-data-destroy
+  type: multiple_choice
+  prompt: What happens to data-source objects on destroy?
+  options:
+  - Destroyed
+  - Imported
+  - Not destroyed
+  - Moved to state
+  answer: Not destroyed
+- id: mc-resource-reference
+  type: multiple_choice
+  prompt: Which expression references the id of aws_instance.web?
+  options:
+  - data.aws_instance.web.id
+  - var.aws_instance.web.id
+  - module.aws_instance.web.id
+  - aws_instance.web.id
+  answer: aws_instance.web.id
+- id: mc-data-reference
+  type: multiple_choice
+  prompt: Which expression references the id of data.aws_ami.ubuntu?
+  options:
+  - data.aws_ami.ubuntu.id
+  - aws_ami.ubuntu.id
+  - var.aws_ami.ubuntu.id
+  - local.aws_ami.ubuntu.id
+  answer: data.aws_ami.ubuntu.id
+- id: mc-count-index
+  type: multiple_choice
+  prompt: Which value is a count instance's position?
+  options:
+  - each.key
+  - count.index
+  - each.value
+  - self.index
+  answer: count.index
+- id: mc-each-key
+  type: multiple_choice
+  prompt: Which value is a for_each instance's key?
+  options:
+  - count.index
+  - self.key
+  - each.key
+  - index.key
+  answer: each.key
+- id: mc-variable-validation
+  type: multiple_choice
+  prompt: Which block rejects invalid variable values?
+  options:
+  - precondition
+  - check
+  - lifecycle
+  - validation
+  answer: validation
+- id: mc-set-type
+  type: multiple_choice
+  prompt: Which collection is unordered and unique?
+  options:
+  - set
+  - list
+  - tuple
+  - map
+  answer: set
+- id: mc-tuple-type
+  type: multiple_choice
+  prompt: Which type is ordered with mixed element types?
+  options:
+  - list
+  - tuple
+  - set
+  - map
+  answer: tuple
+- id: mc-optional-modifier
+  type: multiple_choice
+  prompt: Which modifier makes an object attribute optional?
+  options:
+  - nullable
+  - default
+  - optional
+  - sensitive
+  answer: optional
+- id: mc-lookup-function
+  type: multiple_choice
+  prompt: Which function reads a map key with a fallback?
+  options:
+  - merge
+  - try
+  - coalesce
+  - lookup
+  answer: lookup
+- id: mc-try-function
+  type: multiple_choice
+  prompt: Which function returns the first successful expression?
+  options:
+  - try
+  - can
+  - coalesce
+  - lookup
+  answer: try
+- id: mc-custom-functions
+  type: multiple_choice
+  prompt: Can users define custom functions?
+  options:
+  - Yes, function block
+  - 'No'
+  - Yes, tfvars
+  - Yes, locals
+  answer: 'No'
+- id: mc-var-precedence-env
+  type: multiple_choice
+  prompt: 'Which wins: TF_VAR_name or terraform.tfvars?'
+  options:
+  - TF_VAR_name
+  - auto.tfvars
+  - terraform.tfvars
+  - -var
+  answer: terraform.tfvars
+- id: mc-var-precedence-cli
+  type: multiple_choice
+  prompt: Which variable source has highest precedence?
+  options:
+  - TF_VAR_
+  - terraform.tfvars
+  - '*.auto.tfvars'
+  - -var
+  answer: -var
+- id: mc-nullable-default
+  type: multiple_choice
+  prompt: What is nullable's default?
+  options:
+  - 'true'
+  - 'false'
+  - 'null'
+  - unset
+  answer: 'true'
+- id: mc-nonsensitive
+  type: multiple_choice
+  prompt: Which function removes sensitive marking?
+  options:
+  - sensitive
+  - nonsensitive
+  - ephemeralasnull
+  - try
+  answer: nonsensitive
+- id: mc-configuration-aliases
+  type: multiple_choice
+  prompt: Which argument declares alternate provider names in a child module?
+  options:
+  - alias
+  - providers
+  - configuration_aliases
+  - required_version
+  answer: configuration_aliases
+- id: mc-count-unknown
+  type: multiple_choice
+  prompt: Can count depend on an unknown after-apply value?
+  options:
+  - 'Yes'
+  - Only with for_each
+  - Only in modules
+  - 'No'
+  answer: 'No'
+- id: mc-splat-map
+  type: multiple_choice
+  prompt: Can splat iterate over a map?
+  options:
+  - 'No'
+  - 'Yes'
+  - Only objects
+  - Only tuples
+  answer: 'No'
+- id: mc-conditional-result
+  type: multiple_choice
+  prompt: What must both conditional results share?
+  options:
+  - Same value
+  - Same type
+  - Same name
+  - Same module
+  answer: Same type

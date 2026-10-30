@@ -1,0 +1,160 @@
+cards:
+  - id: "x-container-kernel"
+    type: multiple_choice
+    prompt: "What do containers share with the host?"
+    options:
+      - "Host kernel"
+      - "Guest OS"
+      - "Hypervisor"
+      - "Virtual BIOS"
+    answer: "Host kernel"
+
+  - id: "x-namespaces-isolation"
+    type: multiple_choice
+    prompt: "Which Linux feature isolates a container's view of processes, network, and mounts?"
+    options:
+      - "namespaces"
+      - "cgroups"
+      - "seccomp"
+      - "capabilities"
+    answer: "namespaces"
+
+  - id: "x-cgroups-control"
+    type: multiple_choice
+    prompt: "Which Linux feature limits and accounts for container CPU and memory?"
+    options:
+      - "namespaces"
+      - "SELinux"
+      - "cgroups"
+      - "AppArmor"
+    answer: "cgroups"
+
+  - id: "x-entrypoint-cmd"
+    type: multiple_choice
+    prompt: "What is the difference between ENTRYPOINT and CMD?"
+    options:
+      - "CMD executable, ENTRYPOINT args"
+      - "ENTRYPOINT executable, CMD args"
+      - "Both set env vars"
+      - "ENTRYPOINT exposes ports"
+    answer: "ENTRYPOINT executable, CMD args"
+
+  - id: "x-multistage"
+    type: multiple_choice
+    prompt: "What is the main benefit of a multi-stage build?"
+    options:
+      - "Faster container restarts"
+      - "Automatic image signing"
+      - "A smaller final image"
+      - "Built-in vulnerability scanning"
+    answer: "A smaller final image"
+
+  - id: "x-image-digest"
+    type: multiple_choice
+    prompt: "Which image reference is an immutable content hash?"
+    options:
+      - "digest"
+      - "tag"
+      - "label"
+      - "annotation"
+    answer: "digest"
+
+  - id: "x-latest-policy"
+    type: multiple_choice
+    prompt: "What is the default imagePullPolicy for the latest tag?"
+    options:
+      - "IfNotPresent"
+      - "Never"
+      - "Always"
+      - "OnFailure"
+    answer: "Always"
+
+  - id: "x-cri-purpose"
+    type: multiple_choice
+    prompt: "What does the CRI abstract?"
+    options:
+      - "Storage from the scheduler"
+      - "Container runtimes from the kubelet"
+      - "Network policy from the CNI"
+      - "DNS from CoreDNS"
+    answer: "Container runtimes from the kubelet"
+
+  - id: "x-dockershim-removed"
+    type: multiple_choice
+    prompt: "In which Kubernetes version was dockershim removed?"
+    options:
+      - "1.20"
+      - "1.28"
+      - "1.24"
+      - "1.30"
+    answer: "1.24"
+
+  - id: "x-init-containers"
+    type: multiple_choice
+    prompt: "When do init containers run?"
+    options:
+      - "After app containers"
+      - "In parallel"
+      - "Only at node boot"
+      - "Before app containers, ordered"
+    answer: "Before app containers, ordered"
+
+  - id: "x-ephemeral-container"
+    type: multiple_choice
+    prompt: "What is an ephemeral container used for?"
+    options:
+      - "Storing persistent data"
+      - "Debugging a running Pod"
+      - "Running a DaemonSet"
+      - "Scheduling a node"
+    answer: "Debugging a running Pod"
+
+  - id: "x-imagepullsecrets"
+    type: multiple_choice
+    prompt: "Which Pod field supplies credentials for a private registry?"
+    options:
+      - "serviceAccountName"
+      - "securityContext"
+      - "restartPolicy"
+      - "imagePullSecrets"
+    answer: "imagePullSecrets"
+
+  - id: "x-restartpolicy-onfailure"
+    type: multiple_choice
+    prompt: "Which restartPolicy restarts only after a nonzero exit?"
+    options:
+      - "OnFailure"
+      - "Always"
+      - "Never"
+      - "IfNotPresent"
+    answer: "OnFailure"
+
+  - id: "x-poststart"
+    type: multiple_choice
+    prompt: "Which hook runs immediately after a container starts?"
+    options:
+      - "preStop"
+      - "postStart"
+      - "livenessProbe"
+      - "readinessProbe"
+    answer: "postStart"
+
+  - id: "x-native-sidecar"
+    type: multiple_choice
+    prompt: "What is an init container with restartPolicy Always called?"
+    options:
+      - "Ephemeral container"
+      - "Static Pod"
+      - "Init job"
+      - "Native sidecar"
+    answer: "Native sidecar"
+
+  - id: "x-restartpolicy-always"
+    type: multiple_choice
+    prompt: "Which restartPolicy restarts a container regardless of exit status?"
+    options:
+      - "OnFailure"
+      - "Never"
+      - "IfNotPresent"
+      - "Always"
+    answer: "Always"

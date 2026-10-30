@@ -1,0 +1,130 @@
+cards:
+  - id: ex-pat-deploy-vs-release
+    type: multiple_choice
+    prompt: Deployment places a version in an environment. What does release do?
+    options:
+      - Exposes it to users
+      - Builds the image
+      - Deletes the old version
+      - Approves the commit
+    answer: Exposes it to users
+
+  - id: ex-pat-bluegreen
+    type: multiple_choice
+    prompt: Which strategy switches two full environments atomically?
+    options:
+      - Canary
+      - Blue-green
+      - Rolling update
+      - Recreate
+    answer: Blue-green
+
+  - id: ex-pat-canary
+    type: multiple_choice
+    prompt: Which strategy widens traffic gradually from a small percentage?
+    options:
+      - Blue-green
+      - Recreate
+      - Canary
+      - Shadow
+    answer: Canary
+
+  - id: ex-pat-ab
+    type: multiple_choice
+    prompt: Which strategy routes users by header or cookie?
+    options:
+      - Canary
+      - Rolling update
+      - Recreate
+      - A/B testing
+    answer: A/B testing
+
+  - id: ex-pat-shadow
+    type: multiple_choice
+    prompt: Which pattern mirrors traffic without serving responses?
+    options:
+      - Shadow
+      - Canary
+      - Blue-green
+      - Recreate
+    answer: Shadow
+
+  - id: ex-pat-rolling
+    type: multiple_choice
+    prompt: Which strategy replaces pods incrementally?
+    options:
+      - Recreate
+      - Rolling update
+      - Blue-green
+      - A/B testing
+    answer: Rolling update
+
+  - id: ex-pat-recreate
+    type: multiple_choice
+    prompt: Which strategy stops the old version first?
+    options:
+      - Rolling update
+      - Canary
+      - Recreate
+      - Blue-green
+    answer: Recreate
+
+  - id: ex-pat-feature-flag
+    type: multiple_choice
+    prompt: What enables a feature for selected users without redeploying?
+    options:
+      - A sync wave
+      - A commit SHA
+      - A state store
+      - A feature flag
+    answer: A feature flag
+
+  - id: ex-pat-sync-waves
+    type: multiple_choice
+    prompt: What do Argo CD sync waves order?
+    options:
+      - Resources within a sync
+      - Allowed sync times
+      - Target clusters
+      - Tracked branches
+    answer: Resources within a sync
+
+  - id: ex-pat-sync-windows
+    type: multiple_choice
+    prompt: What do Argo CD sync windows control?
+    options:
+      - Resource order
+      - Allowed sync times
+      - Replica counts
+      - Helm values
+    answer: Allowed sync times
+
+  - id: ex-pat-prune-order
+    type: multiple_choice
+    prompt: Which sync waves does Argo CD prune first?
+    options:
+      - Lower waves
+      - Wave zero
+      - Higher waves
+      - Random order
+    answer: Higher waves
+
+  - id: ex-pat-flux-depends
+    type: multiple_choice
+    prompt: What does Flux dependsOn provide?
+    options:
+      - Sync time windows
+      - Cluster targeting
+      - Image tag policy
+      - Health-gated ordering
+    answer: Health-gated ordering
+
+  - id: ex-pat-rollback-history
+    type: multiple_choice
+    prompt: Which rollback keeps complete desired-state history?
+    options:
+      - git revert
+      - Force-push the old tree
+      - Delete the namespace
+      - Edit live resources
+    answer: git revert

@@ -1,0 +1,215 @@
+cards:
+  - id: prin-count
+    type: qa
+    prompt: How many principles are defined in OpenGitOps v1.0.0?
+    answer: "4"
+
+  - id: prin-first-name
+    type: qa
+    prompt: Which principle states that a GitOps-managed system must have its desired state expressed declaratively?
+    answer: Declarative
+
+  - id: prin-second-name
+    type: qa
+    prompt: Which principle requires desired state to be stored with immutability, versioning and a complete version history?
+    answer: Versioned and Immutable
+
+  - id: prin-third-name
+    type: qa
+    prompt: Which principle states that software agents automatically pull desired state declarations from the source?
+    answer: Pulled Automatically
+
+  - id: prin-fourth-name
+    type: qa
+    prompt: Which principle states that agents continuously observe actual state and attempt to apply desired state?
+    answer: Continuously Reconciled
+
+  - id: prin-declarative-application
+    type: fill_blank
+    prompt: The declarative principle covers all configuration needed to run the system, including the _____ layer.
+    answer: application
+
+  - id: prin-declarative-imperative-tools
+    type: qa
+    prompt: Does the declarative principle forbid imperative tooling from existing elsewhere in the organisation?
+    answer: "No"
+
+  - id: prin-versioned-history
+    type: fill_blank
+    prompt: The Versioned and Immutable principle requires immutability, versioning and a complete version _____.
+    answer: history
+
+  - id: prin-versioned-latest
+    type: qa
+    prompt: Which common image tag undermines the Versioned and Immutable principle?
+    answer: latest
+
+  - id: prin-versioned-latest-why
+    type: fill_blank
+    prompt: A latest tag breaks versioned desired state because there is no way to _____ changes.
+    answer: rollback
+
+  - id: prin-versioned-chart-range
+    type: fill_blank
+    prompt: A floating Helm chart version range should be replaced by a _____ chart version in production.
+    answer: pinned
+
+  - id: prin-versioned-remote-base
+    type: fill_blank
+    prompt: A remote Kustomize base should be pinned to a tag or commit _____ rather than a moving branch.
+    answer: SHA
+
+  - id: prin-versioned-any-vcs
+    type: qa
+    prompt: Does using any version control system automatically satisfy the Versioned and Immutable principle?
+    answer: "No"
+
+  - id: prin-versioned-branch-protection
+    type: qa
+    prompt: Is branch protection part of the definition of immutability, or a precaution that enforces it?
+    answer: a precaution
+
+  - id: prin-versioned-wiki
+    type: qa
+    prompt: A team keeps manifests on a shared drive with no history. Which principle is unmet?
+    answer: Versioned and Immutable
+
+  - id: prin-pull-contrast
+    type: fill_blank
+    prompt: The pull principle contrasts with traditional CI/CD pipelines that _____ changes to the cluster.
+    answer: push
+
+  - id: prin-pull-initiator
+    type: qa
+    prompt: In a pull model, which side initiates the connection that fetches desired state?
+    answer: agent
+
+  - id: prin-pull-inbound
+    type: qa
+    prompt: Does a pull-based GitOps cluster need inbound network access from the CI system?
+    answer: "No"
+
+  - id: prin-pull-triggers-exclusive
+    type: fill_blank
+    prompt: Triggers such as webhooks may speed up observation, but a GitOps system must not rely on them _____.
+    answer: exclusively
+
+  - id: prin-pull-webhook-direction
+    type: qa
+    prompt: A Git webhook notifies the agent of a commit. Does the agent then pull or receive a push of manifests?
+    answer: pull
+
+  - id: prin-pull-continuously
+    type: qa
+    prompt: "Under the pull principle, how often must the agent know desired state: only on deliberate changes, or continuously?"
+    answer: continuously
+
+  - id: prin-pull-ci-apply
+    type: qa
+    prompt: A CI job runs kubectl apply with cluster-admin credentials. Which principle does this most directly violate?
+    answer: Pulled Automatically
+
+  - id: prin-reconcile-attempt
+    type: fill_blank
+    prompt: The fourth principle says agents continuously observe actual state and _____ to apply desired state.
+    answer: attempt
+
+  - id: prin-reconcile-guarantee
+    type: qa
+    prompt: Does continuous reconciliation guarantee that convergence succeeds?
+    answer: "No"
+
+  - id: prin-reconcile-failure
+    type: qa
+    prompt: A reconcile attempt fails repeatedly. Does that failure alone violate the Continuously Reconciled principle?
+    answer: "No"
+
+  - id: prin-reconcile-drift
+    type: qa
+    prompt: Which state must an agent observe in order to detect drift?
+    answer: actual state
+
+  - id: prin-reconcile-manual-revert
+    type: qa
+    prompt: An operator edits a live resource and the agent reverts it. Which principle drives the revert?
+    answer: Continuously Reconciled
+
+  - id: prin-order
+    type: qa
+    prompt: Are the four GitOps principles ordered by importance?
+    answer: "No"
+
+  - id: prin-yaml-alone
+    type: qa
+    prompt: Does storing YAML in Git by itself satisfy all four GitOps principles?
+    answer: "No"
+
+  - id: prin-kubernetes-required
+    type: qa
+    prompt: Do the GitOps principles require Kubernetes?
+    answer: "No"
+
+  - id: prin-oci-store
+    type: qa
+    prompt: An OCI registry stores immutable, versioned manifest artifacts with full history. Which principle does it satisfy?
+    answer: Versioned and Immutable
+
+  - id: prin-immutable-revert
+    type: qa
+    prompt: Does immutability mean that committed changes can never be reverted?
+    answer: "No"
+
+  - id: prin-manual-deploy-only
+    type: qa
+    prompt: An agent pulls desired state automatically but applies it only when a human clicks deploy. Which principle is missing?
+    answer: Continuously Reconciled
+
+  - id: prin-word-declaratively
+    type: fill_blank
+    prompt: "OpenGitOps wording: a system managed by GitOps must have its desired state expressed _____."
+    answer: declaratively
+
+  - id: prin-word-stored
+    type: fill_blank
+    prompt: "OpenGitOps wording: desired state is stored in a way that enforces _____, versioning and retains a complete version history."
+    answer: immutability
+
+  - id: prin-word-pull
+    type: fill_blank
+    prompt: "OpenGitOps wording: software agents automatically _____ the desired state declarations from the source."
+    answer: pull
+
+  - id: prin-violation-force-push
+    type: qa
+    prompt: A team rewrites shared history every week with force-push. Which principle is weakened?
+    answer: Versioned and Immutable
+
+  - id: prin-violation-partial-config
+    type: qa
+    prompt: Only infrastructure lives in Git while application config is edited by hand. Which principle is unmet?
+    answer: Declarative
+
+  - id: prin-violation-agent-disabled
+    type: qa
+    prompt: An agent is switched off after a drift incident and never restarted. Which principle is violated?
+    answer: Continuously Reconciled
+
+  - id: prin-exact-verb-attempt
+    type: qa
+    prompt: Does the fourth principle say agents guarantee or attempt to apply desired state?
+    answer: attempt
+
+  - id: prin-new-commit-trigger
+    type: qa
+    prompt: A new commit is synced to the cluster. Is this reconciliation triggered by drift?
+    answer: "No"
+
+  - id: prin-full-history
+    type: qa
+    prompt: A state store keeps only the newest version. Which requirement is unmet?
+    answer: complete version history
+
+  - id: prin-no-inbound
+    type: qa
+    prompt: A cluster accepts no inbound connections. Does that block pull-based GitOps?
+    answer: "No"

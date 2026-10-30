@@ -1,0 +1,115 @@
+cards:
+  - id: "four-cs-code"
+    type: fill_blank
+    prompt: "The 4Cs of cloud native security are cloud, cluster, container, and _____."
+    answer: "code"
+
+  - id: "least-privilege"
+    type: fill_blank
+    prompt: "Granting only needed permissions is the principle of _____."
+    answer: "least privilege"
+
+  - id: "secrets-not-encrypted-default"
+    type: qa
+    prompt: "Are Kubernetes Secrets encrypted by default in etcd?"
+    answer: "No"
+
+  - id: "encryption-at-rest"
+    type: qa
+    prompt: "Which API server feature protects Secret data stored in etcd?"
+    answer: "encryption at rest"
+
+  - id: "pss-restricted"
+    type: fill_blank
+    prompt: "The most restrictive Pod Security Standards level is _____."
+    answer: "Restricted"
+
+  - id: "pss-baseline"
+    type: qa
+    prompt: "Which Pod Security Standards level blocks known privilege escalations but is less strict than Restricted?"
+    answer: "Baseline"
+
+  - id: "psa-enforce-label"
+    type: qa
+    prompt: "Which namespace label enforces a Pod Security Standards level?"
+    answer: "pod-security.kubernetes.io/enforce"
+
+  - id: "runasnonroot-field"
+    type: qa
+    prompt: "Which securityContext field requires a container to run as a non-root user?"
+    answer: "runAsNonRoot"
+
+  - id: "readonlyrootfilesystem-field"
+    type: qa
+    prompt: "Which securityContext field mounts a container's root filesystem read-only?"
+    answer: "readOnlyRootFilesystem"
+
+  - id: "drop-capabilities"
+    type: qa
+    prompt: "Which Linux feature should containers drop to reduce kernel attack surface?"
+    answer: "capabilities"
+
+  - id: "seccomp-syscalls"
+    type: fill_blank
+    prompt: "_____ filters the system calls a container may make."
+    answer: "seccomp"
+
+  - id: "netpol-segmentation"
+    type: fill_blank
+    prompt: "A _____ restricts Pod-to-Pod traffic."
+    answer: "NetworkPolicy"
+
+  - id: "image-scanning"
+    type: qa
+    prompt: "Which practice finds known vulnerabilities in container images?"
+    answer: "image scanning"
+
+  - id: "cosign-signing"
+    type: qa
+    prompt: "Which tool signs and verifies container images in the Sigstore ecosystem?"
+    answer: "cosign"
+
+  - id: "admission-policy-enforcement"
+    type: qa
+    prompt: "Which kind of controller rejects noncompliant resources at admission time?"
+    answer: "admission controller"
+
+  - id: "automount-token-disable"
+    type: qa
+    prompt: "Which Pod field stops the ServiceAccount token from being mounted automatically?"
+    answer: "automountServiceAccountToken"
+
+  - id: "rbac-authorization"
+    type: fill_blank
+    prompt: "The standard Kubernetes authorization mode for API permissions is _____."
+    answer: "RBAC"
+
+  - id: "service-mesh-mtls"
+    type: qa
+    prompt: "Which security feature encrypts traffic between services in a service mesh?"
+    answer: "mTLS"
+
+  - id: "falco-runtime"
+    type: qa
+    prompt: "Which CNCF project detects suspicious runtime behavior using system call rules?"
+    answer: "Falco"
+
+  - id: "opa-gatekeeper"
+    type: qa
+    prompt: "Which policy engine enforces constraints through Kubernetes admission?"
+    answer: "Gatekeeper"
+
+  - id: "kyverno-policy"
+    type: qa
+    prompt: "Which Kubernetes-native policy engine uses YAML admission policies?"
+    answer: "Kyverno"
+
+  - id: "cert-manager"
+    type: qa
+    prompt: "Which project automates TLS certificate issuance and renewal in Kubernetes?"
+    answer: "cert-manager"
+
+  - id: "trivy-scan"
+    type: qa
+    prompt: "Which scanner finds vulnerabilities in container images and filesystems?"
+    answer: "Trivy"

@@ -1,0 +1,244 @@
+cards:
+- id: mc-hcp-workspace-required
+  type: multiple_choice
+  prompt: Which HCP Terraform object represents a collection of infrastructure managed by Terraform?
+  options:
+  - Project
+  - Run trigger
+  - Variable set
+  - Workspace
+  answer: Workspace
+- id: mc-cli-workspace-isolation
+  type: multiple_choice
+  prompt: What does terraform workspace new staging create?
+  options:
+  - A separate state file
+  - A new organization
+  - A new provider
+  - A new variable set
+  answer: A separate state file
+- id: mc-workspace-models
+  type: multiple_choice
+  prompt: Which statement compares HCP and CLI workspaces correctly?
+  options:
+  - Both isolate state
+  - HCP required; CLI isolates state
+  - CLI required for HCP
+  - HCP cannot store state
+  answer: HCP required; CLI isolates state
+- id: mc-project-purpose
+  type: multiple_choice
+  prompt: Which HCP Terraform object groups workspaces and scopes access?
+  options:
+  - Workspace
+  - Run trigger
+  - Project
+  - Variable set
+  answer: Project
+- id: mc-workspace-project-count
+  type: multiple_choice
+  prompt: How many projects per workspace?
+  options:
+  - Zero
+  - '20'
+  - Unlimited
+  - One
+  answer: One
+- id: mc-default-project-action
+  type: multiple_choice
+  prompt: Which action is allowed on the default project?
+  options:
+  - Rename
+  - Delete
+  - Move org
+  - Convert to workspace
+  answer: Rename
+- id: mc-remote-mode
+  type: multiple_choice
+  prompt: Which execution mode runs on HashiCorp workers?
+  options:
+  - Local
+  - Remote
+  - Agent
+  - CLI
+  answer: Remote
+- id: mc-local-mode
+  type: multiple_choice
+  prompt: What does local mode do?
+  options:
+  - Runs remotely
+  - Uses agents
+  - Stores state only
+  - Disables state
+  answer: Stores state only
+- id: mc-cloud-block
+  type: multiple_choice
+  prompt: Which block connects CLI to HCP?
+  options:
+  - backend
+  - provider
+  - terraform
+  - cloud
+  answer: cloud
+- id: mc-cloud-prefix
+  type: multiple_choice
+  prompt: Which argument is unavailable in the cloud block?
+  options:
+  - prefix
+  - name
+  - tags
+  - organization
+  answer: prefix
+- id: mc-login-storage
+  type: multiple_choice
+  prompt: Where does terraform login store the token?
+  options:
+  - State file
+  - credentials.tfrc.json
+  - Environment only
+  - Vault
+  answer: credentials.tfrc.json
+- id: mc-login-ci
+  type: multiple_choice
+  prompt: Why is terraform login unsuitable for CI?
+  options:
+  - Needs workspace
+  - Deletes state
+  - Interactive, plaintext token
+  - Disables providers
+  answer: Interactive, plaintext token
+- id: mc-run-trigger-auto
+  type: multiple_choice
+  prompt: What enables run-trigger auto-apply?
+  options:
+  - Remote mode
+  - Priority variable set
+  - Continuous validation
+  - Auto-apply run triggers
+  answer: Auto-apply run triggers
+- id: mc-run-trigger-limit
+  type: multiple_choice
+  prompt: How many source workspaces can run triggers use?
+  options:
+  - '20'
+  - '1'
+  - '5'
+  - Unlimited
+  answer: '20'
+- id: mc-variable-set-precedence
+  type: multiple_choice
+  prompt: 'Which variable set wins: project-owned or organization-owned?'
+  options:
+  - Organization-owned
+  - Project-owned
+  - Most recently edited
+  - Larger set
+  answer: Project-owned
+- id: mc-explorer
+  type: multiple_choice
+  prompt: Which feature inventories workspaces and modules?
+  options:
+  - Health
+  - Change requests
+  - Explorer
+  - Private registry
+  answer: Explorer
+- id: mc-health
+  type: multiple_choice
+  prompt: Which feature detects drift and validates?
+  options:
+  - Explorer
+  - Run triggers
+  - Sentinel
+  - Health
+  answer: Health
+- id: mc-policy-opa
+  type: multiple_choice
+  prompt: Which framework uses Rego?
+  options:
+  - OPA
+  - Sentinel
+  - Run tasks
+  - Check blocks
+  answer: OPA
+- id: mc-dynamic-credentials
+  type: multiple_choice
+  prompt: How does HCP Terraform get short-lived cloud credentials?
+  options:
+  - Long-lived keys
+  - OIDC tokens
+  - Passwords
+  - SSH keys
+  answer: OIDC tokens
+- id: mc-tfe-outputs
+  type: multiple_choice
+  prompt: Which data source reads outputs without state access?
+  options:
+  - terraform_remote_state
+  - remote_state
+  - tfe_outputs
+  - hcp_outputs
+  answer: tfe_outputs
+- id: mc-private-registry
+  type: multiple_choice
+  prompt: Which hosts private modules?
+  options:
+  - Explorer
+  - Run tasks
+  - Change requests
+  - Private registry
+  answer: Private registry
+- id: mc-hcp-cli-workflow
+  type: multiple_choice
+  prompt: Which workflow uses a cloud block and remote CLI runs?
+  options:
+  - CLI-driven
+  - VCS-driven
+  - API-driven
+  - Local
+  answer: CLI-driven
+- id: mc-hcp-vcs-workflow
+  type: multiple_choice
+  prompt: Which workflow queues runs from commits and PRs?
+  options:
+  - CLI-driven
+  - VCS-driven
+  - API-driven
+  - Agent
+  answer: VCS-driven
+- id: mc-hcp-api-workflow
+  type: multiple_choice
+  prompt: Which workflow uploads config through the API?
+  options:
+  - VCS-driven
+  - CLI-driven
+  - API-driven
+  - Local
+  answer: API-driven
+- id: mc-speculative-plan
+  type: multiple_choice
+  prompt: What is a plan-only run that cannot apply?
+  options:
+  - Saved plan
+  - Destroy run
+  - Policy check
+  - Speculative plan
+  answer: Speculative plan
+- id: mc-hcp-notifications
+  type: multiple_choice
+  prompt: Which feature sends run alerts to Slack or webhooks?
+  options:
+  - Notifications
+  - Run triggers
+  - Run tasks
+  - Health
+  answer: Notifications
+- id: mc-agent-pool
+  type: multiple_choice
+  prompt: What groups self-hosted agents?
+  options:
+  - Project
+  - Agent pool
+  - Workspace
+  - Run queue
+  answer: Agent pool

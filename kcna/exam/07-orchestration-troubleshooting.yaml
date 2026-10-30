@@ -1,0 +1,200 @@
+cards:
+  - id: "x-pending-cause"
+    type: multiple_choice
+    prompt: "A Pod is Pending and no node is assigned. Which area should you investigate first?"
+    options:
+      - "Container logs"
+      - "Readiness probes"
+      - "DNS records"
+      - "Scheduling constraints"
+    answer: "Scheduling constraints"
+
+  - id: "x-imagepullbackoff"
+    type: multiple_choice
+    prompt: "What does ImagePullBackOff indicate?"
+    options:
+      - "Image pull failure"
+      - "Container crash"
+      - "Memory limit exceeded"
+      - "Readiness failure"
+    answer: "Image pull failure"
+
+  - id: "x-crashloop"
+    type: multiple_choice
+    prompt: "What does CrashLoopBackOff indicate?"
+    options:
+      - "Image pull failure"
+      - "Node unschedulable"
+      - "Restarts with backoff"
+      - "No Service endpoints"
+    answer: "Restarts with backoff"
+
+  - id: "x-oomkilled"
+    type: multiple_choice
+    prompt: "What does OOMKilled mean?"
+    options:
+      - "Memory limit exceeded"
+      - "Image missing"
+      - "Node disk full"
+      - "Readiness timeout"
+    answer: "Memory limit exceeded"
+
+  - id: "x-exit-137"
+    type: multiple_choice
+    prompt: "Which exit code usually indicates SIGKILL, often from an OOM kill?"
+    options:
+      - "143"
+      - "137"
+      - "1"
+      - "0"
+    answer: "137"
+
+  - id: "x-logs-previous"
+    type: multiple_choice
+    prompt: "Which kubectl logs flag shows output from a previous container instance?"
+    options:
+      - "--previous"
+      - "--follow"
+      - "--tail"
+      - "--timestamps"
+    answer: "--previous"
+
+  - id: "x-service-no-endpoints"
+    type: multiple_choice
+    prompt: "A Service has no endpoints. What is the likely cause?"
+    options:
+      - "No resource limits"
+      - "Node cordoned"
+      - "Latest image tag"
+      - "Selector mismatch"
+    answer: "Selector mismatch"
+
+  - id: "x-dns-coredns"
+    type: multiple_choice
+    prompt: "Cluster DNS lookups fail. Which component should you check first?"
+    options:
+      - "CoreDNS"
+      - "kube-proxy"
+      - "etcd"
+      - "kube-scheduler"
+    answer: "CoreDNS"
+
+  - id: "x-metrics-server"
+    type: multiple_choice
+    prompt: "kubectl top returns no metrics. Which component is likely missing?"
+    options:
+      - "CoreDNS"
+      - "Calico"
+      - "metrics-server"
+      - "cert-manager"
+    answer: "metrics-server"
+
+  - id: "x-rollout-status"
+    type: multiple_choice
+    prompt: "Which command reports whether a Deployment rollout has completed?"
+    options:
+      - "kubectl rollout status"
+      - "kubectl rollout undo"
+      - "kubectl rollout history"
+      - "kubectl get events"
+    answer: "kubectl rollout status"
+
+  - id: "x-node-notready"
+    type: multiple_choice
+    prompt: "A node is NotReady. Which agent's health should you check first?"
+    options:
+      - "kube-proxy"
+      - "CoreDNS"
+      - "kube-scheduler"
+      - "kubelet"
+    answer: "kubelet"
+
+  - id: "x-events-sorted"
+    type: multiple_choice
+    prompt: "Which command lists Events sorted by creation time?"
+    options:
+      - "kubectl logs --since=1h"
+      - "kubectl get events --sort-by=.metadata.creationTimestamp"
+      - "kubectl describe nodes"
+      - "kubectl top pods"
+    answer: "kubectl get events --sort-by=.metadata.creationTimestamp"
+
+  - id: "x-liveness-probe"
+    type: multiple_choice
+    prompt: "Which probe restarts a container when it fails?"
+    options:
+      - "Readiness probe"
+      - "Startup probe"
+      - "Liveness probe"
+      - "PreStop hook"
+    answer: "Liveness probe"
+
+  - id: "x-readiness-probe"
+    type: multiple_choice
+    prompt: "Which probe controls whether a Pod receives Service traffic?"
+    options:
+      - "Liveness probe"
+      - "Startup probe"
+      - "PostStart hook"
+      - "Readiness probe"
+    answer: "Readiness probe"
+
+  - id: "x-startup-probe"
+    type: multiple_choice
+    prompt: "Which probe protects a slow-starting application from liveness restarts?"
+    options:
+      - "Readiness probe"
+      - "Liveness probe"
+      - "Startup probe"
+      - "PreStop hook"
+    answer: "Startup probe"
+
+  - id: "x-diskpressure"
+    type: multiple_choice
+    prompt: "Which node condition indicates low disk space?"
+    options:
+      - "MemoryPressure"
+      - "DiskPressure"
+      - "PIDPressure"
+      - "NetworkUnavailable"
+    answer: "DiskPressure"
+
+  - id: "x-evicted"
+    type: multiple_choice
+    prompt: "A Pod is Evicted. What usually caused it?"
+    options:
+      - "Image pull failure"
+      - "Node resource pressure"
+      - "Readiness failure"
+      - "Missing ConfigMap"
+    answer: "Node resource pressure"
+
+  - id: "x-apiserver-failure"
+    type: multiple_choice
+    prompt: "kubectl times out and the API is unreachable. Which component should you check first?"
+    options:
+      - "kube-scheduler"
+      - "kubelet"
+      - "kube-apiserver"
+      - "kube-proxy"
+    answer: "kube-apiserver"
+
+  - id: "x-scheduler-failure"
+    type: multiple_choice
+    prompt: "New Pods stay Pending with no node assigned. Which component is likely down?"
+    options:
+      - "kube-apiserver"
+      - "kubelet"
+      - "etcd"
+      - "kube-scheduler"
+    answer: "kube-scheduler"
+
+  - id: "x-pvc-mount"
+    type: multiple_choice
+    prompt: "A Pod is stuck ContainerCreating with a mount error. What should you check?"
+    options:
+      - "Node CPU"
+      - "PVC status and events"
+      - "Service selector"
+      - "Image tag"
+    answer: "PVC status and events"

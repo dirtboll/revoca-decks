@@ -1,0 +1,125 @@
+cards:
+- id: workflow-steps
+  type: fill_blank
+  prompt: The core Terraform workflow is write, _____, apply.
+  answer: plan
+- id: init-purpose
+  type: fill_blank
+  prompt: The _____ command prepares a working directory and installs providers.
+  answer: terraform init
+- id: init-backend-false
+  type: fill_blank
+  prompt: The init flag _____ skips backend configuration.
+  answer: -backend=false
+- id: init-reconfigure
+  type: qa
+  prompt: Which init flag reconfigures a backend without migrating state?
+  answer: -reconfigure
+- id: validate-purpose
+  type: fill_blank
+  prompt: The _____ command checks syntax and internal consistency.
+  answer: terraform validate
+- id: validate-remote
+  type: qa
+  prompt: Does terraform validate check remote provider APIs?
+  answer: 'No'
+- id: validate-init
+  type: qa
+  prompt: Must a working directory be initialized before terraform validate succeeds?
+  answer: 'Yes'
+- id: plan-purpose
+  type: qa
+  prompt: Which command compares configuration, state, and real infrastructure?
+  answer: terraform plan
+- id: plan-out
+  type: fill_blank
+  prompt: The plan flag _____ writes the plan to a file.
+  answer: -out
+- id: plan-exitcode
+  type: fill_blank
+  prompt: The plan flag _____ returns exit code 2 when changes are pending.
+  answer: -detailed-exitcode
+- id: empty-exitcode
+  type: qa
+  prompt: What exit code means an empty plan with -detailed-exitcode?
+  answer: '0'
+- id: plan-target
+  type: fill_blank
+  prompt: The flag _____ limits operations to specific resource addresses.
+  answer: -target
+- id: target-guidance
+  type: qa
+  prompt: Should -target be used for routine changes?
+  answer: 'No'
+- id: plan-replace
+  type: qa
+  prompt: Which flag forces replacement of a specific resource?
+  answer: -replace
+- id: plan-destroy
+  type: qa
+  prompt: Which plan flag plans destruction of all managed objects?
+  answer: -destroy
+- id: apply-auto
+  type: fill_blank
+  prompt: The apply flag _____ skips interactive approval.
+  answer: -auto-approve
+- id: apply-saved
+  type: qa
+  prompt: Which command applies the saved plan file named tfplan?
+  answer: terraform apply tfplan
+- id: apply-saved-flags
+  type: qa
+  prompt: Can planning flags be added when applying a saved plan file?
+  answer: 'No'
+- id: destroy-command
+  type: fill_blank
+  prompt: The _____ command destroys all managed objects.
+  answer: terraform destroy
+- id: destroy-equivalent
+  type: qa
+  prompt: terraform destroy is equivalent to which command?
+  answer: terraform apply -destroy
+- id: fmt-purpose
+  type: qa
+  prompt: Which command rewrites configuration files to canonical style?
+  answer: terraform fmt
+- id: fmt-check
+  type: qa
+  prompt: Which fmt flag exits non-zero when files need formatting?
+  answer: -check
+- id: fmt-recursive
+  type: qa
+  prompt: Which fmt flag also formats files in subdirectories?
+  answer: -recursive
+- id: fmt-diff
+  type: qa
+  prompt: Which fmt flag displays a diff of formatting changes?
+  answer: -diff
+- id: fmt-custom
+  type: qa
+  prompt: Does terraform fmt support custom formatting rules?
+  answer: 'No'
+- id: parallelism
+  type: qa
+  prompt: What is Terraform's default parallelism?
+  answer: '10'
+- id: refresh-default
+  type: qa
+  prompt: Do plan and apply refresh state by default?
+  answer: 'Yes'
+- id: refresh-false
+  type: qa
+  prompt: Which flag disables the default refresh during plan?
+  answer: -refresh=false
+- id: resource-graph
+  type: qa
+  prompt: What structure does Terraform use to order operations?
+  answer: Dependency graph
+- id: implicit-edge
+  type: qa
+  prompt: What creates an implicit dependency between two resources?
+  answer: Attribute references
+- id: graph-parallel
+  type: qa
+  prompt: Does Terraform execute independent graph nodes in parallel?
+  answer: 'Yes'

@@ -1,0 +1,90 @@
+cards:
+  - id: "x-sandbox"
+    type: multiple_choice
+    prompt: "Which CNCF maturity level is for early-stage, experimental projects?"
+    options:
+      - "Sandbox"
+      - "Incubating"
+      - "Graduated"
+      - "Archived"
+    answer: "Sandbox"
+
+  - id: "x-graduated"
+    type: multiple_choice
+    prompt: "Which CNCF maturity level indicates widespread production adoption and mature governance?"
+    options:
+      - "Sandbox"
+      - "Incubating"
+      - "Archived"
+      - "Graduated"
+    answer: "Graduated"
+
+  - id: "x-archived"
+    type: multiple_choice
+    prompt: "Which CNCF status means a project is no longer actively maintained?"
+    options:
+      - "Archived"
+      - "Graduated"
+      - "Incubating"
+      - "Sandbox"
+    answer: "Archived"
+
+  - id: "x-toc"
+    type: multiple_choice
+    prompt: "Which CNCF body provides technical oversight of projects?"
+    options:
+      - "Governing Board"
+      - "End User Community"
+      - "Technical Oversight Committee"
+      - "Marketing Committee"
+    answer: "Technical Oversight Committee"
+
+  - id: "x-tag"
+    type: multiple_choice
+    prompt: "What does TAG stand for in the CNCF community?"
+    options:
+      - "Technical Advisory Group"
+      - "Technical Architecture Gateway"
+      - "Test Automation Group"
+      - "Tenant Access Group"
+    answer: "Technical Advisory Group"
+
+  - id: "x-cncf-observable"
+    type: multiple_choice
+    prompt: "The CNCF definition describes loosely coupled systems as secure, resilient, manageable, sustainable, and what else?"
+    options:
+      - "Monolithic"
+      - "Observable"
+      - "Stateful"
+      - "Proprietary"
+    answer: "Observable"
+
+  - id: "x-cluster-api"
+    type: multiple_choice
+    prompt: "Which project manages cluster lifecycle with custom resources?"
+    options:
+      - "KubeEdge"
+      - "Cluster API"
+      - "K3s"
+      - "Rook"
+    answer: "Cluster API"
+
+  - id: "x-k3s"
+    type: multiple_choice
+    prompt: "Which lightweight Kubernetes distribution targets edge and constrained environments?"
+    options:
+      - "KubeEdge"
+      - "Kind"
+      - "K3s"
+      - "Minikube"
+    answer: "K3s"
+
+  - id: "x-harbor"
+    type: multiple_choice
+    prompt: "Which project provides a container registry with scanning and replication?"
+    options:
+      - "Rook"
+      - "Trivy"
+      - "Longhorn"
+      - "Harbor"
+    answer: "Harbor"

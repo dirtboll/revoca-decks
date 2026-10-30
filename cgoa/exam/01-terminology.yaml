@@ -1,0 +1,220 @@
+cards:
+  - id: ex-term-continuous-meaning
+    type: multiple_choice
+    prompt: In OpenGitOps, what does continuous mean for reconciliation?
+    options:
+      - It keeps happening
+      - It is instantaneous
+      - It is scheduled nightly
+      - It runs once per commit
+    answer: It keeps happening
+
+  - id: ex-term-declarative-def
+    type: multiple_choice
+    prompt: Which statement defines a declarative description?
+    options:
+      - Commands to reach a state
+      - Desired state without procedures
+      - A record of applied commands
+      - A backup of runtime data
+    answer: Desired state without procedures
+
+  - id: ex-term-declarative-separation
+    type: multiple_choice
+    prompt: A declarative description separates configuration from what?
+    options:
+      - The version history
+      - The state store
+      - The implementation
+      - The feedback loop
+    answer: The implementation
+
+  - id: ex-term-imperative-example
+    type: multiple_choice
+    prompt: Which item is imperative?
+    options:
+      - A Deployment manifest
+      - A Helm values file
+      - A Kustomize overlay
+      - A step-by-step script
+    answer: A step-by-step script
+
+  - id: ex-term-desired-state-def
+    type: multiple_choice
+    prompt: Desired state is configuration sufficient to do what?
+    options:
+      - Recreate a system
+      - Back up all data
+      - Mirror live state
+      - Record build commands
+    answer: Recreate a system
+
+  - id: ex-term-desired-state-excludes
+    type: multiple_choice
+    prompt: Which item is generally excluded from desired state?
+    options:
+      - Access credentials
+      - Database contents
+      - Recovery tool config
+      - Application settings
+    answer: Database contents
+
+  - id: ex-term-desired-state-includes
+    type: multiple_choice
+    prompt: Which item may desired state include despite excluding persistent data?
+    options:
+      - Database contents
+      - User uploads
+      - Data access credentials
+      - Transaction logs
+    answer: Data access credentials
+
+  - id: ex-term-drift-def
+    type: multiple_choice
+    prompt: When does drift exist?
+    options:
+      - Desired state is committed
+      - A sync succeeds
+      - An agent polls Git
+      - Actual state moves from desired
+    answer: Actual state moves from desired
+
+  - id: ex-term-drift-cause
+    type: multiple_choice
+    prompt: Which action creates drift?
+    options:
+      - Editing a live resource
+      - Committing a manifest
+      - Running reconciliation
+      - Pulling from Git
+    answer: Editing a live resource
+
+  - id: ex-term-reconciliation-def
+    type: multiple_choice
+    prompt: What does reconciliation ensure?
+    options:
+      - Builds pass tests
+      - Actual matches desired
+      - Pull requests merge
+      - Secrets stay encrypted
+    answer: Actual matches desired
+
+  - id: ex-term-reconciliation-trigger
+    type: multiple_choice
+    prompt: What primarily triggers reconciliation?
+    options:
+      - A nightly cron
+      - A change ticket
+      - Divergence
+      - An image build
+    answer: Divergence
+
+  - id: ex-term-reconciliation-divergences
+    type: multiple_choice
+    prompt: What does reconciliation aim to reduce over time?
+    options:
+      - Latency
+      - Image size
+      - Log volume
+      - Deviation
+    answer: Deviation
+
+  - id: ex-term-software-system-parts
+    type: multiple_choice
+    prompt: A GitOps software system includes environments, agents and what else?
+    options:
+      - Access policies
+      - Source code
+      - The CI pipeline
+      - The observability stack
+    answer: Access policies
+
+  - id: ex-term-state-store-requirements
+    type: multiple_choice
+    prompt: A state store should provide access control and what else?
+    options:
+      - Image scanning
+      - Auditing
+      - Load balancing
+      - Log aggregation
+    answer: Auditing
+
+  - id: ex-term-git-status
+    type: multiple_choice
+    prompt: What is the status of Git under the GitOps principles?
+    options:
+      - Mandatory
+      - Forbidden
+      - Canonical but optional
+      - Sufficient alone
+    answer: Canonical but optional
+
+  - id: ex-term-feedback-def
+    type: multiple_choice
+    prompt: What does feedback represent in GitOps?
+    options:
+      - Slack notifications
+      - Review comments
+      - Commit history
+      - Effects of previous attempts
+    answer: Effects of previous attempts
+
+  - id: ex-term-feedback-response
+    type: multiple_choice
+    prompt: An agent lacks resources for desired state. What is a valid feedback response?
+    options:
+      - Alert operators
+      - Delete the state store
+      - Disable reconciliation
+      - Rewrite Git history
+    answer: Alert operators
+
+  - id: ex-term-rollback-def
+    type: multiple_choice
+    prompt: What is GitOps rollback?
+    options:
+      - Run kubectl undo
+      - Restore a prior desired version
+      - Restore a disk snapshot
+      - Delete the namespace
+    answer: Restore a prior desired version
+
+  - id: ex-term-rollback-mechanism
+    type: multiple_choice
+    prompt: Which command is a GitOps rollback mechanism?
+    options:
+      - git clone
+      - git gc
+      - git revert
+      - git remote
+    answer: git revert
+
+  - id: ex-term-exam-label-drift
+    type: multiple_choice
+    prompt: The exam term state drift maps to which glossary heading?
+    options:
+      - Feedback
+      - Reconciliation
+      - Continuous
+      - Drift
+    answer: Drift
+
+  - id: ex-term-exam-label-system
+    type: multiple_choice
+    prompt: GitOps managed software system maps to which glossary heading?
+    options:
+      - Software System
+      - State Store
+      - Desired State
+      - Declarative Description
+    answer: Software System
+
+  - id: ex-term-not-in-system
+    type: multiple_choice
+    prompt: Which is not part of the OpenGitOps software system definition?
+    options:
+      - Runtime environments
+      - The CI pipeline
+      - Management agents
+      - Access policies
+    answer: The CI pipeline

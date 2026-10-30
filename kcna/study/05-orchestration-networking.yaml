@@ -1,0 +1,125 @@
+cards:
+  - id: "pod-network-no-nat"
+    type: qa
+    prompt: "In the Kubernetes network model, can Pods communicate without NAT?"
+    answer: "Yes"
+
+  - id: "cni-plugin-role"
+    type: fill_blank
+    prompt: "Network plugins implement the _____ interface for Pod networking."
+    answer: "CNI"
+
+  - id: "cilium-ebpf"
+    type: qa
+    prompt: "Which CNI plugin uses eBPF and can replace kube-proxy?"
+    answer: "Cilium"
+
+  - id: "service-dns-suffix"
+    type: qa
+    prompt: "What is the full DNS name of the Service web in namespace dev?"
+    answer: "web.dev.svc.cluster.local"
+
+  - id: "coredns-role"
+    type: fill_blank
+    prompt: "Cluster DNS resolution is provided by _____."
+    answer: "CoreDNS"
+
+  - id: "endpointslice-role"
+    type: fill_blank
+    prompt: "An _____ tracks the Pod IPs behind a Service."
+    answer: "EndpointSlice"
+
+  - id: "nodeport-default-range"
+    type: fill_blank
+    prompt: "The default NodePort range is _____."
+    answer: "30000-32767"
+
+  - id: "ingress-layer"
+    type: qa
+    prompt: "Does an Ingress route HTTP and HTTPS traffic at layer 4 or layer 7?"
+    answer: "layer 7"
+
+  - id: "gateway-api-objects"
+    type: qa
+    prompt: "Which newer API uses GatewayClass, Gateway, and HTTPRoute?"
+    answer: "Gateway API"
+
+  - id: "netpol-default-allow"
+    type: qa
+    prompt: "If no NetworkPolicy selects a Pod, what traffic is allowed?"
+    answer: "all traffic"
+
+  - id: "netpol-additive"
+    type: fill_blank
+    prompt: "NetworkPolicy allow rules are _____."
+    answer: "additive"
+
+  - id: "netpol-default-deny"
+    type: qa
+    prompt: "A NetworkPolicy selects all Pods in a namespace with policyTypes Ingress and Egress and has no rules. What traffic is allowed?"
+    answer: "none"
+
+  - id: "netpol-cni-support"
+    type: qa
+    prompt: "What must the cluster's CNI provide for NetworkPolicy to take effect?"
+    answer: "NetworkPolicy enforcement"
+
+  - id: "kube-proxy-mode"
+    type: fill_blank
+    prompt: "The kube-proxy mode that uses netfilter rules is _____."
+    answer: "iptables"
+
+  - id: "headless-dns-answer"
+    type: qa
+    prompt: "What does DNS return for a headless Service?"
+    answer: "Pod IPs"
+
+  - id: "hostnetwork-field"
+    type: qa
+    prompt: "Which Pod setting makes a Pod use the node's network namespace?"
+    answer: "hostNetwork"
+
+  - id: "service-mesh-scope"
+    type: qa
+    prompt: "Which traffic does a service mesh mainly secure and control with mTLS and routing policy?"
+    answer: "service-to-service traffic"
+
+  - id: "service-selector-endpoints"
+    type: qa
+    prompt: "Which Service field decides which Pods become endpoints?"
+    answer: "selector"
+
+  - id: "ingress-tls-secret"
+    type: qa
+    prompt: "Which Ingress field references a Secret containing a TLS certificate and key?"
+    answer: "tls"
+
+  - id: "networkpolicy-scope"
+    type: qa
+    prompt: "Is a NetworkPolicy namespaced or cluster-scoped?"
+    answer: "namespaced"
+
+  - id: "istio-purpose"
+    type: qa
+    prompt: "Which service mesh project uses Envoy sidecars for mTLS and traffic management?"
+    answer: "Istio"
+
+  - id: "linkerd-purpose"
+    type: qa
+    prompt: "Which lightweight service mesh uses a Rust micro-proxy?"
+    answer: "Linkerd"
+
+  - id: "cni-failure"
+    type: qa
+    prompt: "Pods cannot get IP addresses or cross-node connectivity. Which plugin is failing?"
+    answer: "CNI"
+
+  - id: "networkpolicy-egress"
+    type: qa
+    prompt: "Which NetworkPolicy policyType controls outbound traffic?"
+    answer: "Egress"
+
+  - id: "dns-policy"
+    type: qa
+    prompt: "Which Pod field controls DNS resolution behavior?"
+    answer: "dnsPolicy"

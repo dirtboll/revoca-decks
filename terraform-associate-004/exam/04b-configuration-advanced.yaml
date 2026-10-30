@@ -1,0 +1,127 @@
+cards:
+- id: mc-depends-on-nature
+  type: multiple_choice
+  prompt: What is depends_on?
+  options:
+  - Lifecycle rule
+  - Provider argument
+  - Meta-argument
+  - Backend setting
+  answer: Meta-argument
+- id: mc-depends-on-effect
+  type: multiple_choice
+  prompt: What does depends_on wait for?
+  options:
+  - Creates only
+  - Destroys only
+  - Reads only
+  - All actions
+  answer: All actions
+- id: mc-create-before-destroy
+  type: multiple_choice
+  prompt: Which rule creates the replacement first?
+  options:
+  - create_before_destroy
+  - prevent_destroy
+  - ignore_changes
+  - replace_triggered_by
+  answer: create_before_destroy
+- id: mc-prevent-destroy
+  type: multiple_choice
+  prompt: What does prevent_destroy do?
+  options:
+  - Blocks config deletion
+  - Rejects destroy plans
+  - Prevents updates
+  - Backs up before destroy
+  answer: Rejects destroy plans
+- id: mc-ignore-changes-timing
+  type: multiple_choice
+  prompt: When does ignore_changes apply?
+  options:
+  - Creates
+  - Destroys
+  - Updates
+  - Imports
+  answer: Updates
+- id: mc-cbd-propagation
+  type: multiple_choice
+  prompt: Resource A has create_before_destroy and depends on B. What happens to B?
+  options:
+  - Only A gets it
+  - B ignores it
+  - B must disable it
+  - B gets it too
+  answer: B gets it too
+- id: mc-validation-order
+  type: multiple_choice
+  prompt: Which validation runs first?
+  options:
+  - Variable validation
+  - Preconditions
+  - Postconditions
+  - Checks
+  answer: Variable validation
+- id: mc-check-failure
+  type: multiple_choice
+  prompt: A failed check does what?
+  options:
+  - Stops the run
+  - Warns and continues
+  - Destroys resource
+  - Rolls back state
+  answer: Warns and continues
+- id: mc-error-message
+  type: multiple_choice
+  prompt: Which argument is required on conditions?
+  options:
+  - description
+  - message
+  - error_message
+  - condition_text
+  answer: error_message
+- id: mc-sensitive-state
+  type: multiple_choice
+  prompt: Does sensitive = true keep a value out of state?
+  options:
+  - Yes, encrypts
+  - Yes, removes
+  - Outputs only
+  - 'No'
+  answer: 'No'
+- id: mc-ephemeral-variable
+  type: multiple_choice
+  prompt: What does ephemeral prevent?
+  options:
+  - State and plan storage
+  - Resource use
+  - Validation
+  - Module passing
+  answer: State and plan storage
+- id: mc-write-only-suffix
+  type: multiple_choice
+  prompt: Which suffix marks a write-only argument?
+  options:
+  - _sensitive
+  - _wo
+  - _secret
+  - _ephemeral
+  answer: _wo
+- id: mc-write-only-rotation
+  type: multiple_choice
+  prompt: How do you signal a changed write-only value?
+  options:
+  - Change _wo
+  - Run refresh
+  - Bump _wo_version
+  - Set sensitive
+  answer: Bump _wo_version
+- id: mc-vault-dynamic-secret
+  type: multiple_choice
+  prompt: What Vault secret type is generated on demand and expires?
+  options:
+  - KV secret
+  - Cubbyhole token
+  - Root token
+  - Dynamic secret
+  answer: Dynamic secret

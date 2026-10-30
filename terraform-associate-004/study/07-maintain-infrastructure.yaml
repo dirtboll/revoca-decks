@@ -1,0 +1,141 @@
+cards:
+- id: import-command
+  type: fill_blank
+  prompt: The _____ command adds an existing object to state.
+  answer: terraform import
+- id: import-no-config
+  type: qa
+  prompt: Does terraform import generate configuration for the imported object?
+  answer: 'No'
+- id: import-args
+  type: fill_blank
+  prompt: terraform import takes a resource address followed by an object _____.
+  answer: ID
+- id: import-block
+  type: qa
+  prompt: Which block brings existing objects under management during plan instead of through a separate CLI command?
+  answer: import
+- id: import-idempotent
+  type: qa
+  prompt: Is an import block idempotent when the object is already in state?
+  answer: 'Yes'
+- id: generate-config-out
+  type: fill_blank
+  prompt: The plan flag _____ generates configuration for imports.
+  answer: -generate-config-out
+- id: generate-config-exists
+  type: qa
+  prompt: Must the file passed to -generate-config-out already exist?
+  answer: 'No'
+- id: import-all-attrs
+  type: qa
+  prompt: Does import record all provider-returned attributes in state?
+  answer: 'Yes'
+- id: import-config-required
+  type: qa
+  prompt: What must still be written after import so Terraform does not plan to destroy the object?
+  answer: Resource configuration
+- id: state-list
+  type: fill_blank
+  prompt: The command _____ lists state addresses.
+  answer: terraform state list
+- id: state-show
+  type: qa
+  prompt: Which command displays all attributes of one resource in state?
+  answer: terraform state show
+- id: state-rm
+  type: fill_blank
+  prompt: The command _____ stops tracking a resource without destroying it.
+  answer: terraform state rm
+- id: state-pull
+  type: qa
+  prompt: Which command prints the current state to stdout?
+  answer: terraform state pull
+- id: state-push
+  type: qa
+  prompt: Which command uploads a local state file to the configured backend?
+  answer: terraform state push
+- id: replace-provider
+  type: qa
+  prompt: Which state subcommand changes the provider recorded for resources?
+  answer: terraform state replace-provider
+- id: tf-log
+  type: fill_blank
+  prompt: The _____ environment variable enables Terraform logging.
+  answer: TF_LOG
+- id: tf-log-path
+  type: fill_blank
+  prompt: The _____ environment variable writes logs to a file.
+  answer: TF_LOG_PATH
+- id: tf-log-path-requires
+  type: qa
+  prompt: Which variable must accompany the log-file variable?
+  answer: TF_LOG
+- id: log-level-verbose
+  type: fill_blank
+  prompt: The most verbose log level is _____.
+  answer: TRACE
+- id: tf-log-core
+  type: qa
+  prompt: Which variable limits logging to Terraform core?
+  answer: TF_LOG_CORE
+- id: tf-log-provider
+  type: qa
+  prompt: Which variable limits logging to provider plugins?
+  answer: TF_LOG_PROVIDER
+- id: tf-log-json
+  type: qa
+  prompt: Which TF_LOG value produces structured logs instead of text?
+  answer: JSON
+- id: log-destination
+  type: qa
+  prompt: Where do Terraform logs go when TF_LOG is set without TF_LOG_PATH?
+  answer: stderr
+- id: log-json-stable
+  type: qa
+  prompt: Is the JSON log format a stable interface?
+  answer: 'No'
+- id: log-redact
+  type: qa
+  prompt: Which values must be removed from TF_LOG output before sharing it?
+  answer: Credentials
+- id: import-module
+  type: qa
+  prompt: Can terraform import target a resource inside a module?
+  answer: 'Yes'
+- id: import-for-each
+  type: qa
+  prompt: Which meta-argument lets one import block import multiple instances?
+  answer: for_each
+- id: import-for-each-known
+  type: qa
+  prompt: Must an import block's for_each collection be known at plan time?
+  answer: 'Yes'
+- id: import-for-each-generate
+  type: qa
+  prompt: Can import for_each be used with -generate-config-out?
+  answer: 'No'
+- id: output-command
+  type: qa
+  prompt: Which command prints root module output values?
+  answer: terraform output
+- id: output-json
+  type: qa
+  prompt: Which terraform output flag prints JSON?
+  answer: -json
+- id: show-command
+  type: qa
+  prompt: Which command shows human-readable state or plan data?
+  answer: terraform show
+- id: show-json
+  type: qa
+  prompt: Which terraform show flag prints machine-readable JSON?
+  answer: -json
+- id: console-command
+  type: qa
+  prompt: Which command opens an interactive expression evaluator?
+  answer: terraform console
+- id: console-lock
+  type: qa
+  prompt: Does terraform console hold a state lock?
+  answer: 'Yes'

@@ -1,0 +1,130 @@
+cards:
+  - id: "container-shares-kernel"
+    type: qa
+    prompt: "Do containers share the host kernel or each run a full guest operating system?"
+    answer: "host kernel"
+
+  - id: "namespaces-isolation"
+    type: fill_blank
+    prompt: "Linux _____ isolate a container view of processes and network."
+    answer: "namespaces"
+
+  - id: "cgroups-resource-control"
+    type: fill_blank
+    prompt: "Linux _____ limit container CPU and memory."
+    answer: "cgroups"
+
+  - id: "image-built-from-layers"
+    type: qa
+    prompt: "What are container image filesystems built from?"
+    answer: "layers"
+
+  - id: "image-digest-immutable"
+    type: fill_blank
+    prompt: "An image digest is a content-_____ of the image."
+    answer: "hash"
+
+  - id: "latest-pull-policy"
+    type: fill_blank
+    prompt: "The default imagePullPolicy for the latest tag is _____."
+    answer: "Always"
+
+  - id: "versioned-pull-policy"
+    type: fill_blank
+    prompt: "The default imagePullPolicy for a version tag is _____."
+    answer: "IfNotPresent"
+
+  - id: "entrypoint-instruction"
+    type: qa
+    prompt: "Which Dockerfile instruction sets the executable that CMD arguments are appended to?"
+    answer: "ENTRYPOINT"
+
+  - id: "cmd-instruction"
+    type: qa
+    prompt: "Which Dockerfile instruction supplies default arguments to the entrypoint?"
+    answer: "CMD"
+
+  - id: "multistage-build"
+    type: qa
+    prompt: "Which build technique uses multiple FROM stages to shrink the final image?"
+    answer: "multi-stage build"
+
+  - id: "oci-standard"
+    type: qa
+    prompt: "Which open standard defines container image formats and runtime behavior?"
+    answer: "OCI"
+
+  - id: "cri-abstraction"
+    type: qa
+    prompt: "Which Kubernetes interface decouples the kubelet from container runtimes?"
+    answer: "CRI"
+
+  - id: "dockershim-removed"
+    type: fill_blank
+    prompt: "The dockershim adapter was removed from Kubernetes in version _____."
+    answer: "1.24"
+
+  - id: "restartpolicy-field"
+    type: fill_blank
+    prompt: "The Pod field that controls container restarts is _____."
+    answer: "restartPolicy"
+
+  - id: "init-containers-order"
+    type: fill_blank
+    prompt: "_____ run to completion before app containers start."
+    answer: "init containers"
+
+  - id: "ephemeral-container-debug"
+    type: qa
+    prompt: "Which container type is added to a running Pod for debugging and cannot be removed?"
+    answer: "ephemeral container"
+
+  - id: "imagepullsecrets-field"
+    type: qa
+    prompt: "Which Pod field supplies credentials for a private registry?"
+    answer: "imagePullSecrets"
+
+  - id: "distroless-image"
+    type: qa
+    prompt: "What kind of image contains only the app and its runtime dependencies, with no shell or package manager?"
+    answer: "distroless"
+
+  - id: "securitycontext-field"
+    type: qa
+    prompt: "Which Pod or container field sets the user, capabilities, and filesystem permissions?"
+    answer: "securityContext"
+
+  - id: "pod-sandbox"
+    type: qa
+    prompt: "What is the shared runtime environment that holds a Pod's containers called?"
+    answer: "Pod sandbox"
+
+  - id: "container-state-running"
+    type: qa
+    prompt: "Which container state means the container is executing?"
+    answer: "Running"
+
+  - id: "restartpolicy-onfailure"
+    type: fill_blank
+    prompt: "A restartPolicy of _____ restarts a container only after a nonzero exit."
+    answer: "OnFailure"
+
+  - id: "restartpolicy-never"
+    type: qa
+    prompt: "Which restartPolicy value never restarts a container?"
+    answer: "Never"
+
+  - id: "image-pull-policy-never"
+    type: qa
+    prompt: "Which imagePullPolicy uses only a locally cached image?"
+    answer: "Never"
+
+  - id: "container-log-path"
+    type: qa
+    prompt: "Where does the kubelet write container logs on a node?"
+    answer: "/var/log/containers"
+
+  - id: "restartpolicy-always"
+    type: qa
+    prompt: "Which restartPolicy restarts a container regardless of exit status?"
+    answer: "Always"

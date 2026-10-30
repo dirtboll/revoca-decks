@@ -1,0 +1,225 @@
+cards:
+- id: hcp-workspace
+  type: fill_blank
+  prompt: In HCP Terraform, a group of infrastructure managed by Terraform is a _____.
+  answer: workspace
+- id: hcp-required
+  type: qa
+  prompt: In HCP Terraform's workspace-driven workflow, can resources be managed without a workspace?
+  answer: 'No'
+- id: cli-workspace-isolation
+  type: qa
+  prompt: What do Terraform CLI workspaces isolate within one working directory?
+  answer: State files
+- id: hcp-workspace-isolation
+  type: qa
+  prompt: In HCP Terraform, what does each workspace function like?
+  answer: A separate working directory
+- id: project-definition
+  type: fill_blank
+  prompt: An HCP Terraform _____ groups workspaces and scopes access.
+  answer: project
+- id: workspace-project
+  type: qa
+  prompt: How many projects must an HCP Terraform workspace belong to?
+  answer: One
+- id: default-project-delete
+  type: qa
+  prompt: Can the default project in HCP Terraform be deleted?
+  answer: 'No'
+- id: default-project-rename
+  type: qa
+  prompt: Can the default project in HCP Terraform be renamed?
+  answer: 'Yes'
+- id: move-project
+  type: qa
+  prompt: Can a workspace be moved to a different project after creation?
+  answer: 'Yes'
+- id: remote-mode
+  type: fill_blank
+  prompt: The _____ execution mode runs Terraform on HCP infrastructure.
+  answer: Remote
+- id: local-mode
+  type: qa
+  prompt: Which execution mode makes HCP Terraform store state only?
+  answer: Local
+- id: agent-mode
+  type: qa
+  prompt: Which execution mode uses self-hosted workers?
+  answer: Agent
+- id: cloud-block
+  type: fill_blank
+  prompt: The _____ block connects the CLI to HCP Terraform.
+  answer: cloud
+- id: cloud-name-tags
+  type: qa
+  prompt: Can the cloud block set both name and tags for workspace selection?
+  answer: 'No'
+- id: cloud-vs-remote
+  type: qa
+  prompt: 'Which does HashiCorp recommend since Terraform 1.1: the remote backend or HCP''s built-in integration?'
+  answer: cloud block
+- id: cloud-prefix
+  type: qa
+  prompt: Does the cloud block support the prefix argument?
+  answer: 'No'
+- id: cloud-workspaces-name
+  type: qa
+  prompt: Which cloud block argument selects one workspace by its full identifier?
+  answer: name
+- id: cloud-workspaces-tags
+  type: qa
+  prompt: Which cloud block argument selects workspaces by labels?
+  answer: tags
+- id: login-command
+  type: qa
+  prompt: Which command authenticates the CLI to HCP Terraform?
+  answer: terraform login
+- id: credentials-file
+  type: fill_blank
+  prompt: terraform login stores the token in _____.
+  answer: credentials.tfrc.json
+- id: token-storage
+  type: qa
+  prompt: Does terraform login store the API token in plain text?
+  answer: 'Yes'
+- id: login-ci
+  type: qa
+  prompt: Is terraform login suitable for non-interactive CI use?
+  answer: 'No'
+- id: run-trigger
+  type: qa
+  prompt: Which HCP Terraform feature queues a run after a successful apply in another workspace?
+  answer: Run trigger
+- id: run-trigger-auto
+  type: qa
+  prompt: Do run-triggered runs auto-apply by default?
+  answer: 'No'
+- id: run-trigger-limit
+  type: qa
+  prompt: How many source workspaces can one workspace have in run triggers?
+  answer: '20'
+- id: variable-set
+  type: fill_blank
+  prompt: A _____ shares variables across workspaces.
+  answer: variable set
+- id: variable-set-precedence
+  type: qa
+  prompt: 'Which wins: a project-owned variable set or an organization-owned variable set?'
+  answer: Project-owned
+- id: variable-set-tie
+  type: qa
+  prompt: How are same-scope variable set conflicts resolved?
+  answer: Lexical order
+- id: priority-set
+  type: qa
+  prompt: Which variable set type overrides variables at more specific scopes?
+  answer: Priority
+- id: explorer
+  type: qa
+  prompt: Which HCP Terraform feature provides an organization-wide inventory of workspaces, modules, and providers?
+  answer: Explorer
+- id: change-request
+  type: qa
+  prompt: Which HCP Terraform feature records follow-up work found by Explorer queries?
+  answer: Change request
+- id: health-feature
+  type: qa
+  prompt: Which HCP Terraform feature detects infrastructure drift on a schedule?
+  answer: Health
+- id: continuous-validation
+  type: qa
+  prompt: Which HCP Terraform feature continuously evaluates check blocks and conditions?
+  answer: Continuous validation
+- id: policy-sentinel
+  type: qa
+  prompt: A team wants policy checks written in HashiCorp's policy language. Which HCP Terraform framework should it use?
+  answer: Sentinel
+- id: policy-opa
+  type: qa
+  prompt: Which policy framework uses the Rego language?
+  answer: OPA
+- id: policy-order
+  type: qa
+  prompt: Do policy checks run before or after Terraform completes the plan?
+  answer: After
+- id: dynamic-credentials
+  type: qa
+  prompt: Which HCP Terraform feature issues short-lived cloud credentials using OIDC?
+  answer: Dynamic provider credentials
+- id: run-task
+  type: qa
+  prompt: Which HCP Terraform feature calls a third-party service during a run?
+  answer: Run task
+- id: private-registry
+  type: qa
+  prompt: Which HCP Terraform feature hosts private modules and providers?
+  answer: Private registry
+- id: tfe-outputs
+  type: qa
+  prompt: Which data source reads outputs from another HCP Terraform workspace without full state access?
+  answer: tfe_outputs
+- id: state-versions
+  type: qa
+  prompt: Which HCP Terraform feature keeps a history of state snapshots for rollback?
+  answer: State versions
+- id: terraformignore
+  type: qa
+  prompt: Which file excludes paths from the configuration uploaded to HCP Terraform?
+  answer: .terraformignore
+- id: cost-estimation
+  type: qa
+  prompt: Which HCP Terraform feature estimates the cost of a plan?
+  answer: Cost estimation
+- id: teams
+  type: qa
+  prompt: Which HCP Terraform feature grants permissions at organization, project, and workspace scope?
+  answer: Teams
+- id: policy-sentinel-hard
+  type: qa
+  prompt: Which Sentinel enforcement level can never be overridden?
+  answer: hard-mandatory
+- id: policy-sentinel-soft
+  type: qa
+  prompt: Which Sentinel enforcement level blocks a run but can be overridden?
+  answer: soft-mandatory
+- id: policy-opa-mandatory
+  type: qa
+  prompt: Which OPA enforcement level blocks a run but can be overridden?
+  answer: mandatory
+- id: health-editions
+  type: qa
+  prompt: Which HCP Terraform edition is the minimum for Health?
+  answer: Standard
+- id: health-requirements
+  type: qa
+  prompt: Can HCP Terraform Health run in local execution mode?
+  answer: 'No'
+- id: hcp-cli-workflow
+  type: qa
+  prompt: Which HCP Terraform workflow runs Terraform remotely from the CLI using a cloud block?
+  answer: CLI-driven
+- id: hcp-vcs-workflow
+  type: qa
+  prompt: Which HCP Terraform workflow queues runs from repository commits and pull requests?
+  answer: VCS-driven
+- id: hcp-api-workflow
+  type: qa
+  prompt: Which HCP Terraform workflow uploads configuration and creates runs through the API?
+  answer: API-driven
+- id: speculative-plan
+  type: qa
+  prompt: What is a plan-only HCP Terraform run that cannot be applied called?
+  answer: Speculative plan
+- id: hcp-notifications
+  type: qa
+  prompt: Which HCP Terraform feature sends run event alerts to Slack, email, or webhooks?
+  answer: Notifications
+- id: agent-pool
+  type: qa
+  prompt: What groups self-hosted HCP Terraform agents for runs?
+  answer: Agent pool
+- id: agent-mode-scope
+  type: qa
+  prompt: Which execution mode uses pools of self-hosted workers?
+  answer: Agent

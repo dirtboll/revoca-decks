@@ -1,0 +1,217 @@
+cards:
+- id: resource-block
+  type: fill_blank
+  prompt: The _____ block creates and manages an object's lifecycle.
+  answer: resource
+- id: data-block
+  type: fill_blank
+  prompt: The _____ block reads existing objects without managing them.
+  answer: data
+- id: data-destroy
+  type: qa
+  prompt: Are objects read by data sources destroyed by terraform destroy?
+  answer: 'No'
+- id: data-refresh
+  type: qa
+  prompt: When does Terraform re-read a data source during normal operation?
+  answer: During each plan
+- id: resource-reference
+  type: qa
+  prompt: Write the reference to the id attribute of the resource aws_instance.web.
+  answer: aws_instance.web.id
+- id: data-reference
+  type: qa
+  prompt: Write the reference to the id attribute of the data source aws_ami.ubuntu.
+  answer: data.aws_ami.ubuntu.id
+- id: var-reference
+  type: qa
+  prompt: Write the reference to the input variable named region.
+  answer: var.region
+- id: count-index
+  type: fill_blank
+  prompt: The position of a count instance is count._____.
+  answer: index
+- id: each-key
+  type: fill_blank
+  prompt: The for_each attribute that gives a set member is each._____.
+  answer: key
+- id: path-module
+  type: qa
+  prompt: Which value gives the filesystem path of the current module?
+  answer: path.module
+- id: terraform-workspace
+  type: qa
+  prompt: Which value gives the name of the active CLI workspace?
+  answer: terraform.workspace
+- id: variable-block
+  type: fill_blank
+  prompt: The _____ block declares an input value.
+  answer: variable
+- id: output-block
+  type: fill_blank
+  prompt: The _____ block exposes a value from a module.
+  answer: output
+- id: variable-default
+  type: fill_blank
+  prompt: The variable argument _____ supplies a fallback value.
+  answer: default
+- id: variable-sensitive
+  type: qa
+  prompt: Which variable argument hides the value in CLI output?
+  answer: sensitive
+- id: validation-block
+  type: fill_blank
+  prompt: A variable's custom rule is declared in a _____ block.
+  answer: validation
+- id: list-type
+  type: qa
+  prompt: Which collection type is ordered and permits duplicate values?
+  answer: list
+- id: set-type
+  type: qa
+  prompt: Which collection type is unordered and contains unique values?
+  answer: set
+- id: map-type
+  type: qa
+  prompt: Which collection type uses string keys with values of one type?
+  answer: map
+- id: object-type
+  type: qa
+  prompt: Which structural type has named attributes that may have different types?
+  answer: object
+- id: tuple-type
+  type: qa
+  prompt: Which structural type is an ordered sequence with mixed element types?
+  answer: tuple
+- id: optional-modifier
+  type: qa
+  prompt: Which modifier allows an object attribute to be omitted?
+  answer: optional
+- id: for-expression
+  type: qa
+  prompt: Which expression transforms one collection into another?
+  answer: for
+- id: dynamic-block
+  type: qa
+  prompt: Which block generates repeated nested blocks from a collection?
+  answer: dynamic
+- id: lookup-function
+  type: qa
+  prompt: Which function reads a map key and returns a default when the key is missing?
+  answer: lookup
+- id: merge-function
+  type: qa
+  prompt: Which function combines multiple maps into one?
+  answer: merge
+- id: cidrsubnet-function
+  type: qa
+  prompt: Which function derives a subnet address from a CIDR prefix?
+  answer: cidrsubnet
+- id: try-function
+  type: qa
+  prompt: Which function returns the first argument that evaluates without error?
+  answer: try
+- id: can-function
+  type: qa
+  prompt: Which function returns true when an expression evaluates without error?
+  answer: can
+- id: flatten-function
+  type: qa
+  prompt: Which function collapses nested lists into a single list?
+  answer: flatten
+- id: jsonencode-function
+  type: qa
+  prompt: Which function converts a Terraform value into a JSON string?
+  answer: jsonencode
+- id: templatefile-function
+  type: qa
+  prompt: Which function renders a template file with supplied variables?
+  answer: templatefile
+- id: custom-functions
+  type: qa
+  prompt: Can users define their own functions in Terraform configuration?
+  answer: 'No'
+- id: provider-function-prefix
+  type: qa
+  prompt: What prefix calls a provider-defined function?
+  answer: 'provider::'
+- id: tf-var-prefix
+  type: qa
+  prompt: What prefix marks an environment variable as a Terraform input variable?
+  answer: TF_VAR_
+- id: var-precedence-env
+  type: qa
+  prompt: 'Which wins for a root variable: TF_VAR_name or a value in terraform.tfvars?'
+  answer: terraform.tfvars
+- id: var-precedence-auto
+  type: qa
+  prompt: 'Which wins: terraform.tfvars or an *.auto.tfvars file?'
+  answer: '*.auto.tfvars'
+- id: var-precedence-cli
+  type: qa
+  prompt: 'Which wins: -var or *.auto.tfvars?'
+  answer: -var
+- id: var-file-flag
+  type: qa
+  prompt: Which flag supplies a variable definitions file?
+  answer: -var-file
+- id: tfvars-auto-order
+  type: fill_blank
+  prompt: Multiple *.auto.tfvars files load in _____ filename order.
+  answer: lexical
+- id: nullable-arg
+  type: qa
+  prompt: Which variable argument controls whether null is allowed?
+  answer: nullable
+- id: nullable-default
+  type: qa
+  prompt: What is the default value of nullable?
+  answer: 'true'
+- id: nonsensitive-fn
+  type: qa
+  prompt: Which function removes the sensitive marking from a value?
+  answer: nonsensitive
+- id: configuration-aliases
+  type: qa
+  prompt: Which required_providers argument declares alternate provider names a child module accepts?
+  answer: configuration_aliases
+- id: terraform-data-resource
+  type: qa
+  prompt: Which built-in managed resource stores arbitrary values without a provider?
+  answer: terraform_data
+- id: replace-triggered-by-locals
+  type: qa
+  prompt: Can replace_triggered_by reference a local value directly?
+  answer: 'No'
+- id: count-known
+  type: qa
+  prompt: Must count be known before Terraform performs remote actions?
+  answer: 'Yes'
+- id: for-each-known
+  type: qa
+  prompt: Must for_each keys be known before Terraform performs remote actions?
+  answer: 'Yes'
+- id: for-each-sensitive
+  type: qa
+  prompt: Can sensitive values be used as for_each keys?
+  answer: 'No'
+- id: splat-symbol
+  type: qa
+  prompt: Which symbol builds a list of attribute values from a list?
+  answer: '[*]'
+- id: splat-map
+  type: qa
+  prompt: Can a splat expression iterate over a map?
+  answer: 'No'
+- id: conditional-symbol
+  type: qa
+  prompt: Which symbol follows the condition in a Terraform conditional expression?
+  answer: '?'
+- id: template-interpolation
+  type: fill_blank
+  prompt: Terraform string templates interpolate values with the _____ sequence.
+  answer: ${}
+- id: template-directive
+  type: qa
+  prompt: Which sequence begins a template directive such as an if?
+  answer: '%{'

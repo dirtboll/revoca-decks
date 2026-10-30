@@ -1,0 +1,80 @@
+cards:
+  - id: tool-argocd-directory
+    type: qa
+    prompt: Which Argo CD source type reads a plain directory of YAML or JSON manifests?
+    answer: Directory
+
+  - id: tool-kustomize
+    type: qa
+    prompt: Which packaging tool layers patches and overlays over a base configuration?
+    answer: Kustomize
+
+  - id: tool-helm
+    type: qa
+    prompt: Which packaging format bundles templated Kubernetes manifests with configurable values?
+    answer: Helm
+
+  - id: tool-argocd-helm-render
+    type: qa
+    prompt: Which Helm command does Argo CD use to render charts?
+    answer: helm template
+
+  - id: tool-argocd-helm-lifecycle
+    type: qa
+    prompt: Does Argo CD manage the Helm release lifecycle?
+    answer: "No"
+
+  - id: tool-flux-helmrelease
+    type: qa
+    prompt: Which Flux custom resource represents a managed Helm release?
+    answer: HelmRelease
+
+  - id: tool-flux-oci
+    type: qa
+    prompt: Which Flux source type reads manifests packaged as OCI artifacts?
+    answer: OCIRepository
+
+  - id: tool-flux-bucket
+    type: qa
+    prompt: Which Flux source type reads manifests from S3-compatible object storage?
+    answer: Bucket
+
+  - id: tool-gitless
+    type: qa
+    prompt: What term describes GitOps whose desired state is stored in OCI artifacts instead of Git?
+    answer: Gitless GitOps
+
+  - id: tool-oci-digest
+    type: qa
+    prompt: What identifies an immutable version of an OCI artifact?
+    answer: digest
+
+  - id: tool-argocd-tracking-sha
+    type: qa
+    prompt: Which Argo CD target revision is the most restrictive choice for production?
+    answer: commit SHA
+
+  - id: tool-argocd-semver-scope
+    type: qa
+    prompt: Does Argo CD semver matching apply to branches or to tags?
+    answer: tags
+
+  - id: tool-tagprefix
+    type: qa
+    prompt: Which Argo CD setting lets a monorepo use per-application tag namespaces?
+    answer: tagPrefix
+
+  - id: tool-bucket-versioning
+    type: qa
+    prompt: What must be enabled on an object storage bucket to satisfy the versioned principle?
+    answer: object versioning
+
+  - id: tool-helm-values
+    type: qa
+    prompt: Which Helm file supplies environment-specific settings?
+    answer: values file
+
+  - id: tool-kustomize-overlay
+    type: qa
+    prompt: Which Kustomize layer customizes a base for one environment?
+    answer: overlay

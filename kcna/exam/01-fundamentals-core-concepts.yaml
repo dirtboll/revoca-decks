@@ -1,0 +1,430 @@
+cards:
+  - id: "x-apiserver-frontend"
+    type: multiple_choice
+    prompt: "Which component exposes the Kubernetes HTTP API and is the front end for all cluster communication?"
+    options:
+      - "kube-apiserver"
+      - "etcd"
+      - "kubelet"
+      - "kube-scheduler"
+    answer: "kube-apiserver"
+
+  - id: "x-etcd-state"
+    type: multiple_choice
+    prompt: "Which component stores cluster state as a consistent key-value store?"
+    options:
+      - "kube-apiserver"
+      - "kube-controller-manager"
+      - "kube-proxy"
+      - "etcd"
+    answer: "etcd"
+
+  - id: "x-scheduler-binding"
+    type: multiple_choice
+    prompt: "A Pod has no nodeName. Which component assigns it to a node?"
+    options:
+      - "kubelet"
+      - "kube-proxy"
+      - "kube-scheduler"
+      - "containerd"
+    answer: "kube-scheduler"
+
+  - id: "x-kubelet-starts"
+    type: multiple_choice
+    prompt: "After the scheduler binds a Pod to a node, which component starts its containers?"
+    options:
+      - "kubelet"
+      - "kube-scheduler"
+      - "kube-proxy"
+      - "etcd"
+    answer: "kubelet"
+
+  - id: "x-deployment-owns"
+    type: multiple_choice
+    prompt: "Which object does a Deployment create and manage?"
+    options:
+      - "ReplicaSets"
+      - "Pods directly"
+      - "StatefulSets"
+      - "DaemonSets"
+    answer: "ReplicaSets"
+
+  - id: "x-statefulset-identity"
+    type: multiple_choice
+    prompt: "Which workload gives each Pod a stable identity and dedicated persistent storage?"
+    options:
+      - "Deployment"
+      - "StatefulSet"
+      - "DaemonSet"
+      - "Job"
+    answer: "StatefulSet"
+
+  - id: "x-service-stable-ip"
+    type: multiple_choice
+    prompt: "Which object gives a set of Pods a stable virtual IP and DNS name?"
+    options:
+      - "Ingress"
+      - "Service"
+      - "NetworkPolicy"
+      - "ConfigMap"
+    answer: "Service"
+
+  - id: "x-secret-encoding"
+    type: multiple_choice
+    prompt: "By default, how are Secret values encoded in the Kubernetes API?"
+    options:
+      - "AES-256"
+      - "SHA-256"
+      - "base64"
+      - "plaintext"
+    answer: "base64"
+
+  - id: "x-secret-not-encryption"
+    type: multiple_choice
+    prompt: "Which statement about Secret encoding is correct?"
+    options:
+      - "Encoding is not encryption"
+      - "Encrypted by default"
+      - "Hashed and unreadable"
+      - "Cannot be mounted"
+    answer: "Encoding is not encryption"
+
+  - id: "x-ingress-controller"
+    type: multiple_choice
+    prompt: "What must be installed for an Ingress resource to route traffic?"
+    options:
+      - "A NodePort Service"
+      - "A NetworkPolicy"
+      - "A StorageClass"
+      - "An Ingress controller"
+    answer: "An Ingress controller"
+
+  - id: "x-pod-smallest"
+    type: multiple_choice
+    prompt: "What is the smallest deployable unit in Kubernetes?"
+    options:
+      - "Container"
+      - "Pod"
+      - "Node"
+      - "Namespace"
+    answer: "Pod"
+
+  - id: "x-crd-new-type"
+    type: multiple_choice
+    prompt: "Which object adds a new resource type to the Kubernetes API?"
+    options:
+      - "ConfigMap"
+      - "Role"
+      - "Ingress"
+      - "CustomResourceDefinition"
+    answer: "CustomResourceDefinition"
+
+  - id: "x-controller-manager"
+    type: multiple_choice
+    prompt: "Which component runs the built-in controllers that reconcile desired and actual state?"
+    options:
+      - "kube-scheduler"
+      - "kubelet"
+      - "etcd"
+      - "kube-controller-manager"
+    answer: "kube-controller-manager"
+
+  - id: "x-labels-selectors"
+    type: multiple_choice
+    prompt: "Which metadata field do label selectors match?"
+    options:
+      - "labels"
+      - "annotations"
+      - "finalizers"
+      - "uid"
+    answer: "labels"
+
+  - id: "x-default-service-type"
+    type: multiple_choice
+    prompt: "What is the default Service type?"
+    options:
+      - "NodePort"
+      - "ClusterIP"
+      - "LoadBalancer"
+      - "ExternalName"
+    answer: "ClusterIP"
+
+  - id: "x-nodeport-range"
+    type: multiple_choice
+    prompt: "What is the default NodePort range?"
+    options:
+      - "1024-65535"
+      - "8000-9000"
+      - "30000-32767"
+      - "443-8443"
+    answer: "30000-32767"
+
+  - id: "x-externalname"
+    type: multiple_choice
+    prompt: "Which Service type maps to an external DNS name with a CNAME?"
+    options:
+      - "ClusterIP"
+      - "ExternalName"
+      - "NodePort"
+      - "LoadBalancer"
+    answer: "ExternalName"
+
+  - id: "x-static-pod-kubelet"
+    type: multiple_choice
+    prompt: "Which component manages static Pods from a node's manifest directory?"
+    options:
+      - "kube-scheduler"
+      - "kube-apiserver"
+      - "kube-controller-manager"
+      - "kubelet"
+    answer: "kubelet"
+
+  - id: "x-apply-declarative"
+    type: multiple_choice
+    prompt: "Which kubectl command creates or updates resources from a manifest declaratively?"
+    options:
+      - "kubectl apply"
+      - "kubectl create"
+      - "kubectl run"
+      - "kubectl expose"
+    answer: "kubectl apply"
+
+  - id: "x-replicaset-replaces"
+    type: multiple_choice
+    prompt: "A ReplicaSet-managed Pod is deleted. What happens next?"
+    options:
+      - "Node restarts same Pod"
+      - "Service recreates Pod"
+      - "ReplicaSet creates replacement"
+      - "Manual action required"
+    answer: "ReplicaSet creates replacement"
+
+  - id: "x-kube-system-coredns"
+    type: multiple_choice
+    prompt: "In which namespace does CoreDNS usually run?"
+    options:
+      - "default"
+      - "kube-system"
+      - "kube-public"
+      - "kube-node-lease"
+    answer: "kube-system"
+
+  - id: "x-headless-none"
+    type: multiple_choice
+    prompt: "What is clusterIP set to for a headless Service?"
+    options:
+      - "0.0.0.0"
+      - "127.0.0.1"
+      - "ClusterIP"
+      - "None"
+    answer: "None"
+
+  - id: "x-operator-parts"
+    type: multiple_choice
+    prompt: "What does a Kubernetes Operator combine?"
+    options:
+      - "Deployment plus Service"
+      - "Chart plus values"
+      - "CRD plus controller"
+      - "Pod plus PVC"
+    answer: "CRD plus controller"
+
+  - id: "x-status-field"
+    type: multiple_choice
+    prompt: "Which top-level manifest field reports observed state?"
+    options:
+      - "status"
+      - "spec"
+      - "metadata"
+      - "apiVersion"
+    answer: "status"
+
+  - id: "x-kubectl-logs"
+    type: multiple_choice
+    prompt: "Which kubectl command prints a container's logs?"
+    options:
+      - "kubectl logs"
+      - "kubectl exec"
+      - "kubectl describe"
+      - "kubectl get"
+    answer: "kubectl logs"
+
+  - id: "x-kind-field"
+    type: multiple_choice
+    prompt: "Which manifest field names the object type, such as Pod or Service?"
+    options:
+      - "apiVersion"
+      - "kind"
+      - "metadata"
+      - "status"
+    answer: "kind"
+
+  - id: "x-namespace-no-network"
+    type: multiple_choice
+    prompt: "Do Namespaces isolate network traffic by themselves?"
+    options:
+      - "Yes, namespaces isolate"
+      - "Yes, namespaces encrypt"
+      - "No, NetworkPolicy needed"
+      - "No, only nodes isolate"
+    answer: "No, NetworkPolicy needed"
+
+  - id: "x-cloud-controller-manager"
+    type: multiple_choice
+    prompt: "Which optional control-plane component integrates with a cloud provider for load balancers, routes, and nodes?"
+    options:
+      - "kube-controller-manager"
+      - "cloud-controller-manager"
+      - "kube-scheduler"
+      - "kubelet"
+    answer: "cloud-controller-manager"
+
+  - id: "x-pod-phase"
+    type: multiple_choice
+    prompt: "Which Pod field shows Pending, Running, Succeeded, or Failed?"
+    options:
+      - "spec.phase"
+      - "metadata.phase"
+      - "status.phase"
+      - "container.phase"
+    answer: "status.phase"
+
+  - id: "x-container-state"
+    type: multiple_choice
+    prompt: "Which container state means it is not yet running?"
+    options:
+      - "Running"
+      - "Terminated"
+      - "Waiting"
+      - "Completed"
+    answer: "Waiting"
+
+  - id: "x-sidecar"
+    type: multiple_choice
+    prompt: "Which pattern adds a helper container that extends the main container?"
+    options:
+      - "Sidecar"
+      - "Ambassador"
+      - "Adapter"
+      - "Init"
+    answer: "Sidecar"
+
+  - id: "x-apiversion"
+    type: multiple_choice
+    prompt: "Which manifest field identifies the API group and version?"
+    options:
+      - "kind"
+      - "metadata"
+      - "apiVersion"
+      - "status"
+    answer: "apiVersion"
+
+  - id: "x-pod-ready"
+    type: multiple_choice
+    prompt: "Which Pod condition becomes True when all containers are ready?"
+    options:
+      - "Ready"
+      - "Pending"
+      - "Scheduled"
+      - "Initialized"
+    answer: "Ready"
+
+  - id: "x-kubectl-get"
+    type: multiple_choice
+    prompt: "Which command lists resources of a type?"
+    options:
+      - "kubectl describe"
+      - "kubectl logs"
+      - "kubectl get"
+      - "kubectl apply"
+    answer: "kubectl get"
+
+  - id: "x-kubectl-delete"
+    type: multiple_choice
+    prompt: "Which command removes a resource?"
+    options:
+      - "kubectl get"
+      - "kubectl apply"
+      - "kubectl edit"
+      - "kubectl delete"
+    answer: "kubectl delete"
+
+  - id: "x-kubectl-edit"
+    type: multiple_choice
+    prompt: "Which command opens a live resource in an editor?"
+    options:
+      - "kubectl apply"
+      - "kubectl patch"
+      - "kubectl create"
+      - "kubectl edit"
+    answer: "kubectl edit"
+
+  - id: "x-kubectl-use-context"
+    type: multiple_choice
+    prompt: "Which command switches the active kubeconfig context?"
+    options:
+      - "kubectl config view"
+      - "kubectl set-context"
+      - "kubectl cluster-info"
+      - "kubectl config use-context"
+    answer: "kubectl config use-context"
+
+  - id: "x-apply-file-flag"
+    type: multiple_choice
+    prompt: "Which flag reads a manifest from a file?"
+    options:
+      - "-k"
+      - "-f"
+      - "-o"
+      - "-n"
+    answer: "-f"
+
+  - id: "x-namespace-deletion"
+    type: multiple_choice
+    prompt: "What happens to objects in a deleted namespace?"
+    options:
+      - "They are deleted"
+      - "They move to default"
+      - "They become cluster-scoped"
+      - "They are archived"
+    answer: "They are deleted"
+
+  - id: "x-configmap-immutable"
+    type: multiple_choice
+    prompt: "Which field makes a ConfigMap immutable?"
+    options:
+      - "readOnly"
+      - "sealed"
+      - "immutable"
+      - "frozen"
+    answer: "immutable"
+
+  - id: "x-secret-stringdata"
+    type: multiple_choice
+    prompt: "Which Secret field accepts plaintext values?"
+    options:
+      - "data"
+      - "binaryData"
+      - "metadata"
+      - "stringData"
+    answer: "stringData"
+
+  - id: "x-termination-grace"
+    type: multiple_choice
+    prompt: "Which Pod field sets the graceful termination wait?"
+    options:
+      - "activeDeadlineSeconds"
+      - "terminationGracePeriodSeconds"
+      - "progressDeadlineSeconds"
+      - "backoffLimit"
+    answer: "terminationGracePeriodSeconds"
+
+  - id: "x-container-command"
+    type: multiple_choice
+    prompt: "Which Pod field overrides an image entrypoint?"
+    options:
+      - "args"
+      - "command"
+      - "env"
+      - "workingDir"
+    answer: "command"

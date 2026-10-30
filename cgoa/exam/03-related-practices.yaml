@@ -1,0 +1,190 @@
+cards:
+  - id: ex-cac-def
+    type: multiple_choice
+    prompt: Which practice versions application and system configuration?
+    options:
+      - Infrastructure as Code
+      - Configuration as Code
+      - Continuous deployment
+      - Progressive delivery
+    answer: Configuration as Code
+
+  - id: ex-iac-def
+    type: multiple_choice
+    prompt: Which practice versions infrastructure definitions?
+    options:
+      - Configuration as Code
+      - Continuous integration
+      - Infrastructure as Code
+      - Site reliability engineering
+    answer: Infrastructure as Code
+
+  - id: ex-cac-vs-iac
+    type: multiple_choice
+    prompt: How do CaC and IaC differ?
+    options:
+      - Infrastructure versus config
+      - CaC requires GitOps
+      - IaC is imperative
+      - Config versus infrastructure
+    answer: Config versus infrastructure
+
+  - id: ex-iac-laptop
+    type: multiple_choice
+    prompt: terraform apply from a laptop is what?
+    options:
+      - IaC, not GitOps
+      - GitOps, not IaC
+      - Both
+      - Neither
+    answer: IaC, not GitOps
+
+  - id: ex-iac-to-gitops
+    type: multiple_choice
+    prompt: What turns IaC into GitOps?
+    options:
+      - Storing code in Git
+      - Automated pull and reconcile
+      - Using a declarative language
+      - Running in a container
+    answer: Automated pull and reconcile
+
+  - id: ex-devops-def
+    type: multiple_choice
+    prompt: What is DevOps?
+    options:
+      - A deployment tool
+      - A version control system
+      - A culture and process shift
+      - A CI licensing model
+    answer: A culture and process shift
+
+  - id: ex-devsecops-def
+    type: multiple_choice
+    prompt: How does DevSecOps extend DevOps?
+    options:
+      - Removes operations duties
+      - Requires manual gates
+      - Replaces CI with scanning
+      - Adds security priorities
+    answer: Adds security priorities
+
+  - id: ex-ci-def
+    type: multiple_choice
+    prompt: Which practice integrates changes frequently?
+    options:
+      - Continuous integration
+      - Continuous delivery
+      - Continuous deployment
+      - Progressive delivery
+    answer: Continuous integration
+
+  - id: ex-ci-role
+    type: multiple_choice
+    prompt: In GitOps, what is CI responsible for?
+    options:
+      - Applying manifests
+      - Building and testing
+      - Reconciling drift
+      - Approving syncs
+    answer: Building and testing
+
+  - id: ex-ci-credentials
+    type: multiple_choice
+    prompt: Which cluster credentials should CI hold?
+    options:
+      - Cluster-admin
+      - Read-write for all
+      - None
+      - The store admin password
+    answer: None
+
+  - id: ex-cd-delivery
+    type: multiple_choice
+    prompt: Continuous delivery deploys automatically to which environment?
+    options:
+      - A laptop
+      - Production only
+      - Disaster recovery
+      - Acceptance
+    answer: Acceptance
+
+  - id: ex-cd-deployment
+    type: multiple_choice
+    prompt: How does continuous deployment differ?
+    options:
+      - It deploys to production
+      - It skips testing
+      - It removes rollback
+      - It needs manual approval
+    answer: It deploys to production
+
+  - id: ex-cd-rollback
+    type: multiple_choice
+    prompt: Which capability is part of continuous delivery?
+    options:
+      - Zero downtime
+      - Rollback
+      - Canary analysis
+      - Feature flags
+    answer: Rollback
+
+  - id: ex-gitops-vs-ci
+    type: multiple_choice
+    prompt: How does GitOps relate to CI?
+    options:
+      - It replaces CI
+      - It runs before CI
+      - It complements CI
+      - It is a CI feature
+    answer: It complements CI
+
+  - id: ex-gitops-scope
+    type: multiple_choice
+    prompt: GitOps is primarily a model for what?
+    options:
+      - Source authoring
+      - Unit testing
+      - Postmortems
+      - Delivery and operations
+    answer: Delivery and operations
+
+  - id: ex-autosync-cd
+    type: multiple_choice
+    prompt: Does Argo CD automated sync alone equal continuous deployment?
+    options:
+      - No, gates may intervene
+      - Yes, always
+      - Yes, it bypasses Git
+      - No, it needs manual pushes
+    answer: No, gates may intervene
+
+  - id: ex-cac-scope
+    type: multiple_choice
+    prompt: Configuration as Code says nothing about which activity?
+    options:
+      - Version control
+      - Reconciliation
+      - Review
+      - Storage
+    answer: Reconciliation
+
+  - id: ex-devsecops-gitops
+    type: multiple_choice
+    prompt: How does GitOps support DevSecOps?
+    options:
+      - Encrypting images
+      - Removing access control
+      - Auditable commits
+      - Running pen tests
+    answer: Auditable commits
+
+  - id: ex-iac-not-gitops
+    type: multiple_choice
+    prompt: Which statement about IaC tools is correct?
+    options:
+      - Always GitOps
+      - Cannot be versioned
+      - Replace state stores
+      - Not automatically GitOps
+    answer: Not automatically GitOps

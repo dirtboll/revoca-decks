@@ -1,0 +1,125 @@
+cards:
+  - id: "scheduler-two-phases"
+    type: fill_blank
+    prompt: "The scheduler filters feasible nodes and then _____ them."
+    answer: "scores"
+
+  - id: "requests-drive-scheduling"
+    type: fill_blank
+    prompt: "The scheduler uses container _____ to find nodes with enough capacity."
+    answer: "requests"
+
+  - id: "limits-runtime-cap"
+    type: fill_blank
+    prompt: "Container _____ enforce a runtime maximum on CPU or memory."
+    answer: "limits"
+
+  - id: "qos-guaranteed"
+    type: qa
+    prompt: "Which QoS class applies when every container sets equal requests and limits for CPU and memory?"
+    answer: "Guaranteed"
+
+  - id: "qos-besteffort"
+    type: qa
+    prompt: "Which QoS class applies when no container sets requests or limits?"
+    answer: "BestEffort"
+
+  - id: "qos-burstable"
+    type: qa
+    prompt: "Which QoS class applies when some containers set requests or limits but not equal values?"
+    answer: "Burstable"
+
+  - id: "nodeselector-field"
+    type: fill_blank
+    prompt: "The simple Pod field that requires a matching node label is _____."
+    answer: "nodeSelector"
+
+  - id: "node-affinity-modes"
+    type: qa
+    prompt: "Which scheduling rule supports both required and preferred node label matching?"
+    answer: "node affinity"
+
+  - id: "taint-noschedule"
+    type: fill_blank
+    prompt: "A taint with effect _____ blocks new Pods unless tolerated."
+    answer: "NoSchedule"
+
+  - id: "taint-noexecute"
+    type: fill_blank
+    prompt: "A taint with effect _____ also evicts running Pods."
+    answer: "NoExecute"
+
+  - id: "taint-prefernoschedule"
+    type: qa
+    prompt: "Which taint effect discourages but does not forbid scheduling?"
+    answer: "PreferNoSchedule"
+
+  - id: "toleration-not-guarantee"
+    type: qa
+    prompt: "Does a toleration guarantee that a Pod schedules on a tainted node?"
+    answer: "No"
+
+  - id: "pod-antiaffinity-role"
+    type: qa
+    prompt: "Which rule keeps Pods with certain labels off the same node or topology domain?"
+    answer: "pod anti-affinity"
+
+  - id: "topology-spread-field"
+    type: qa
+    prompt: "Which field spreads Pods across zones or nodes?"
+    answer: "topologySpreadConstraints"
+
+  - id: "pdb-scope"
+    type: qa
+    prompt: "A PodDisruptionBudget limits which kind of disruption?"
+    answer: "voluntary disruptions"
+
+  - id: "hpa-changes-replicas"
+    type: fill_blank
+    prompt: "An HPA changes the number of Pod _____."
+    answer: "replicas"
+
+  - id: "hpa-needs-metrics-server"
+    type: qa
+    prompt: "Which add-on must be installed for HPA CPU and memory metrics?"
+    answer: "metrics-server"
+
+  - id: "vpa-adjusts-requests"
+    type: qa
+    prompt: "Which autoscaler adjusts container requests and limits instead of replica count?"
+    answer: "VerticalPodAutoscaler"
+
+  - id: "pending-resource-requests"
+    type: qa
+    prompt: "A Pod stays Pending and no node has enough allocatable CPU. Which Pod field should you review first?"
+    answer: "resource requests"
+
+  - id: "static-pods-bypass-scheduler"
+    type: qa
+    prompt: "Which Pods bypass the scheduler because the kubelet creates them directly?"
+    answer: "static Pods"
+
+  - id: "priorityclass-preemption"
+    type: qa
+    prompt: "Which object lets the scheduler preempt lower-priority Pods to make room?"
+    answer: "PriorityClass"
+
+  - id: "daemonset-default-scheduler"
+    type: qa
+    prompt: "Are DaemonSet Pods normally placed by the default scheduler?"
+    answer: "Yes"
+
+  - id: "pending-taint-scenario"
+    type: qa
+    prompt: "A Pod is Pending while nodes have free CPU. Which condition could cause this?"
+    answer: "untolerated taint"
+
+  - id: "replicaset-replacement"
+    type: qa
+    prompt: "A ReplicaSet-managed Pod is deleted. What does the ReplicaSet controller do?"
+    answer: "creates a replacement"
+
+  - id: "priorityclass-scenario"
+    type: qa
+    prompt: "A high-priority Pod is Pending and the scheduler evicts a lower-priority Pod. What feature enabled this?"
+    answer: "preemption"

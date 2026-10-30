@@ -1,0 +1,89 @@
+cards:
+- id: module-definition
+  type: fill_blank
+  prompt: A reusable group of Terraform files is a _____.
+  answer: module
+- id: root-module
+  type: fill_blank
+  prompt: The module in the working directory is the _____ module.
+  answer: root
+- id: child-module
+  type: qa
+  prompt: What is a module called by another module called?
+  answer: Child module
+- id: module-block
+  type: qa
+  prompt: Which block type instantiates reusable configuration and supplies its inputs?
+  answer: module
+- id: module-source
+  type: fill_blank
+  prompt: The module argument _____ specifies where code comes from.
+  answer: source
+- id: local-source
+  type: qa
+  prompt: Which module source prefix marks a local path?
+  answer: ./
+- id: registry-address
+  type: fill_blank
+  prompt: A registry module address has the form namespace/name/_____.
+  answer: provider
+- id: module-version
+  type: fill_blank
+  prompt: A registry module is pinned with the _____ argument.
+  answer: version
+- id: git-ref
+  type: fill_blank
+  prompt: A Git module is pinned with the _____ query parameter.
+  answer: ref
+- id: version-git
+  type: qa
+  prompt: Does the version argument work with Git module sources?
+  answer: 'No'
+- id: child-scope
+  type: qa
+  prompt: Can a child module read a variable declared only in the root module?
+  answer: 'No'
+- id: module-input
+  type: fill_blank
+  prompt: A caller passes a value into a child module as an _____ argument.
+  answer: input
+- id: module-output
+  type: qa
+  prompt: How does a caller read an output named vpc_id from the module named network?
+  answer: module.network.vpc_id
+- id: init-after-source
+  type: qa
+  prompt: Which command must be re-run after changing a module's source or version?
+  answer: terraform init
+- id: module-upgrade
+  type: qa
+  prompt: Which init flag upgrades installed modules to newer allowed versions?
+  answer: -upgrade
+- id: module-remove
+  type: qa
+  prompt: What happens by default to a module's resources when its module block is removed?
+  answer: They are destroyed
+- id: module-count
+  type: qa
+  prompt: Which meta-argument takes a fixed whole number of instances?
+  answer: count
+- id: module-for-each
+  type: qa
+  prompt: Which meta-argument creates one module instance per collection element?
+  answer: for_each
+- id: module-providers
+  type: qa
+  prompt: Which module argument passes alternate provider configurations into a child module?
+  answer: providers
+- id: module-composition
+  type: qa
+  prompt: What practice connects small modules by passing outputs into inputs?
+  answer: Module composition
+- id: module-version-guidance
+  type: qa
+  prompt: Should a reusable module constrain only its minimum version or pin one exact version?
+  answer: Minimum version
+- id: terraform-get
+  type: qa
+  prompt: Which command downloads modules without initializing providers?
+  answer: terraform get

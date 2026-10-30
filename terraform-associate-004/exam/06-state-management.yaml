@@ -1,0 +1,190 @@
+cards:
+- id: mc-state-mapping
+  type: multiple_choice
+  prompt: What does state map?
+  options:
+  - Providers to regions
+  - Variables to outputs
+  - Modules to workspaces
+  - Resources to objects
+  answer: Resources to objects
+- id: mc-local-locking
+  type: multiple_choice
+  prompt: Two local applies at once. What prevents corruption?
+  options:
+  - System API locking
+  - DynamoDB lock
+  - Consul session
+  - No locking
+  answer: System API locking
+- id: mc-default-state-file
+  type: multiple_choice
+  prompt: What is the default local state filename?
+  options:
+  - terraform.tfstate.backup
+  - terraform.tfstate
+  - .terraform.lock.hcl
+  - terraform.tfvars
+  answer: terraform.tfstate
+- id: mc-backend-block
+  type: multiple_choice
+  prompt: Which block configures state storage?
+  options:
+  - provider
+  - terraform
+  - backend
+  - state
+  answer: backend
+- id: mc-backend-change-init
+  type: multiple_choice
+  prompt: What must you run after changing the backend?
+  options:
+  - terraform refresh
+  - terraform state push
+  - terraform plan -refresh-only
+  - terraform init
+  answer: terraform init
+- id: mc-lock-error
+  type: multiple_choice
+  prompt: What does a state lock error mean?
+  options:
+  - Another operation running
+  - State is corrupt
+  - Backend unreachable
+  - Provider missing
+  answer: Another operation running
+- id: mc-force-unlock
+  type: multiple_choice
+  prompt: What does force-unlock require?
+  options:
+  - Workspace name
+  - Lock ID
+  - State path
+  - Provider version
+  answer: Lock ID
+- id: mc-lock-false
+  type: multiple_choice
+  prompt: Which flag disables locking?
+  options:
+  - -refresh=false
+  - -parallelism=1
+  - -lock=false
+  - -state=...
+  answer: -lock=false
+- id: mc-default-workspace
+  type: multiple_choice
+  prompt: What happens if you delete the default CLI workspace?
+  options:
+  - Deleted and recreated
+  - Resources destroyed
+  - State deleted
+  - Refused
+  answer: Refused
+- id: mc-drift-definition
+  type: multiple_choice
+  prompt: What is drift?
+  options:
+  - Real infra differs
+  - Provider mismatch
+  - Formatting error
+  - Missing output
+  answer: Real infra differs
+- id: mc-refresh-only-effect
+  type: multiple_choice
+  prompt: What does refresh-only apply change?
+  options:
+  - All infrastructure
+  - State and root outputs
+  - Provider versions
+  - Backend config
+  answer: State and root outputs
+- id: mc-refresh-deprecated
+  type: multiple_choice
+  prompt: Which deprecated command is equivalent to a refresh-only apply?
+  options:
+  - terraform plan
+  - terraform state pull
+  - terraform refresh
+  - terraform init -upgrade
+  answer: terraform refresh
+- id: mc-moved-block
+  type: multiple_choice
+  prompt: What does a moved block do?
+  options:
+  - Destroys and recreates
+  - Imports an object
+  - Removes from state
+  - Renames state address
+  answer: Renames state address
+- id: mc-removed-default
+  type: multiple_choice
+  prompt: What is the default behavior of a removed block?
+  options:
+  - Destroy and remove
+  - Remove only
+  - Keep both
+  - Move workspace
+  answer: Destroy and remove
+- id: mc-removed-orphan
+  type: multiple_choice
+  prompt: Which removed-block setting leaves the object in place?
+  options:
+  - destroy = true
+  - destroy = false
+  - prevent_destroy = true
+  - create_before_destroy = true
+  answer: destroy = false
+- id: mc-partial-backend
+  type: multiple_choice
+  prompt: What is a backend with omitted required arguments called?
+  options:
+  - Local backend
+  - Remote state
+  - Partial configuration
+  - Backend migration
+  answer: Partial configuration
+- id: mc-backend-config-flag
+  type: multiple_choice
+  prompt: A team keeps backend credentials out of config. Which init flag adds the missing settings?
+  options:
+  - -migrate-state
+  - -reconfigure
+  - -upgrade
+  - -backend-config
+  answer: -backend-config
+- id: mc-remote-state-ds
+  type: multiple_choice
+  prompt: Which built-in data source reads root outputs from any backend?
+  options:
+  - terraform_remote_state
+  - tfe_outputs
+  - remote_state
+  - terraform_state
+  answer: terraform_remote_state
+- id: mc-moved-module
+  type: multiple_choice
+  prompt: A resource moves from module.old to module.new. Which block avoids recreation?
+  options:
+  - removed
+  - moved
+  - import
+  - terraform state rm
+  answer: moved
+- id: mc-removed-module
+  type: multiple_choice
+  prompt: A team stops managing an entire module but keeps its objects. Which block should it add?
+  options:
+  - moved
+  - import
+  - removed
+  - terraform state rm
+  answer: removed
+- id: mc-local-backup-disable
+  type: multiple_choice
+  prompt: Which legacy local flag value disables backups?
+  options:
+  - -backup=none
+  - -no-backup
+  - -state=-
+  - -backup=-
+  answer: -backup=-

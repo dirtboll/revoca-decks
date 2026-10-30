@@ -1,0 +1,172 @@
+cards:
+- id: mc-import-command
+  type: multiple_choice
+  prompt: What does terraform import do?
+  options:
+  - Adds to state
+  - Generates config
+  - Destroys object
+  - Validates credentials
+  answer: Adds to state
+- id: mc-import-config
+  type: multiple_choice
+  prompt: Does terraform import write configuration?
+  options:
+  - Yes, resource block
+  - 'No'
+  - Yes, with -generate-config-out
+  - Only modules
+  answer: 'No'
+- id: mc-generate-config
+  type: multiple_choice
+  prompt: Which flag generates import configuration?
+  options:
+  - -out
+  - -import
+  - -generate-config-out
+  - -config-out
+  answer: -generate-config-out
+- id: mc-generate-config-exists
+  type: multiple_choice
+  prompt: Can -generate-config-out overwrite a file?
+  options:
+  - Yes silently
+  - Yes with -force
+  - Only if empty
+  - 'No'
+  answer: 'No'
+- id: mc-state-list
+  type: multiple_choice
+  prompt: Which command lists state addresses?
+  options:
+  - terraform state list
+  - terraform state show
+  - terraform show
+  - terraform output
+  answer: terraform state list
+- id: mc-state-rm
+  type: multiple_choice
+  prompt: What does state rm do?
+  options:
+  - Destroys object
+  - Untracks only
+  - Imports object
+  - Renames object
+  answer: Untracks only
+- id: mc-state-mv
+  type: multiple_choice
+  prompt: Which command renames a state address?
+  options:
+  - terraform state rm
+  - terraform state push
+  - terraform state mv
+  - terraform state replace-provider
+  answer: terraform state mv
+- id: mc-tf-log-path-requires
+  type: multiple_choice
+  prompt: What else must be set for TF_LOG_PATH to work?
+  options:
+  - TF_LOG_CORE
+  - TF_LOG_JSON
+  - TF_WORKSPACE
+  - TF_LOG
+  answer: TF_LOG
+- id: mc-log-level
+  type: multiple_choice
+  prompt: Which log level is most verbose?
+  options:
+  - TRACE
+  - DEBUG
+  - INFO
+  - ERROR
+  answer: TRACE
+- id: mc-tf-log-provider
+  type: multiple_choice
+  prompt: Which variable limits logs to providers?
+  options:
+  - TF_LOG_CORE
+  - TF_LOG_PROVIDER
+  - TF_LOG_PATH
+  - TF_LOG_JSON
+  answer: TF_LOG_PROVIDER
+- id: mc-log-destination
+  type: multiple_choice
+  prompt: Where do logs go without TF_LOG_PATH?
+  options:
+  - stdout
+  - terraform.log
+  - stderr
+  - State file
+  answer: stderr
+- id: mc-json-logs
+  type: multiple_choice
+  prompt: Is the JSON log format stable?
+  options:
+  - 'Yes'
+  - Only 1.12
+  - Providers only
+  - 'No'
+  answer: 'No'
+- id: mc-import-module
+  type: multiple_choice
+  prompt: Can import target a module resource?
+  options:
+  - 'Yes'
+  - No, root only
+  - Only import blocks
+  - Only after state mv
+  answer: 'Yes'
+- id: mc-log-redact
+  type: multiple_choice
+  prompt: What should you remove before sharing logs?
+  options:
+  - JSON formatting
+  - Credentials
+  - State file
+  - TF_LOG
+  answer: Credentials
+- id: mc-import-for-each
+  type: multiple_choice
+  prompt: Which meta-argument imports multiple instances in one block?
+  options:
+  - count
+  - depends_on
+  - for_each
+  - providers
+  answer: for_each
+- id: mc-import-for-each-generate
+  type: multiple_choice
+  prompt: Can import for_each generate configuration?
+  options:
+  - 'Yes'
+  - Only with count
+  - Only modules
+  - 'No'
+  answer: 'No'
+- id: mc-output-command
+  type: multiple_choice
+  prompt: Which command prints outputs?
+  options:
+  - terraform output
+  - terraform show
+  - terraform state list
+  - terraform console
+  answer: terraform output
+- id: mc-show-json
+  type: multiple_choice
+  prompt: Which flag gives machine-readable show output?
+  options:
+  - -raw
+  - -json
+  - -out
+  - -detailed-exitcode
+  answer: -json
+- id: mc-console-command
+  type: multiple_choice
+  prompt: Which command evaluates expressions interactively?
+  options:
+  - terraform output
+  - terraform show
+  - terraform console
+  - terraform state show
+  answer: terraform console

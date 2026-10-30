@@ -1,0 +1,240 @@
+cards:
+  - id: "x-ci"
+    type: multiple_choice
+    prompt: "What does CI stand for?"
+    options:
+      - "Continuous inspection"
+      - "Container isolation"
+      - "Cluster installation"
+      - "Continuous integration"
+    answer: "Continuous integration"
+
+  - id: "x-continuous-delivery"
+    type: multiple_choice
+    prompt: "Which practice keeps every change releasable but requires a manual production decision?"
+    options:
+      - "Continuous deployment"
+      - "Continuous delivery"
+      - "Continuous integration"
+      - "Continuous monitoring"
+    answer: "Continuous delivery"
+
+  - id: "x-gitops-source"
+    type: multiple_choice
+    prompt: "In GitOps, what is the source of truth for desired state?"
+    options:
+      - "Git"
+      - "The running cluster"
+      - "A CI server's cache"
+      - "A container registry"
+    answer: "Git"
+
+  - id: "x-gitops-pull"
+    type: multiple_choice
+    prompt: "How does a GitOps agent obtain desired state?"
+    options:
+      - "CI pushes to cluster"
+      - "Pulls from state store"
+      - "Operator emails manifest"
+      - "Kubelet fetches registry"
+    answer: "Pulls from state store"
+
+  - id: "x-argocd"
+    type: multiple_choice
+    prompt: "Which CNCF project reconciles Kubernetes state from Git and reports sync status?"
+    options:
+      - "Prometheus"
+      - "Cilium"
+      - "Argo CD"
+      - "KEDA"
+    answer: "Argo CD"
+
+  - id: "x-flux"
+    type: multiple_choice
+    prompt: "Which CNCF GitOps project uses GitRepository and Kustomization controllers?"
+    options:
+      - "Flux"
+      - "Argo CD"
+      - "Helm"
+      - "KubeVirt"
+    answer: "Flux"
+
+  - id: "x-rollingupdate"
+    type: multiple_choice
+    prompt: "Which Deployment strategy replaces Pods gradually by default?"
+    options:
+      - "Recreate"
+      - "Blue-green"
+      - "RollingUpdate"
+      - "Canary"
+    answer: "RollingUpdate"
+
+  - id: "x-recreate"
+    type: multiple_choice
+    prompt: "Which Deployment strategy stops all old Pods before starting new ones?"
+    options:
+      - "RollingUpdate"
+      - "Canary"
+      - "Blue-green"
+      - "Recreate"
+    answer: "Recreate"
+
+  - id: "x-bluegreen"
+    type: multiple_choice
+    prompt: "Which release pattern runs two full environments and switches traffic at once?"
+    options:
+      - "Canary"
+      - "Blue-green"
+      - "RollingUpdate"
+      - "Recreate"
+    answer: "Blue-green"
+
+  - id: "x-canary"
+    type: multiple_choice
+    prompt: "Which release pattern sends a small traffic share to a new version first?"
+    options:
+      - "Canary"
+      - "Blue-green"
+      - "Recreate"
+      - "RollingUpdate"
+    answer: "Canary"
+
+  - id: "x-maxsurge"
+    type: multiple_choice
+    prompt: "Which rolling update field allows extra Pods above the desired count?"
+    options:
+      - "maxUnavailable"
+      - "maxSurge"
+      - "minReadySeconds"
+      - "revisionHistoryLimit"
+    answer: "maxSurge"
+
+  - id: "x-helm"
+    type: multiple_choice
+    prompt: "Which tool packages Kubernetes manifests into versioned charts?"
+    options:
+      - "Helm"
+      - "Kustomize"
+      - "Argo CD"
+      - "kubeadm"
+    answer: "Helm"
+
+  - id: "x-rollout-undo"
+    type: multiple_choice
+    prompt: "Which command reverts a Deployment to its previous revision?"
+    options:
+      - "kubectl rollout undo"
+      - "kubectl rollout status"
+      - "kubectl rollout history"
+      - "kubectl delete deployment"
+    answer: "kubectl rollout undo"
+
+  - id: "x-progressive-delivery"
+    type: multiple_choice
+    prompt: "Which term covers canary, blue-green, and feature-flag releases that limit blast radius?"
+    options:
+      - "Continuous integration"
+      - "Infrastructure as code"
+      - "Progressive delivery"
+      - "Service discovery"
+    answer: "Progressive delivery"
+
+  - id: "x-gitops-drift"
+    type: multiple_choice
+    prompt: "What is it called when live state diverges from the desired state in Git?"
+    options:
+      - "Drift"
+      - "Latency"
+      - "Saturation"
+      - "Preemption"
+    answer: "Drift"
+
+  - id: "x-feature-flag"
+    type: multiple_choice
+    prompt: "Which mechanism enables or disables functionality at runtime without redeploying?"
+    options:
+      - "Image tag"
+      - "NodePort"
+      - "Feature flag"
+      - "ResourceQuota"
+    answer: "Feature flag"
+
+  - id: "x-keda"
+    type: multiple_choice
+    prompt: "Which project scales workloads from event sources?"
+    options:
+      - "Knative"
+      - "KEDA"
+      - "Argo Rollouts"
+      - "Flux"
+    answer: "KEDA"
+
+  - id: "x-knative"
+    type: multiple_choice
+    prompt: "Which project provides serverless serving and eventing?"
+    options:
+      - "KEDA"
+      - "KubeVirt"
+      - "Knative"
+      - "OpenFaaS"
+    answer: "Knative"
+
+  - id: "x-argo-rollouts"
+    type: multiple_choice
+    prompt: "Which project adds canary and blue-green rollouts?"
+    options:
+      - "Argo CD"
+      - "Flux"
+      - "KEDA"
+      - "Argo Rollouts"
+    answer: "Argo Rollouts"
+
+  - id: "x-argocd-sync-policy"
+    type: multiple_choice
+    prompt: "Which Argo CD policy controls automatic sync?"
+    options:
+      - "Manual"
+      - "Automated"
+      - "Prune"
+      - "Self-heal"
+    answer: "Automated"
+
+  - id: "x-argocd-prune"
+    type: multiple_choice
+    prompt: "Which Argo CD setting deletes resources removed from Git?"
+    options:
+      - "Self-heal"
+      - "Sync"
+      - "Refresh"
+      - "Prune"
+    answer: "Prune"
+
+  - id: "x-flux-kustomization"
+    type: multiple_choice
+    prompt: "Which Flux object reconciles a Git path?"
+    options:
+      - "HelmRelease"
+      - "GitRepository"
+      - "Application"
+      - "Kustomization"
+    answer: "Kustomization"
+
+  - id: "x-canary-analysis"
+    type: multiple_choice
+    prompt: "Which practice evaluates metrics before promoting a canary?"
+    options:
+      - "Blue-green"
+      - "Rolling update"
+      - "Canary analysis"
+      - "Feature flag"
+    answer: "Canary analysis"
+
+  - id: "x-bluegreen-cutover"
+    type: multiple_choice
+    prompt: "What switches traffic in a blue-green deployment?"
+    options:
+      - "Prune"
+      - "Rollback"
+      - "Canary"
+      - "Cutover"
+    answer: "Cutover"

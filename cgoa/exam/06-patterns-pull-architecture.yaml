@@ -1,0 +1,140 @@
+cards:
+  - id: ex-pat-push-vs-pull
+    type: multiple_choice
+    prompt: What distinguishes push from pull?
+    options:
+      - Who builds images
+      - Who applies manifests
+      - Who reviews commits
+      - Who stores secrets
+    answer: Who applies manifests
+
+  - id: ex-pat-pull-network
+    type: multiple_choice
+    prompt: What network benefit does an in-cluster agent provide?
+    options:
+      - No outbound access
+      - No state store
+      - No inbound access
+      - No webhooks
+    answer: No inbound access
+
+  - id: ex-pat-event-classification
+    type: multiple_choice
+    prompt: What is event-driven GitOps?
+    options:
+      - A replacement for pull
+      - A form of push
+      - A manual workflow
+      - A faster trigger for pull
+    answer: A faster trigger for pull
+
+  - id: ex-pat-argocd-webhook
+    type: multiple_choice
+    prompt: What does a Git webhook remove in Argo CD?
+    options:
+      - Polling delay
+      - The repo server
+      - The state store
+      - Reconciliation
+    answer: Polling delay
+
+  - id: ex-pat-flux-receiver
+    type: multiple_choice
+    prompt: Which Flux component receives webhooks?
+    options:
+      - source-controller
+      - notification-controller
+      - kustomize-controller
+      - helm-controller
+    answer: notification-controller
+
+  - id: ex-pat-incluster-advantage
+    type: multiple_choice
+    prompt: Which advantage belongs to in-cluster reconcilers?
+    options:
+      - One pane of glass
+      - One fleet-wide version
+      - Credentials stay local
+      - Central audit
+    answer: Credentials stay local
+
+  - id: ex-pat-hub-risk
+    type: multiple_choice
+    prompt: What is the main hub-reconciler risk?
+    options:
+      - Per-cluster agents
+      - No Git support
+      - No external clusters
+      - Credential concentration
+    answer: Credential concentration
+
+  - id: ex-pat-argocd-external
+    type: multiple_choice
+    prompt: Which engine manages external clusters centrally?
+    options:
+      - Argo CD
+      - Argo Rollouts
+      - Flagger
+      - Kustomize
+    answer: Argo CD
+
+  - id: ex-pat-app-of-apps
+    type: multiple_choice
+    prompt: What is app-of-apps?
+    options:
+      - A cluster generator
+      - An Application of Applications
+      - A Helm bootstrap chart
+      - One app on many clusters
+    answer: An Application of Applications
+
+  - id: ex-pat-applicationset
+    type: multiple_choice
+    prompt: What does ApplicationSet do?
+    options:
+      - Reconciles Helm releases
+      - Runs canary analysis
+      - Generates Applications
+      - Stores OCI artifacts
+    answer: Generates Applications
+
+  - id: ex-pat-multicluster-recommendation
+    type: multiple_choice
+    prompt: What does Argo CD recommend over app-of-apps?
+    options:
+      - A branch per cluster
+      - One instance per app
+      - Flux per namespace
+      - ApplicationSets
+    answer: ApplicationSets
+
+  - id: ex-pat-appofapps-risk
+    type: multiple_choice
+    prompt: Why is app-of-apps admin-only?
+    options:
+      - It can create any Application
+      - It needs CI admin rights
+      - It bypasses Git
+      - It disables auto-sync
+    answer: It can create any Application
+
+  - id: ex-pat-config-repo
+    type: multiple_choice
+    prompt: Why separate config from source repositories?
+    options:
+      - Avoid Git
+      - Access separation
+      - Skip pull requests
+      - Allow imperative deploys
+    answer: Access separation
+
+  - id: ex-pat-branch-promotion
+    type: multiple_choice
+    prompt: How does branch-per-environment promote?
+    options:
+      - Copy to a drive
+      - Rebuild the image
+      - Merge between branches
+      - Delete the branch
+    answer: Merge between branches

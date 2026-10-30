@@ -1,0 +1,170 @@
+cards:
+  - id: "x-cni-purpose"
+    type: multiple_choice
+    prompt: "What does a CNI plugin provide?"
+    options:
+      - "Persistent storage provisioning"
+      - "Container image signing"
+      - "Cluster DNS records"
+      - "Pod networking and IP connectivity"
+    answer: "Pod networking and IP connectivity"
+
+  - id: "x-coredns-purpose"
+    type: multiple_choice
+    prompt: "What is CoreDNS responsible for?"
+    options:
+      - "Ingress TLS termination"
+      - "Network policy enforcement"
+      - "Node autoscaling"
+      - "Cluster DNS resolution"
+    answer: "Cluster DNS resolution"
+
+  - id: "x-endpointslice"
+    type: multiple_choice
+    prompt: "What does an EndpointSlice track?"
+    options:
+      - "Nodes in a cluster"
+      - "Volumes on a Pod"
+      - "Deployment revisions"
+      - "Pod IPs behind a Service"
+    answer: "Pod IPs behind a Service"
+
+  - id: "x-service-dns"
+    type: multiple_choice
+    prompt: "Which DNS name resolves a Service named api in namespace prod?"
+    options:
+      - "api.svc.prod.cluster.local"
+      - "prod.api.svc.cluster.local"
+      - "api.prod.svc.cluster.local"
+      - "api.cluster.local.prod"
+    answer: "api.prod.svc.cluster.local"
+
+  - id: "x-netpol-default-allow"
+    type: multiple_choice
+    prompt: "If no NetworkPolicy selects a Pod, what traffic is allowed?"
+    options:
+      - "No traffic"
+      - "Same namespace only"
+      - "kube-system only"
+      - "All traffic"
+    answer: "All traffic"
+
+  - id: "x-netpol-additive"
+    type: multiple_choice
+    prompt: "How do multiple NetworkPolicy allow rules combine?"
+    options:
+      - "Most specific wins"
+      - "Additive"
+      - "First rule wins"
+      - "They cancel out"
+    answer: "Additive"
+
+  - id: "x-netpol-default-deny"
+    type: multiple_choice
+    prompt: "Which NetworkPolicy creates a default-deny for selected Pods?"
+    options:
+      - "Selector matching kube-system"
+      - "Ingress allows all namespaces"
+      - "Empty selector, both policyTypes"
+      - "Only an ipBlock rule"
+    answer: "Empty selector, both policyTypes"
+
+  - id: "x-netpol-cni"
+    type: multiple_choice
+    prompt: "What must the CNI support for NetworkPolicy to take effect?"
+    options:
+      - "Dynamic volume provisioning"
+      - "NetworkPolicy enforcement"
+      - "Service mesh sidecars"
+      - "Ingress TLS"
+    answer: "NetworkPolicy enforcement"
+
+  - id: "x-ingress-layer"
+    type: multiple_choice
+    prompt: "At which OSI layer does an Ingress route HTTP and HTTPS traffic?"
+    options:
+      - "Layer 4"
+      - "Layer 7"
+      - "Layer 3"
+      - "Layer 2"
+    answer: "Layer 7"
+
+  - id: "x-gateway-api-objects"
+    type: multiple_choice
+    prompt: "Which API uses GatewayClass, Gateway, and HTTPRoute?"
+    options:
+      - "Ingress"
+      - "NetworkPolicy"
+      - "Gateway API"
+      - "CNI"
+    answer: "Gateway API"
+
+  - id: "x-kube-proxy-role"
+    type: multiple_choice
+    prompt: "What does kube-proxy implement?"
+    options:
+      - "Service VIP and load balancing"
+      - "Pod IP allocation"
+      - "DNS resolution"
+      - "TLS rotation"
+    answer: "Service VIP and load balancing"
+
+  - id: "x-headless-dns"
+    type: multiple_choice
+    prompt: "What does DNS return for a headless Service?"
+    options:
+      - "Pod IPs"
+      - "A single virtual IP"
+      - "An external CNAME"
+      - "A NodePort"
+    answer: "Pod IPs"
+
+  - id: "x-hostnetwork"
+    type: multiple_choice
+    prompt: "What does hostNetwork true do for a Pod?"
+    options:
+      - "Uses the node's network namespace"
+      - "Creates a new overlay network"
+      - "Disables DNS"
+      - "Assigns a LoadBalancer"
+    answer: "Uses the node's network namespace"
+
+  - id: "x-service-selector"
+    type: multiple_choice
+    prompt: "A Service has no endpoints. What should you check first?"
+    options:
+      - "Selector mismatch"
+      - "No resource limits"
+      - "Node cordoned"
+      - "Latest image tag"
+    answer: "Selector mismatch"
+
+  - id: "x-istio"
+    type: multiple_choice
+    prompt: "Which service mesh uses Envoy sidecars for mTLS?"
+    options:
+      - "Linkerd"
+      - "Istio"
+      - "Flannel"
+      - "Calico"
+    answer: "Istio"
+
+  - id: "x-cni-failure"
+    type: multiple_choice
+    prompt: "Pods cannot get IPs or cross-node connectivity. Which plugin is failing?"
+    options:
+      - "CNI"
+      - "CSI"
+      - "CRI"
+      - "CoreDNS"
+    answer: "CNI"
+
+  - id: "x-networkpolicy-egress"
+    type: multiple_choice
+    prompt: "Which policyType controls outbound traffic?"
+    options:
+      - "Ingress"
+      - "Both"
+      - "Egress"
+      - "None"
+    answer: "Egress"

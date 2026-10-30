@@ -1,0 +1,97 @@
+cards:
+- id: provider-definition
+  type: qa
+  prompt: What kind of component is a Terraform provider?
+  answer: A plugin
+- id: required-providers
+  type: fill_blank
+  prompt: Provider sources and version constraints are declared in the _____ block.
+  answer: required_providers
+- id: required-version
+  type: qa
+  prompt: Which terraform block argument constrains the Terraform CLI version?
+  answer: required_version
+- id: lock-file
+  type: fill_blank
+  prompt: Provider selections and checksums are recorded in _____.
+  answer: .terraform.lock.hcl
+- id: lock-commit
+  type: qa
+  prompt: Should the dependency lock file normally be committed to version control?
+  answer: 'Yes'
+- id: init-upgrade
+  type: qa
+  prompt: Which command upgrades providers within the declared constraints?
+  answer: terraform init -upgrade
+- id: providers-lock
+  type: qa
+  prompt: Which command adds checksums for additional platforms to the lock file?
+  answer: terraform providers lock
+- id: pessimistic-operator
+  type: fill_blank
+  prompt: The _____ operator allows only the right-most version component to increase.
+  answer: ~>
+- id: exact-operator
+  type: fill_blank
+  prompt: The _____ operator requires one exact version.
+  answer: '='
+- id: prerelease-match
+  type: qa
+  prompt: Does the ~> operator match pre-release provider versions?
+  answer: 'No'
+- id: provider-alias
+  type: fill_blank
+  prompt: A second configuration of the same provider is created with _____.
+  answer: alias
+- id: alias-reference
+  type: qa
+  prompt: Write the resource argument that selects the AWS provider configuration aliased as west.
+  answer: provider = aws.west
+- id: multi-provider
+  type: qa
+  prompt: Can one configuration manage resources from several providers?
+  answer: 'Yes'
+- id: provider-install-dir
+  type: fill_blank
+  prompt: terraform init installs providers under the _____ directory.
+  answer: .terraform
+- id: provider-binary
+  type: qa
+  prompt: Are providers compiled into the Terraform binary?
+  answer: 'No'
+- id: state-mapping
+  type: fill_blank
+  prompt: State's _____ purpose links each resource to its real remote object.
+  answer: mapping
+- id: state-metadata
+  type: fill_blank
+  prompt: State's _____ purpose records dependency order and provider configuration.
+  answer: metadata
+- id: state-performance
+  type: fill_blank
+  prompt: State's _____ purpose caches remote object attributes.
+  answer: performance
+- id: object-binding
+  type: qa
+  prompt: How many resource instances can be bound to one remote object?
+  answer: One
+- id: state-plaintext
+  type: qa
+  prompt: By default, does Terraform encrypt sensitive values before writing them to state?
+  answer: 'No'
+- id: default-registry
+  type: qa
+  prompt: Which registry host is implied when a provider source address omits a hostname?
+  answer: registry.terraform.io
+- id: pin-blank
+  type: fill_blank
+  prompt: Pinning provider versions makes installs _____ across machines.
+  answer: reproducible
+- id: root-constraint
+  type: qa
+  prompt: Should a root module use a ~> constraint or an exact version pin for providers?
+  answer: ~>
+- id: upgrade-lock
+  type: qa
+  prompt: Does terraform init -upgrade update the dependency lock file?
+  answer: 'Yes'

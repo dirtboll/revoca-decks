@@ -1,0 +1,118 @@
+cards:
+- id: mc-provisioning-model
+  type: multiple_choice
+  prompt: Which model does Terraform use?
+  options:
+  - Declarative
+  - Imperative
+  - Manual
+  - Agent push
+  answer: Declarative
+- id: mc-idempotence
+  type: multiple_choice
+  prompt: What does idempotence mean?
+  options:
+  - Recreate every apply
+  - No changes on repeat
+  - Always needs a plan file
+  - Skips refresh
+  answer: No changes on repeat
+- id: mc-version-control-benefit
+  type: multiple_choice
+  prompt: Why store configuration in Git?
+  options:
+  - Auto provider upgrades
+  - Encrypted state
+  - History and rollback
+  - Faster APIs
+  answer: History and rollback
+- id: mc-multi-cloud-providers
+  type: multiple_choice
+  prompt: How does one config manage AWS and Azure?
+  options:
+  - Separate binaries
+  - One backend
+  - Hard-coded SDKs
+  - Provider plugins
+  answer: Provider plugins
+- id: mc-hybrid-cloud
+  type: multiple_choice
+  prompt: What is public cloud plus on-premises called?
+  options:
+  - Hybrid cloud
+  - Multi-tenant SaaS
+  - Single-cloud
+  - Edge computing
+  answer: Hybrid cloud
+- id: mc-not-an-advantage
+  type: multiple_choice
+  prompt: Which is NOT an IaC benefit?
+  options:
+  - Repeatable environments
+  - More manual drift
+  - Versioned review
+  - Automated provisioning
+  answer: More manual drift
+- id: mc-plan-inputs
+  type: multiple_choice
+  prompt: What does a plan compare?
+  options:
+  - Config and variables
+  - State only
+  - Config, state, real objects
+  - API responses only
+  answer: Config, state, real objects
+- id: mc-drift-reduction
+  type: multiple_choice
+  prompt: Why does IaC reduce drift?
+  options:
+  - Providers block console changes
+  - Locking blocks consoles
+  - Terraform disables consoles
+  - Config is source of truth
+  answer: Config is source of truth
+- id: mc-service-agnostic
+  type: multiple_choice
+  prompt: What makes Terraform service-agnostic?
+  options:
+  - Providers
+  - Workspaces
+  - Outputs
+  - Backends
+  answer: Providers
+- id: mc-reproducibility
+  type: multiple_choice
+  prompt: What does rebuilding an identical environment demonstrate?
+  options:
+  - Cost estimation
+  - Reproducibility
+  - State locking
+  - Provider aliasing
+  answer: Reproducibility
+- id: mc-plan-review
+  type: multiple_choice
+  prompt: Why review a Terraform plan?
+  options:
+  - Validate credentials
+  - Download modules
+  - See changes first
+  - Format config
+  answer: See changes first
+- id: mc-agent-model
+  type: multiple_choice
+  prompt: Which agent statement is correct?
+  options:
+  - Agent on every host
+  - Agents replace providers
+  - SSH only
+  - No host agent needed
+  answer: No host agent needed
+- id: mc-iac-replaces-manual
+  type: multiple_choice
+  prompt: What replaces manual console provisioning?
+  options:
+  - Infrastructure as Code
+  - Click-through provisioning
+  - Snowflake servers
+  - Manual runbooks
+  answer: Infrastructure as Code

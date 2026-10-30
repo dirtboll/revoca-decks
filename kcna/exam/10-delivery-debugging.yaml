@@ -1,0 +1,140 @@
+cards:
+  - id: "x-rollout-history"
+    type: multiple_choice
+    prompt: "Which command lists a Deployment's revisions?"
+    options:
+      - "kubectl rollout undo"
+      - "kubectl rollout restart"
+      - "kubectl get replicasets"
+      - "kubectl rollout history"
+    answer: "kubectl rollout history"
+
+  - id: "x-dry-run-server"
+    type: multiple_choice
+    prompt: "Which dry-run mode validates a manifest against the API server without persisting it?"
+    options:
+      - "--dry-run=client"
+      - "--validate=false"
+      - "--server-side=false"
+      - "--dry-run=server"
+    answer: "--dry-run=server"
+
+  - id: "x-diff"
+    type: multiple_choice
+    prompt: "Which command shows differences between local manifests and live state?"
+    options:
+      - "kubectl diff"
+      - "kubectl describe"
+      - "kubectl logs"
+      - "kubectl top"
+    answer: "kubectl diff"
+
+  - id: "x-debug-node"
+    type: multiple_choice
+    prompt: "Which kubectl debug target creates a privileged Pod on a node?"
+    options:
+      - "pod/"
+      - "node/"
+      - "deployment/"
+      - "service/"
+    answer: "node/"
+
+  - id: "x-logs-follow"
+    type: multiple_choice
+    prompt: "Which flag follows a Pod's logs in real time?"
+    options:
+      - "--previous"
+      - "--tail"
+      - "--follow"
+      - "--since"
+    answer: "--follow"
+
+  - id: "x-readiness-endpoint"
+    type: multiple_choice
+    prompt: "A Pod is Running but readiness fails. What happens to its endpoint?"
+    options:
+      - "Still receives traffic"
+      - "Removed"
+      - "Pod is deleted"
+      - "Node is cordoned"
+    answer: "Removed"
+
+  - id: "x-port-forward"
+    type: multiple_choice
+    prompt: "Which command tunnels a local port directly to a Pod?"
+    options:
+      - "kubectl proxy"
+      - "kubectl expose"
+      - "kubectl port-forward"
+      - "kubectl exec"
+    answer: "kubectl port-forward"
+
+  - id: "x-argocd-outofsync"
+    type: multiple_choice
+    prompt: "Which Argo CD status means live state differs from Git?"
+    options:
+      - "OutOfSync"
+      - "Degraded"
+      - "Progressing"
+      - "Missing"
+    answer: "OutOfSync"
+
+  - id: "x-argocd-selfheal"
+    type: multiple_choice
+    prompt: "Which Argo CD setting automatically reverts manual cluster changes?"
+    options:
+      - "prune"
+      - "selfHeal"
+      - "syncPolicy"
+      - "autoSync"
+    answer: "selfHeal"
+
+  - id: "x-imagepull-check"
+    type: multiple_choice
+    prompt: "A new ReplicaSet shows ImagePullBackOff. What should you verify first?"
+    options:
+      - "The Service selector"
+      - "The PodDisruptionBudget"
+      - "The readiness probe"
+      - "The image name and tag"
+    answer: "The image name and tag"
+
+  - id: "x-rollback-migration"
+    type: multiple_choice
+    prompt: "Why can a rollback fail after a database migration?"
+    options:
+      - "Kubernetes blocks old images"
+      - "ReplicaSets cannot scale"
+      - "Schema not reversible"
+      - "Services cache schema"
+    answer: "Schema not reversible"
+
+  - id: "x-kubectl-cp"
+    type: multiple_choice
+    prompt: "Which command copies files to or from a container?"
+    options:
+      - "kubectl cp"
+      - "kubectl exec"
+      - "kubectl logs"
+      - "kubectl port-forward"
+    answer: "kubectl cp"
+
+  - id: "x-logs-container-flag"
+    type: multiple_choice
+    prompt: "Which flag selects one container in a multi-container Pod?"
+    options:
+      - "-f"
+      - "-c"
+      - "-p"
+      - "-n"
+    answer: "-c"
+
+  - id: "x-debug-pending-pvc"
+    type: multiple_choice
+    prompt: "A Pod is stuck ContainerCreating. Which command shows mount events?"
+    options:
+      - "kubectl describe pod"
+      - "kubectl logs"
+      - "kubectl top pod"
+      - "kubectl exec"
+    answer: "kubectl describe pod"

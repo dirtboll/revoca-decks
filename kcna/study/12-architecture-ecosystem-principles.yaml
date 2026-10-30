@@ -1,0 +1,60 @@
+cards:
+  - id: "cncf-definition-clouds"
+    type: qa
+    prompt: "Does the CNCF definition of cloud native include public, private, and hybrid cloud?"
+    answer: "Yes"
+
+  - id: "sandbox-maturity"
+    type: fill_blank
+    prompt: "The CNCF maturity level for early-stage projects is _____."
+    answer: "Sandbox"
+
+  - id: "incubating-maturity"
+    type: qa
+    prompt: "Which CNCF maturity level sits between Sandbox and Graduated?"
+    answer: "Incubating"
+
+  - id: "graduated-maturity"
+    type: fill_blank
+    prompt: "The CNCF maturity level for widespread production adoption is _____."
+    answer: "Graduated"
+
+  - id: "archived-status"
+    type: qa
+    prompt: "Which CNCF status means a project is no longer actively maintained?"
+    answer: "Archived"
+
+  - id: "kubernetes-maturity"
+    type: qa
+    prompt: "At which CNCF maturity level is Kubernetes?"
+    answer: "Graduated"
+
+  - id: "opentelemetry-maturity"
+    type: qa
+    prompt: "Which CNCF maturity level did OpenTelemetry reach in May 2026?"
+    answer: "Graduated"
+
+  - id: "toc-role"
+    type: qa
+    prompt: "Which CNCF body provides technical oversight of projects?"
+    answer: "Technical Oversight Committee"
+
+  - id: "cncf-observable-characteristic"
+    type: fill_blank
+    prompt: "The CNCF definition describes loosely coupled systems as secure, resilient, manageable, sustainable, and _____."
+    answer: "observable"
+
+  - id: "harbor-purpose"
+    type: qa
+    prompt: "Which project provides a container registry with scanning and replication?"
+    answer: "Harbor"
+
+  - id: "cluster-api"
+    type: qa
+    prompt: "Which project manages Kubernetes cluster lifecycle with custom resources?"
+    answer: "Cluster API"
+
+  - id: "k3s-edge"
+    type: qa
+    prompt: "Which lightweight Kubernetes distribution targets edge and constrained environments?"
+    answer: "K3s"

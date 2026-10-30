@@ -1,0 +1,85 @@
+cards:
+  - id: pat-push-def
+    type: fill_blank
+    prompt: In push-based delivery, the _____ pipeline applies manifests directly to the cluster.
+    answer: CI
+
+  - id: pat-event-optimisation
+    type: qa
+    prompt: Event-driven GitOps accelerates observation. Which model does it still rely on?
+    answer: pull
+
+  - id: pat-webhook-poll-delay
+    type: qa
+    prompt: What delay does a Git webhook eliminate in Argo CD?
+    answer: polling delay
+
+  - id: pat-argocd-poll
+    type: qa
+    prompt: Besides webhooks, what mechanism keeps an Argo CD agent aware of new commits?
+    answer: polling
+
+  - id: pat-flux-receiver
+    type: qa
+    prompt: Which Flux component receives inbound webhook events?
+    answer: notification-controller
+
+  - id: pat-incluster-network
+    type: fill_blank
+    prompt: With an agent running inside the workload environment, there is no inbound network path to the _____.
+    answer: cluster
+
+  - id: pat-hub-credentials
+    type: qa
+    prompt: A central hub reconciler concentrates which security-sensitive asset?
+    answer: credentials
+
+  - id: pat-argocd-external
+    type: qa
+    prompt: Can Argo CD manage clusters other than the one where it runs?
+    answer: "Yes"
+
+  - id: pat-app-of-apps
+    type: qa
+    prompt: Which pattern uses an Application whose manifests are other Applications?
+    answer: app-of-apps
+
+  - id: pat-applicationset
+    type: qa
+    prompt: Which Argo CD controller generates Applications from generators such as cluster and Git?
+    answer: ApplicationSet
+
+  - id: pat-appofapps-admin
+    type: qa
+    prompt: Argo CD describes app-of-apps as which kind of tool?
+    answer: admin-only
+
+  - id: pat-config-repo-loop
+    type: fill_blank
+    prompt: Keeping deployment config out of the application source repository avoids CI _____ loops.
+    answer: build
+
+  - id: pat-env-layout
+    type: fill_blank
+    prompt: Environments may be separated by directory, branch or a separate _____.
+    answer: repository
+
+  - id: pat-sops
+    type: qa
+    prompt: Which tool encrypts values inside YAML files so secrets can be committed to Git?
+    answer: SOPS
+
+  - id: pat-branch-per-env-tradeoff
+    type: qa
+    prompt: Which environment layout makes promotion a merge between branches?
+    answer: branch per environment
+
+  - id: pat-webhook-still-polls
+    type: qa
+    prompt: When a Git webhook is configured, what still happens on a schedule?
+    answer: polling
+
+  - id: pat-release-decouple
+    type: qa
+    prompt: Which mechanism lets one build be released to different cohorts at different times?
+    answer: feature flags

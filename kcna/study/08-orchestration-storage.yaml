@@ -1,0 +1,105 @@
+cards:
+  - id: "volume-lifetime"
+    type: qa
+    prompt: "Is a Pod volume's lifetime tied to the Pod or to an individual container?"
+    answer: "Pod"
+
+  - id: "emptydir-container-restart"
+    type: qa
+    prompt: "Does an emptyDir volume survive a container restart within the same Pod?"
+    answer: "Yes"
+
+  - id: "emptydir-pod-deletion"
+    type: qa
+    prompt: "Does an emptyDir volume survive deletion of its Pod?"
+    answer: "No"
+
+  - id: "pvc-request-object"
+    type: fill_blank
+    prompt: "A _____ is a request for storage that binds to a PV."
+    answer: "PersistentVolumeClaim"
+
+  - id: "storageclass-provisioner"
+    type: fill_blank
+    prompt: "A _____ defines a provisioner for dynamic volumes."
+    answer: "StorageClass"
+
+  - id: "rwo-meaning"
+    type: qa
+    prompt: "Which access mode allows a volume to be mounted read-write by a single node?"
+    answer: "ReadWriteOnce"
+
+  - id: "rwop-meaning"
+    type: qa
+    prompt: "Which access mode allows a volume to be mounted read-write by a single Pod?"
+    answer: "ReadWriteOncePod"
+
+  - id: "rwx-meaning"
+    type: qa
+    prompt: "Which access mode allows many nodes to mount a volume read-write?"
+    answer: "ReadWriteMany"
+
+  - id: "rox-meaning"
+    type: qa
+    prompt: "Which access mode allows many nodes to mount a volume read-only?"
+    answer: "ReadOnlyMany"
+
+  - id: "reclaim-retain"
+    type: fill_blank
+    prompt: "The reclaim policy that keeps a PV after claim deletion is _____."
+    answer: "Retain"
+
+  - id: "reclaim-delete"
+    type: qa
+    prompt: "Which reclaim policy deletes the backing storage when the claim is released?"
+    answer: "Delete"
+
+  - id: "csi-interface"
+    type: fill_blank
+    prompt: "The _____ interface lets Kubernetes use third-party storage."
+    answer: "CSI"
+
+  - id: "waitforfirstconsumer"
+    type: qa
+    prompt: "Which volumeBindingMode delays provisioning until a Pod is scheduled?"
+    answer: "WaitForFirstConsumer"
+
+  - id: "statefulset-volumeclaimtemplates"
+    type: qa
+    prompt: "Which StatefulSet field creates a PVC for each replica?"
+    answer: "volumeClaimTemplates"
+
+  - id: "pvc-pending-no-storageclass"
+    type: qa
+    prompt: "A PVC stays Pending with no matching PV and no default StorageClass. What is missing?"
+    answer: "StorageClass"
+
+  - id: "allow-volume-expansion"
+    type: qa
+    prompt: "Which StorageClass field must be true before a PVC can be expanded?"
+    answer: "allowVolumeExpansion"
+
+  - id: "hostpath-risk"
+    type: qa
+    prompt: "Which volume type mounts a directory from the node's filesystem and is risky in multi-tenant clusters?"
+    answer: "hostPath"
+
+  - id: "rook-ceph"
+    type: qa
+    prompt: "Which project orchestrates Ceph storage on Kubernetes?"
+    answer: "Rook"
+
+  - id: "longhorn"
+    type: qa
+    prompt: "Which distributed block storage project targets Kubernetes?"
+    answer: "Longhorn"
+
+  - id: "volume-snapshot"
+    type: qa
+    prompt: "Which API object captures a point-in-time copy of a PVC?"
+    answer: "VolumeSnapshot"
+
+  - id: "storageclass-default"
+    type: qa
+    prompt: "Which annotation marks a StorageClass as the default?"
+    answer: "storageclass.kubernetes.io/is-default-class"

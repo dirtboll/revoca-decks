@@ -1,0 +1,160 @@
+cards:
+  - id: "x-scheduler-job"
+    type: multiple_choice
+    prompt: "What is the scheduler's core job?"
+    options:
+      - "Start containers on nodes"
+      - "Store cluster state"
+      - "Program Service rules"
+      - "Bind Pods to suitable nodes"
+    answer: "Bind Pods to suitable nodes"
+
+  - id: "x-requests-scheduling"
+    type: multiple_choice
+    prompt: "Which container field does the scheduler use to find nodes with enough capacity?"
+    options:
+      - "requests"
+      - "limits"
+      - "restartPolicy"
+      - "imagePullPolicy"
+    answer: "requests"
+
+  - id: "x-limits-runtime"
+    type: multiple_choice
+    prompt: "What is the purpose of container limits?"
+    options:
+      - "Scheduling reservation"
+      - "Pod priority"
+      - "Runtime maximum"
+      - "Node zone"
+    answer: "Runtime maximum"
+
+  - id: "x-guaranteed-qos"
+    type: multiple_choice
+    prompt: "Which QoS class applies when every container sets equal requests and limits for CPU and memory?"
+    options:
+      - "Burstable"
+      - "Guaranteed"
+      - "BestEffort"
+      - "Preemptible"
+    answer: "Guaranteed"
+
+  - id: "x-besteffort-qos"
+    type: multiple_choice
+    prompt: "Which QoS class applies when no container sets requests or limits?"
+    options:
+      - "Guaranteed"
+      - "Burstable"
+      - "Critical"
+      - "BestEffort"
+    answer: "BestEffort"
+
+  - id: "x-noexecute"
+    type: multiple_choice
+    prompt: "Which taint effect evicts running Pods that do not tolerate it?"
+    options:
+      - "NoSchedule"
+      - "NoExecute"
+      - "PreferNoSchedule"
+      - "Cordon"
+    answer: "NoExecute"
+
+  - id: "x-toleration-guarantee"
+    type: multiple_choice
+    prompt: "Does a toleration guarantee that a Pod schedules on a tainted node?"
+    options:
+      - "Yes, it forces scheduling"
+      - "Yes, it removes the taint"
+      - "No, it only permits scheduling"
+      - "No, it evicts the Pod"
+    answer: "No, it only permits scheduling"
+
+  - id: "x-nodeselector"
+    type: multiple_choice
+    prompt: "What does nodeSelector do?"
+    options:
+      - "Requires matching label"
+      - "Tolerates a taint"
+      - "Spreads across zones"
+      - "Sets Pod priority"
+    answer: "Requires matching label"
+
+  - id: "x-pod-antiaffinity"
+    type: multiple_choice
+    prompt: "What does pod anti-affinity control?"
+    options:
+      - "Keeping labeled Pods together"
+      - "Keeping labeled Pods apart"
+      - "Choosing a container runtime"
+      - "Setting memory limits"
+    answer: "Keeping labeled Pods apart"
+
+  - id: "x-pdb-scope"
+    type: multiple_choice
+    prompt: "A PodDisruptionBudget limits which kind of disruption?"
+    options:
+      - "Node hardware failures"
+      - "Kernel panics"
+      - "Image pull failures"
+      - "Voluntary disruptions"
+    answer: "Voluntary disruptions"
+
+  - id: "x-hpa-scales"
+    type: multiple_choice
+    prompt: "What does a HorizontalPodAutoscaler scale?"
+    options:
+      - "Node count"
+      - "Container requests"
+      - "Persistent volumes"
+      - "Pod replicas"
+    answer: "Pod replicas"
+
+  - id: "x-hpa-metrics-server"
+    type: multiple_choice
+    prompt: "Which add-on is required for HPA CPU and memory metrics?"
+    options:
+      - "CoreDNS"
+      - "metrics-server"
+      - "kube-proxy"
+      - "CSI driver"
+    answer: "metrics-server"
+
+  - id: "x-vpa-target"
+    type: multiple_choice
+    prompt: "What does a VerticalPodAutoscaler adjust?"
+    options:
+      - "Pod replica count"
+      - "Node pool size"
+      - "Container requests and limits"
+      - "Service endpoints"
+    answer: "Container requests and limits"
+
+  - id: "x-pending-taint"
+    type: multiple_choice
+    prompt: "A Pod is Pending while nodes have free CPU. Which condition could cause this?"
+    options:
+      - "Missing image"
+      - "Failing readiness"
+      - "Untolerated taint"
+      - "OOM kill"
+    answer: "Untolerated taint"
+
+  - id: "x-priorityclass"
+    type: multiple_choice
+    prompt: "What does a PriorityClass enable?"
+    options:
+      - "Preemption of lower-priority Pods"
+      - "Faster image pulls"
+      - "Cross-namespace DNS"
+      - "Volume expansion"
+    answer: "Preemption of lower-priority Pods"
+
+  - id: "x-daemonset-placement"
+    type: multiple_choice
+    prompt: "How many Pods does a DaemonSet normally run per eligible node?"
+    options:
+      - "One"
+      - "Two"
+      - "Zero"
+      - "One per namespace"
+    answer: "One"

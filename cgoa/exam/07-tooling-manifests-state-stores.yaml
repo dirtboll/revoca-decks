@@ -1,0 +1,120 @@
+cards:
+  - id: ex-tool-argocd-helm
+    type: multiple_choice
+    prompt: Argo CD renders a chart with helm template. Who applies the result?
+    options:
+      - Helm
+      - Tiller
+      - The chart
+      - Argo CD
+    answer: Argo CD
+
+  - id: ex-tool-flux-helm
+    type: multiple_choice
+    prompt: Which Flux resource manages a Helm release lifecycle?
+    options:
+      - HelmRelease
+      - HelmChart
+      - Kustomization
+      - OCIRepository
+    answer: HelmRelease
+
+  - id: ex-tool-flux-oci
+    type: multiple_choice
+    prompt: Which Flux source reads OCI artifacts?
+    options:
+      - GitRepository
+      - OCIRepository
+      - HelmRepository
+      - Bucket
+    answer: OCIRepository
+
+  - id: ex-tool-gitless
+    type: multiple_choice
+    prompt: What is Gitless GitOps?
+    options:
+      - Git without branches
+      - No agent
+      - State stored in OCI
+      - No version control
+    answer: State stored in OCI
+
+  - id: ex-tool-oci-immutable
+    type: multiple_choice
+    prompt: What pins an immutable OCI version?
+    options:
+      - A tag
+      - latest
+      - A branch
+      - A digest
+    answer: A digest
+
+  - id: ex-tool-argocd-directory
+    type: multiple_choice
+    prompt: Which Argo CD source reads plain YAML?
+    options:
+      - Directory
+      - Kustomize
+      - Helm
+      - Plugin
+    answer: Directory
+
+  - id: ex-tool-kustomize-purpose
+    type: multiple_choice
+    prompt: What does Kustomize do?
+    options:
+      - Templates charts
+      - Patches a base
+      - Packages OCI artifacts
+      - Encrypts secrets
+    answer: Patches a base
+
+  - id: ex-tool-argocd-prod-revision
+    type: multiple_choice
+    prompt: Which Argo CD revision is most restrictive?
+    options:
+      - Branch
+      - HEAD
+      - Commit SHA
+      - Semver range
+    answer: Commit SHA
+
+  - id: ex-tool-semver-scope
+    type: multiple_choice
+    prompt: What does Argo CD semver match?
+    options:
+      - Branches
+      - Commit messages
+      - Helm values
+      - Tags
+    answer: Tags
+
+  - id: ex-tool-tagprefix
+    type: multiple_choice
+    prompt: Which setting supports monorepo tag namespaces?
+    options:
+      - tagPrefix
+      - syncWave
+      - ignoreDifferences
+      - allowEmpty
+    answer: tagPrefix
+
+  - id: ex-tool-bucket-versioning
+    type: multiple_choice
+    prompt: What must an object store enable for versioning?
+    options:
+      - Website hosting
+      - Object versioning
+      - Public reads
+      - Replication only
+    answer: Object versioning
+
+  - id: ex-tool-store-criteria
+    type: multiple_choice
+    prompt: Which set of properties qualifies a non-Git state store?
+    options:
+      - Fast, replicated, encrypted
+      - Git-based and public
+      - Immutable, versioned, audited, access-controlled
+      - Signed and scanned
+    answer: Immutable, versioned, audited, access-controlled

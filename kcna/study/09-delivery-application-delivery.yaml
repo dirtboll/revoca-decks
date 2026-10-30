@@ -1,0 +1,185 @@
+cards:
+  - id: "ci-definition"
+    type: qa
+    prompt: "What does CI stand for in a software delivery pipeline?"
+    answer: "continuous integration"
+
+  - id: "continuous-delivery-definition"
+    type: qa
+    prompt: "Which practice keeps every change releasable but requires a manual decision to reach production?"
+    answer: "continuous delivery"
+
+  - id: "continuous-deployment-definition"
+    type: qa
+    prompt: "Which practice automatically releases every passing change to production?"
+    answer: "continuous deployment"
+
+  - id: "gitops-source-of-truth"
+    type: fill_blank
+    prompt: "In a pull-based deployment model, desired state is stored in _____."
+    answer: "Git"
+
+  - id: "gitops-pull-model"
+    type: qa
+    prompt: "Does GitOps typically push from CI or pull from inside the cluster?"
+    answer: "pull"
+
+  - id: "argocd-role"
+    type: qa
+    prompt: "Which CNCF project reconciles Kubernetes state from Git and shows sync status?"
+    answer: "Argo CD"
+
+  - id: "flux-role"
+    type: qa
+    prompt: "Which CNCF GitOps project uses GitRepository and Kustomization controllers?"
+    answer: "Flux"
+
+  - id: "rollingupdate-default"
+    type: fill_blank
+    prompt: "The default Deployment strategy is _____."
+    answer: "RollingUpdate"
+
+  - id: "recreate-strategy"
+    type: qa
+    prompt: "Which Deployment strategy stops all old Pods before starting new ones?"
+    answer: "Recreate"
+
+  - id: "bluegreen-pattern"
+    type: fill_blank
+    prompt: "A release pattern that runs two full environments and switches traffic at once is called blue-_____."
+    answer: "green"
+
+  - id: "canary-pattern"
+    type: qa
+    prompt: "Which release pattern sends a small share of traffic to a new version before widening it?"
+    answer: "canary"
+
+  - id: "maxsurge-field"
+    type: fill_blank
+    prompt: "The rolling update field for extra Pods is _____."
+    answer: "maxSurge"
+
+  - id: "maxunavailable-field"
+    type: fill_blank
+    prompt: "The rolling update field for unavailable Pods is _____."
+    answer: "maxUnavailable"
+
+  - id: "helm-packaging"
+    type: fill_blank
+    prompt: "The tool that packages manifests into charts is _____."
+    answer: "Helm"
+
+  - id: "pin-image-digest"
+    type: qa
+    prompt: "A deployment must be reproducible even if a tag moves. What should the manifest reference?"
+    answer: "image digest"
+
+  - id: "rollout-undo"
+    type: qa
+    prompt: "Which kubectl command reverts a Deployment to its previous revision?"
+    answer: "kubectl rollout undo"
+
+  - id: "progressive-delivery-term"
+    type: qa
+    prompt: "What term describes canary, blue-green, and feature-flag releases that limit blast radius?"
+    answer: "progressive delivery"
+
+  - id: "release-vs-deploy"
+    type: qa
+    prompt: "A new version runs in production but is hidden behind a feature flag. Is it released?"
+    answer: "No"
+
+  - id: "immutable-artifact"
+    type: fill_blank
+    prompt: "Building an artifact once and _____ the same artifact through environments avoids rebuild drift."
+    answer: "promoting"
+
+  - id: "feature-flag"
+    type: qa
+    prompt: "Which mechanism enables or disables functionality at runtime without redeploying?"
+    answer: "feature flag"
+
+  - id: "traffic-splitting"
+    type: qa
+    prompt: "Which technique sends a percentage of requests to a new version?"
+    answer: "traffic splitting"
+
+  - id: "argocd-application"
+    type: qa
+    prompt: "Which Argo CD object links a Git repository path to a target cluster and namespace?"
+    answer: "Application"
+
+  - id: "argocd-applicationset"
+    type: qa
+    prompt: "Which Argo CD object generates Applications from a template across many clusters?"
+    answer: "ApplicationSet"
+
+  - id: "flux-helmrelease"
+    type: qa
+    prompt: "Which Flux object declares a Helm chart release?"
+    answer: "HelmRelease"
+
+  - id: "kustomize-overlay"
+    type: qa
+    prompt: "Which Kustomize layer patches a base for a specific environment?"
+    answer: "overlay"
+
+  - id: "ci-build-first"
+    type: qa
+    prompt: "Which pipeline stage checks a built image for known vulnerabilities before deployment?"
+    answer: "image scanning"
+
+  - id: "revision-history-limit"
+    type: qa
+    prompt: "Which Deployment field limits how many old ReplicaSets are retained for rollback?"
+    answer: "revisionHistoryLimit"
+
+  - id: "keda"
+    type: qa
+    prompt: "Which project scales workloads from event sources such as queues?"
+    answer: "KEDA"
+
+  - id: "knative"
+    type: qa
+    prompt: "Which project provides serverless serving and eventing on Kubernetes?"
+    answer: "Knative"
+
+  - id: "argo-rollouts"
+    type: qa
+    prompt: "Which project adds canary and blue-green rollout strategies to Kubernetes?"
+    answer: "Argo Rollouts"
+
+  - id: "gitops-drift"
+    type: qa
+    prompt: "What is it called when live state differs from the desired state in Git?"
+    answer: "drift"
+
+  - id: "configmap-consumption"
+    type: fill_blank
+    prompt: "ConfigMap data can be mounted as files or exposed as _____ variables."
+    answer: "environment"
+
+  - id: "argocd-sync-policy"
+    type: qa
+    prompt: "Which Argo CD policy controls automatic sync?"
+    answer: "Automated"
+
+  - id: "argocd-prune"
+    type: qa
+    prompt: "Which Argo CD setting deletes resources removed from Git?"
+    answer: "Prune"
+
+  - id: "flux-kustomization"
+    type: qa
+    prompt: "Which Flux object reconciles a Git path?"
+    answer: "Kustomization"
+
+  - id: "canary-analysis"
+    type: qa
+    prompt: "Which practice evaluates metrics before promoting a canary?"
+    answer: "canary analysis"
+
+  - id: "bluegreen-cutover"
+    type: qa
+    prompt: "What switches traffic in a blue-green deployment?"
+    answer: "cutover"

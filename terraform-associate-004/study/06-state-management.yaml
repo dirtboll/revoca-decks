@@ -1,0 +1,181 @@
+cards:
+- id: state-definition
+  type: fill_blank
+  prompt: Terraform tracks resource-to-object mappings in its _____.
+  answer: state
+- id: local-backend
+  type: qa
+  prompt: Which backend is used when a configuration declares no backend block?
+  answer: local
+- id: default-state-file
+  type: fill_blank
+  prompt: Local state defaults to the file _____.
+  answer: terraform.tfstate
+- id: local-locking
+  type: fill_blank
+  prompt: The local backend locks state using system _____.
+  answer: APIs
+- id: local-backend-kind
+  type: qa
+  prompt: What kind of backend is the local backend classified as?
+  answer: Enhanced
+- id: backend-block
+  type: fill_blank
+  prompt: The _____ block configures state storage.
+  answer: backend
+- id: backend-change-init
+  type: qa
+  prompt: Which command must run after changing the backend configuration?
+  answer: terraform init
+- id: remote-state
+  type: fill_blank
+  prompt: State stored in a shared backend is called _____ state.
+  answer: remote
+- id: state-locking
+  type: qa
+  prompt: What mechanism prevents concurrent operations from corrupting state?
+  answer: State locking
+- id: locking-automatic
+  type: qa
+  prompt: Does state locking happen automatically for operations that can write state?
+  answer: 'Yes'
+- id: lock-error
+  type: fill_blank
+  prompt: A state lock error usually means another operation is still _____.
+  answer: running
+- id: force-unlock
+  type: qa
+  prompt: Which command releases a stuck state lock?
+  answer: terraform force-unlock
+- id: force-unlock-id
+  type: qa
+  prompt: What value must be supplied to terraform force-unlock?
+  answer: Lock ID
+- id: force-unlock-scope
+  type: qa
+  prompt: Should force-unlock be used on a lock held by another active operator?
+  answer: 'No'
+- id: lock-false
+  type: qa
+  prompt: Which flag disables state locking for a command?
+  answer: -lock=false
+- id: locking-support
+  type: qa
+  prompt: Do all Terraform backends support state locking?
+  answer: 'No'
+- id: workspace-list
+  type: qa
+  prompt: Which command lists CLI workspaces?
+  answer: terraform workspace list
+- id: workspace-new
+  type: qa
+  prompt: Which command creates a new CLI workspace?
+  answer: terraform workspace new
+- id: workspace-select
+  type: qa
+  prompt: Which command switches the active CLI workspace?
+  answer: terraform workspace select
+- id: workspace-default
+  type: fill_blank
+  prompt: The _____ workspace cannot be deleted.
+  answer: default
+- id: workspace-state-count
+  type: qa
+  prompt: How many state files does each CLI workspace use?
+  answer: One
+- id: drift
+  type: qa
+  prompt: What is a difference between real infrastructure and Terraform state called?
+  answer: Drift
+- id: refresh-only-plan
+  type: qa
+  prompt: Which plan mode updates state and root outputs without changing infrastructure?
+  answer: -refresh-only
+- id: refresh-only-apply
+  type: qa
+  prompt: Which command applies a refresh-only plan?
+  answer: terraform apply -refresh-only
+- id: refresh-deprecated
+  type: qa
+  prompt: Which deprecated command is equivalent to apply -refresh-only -auto-approve?
+  answer: terraform refresh
+- id: refresh-false-refresh-only
+  type: qa
+  prompt: Can -refresh=false be combined with refresh-only mode?
+  answer: 'No'
+- id: moved-block
+  type: qa
+  prompt: Which block records that a resource was renamed in configuration?
+  answer: moved
+- id: moved-destroy
+  type: qa
+  prompt: Does a moved block destroy and recreate the resource?
+  answer: 'No'
+- id: removed-block
+  type: fill_blank
+  prompt: The _____ block declares a resource is no longer managed.
+  answer: removed
+- id: removed-default
+  type: qa
+  prompt: What is the default value of destroy inside a removed block?
+  answer: 'true'
+- id: removed-orphan
+  type: qa
+  prompt: Which setting in a removed block leaves the real object in place?
+  answer: destroy = false
+- id: backend-migrate
+  type: qa
+  prompt: Which init flag migrates state when the backend changes?
+  answer: -migrate-state
+- id: partial-backend
+  type: qa
+  prompt: What is a backend configuration with some required arguments omitted called?
+  answer: Partial configuration
+- id: backend-config-flag
+  type: qa
+  prompt: Which init flag supplies missing backend settings?
+  answer: -backend-config
+- id: backend-config-merge
+  type: qa
+  prompt: Do later -backend-config options override earlier ones?
+  answer: 'Yes'
+- id: remote-backend-dual
+  type: qa
+  prompt: Besides storing state, what else can the remote backend do?
+  answer: Run operations
+- id: remote-state-ds
+  type: qa
+  prompt: Which data source reads root outputs from a remote state snapshot?
+  answer: terraform_remote_state
+- id: remote-state-outputs
+  type: qa
+  prompt: Does terraform_remote_state expose all state attributes or only root outputs?
+  answer: Root outputs only
+- id: remote-state-access
+  type: qa
+  prompt: Does terraform_remote_state require access to the entire state snapshot?
+  answer: 'Yes'
+- id: remote-state-backend
+  type: qa
+  prompt: Which terraform_remote_state argument names the state storage type?
+  answer: backend
+- id: moved-modules
+  type: qa
+  prompt: Can a moved block move a resource between modules?
+  answer: 'Yes'
+- id: moved-module-address
+  type: qa
+  prompt: Write the to address that moves aws_instance.x into module.app.
+  answer: module.app.aws_instance.x
+- id: removed-modules
+  type: qa
+  prompt: Can a removed block target an entire module?
+  answer: 'Yes'
+- id: removed-module-address
+  type: qa
+  prompt: Write the from address for the entire module named legacy.
+  answer: module.legacy
+- id: local-backup-disable
+  type: qa
+  prompt: Which legacy local-backend flag value disables backup files for plan and apply?
+  answer: -backup=-

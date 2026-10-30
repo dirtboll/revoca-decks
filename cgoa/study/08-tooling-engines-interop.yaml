@@ -1,0 +1,135 @@
+cards:
+  - id: tool-argocd-app-controller
+    type: qa
+    prompt: Which Argo CD component compares live state with desired state and detects OutOfSync?
+    answer: application controller
+
+  - id: tool-argocd-repo-server
+    type: qa
+    prompt: Which Argo CD component renders manifests from repositories?
+    answer: repo server
+
+  - id: tool-argocd-prune-default
+    type: qa
+    prompt: What is the default value of Argo CD automated sync prune?
+    answer: "false"
+
+  - id: tool-argocd-selfheal-default
+    type: qa
+    prompt: What is the default value of Argo CD automated sync selfHeal?
+    answer: "false"
+
+  - id: tool-selfheal-effect
+    type: qa
+    prompt: Which Argo CD setting reverts manual changes made to live resources?
+    answer: selfHeal
+
+  - id: tool-prune-effect
+    type: qa
+    prompt: Which Argo CD setting deletes resources that were removed from Git?
+    answer: prune
+
+  - id: tool-autosync-rollback
+    type: qa
+    prompt: Can Argo CD roll an application back while automated sync is enabled?
+    answer: "No"
+
+  - id: tool-autosync-condition
+    type: qa
+    prompt: Argo CD automated sync runs only when an application has which sync status?
+    answer: OutOfSync
+
+  - id: tool-flux-interval
+    type: qa
+    prompt: Which Flux Kustomization field sets how often reconciliation runs?
+    answer: interval
+
+  - id: tool-flux-ssa
+    type: qa
+    prompt: Which apply strategy does Flux use when reconciling resources?
+    answer: server-side apply
+
+  - id: tool-flux-bootstrap
+    type: qa
+    prompt: Which Flux command installs Flux and points it at a repository so it manages itself?
+    answer: flux bootstrap
+
+  - id: tool-argocd-core
+    type: qa
+    prompt: What is the headless installation of Argo CD called?
+    answer: Argo CD Core
+
+  - id: tool-flux-alert-resources
+    type: qa
+    prompt: Which Flux resource defines where notifications are delivered?
+    answer: Provider
+
+  - id: tool-flux-alert-match
+    type: qa
+    prompt: Which Flux resource selects events and routes them to a Provider?
+    answer: Alert
+
+  - id: tool-argocd-metric
+    type: qa
+    prompt: Which Argo CD metric family exposes application sync and health status?
+    answer: argocd_app_info
+
+  - id: tool-ci-credentials
+    type: fill_blank
+    prompt: In the canonical loop, CI updates desired state in Git and never authenticates to the _____.
+    answer: cluster
+
+  - id: tool-graduated
+    type: qa
+    prompt: Are Argo CD and Flux CNCF graduated projects?
+    answer: "Yes"
+
+  - id: tool-alternative-engine
+    type: qa
+    prompt: Which project is a commonly cited alternative GitOps engine to Argo CD and Flux?
+    answer: Jenkins X
+
+  - id: tool-health-status
+    type: qa
+    prompt: Which Argo CD health status indicates that a resource is failing?
+    answer: Degraded
+
+  - id: tool-prometheus
+    type: qa
+    prompt: Which project scrapes GitOps controller metrics?
+    answer: Prometheus
+
+  - id: tool-grafana
+    type: qa
+    prompt: Which tool visualizes metrics in dashboards?
+    answer: Grafana
+
+  - id: tool-alertmanager
+    type: qa
+    prompt: Which component routes Prometheus alerts to Slack or Teams?
+    answer: Alertmanager
+
+  - id: tool-flux-severity
+    type: qa
+    prompt: Flux alerts can filter events by which attribute?
+    answer: severity
+
+  - id: tool-logs
+    type: qa
+    prompt: Which signal best explains why a single reconciliation failed?
+    answer: logs
+
+  - id: tool-traces
+    type: qa
+    prompt: Which signal follows a request across services?
+    answer: traces
+
+  - id: tool-ci-pull-request
+    type: qa
+    prompt: What should CI open instead of pushing directly to a protected branch?
+    answer: pull request
+
+  - id: tool-ci-digest
+    type: qa
+    prompt: What immutable identifier should CI record for a built image?
+    answer: digest

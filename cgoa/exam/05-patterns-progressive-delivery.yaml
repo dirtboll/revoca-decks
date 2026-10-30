@@ -1,0 +1,120 @@
+cards:
+  - id: ex-pd-ingredients
+    type: multiple_choice
+    prompt: What distinguishes progressive delivery from a staged rollout?
+    options:
+      - Manual approval
+      - Analysis and automated promotion
+      - Fixed surge limits
+      - Downtime
+    answer: Analysis and automated promotion
+
+  - id: ex-pd-techniques
+    type: multiple_choice
+    prompt: Which is not a progressive delivery technique?
+    options:
+      - Canary release
+      - Feature flags
+      - Recreate deployment
+      - A/B testing
+    answer: Recreate deployment
+
+  - id: ex-pd-rollouts-nomesh
+    type: multiple_choice
+    prompt: How does Argo Rollouts canary without a traffic router?
+    options:
+      - Service selector edits
+      - Disabled analysis
+      - Helm hooks
+      - Replica ratio
+    answer: Replica ratio
+
+  - id: ex-pd-rollouts-promote
+    type: multiple_choice
+    prompt: How do you promote an indefinitely paused Rollout?
+    options:
+      - kubectl argo rollouts promote
+      - git revert
+      - Enable autoPromotion
+      - Delete the Rollout
+    answer: kubectl argo rollouts promote
+
+  - id: ex-pd-rollouts-manual
+    type: multiple_choice
+    prompt: Which Argo Rollouts blueGreen setting requires manual promotion?
+    options:
+      - autoPromotionEnabled true
+      - autoPromotionEnabled false
+      - scaleDownDelaySeconds 30
+      - previewReplicaCount zero
+    answer: autoPromotionEnabled false
+
+  - id: ex-pd-rollouts-central
+    type: multiple_choice
+    prompt: Why can't Argo Rollouts manage external clusters centrally?
+    options:
+      - It needs Argo CD
+      - It uses cluster Secrets
+      - Each cluster needs the controller
+      - It is a hosted service
+    answer: Each cluster needs the controller
+
+  - id: ex-pd-rollouts-argocd
+    type: multiple_choice
+    prompt: Does Argo Rollouts require Argo CD?
+    options:
+      - Yes, as a plugin
+      - Yes, for its API
+      - No, but it needs Flux
+      - No, it is standalone
+    answer: No, it is standalone
+
+  - id: ex-pd-flagger-l7
+    type: multiple_choice
+    prompt: Which Flagger strategies need L7 traffic?
+    options:
+      - Canary and A/B
+      - Blue-green only
+      - Canary only
+      - None
+    answer: Canary and A/B
+
+  - id: ex-pd-flagger-bluegreen
+    type: multiple_choice
+    prompt: Which Flagger strategy needs no mesh or ingress?
+    options:
+      - Canary
+      - Blue-green
+      - A/B testing
+      - Shadow
+    answer: Blue-green
+
+  - id: ex-pd-flagger-ab
+    type: multiple_choice
+    prompt: How does Flagger A/B select users?
+    options:
+      - Traffic weight
+      - Replica ratio
+      - Headers or cookies
+      - DNS round robin
+    answer: Headers or cookies
+
+  - id: ex-pd-flagger-threshold
+    type: multiple_choice
+    prompt: What does Flagger analysis threshold count?
+    options:
+      - Max traffic
+      - Interval seconds
+      - Canary replicas
+      - Failed checks
+    answer: Failed checks
+
+  - id: ex-pd-analysis-metrics
+    type: multiple_choice
+    prompt: What must automated canary analysis have?
+    options:
+      - Meaningful metrics
+      - A service mesh
+      - A repo per environment
+      - Manual approval
+    answer: Meaningful metrics

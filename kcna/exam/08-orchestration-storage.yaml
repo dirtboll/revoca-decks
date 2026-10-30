@@ -1,0 +1,130 @@
+cards:
+  - id: "x-emptydir-restart"
+    type: multiple_choice
+    prompt: "Does emptyDir survive a container restart in the same Pod?"
+    options:
+      - "No, deleted with container"
+      - "Yes, survives Pod deletion"
+      - "No, recreated each restart"
+      - "Yes, deleted with Pod"
+    answer: "Yes, deleted with Pod"
+
+  - id: "x-rwo"
+    type: multiple_choice
+    prompt: "What does ReadWriteOnce mean?"
+    options:
+      - "Read-write by a single node"
+      - "Read-write by a single Pod"
+      - "Read-only by many nodes"
+      - "Read-write by many nodes"
+    answer: "Read-write by a single node"
+
+  - id: "x-rwop"
+    type: multiple_choice
+    prompt: "What does ReadWriteOncePod mean?"
+    options:
+      - "Read-write by a single node"
+      - "Read-only by many Pods"
+      - "Read-write by a single Pod"
+      - "Read-write by many nodes"
+    answer: "Read-write by a single Pod"
+
+  - id: "x-pvc-role"
+    type: multiple_choice
+    prompt: "What is a PersistentVolumeClaim?"
+    options:
+      - "Physical disk on node"
+      - "Storage request binding a PV"
+      - "StorageClass provisioner"
+      - "Volume snapshot"
+    answer: "Storage request binding a PV"
+
+  - id: "x-storageclass-role"
+    type: multiple_choice
+    prompt: "What does a StorageClass define?"
+    options:
+      - "Provisioner and parameters"
+      - "Pod resource requests"
+      - "Node disk capacity"
+      - "Service endpoints"
+    answer: "Provisioner and parameters"
+
+  - id: "x-retain-policy"
+    type: multiple_choice
+    prompt: "Which reclaim policy keeps a PersistentVolume and its data after the claim is deleted?"
+    options:
+      - "Delete"
+      - "Recycle"
+      - "Release"
+      - "Retain"
+    answer: "Retain"
+
+  - id: "x-csi-purpose"
+    type: multiple_choice
+    prompt: "What does CSI let Kubernetes use?"
+    options:
+      - "Third-party container runtimes"
+      - "Third-party network plugins"
+      - "Third-party storage systems"
+      - "Third-party DNS servers"
+    answer: "Third-party storage systems"
+
+  - id: "x-waitforfirstconsumer"
+    type: multiple_choice
+    prompt: "What does WaitForFirstConsumer do?"
+    options:
+      - "Provisions immediately"
+      - "Deletes after use"
+      - "Expands automatically"
+      - "Delays provisioning until scheduled"
+    answer: "Delays provisioning until scheduled"
+
+  - id: "x-volumeclaimtemplates"
+    type: multiple_choice
+    prompt: "Which StatefulSet field creates a PVC for each replica?"
+    options:
+      - "persistentVolumeClaim"
+      - "volumeMounts"
+      - "volumeClaimTemplates"
+      - "storageClassName"
+    answer: "volumeClaimTemplates"
+
+  - id: "x-pvc-pending"
+    type: multiple_choice
+    prompt: "A PVC is Pending with no matching PV and no default StorageClass. What is missing?"
+    options:
+      - "ServiceAccount"
+      - "StorageClass"
+      - "NetworkPolicy"
+      - "PodDisruptionBudget"
+    answer: "StorageClass"
+
+  - id: "x-rook"
+    type: multiple_choice
+    prompt: "Which project orchestrates Ceph storage on Kubernetes?"
+    options:
+      - "Rook"
+      - "Longhorn"
+      - "Harbor"
+      - "Velero"
+    answer: "Rook"
+
+  - id: "x-longhorn"
+    type: multiple_choice
+    prompt: "Which distributed block storage project targets Kubernetes?"
+    options:
+      - "Longhorn"
+      - "Rook"
+      - "Ceph"
+      - "Portworx"
+    answer: "Longhorn"
+
+  - id: "x-volumesnapshot"
+    type: multiple_choice
+    prompt: "Which object captures a point-in-time copy of a PVC?"
+    options:
+      - "PersistentVolume"
+      - "VolumeSnapshot"
+      - "StorageClass"
+      - "CSI driver"
+    answer: "VolumeSnapshot"

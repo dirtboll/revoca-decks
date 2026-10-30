@@ -1,0 +1,127 @@
+cards:
+- id: mc-init-downloads
+  type: multiple_choice
+  prompt: Which command initializes and downloads providers?
+  options:
+  - terraform plan
+  - terraform validate
+  - terraform get
+  - terraform init
+  answer: terraform init
+- id: mc-validate-scope
+  type: multiple_choice
+  prompt: What does validate check?
+  options:
+  - Syntax and consistency
+  - Credentials and remote state
+  - Plan applies cleanly
+  - Resources match state
+  answer: Syntax and consistency
+- id: mc-plan-out
+  type: multiple_choice
+  prompt: Which flag saves a plan?
+  options:
+  - -target
+  - -out
+  - -replace
+  - -refresh=false
+  answer: -out
+- id: mc-exitcode-two
+  type: multiple_choice
+  prompt: What does exit code 2 mean?
+  options:
+  - No changes
+  - Error
+  - Changes pending
+  - Lock held
+  answer: Changes pending
+- id: mc-plan-replace
+  type: multiple_choice
+  prompt: Which flag forces replacement?
+  options:
+  - -target
+  - -destroy
+  - -upgrade
+  - -replace
+  answer: -replace
+- id: mc-apply-saved-plan
+  type: multiple_choice
+  prompt: How do you apply the saved plan tfplan?
+  options:
+  - terraform apply tfplan
+  - terraform plan tfplan
+  - terraform apply -out=tfplan
+  - terraform refresh tfplan
+  answer: terraform apply tfplan
+- id: mc-saved-plan-flags
+  type: multiple_choice
+  prompt: Can -target be added to a saved-plan apply?
+  options:
+  - Yes always
+  - 'No'
+  - With -auto-approve
+  - With remote backend
+  answer: 'No'
+- id: mc-destroy-equivalent
+  type: multiple_choice
+  prompt: Which command is equivalent to terraform destroy?
+  options:
+  - terraform plan -destroy
+  - terraform state rm
+  - terraform apply -destroy
+  - terraform destroy -refresh=false
+  answer: terraform apply -destroy
+- id: mc-fmt-check
+  type: multiple_choice
+  prompt: Which fmt flag fails on unformatted files?
+  options:
+  - -diff
+  - -write=false
+  - -recursive
+  - -check
+  answer: -check
+- id: mc-fmt-custom
+  type: multiple_choice
+  prompt: Does fmt allow custom styles?
+  options:
+  - 'No'
+  - Config file
+  - Env vars
+  - Modules only
+  answer: 'No'
+- id: mc-parallelism
+  type: multiple_choice
+  prompt: A configuration has many independent resources. How many operations run concurrently by default?
+  options:
+  - '1'
+  - '10'
+  - '100'
+  - Unlimited
+  answer: '10'
+- id: mc-refresh-default
+  type: multiple_choice
+  prompt: Which commands refresh by default?
+  options:
+  - Plan only
+  - Apply only
+  - Plan and apply
+  - Neither
+  answer: Plan and apply
+- id: mc-refresh-false
+  type: multiple_choice
+  prompt: Which flag disables refresh?
+  options:
+  - -refresh-only
+  - -lock=false
+  - -compact-warnings
+  - -refresh=false
+  answer: -refresh=false
+- id: mc-init-backend-false
+  type: multiple_choice
+  prompt: Which init flag skips backend setup?
+  options:
+  - -backend=false
+  - -reconfigure
+  - -migrate-state
+  - -upgrade
+  answer: -backend=false

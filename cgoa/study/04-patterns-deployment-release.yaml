@@ -1,0 +1,70 @@
+cards:
+  - id: pat-release-def
+    type: qa
+    prompt: Which term means exposing a deployed version's behaviour to users?
+    answer: release
+
+  - id: pat-deployment-def
+    type: qa
+    prompt: Which term means placing a version into an environment?
+    answer: deployment
+
+  - id: pat-feature-flag
+    type: qa
+    prompt: Which runtime mechanism enables a deployed feature for selected users without redeploying?
+    answer: feature flag
+
+  - id: pat-rolling
+    type: qa
+    prompt: Which Kubernetes Deployment strategy replaces pods incrementally within surge and unavailable bounds?
+    answer: rolling update
+
+  - id: pat-recreate
+    type: qa
+    prompt: Which deployment strategy stops the old version before starting the new, causing downtime?
+    answer: recreate
+
+  - id: pat-bluegreen
+    type: qa
+    prompt: Which strategy runs two full environments and switches traffic atomically?
+    answer: blue-green
+
+  - id: pat-bluegreen-revert
+    type: fill_blank
+    prompt: Blue-green reverts quickly because the previous environment is still _____.
+    answer: running
+
+  - id: pat-canary
+    type: qa
+    prompt: Which strategy sends a small percentage of traffic to a new version before widening it?
+    answer: canary
+
+  - id: pat-ab
+    type: qa
+    prompt: Which strategy routes specific users by header or cookie rather than by traffic percentage?
+    answer: A/B testing
+
+  - id: pat-shadow
+    type: qa
+    prompt: Which pattern mirrors production traffic to a new version without serving its responses?
+    answer: shadow
+
+  - id: pat-sync-waves
+    type: qa
+    prompt: Which Argo CD feature orders resources within a sync using numbered waves?
+    answer: sync waves
+
+  - id: pat-sync-windows
+    type: qa
+    prompt: Which Argo CD feature restricts the times when syncs may occur?
+    answer: sync windows
+
+  - id: pat-prune-wave-order
+    type: qa
+    prompt: Argo CD prunes in reverse sync wave order. Which waves are pruned first?
+    answer: higher waves
+
+  - id: pat-flux-depends
+    type: qa
+    prompt: Which Flux Kustomization field gates reconciliation on another Kustomization being healthy?
+    answer: dependsOn

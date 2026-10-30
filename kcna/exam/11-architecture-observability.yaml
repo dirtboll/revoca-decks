@@ -1,0 +1,140 @@
+cards:
+  - id: "x-three-pillars"
+    type: multiple_choice
+    prompt: "Which three signals are the pillars of observability?"
+    options:
+      - "Metrics, alerts, and dashboards"
+      - "Logs, events, and audits"
+      - "Metrics, logs, and traces"
+      - "Traces, profiles, and snapshots"
+    answer: "Metrics, logs, and traces"
+
+  - id: "x-prometheus-pull"
+    type: multiple_choice
+    prompt: "How does Prometheus collect metrics?"
+    options:
+      - "HTTP scrape"
+      - "Push from every app"
+      - "Read from etcd"
+      - "Kubernetes API only"
+    answer: "HTTP scrape"
+
+  - id: "x-promql"
+    type: multiple_choice
+    prompt: "Which query language does Prometheus use?"
+    options:
+      - "PromQL"
+      - "SQL"
+      - "LogQL"
+      - "JMESPath"
+    answer: "PromQL"
+
+  - id: "x-otel-not-backend"
+    type: multiple_choice
+    prompt: "Which statement about OpenTelemetry is correct?"
+    options:
+      - "Time-series database"
+      - "Not a backend"
+      - "Replaces Prometheus storage"
+      - "Logs only"
+    answer: "Not a backend"
+
+  - id: "x-kube-state-metrics"
+    type: multiple_choice
+    prompt: "Which component exposes Kubernetes object state as Prometheus metrics?"
+    options:
+      - "metrics-server"
+      - "node-exporter"
+      - "CoreDNS"
+      - "kube-state-metrics"
+    answer: "kube-state-metrics"
+
+  - id: "x-grafana"
+    type: multiple_choice
+    prompt: "Which tool visualizes metrics and logs with dashboards?"
+    options:
+      - "Jaeger"
+      - "Grafana"
+      - "Loki"
+      - "Fluent Bit"
+    answer: "Grafana"
+
+  - id: "x-jaeger"
+    type: multiple_choice
+    prompt: "Which project stores and queries distributed traces?"
+    options:
+      - "Grafana"
+      - "Loki"
+      - "Prometheus"
+      - "Jaeger"
+    answer: "Jaeger"
+
+  - id: "x-error-budget"
+    type: multiple_choice
+    prompt: "What is the allowed unreliability derived from an SLO called?"
+    options:
+      - "SLI"
+      - "SLA"
+      - "Error budget"
+      - "Burn rate"
+    answer: "Error budget"
+
+  - id: "x-otel-receivers"
+    type: multiple_choice
+    prompt: "Which Collector component ingests telemetry?"
+    options:
+      - "Receivers"
+      - "Processors"
+      - "Exporters"
+      - "Connectors"
+    answer: "Receivers"
+
+  - id: "x-sli"
+    type: multiple_choice
+    prompt: "Which term is a customer-facing reliability commitment?"
+    options:
+      - "SLO"
+      - "SLA"
+      - "SLI"
+      - "Error budget"
+    answer: "SLA"
+
+  - id: "x-use"
+    type: multiple_choice
+    prompt: "Which method measures utilization, saturation, and errors?"
+    options:
+      - "RED"
+      - "Four golden signals"
+      - "USE"
+      - "SLI"
+    answer: "USE"
+
+  - id: "x-otel-processors"
+    type: multiple_choice
+    prompt: "Which Collector component transforms telemetry?"
+    options:
+      - "Receivers"
+      - "Exporters"
+      - "Connectors"
+      - "Processors"
+    answer: "Processors"
+
+  - id: "x-otel-exporters"
+    type: multiple_choice
+    prompt: "Which Collector component sends telemetry to a backend?"
+    options:
+      - "Exporters"
+      - "Receivers"
+      - "Processors"
+      - "Connectors"
+    answer: "Exporters"
+
+  - id: "x-alert-fatigue"
+    type: multiple_choice
+    prompt: "What problem results from too many low-value alerts?"
+    options:
+      - "Alert routing"
+      - "Alert fatigue"
+      - "Alert grouping"
+      - "Alert silencing"
+    answer: "Alert fatigue"

@@ -1,0 +1,325 @@
+cards:
+  - id: "k8s-manages-workloads"
+    type: qa
+    prompt: "Kubernetes is an open-source platform for orchestrating what kind of workloads?"
+    answer: "containerized workloads"
+
+  - id: "cluster-two-parts"
+    type: fill_blank
+    prompt: "A Kubernetes cluster has a control plane and one or more _____ nodes."
+    answer: "worker"
+
+  - id: "apiserver-frontend"
+    type: fill_blank
+    prompt: "The control-plane component that exposes the Kubernetes HTTP API is the _____."
+    answer: "kube-apiserver"
+
+  - id: "etcd-state-store"
+    type: fill_blank
+    prompt: "The cluster's consistent key-value store is _____."
+    answer: "etcd"
+
+  - id: "scheduler-assigns"
+    type: fill_blank
+    prompt: "The component that selects a node for a new Pod is the _____."
+    answer: "kube-scheduler"
+
+  - id: "scheduler-does-not-start"
+    type: fill_blank
+    prompt: "The scheduler binds a Pod to a node but does not _____ its containers."
+    answer: "start"
+
+  - id: "controller-manager-loops"
+    type: fill_blank
+    prompt: "The component that runs built-in controllers is the _____."
+    answer: "kube-controller-manager"
+
+  - id: "kubelet-node-agent"
+    type: fill_blank
+    prompt: "The node agent that ensures Pod containers run is the _____."
+    answer: "kubelet"
+
+  - id: "kubelet-cri"
+    type: fill_blank
+    prompt: "The kubelet starts containers by calling the container runtime through the _____ interface."
+    answer: "CRI"
+
+  - id: "kube-proxy-rules"
+    type: qa
+    prompt: "Which node component programs network rules for Service traffic?"
+    answer: "kube-proxy"
+
+  - id: "containerd-runtime"
+    type: qa
+    prompt: "Which CRI-compatible container runtime is widely used and also underpins Docker?"
+    answer: "containerd"
+
+  - id: "pod-smallest"
+    type: fill_blank
+    prompt: "The smallest deployable unit in Kubernetes is a _____."
+    answer: "Pod"
+
+  - id: "pod-shared-ip"
+    type: fill_blank
+    prompt: "All containers in a Pod share one network namespace and one _____ address."
+    answer: "IP"
+
+  - id: "deployment-owns-rs"
+    type: fill_blank
+    prompt: "A Deployment creates and manages a _____."
+    answer: "ReplicaSet"
+
+  - id: "replicaset-replicas"
+    type: qa
+    prompt: "Which controller maintains a stable number of identical Pod replicas?"
+    answer: "ReplicaSet"
+
+  - id: "statefulset-identity"
+    type: qa
+    prompt: "Which workload gives each Pod a stable identity and its own persistent storage?"
+    answer: "StatefulSet"
+
+  - id: "daemonset-per-node"
+    type: qa
+    prompt: "Which workload runs one Pod on every eligible node?"
+    answer: "DaemonSet"
+
+  - id: "job-completion"
+    type: qa
+    prompt: "Which workload runs Pods until they finish successfully?"
+    answer: "Job"
+
+  - id: "cronjob-schedule"
+    type: qa
+    prompt: "Which workload creates Jobs on a recurring schedule?"
+    answer: "CronJob"
+
+  - id: "namespace-scope"
+    type: qa
+    prompt: "Which object provides a virtual scope for names and access inside a cluster?"
+    answer: "Namespace"
+
+  - id: "labels-selectors"
+    type: qa
+    prompt: "Which metadata field do selectors use to identify objects?"
+    answer: "labels"
+
+  - id: "annotations-nonidentifying"
+    type: qa
+    prompt: "Which metadata field holds non-identifying data that selectors cannot match?"
+    answer: "annotations"
+
+  - id: "configmap-config"
+    type: qa
+    prompt: "Which object stores non-confidential configuration for Pods?"
+    answer: "ConfigMap"
+
+  - id: "secret-base64"
+    type: qa
+    prompt: "By default, Secret values are stored in the API using what encoding?"
+    answer: "base64"
+
+  - id: "secret-not-encryption"
+    type: fill_blank
+    prompt: "Base64 encoding does not provide _____ at rest."
+    answer: "encryption"
+
+  - id: "service-stable-ip"
+    type: fill_blank
+    prompt: "A _____ gives Pods a stable virtual IP and DNS name."
+    answer: "Service"
+
+  - id: "service-default-type"
+    type: fill_blank
+    prompt: "The default Service type is _____."
+    answer: "ClusterIP"
+
+  - id: "nodeport-type"
+    type: qa
+    prompt: "Which Service type exposes a port on every node?"
+    answer: "NodePort"
+
+  - id: "loadbalancer-type"
+    type: qa
+    prompt: "Which Service type requests an external load balancer from the cloud provider?"
+    answer: "LoadBalancer"
+
+  - id: "externalname-type"
+    type: qa
+    prompt: "Which Service type maps a Service to an external DNS name with a CNAME?"
+    answer: "ExternalName"
+
+  - id: "headless-clusterip"
+    type: fill_blank
+    prompt: "A headless Service sets clusterIP to _____."
+    answer: "None"
+
+  - id: "ingress-controller-needed"
+    type: fill_blank
+    prompt: "An Ingress resource needs an Ingress _____ to route traffic."
+    answer: "controller"
+
+  - id: "crd-extends-api"
+    type: fill_blank
+    prompt: "A _____ adds a new resource type to the Kubernetes API."
+    answer: "CustomResourceDefinition"
+
+  - id: "operator-pattern"
+    type: qa
+    prompt: "What pairs a custom resource with a controller that automates operational tasks?"
+    answer: "Operator"
+
+  - id: "declarative-model"
+    type: qa
+    prompt: "Which configuration model states the desired end state and relies on controllers to reconcile it?"
+    answer: "declarative"
+
+  - id: "static-pod-kubelet"
+    type: qa
+    prompt: "Where does the kubelet read static Pod manifests?"
+    answer: "/etc/kubernetes/manifests"
+
+  - id: "kubectl-apply"
+    type: qa
+    prompt: "Which kubectl command creates or updates resources from a manifest declaratively?"
+    answer: "kubectl apply"
+
+  - id: "kubectl-describe"
+    type: qa
+    prompt: "Which kubectl command shows a resource's detailed state, including container statuses?"
+    answer: "kubectl describe"
+
+  - id: "object-status-field"
+    type: qa
+    prompt: "Which top-level manifest field reports observed state and is managed by the system?"
+    answer: "status"
+
+  - id: "kubectl-logs-command"
+    type: qa
+    prompt: "Which kubectl command prints a container's logs?"
+    answer: "kubectl logs"
+
+  - id: "manifest-kind"
+    type: qa
+    prompt: "Which manifest field names the object type, such as Pod or Service?"
+    answer: "kind"
+
+  - id: "metadata-name"
+    type: qa
+    prompt: "Which metadata field uniquely names an object within its namespace?"
+    answer: "name"
+
+  - id: "namespace-no-network-isolation"
+    type: qa
+    prompt: "Do Namespaces provide network isolation by themselves?"
+    answer: "No"
+
+  - id: "cloud-controller-manager-role"
+    type: qa
+    prompt: "Which optional control-plane component integrates with a cloud provider for load balancers, routes, and nodes?"
+    answer: "cloud-controller-manager"
+
+  - id: "pod-lifecycle-phase"
+    type: qa
+    prompt: "Which Pod status field shows Pending, Running, Succeeded, or Failed?"
+    answer: "status.phase"
+
+  - id: "container-state-waiting"
+    type: qa
+    prompt: "Which container state means the container is not yet running?"
+    answer: "Waiting"
+
+  - id: "container-state-terminated"
+    type: qa
+    prompt: "Which container state means the container finished or failed?"
+    answer: "Terminated"
+
+  - id: "apiVersion-field"
+    type: qa
+    prompt: "Which manifest field identifies the API group and version?"
+    answer: "apiVersion"
+
+  - id: "sidecar-pattern"
+    type: qa
+    prompt: "Which multi-container pattern adds a helper container that extends the main container?"
+    answer: "sidecar"
+
+  - id: "ambassador-pattern"
+    type: qa
+    prompt: "Which multi-container pattern proxies outbound connections for the main container?"
+    answer: "ambassador"
+
+  - id: "adapter-pattern"
+    type: qa
+    prompt: "Which multi-container pattern normalizes the main container output for consumers?"
+    answer: "adapter"
+
+  - id: "native-sidecar"
+    type: qa
+    prompt: "What is an init container with restartPolicy Always called?"
+    answer: "native sidecar"
+
+  - id: "poststart-hook"
+    type: qa
+    prompt: "Which lifecycle hook runs immediately after a container starts?"
+    answer: "postStart"
+
+  - id: "prestop-hook"
+    type: qa
+    prompt: "Which lifecycle hook runs before a container stops?"
+    answer: "preStop"
+
+  - id: "pod-ready-condition"
+    type: qa
+    prompt: "Which Pod condition becomes True when all containers are ready?"
+    answer: "Ready"
+
+  - id: "kubectl-get-command"
+    type: qa
+    prompt: "Which kubectl command lists resources of a type?"
+    answer: "kubectl get"
+
+  - id: "kubectl-delete-command"
+    type: qa
+    prompt: "Which kubectl command removes a resource?"
+    answer: "kubectl delete"
+
+  - id: "kubectl-edit-command"
+    type: qa
+    prompt: "Which kubectl command opens a live resource in an editor?"
+    answer: "kubectl edit"
+
+  - id: "kubectl-use-context"
+    type: qa
+    prompt: "Which kubectl command switches the active kubeconfig context?"
+    answer: "kubectl config use-context"
+
+  - id: "kubectl-apply-file-flag"
+    type: qa
+    prompt: "Which kubectl flag reads a manifest from a file?"
+    answer: "-f"
+
+  - id: "namespace-deletion-effect"
+    type: qa
+    prompt: "What happens to objects in a deleted namespace?"
+    answer: "deleted"
+
+  - id: "configmap-immutable-field"
+    type: qa
+    prompt: "Which field makes a ConfigMap immutable?"
+    answer: "immutable"
+
+  - id: "secret-stringdata-field"
+    type: qa
+    prompt: "Which Secret field accepts plaintext values?"
+    answer: "stringData"
+
+  - id: "termination-grace-field"
+    type: qa
+    prompt: "Which Pod field sets the graceful termination wait?"
+    answer: "terminationGracePeriodSeconds"
+
+  - id: "container-command-field"
+    type: qa
+    prompt: "Which Pod field overrides an image entrypoint?"
+    answer: "command"

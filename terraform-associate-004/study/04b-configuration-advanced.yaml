@@ -1,0 +1,121 @@
+cards:
+- id: depends-on
+  type: fill_blank
+  prompt: A hidden dependency is declared with the _____ meta-argument.
+  answer: depends_on
+- id: depends-on-guidance
+  type: qa
+  prompt: Should depends_on replace a dependency already created by an attribute reference?
+  answer: 'No'
+- id: depends-on-lifecycle
+  type: qa
+  prompt: Is depends_on a lifecycle rule?
+  answer: 'No'
+- id: depends-on-reads
+  type: qa
+  prompt: Does depends_on wait for read operations on the dependency to finish?
+  answer: 'Yes'
+- id: lifecycle-block
+  type: fill_blank
+  prompt: The _____ block controls replacement and destruction behavior.
+  answer: lifecycle
+- id: create-before-destroy
+  type: fill_blank
+  prompt: The _____ rule creates a replacement before destroying the old object.
+  answer: create_before_destroy
+- id: prevent-destroy
+  type: fill_blank
+  prompt: The _____ rule rejects plans that would destroy an object.
+  answer: prevent_destroy
+- id: ignore-changes
+  type: fill_blank
+  prompt: The _____ rule ignores selected attribute updates.
+  answer: ignore_changes
+- id: replace-triggered-by
+  type: qa
+  prompt: Which lifecycle rule forces replacement when another managed object changes?
+  answer: replace_triggered_by
+- id: cbd-propagation
+  type: qa
+  prompt: Does create_before_destroy propagate to resources the configured resource depends on?
+  answer: 'Yes'
+- id: prevent-destroy-removal
+  type: qa
+  prompt: Does prevent_destroy stop destruction when the resource block is deleted?
+  answer: 'No'
+- id: ignore-changes-create
+  type: qa
+  prompt: Does ignore_changes skip an attribute when the resource is first created?
+  answer: 'No'
+- id: lifecycle-literal
+  type: qa
+  prompt: When are lifecycle arguments evaluated relative to expressions?
+  answer: Before expressions
+- id: variable-validation-timing
+  type: qa
+  prompt: When does Terraform evaluate input variable validations?
+  answer: Immediately
+- id: precondition
+  type: fill_blank
+  prompt: A _____ block runs before an object is created.
+  answer: precondition
+- id: postcondition
+  type: qa
+  prompt: Which condition block runs after an object is created or updated?
+  answer: postcondition
+- id: check-block
+  type: fill_blank
+  prompt: A top-level _____ block asserts conditions without blocking.
+  answer: check
+- id: check-failure
+  type: qa
+  prompt: Does a failed check block stop the run?
+  answer: 'No'
+- id: error-message
+  type: fill_blank
+  prompt: Every condition requires an _____ argument.
+  answer: error_message
+- id: condition-order
+  type: qa
+  prompt: 'Which runs first: variable validation or resource preconditions?'
+  answer: Variable validation
+- id: sensitive-state
+  type: qa
+  prompt: A value is marked sensitive = true. Is it still stored in state?
+  answer: 'Yes'
+- id: ephemeral-variable
+  type: qa
+  prompt: Which variable argument keeps a value out of state and plan files?
+  answer: ephemeral
+- id: ephemeral-resource
+  type: qa
+  prompt: Which block opens a temporary object and closes it after dependent providers finish the current run phase?
+  answer: ephemeral
+- id: write-only-suffix
+  type: qa
+  prompt: Which argument suffix marks a write-only value?
+  answer: _wo
+- id: write-only-version
+  type: qa
+  prompt: Which paired argument tells a provider that a write-only value changed?
+  answer: _wo_version
+- id: vault-product
+  type: qa
+  prompt: Which HashiCorp product centrally stores and issues secrets?
+  answer: Vault
+- id: vault-dynamic-secret
+  type: qa
+  prompt: What Vault secret type is generated on demand and expires automatically?
+  answer: Dynamic secret
+- id: vault-kv-engine
+  type: qa
+  prompt: Which Vault secrets engine stores arbitrary key-value pairs?
+  answer: KV
+- id: vault-token-env
+  type: qa
+  prompt: Which environment variable supplies a Vault token to the Terraform Vault provider?
+  answer: VAULT_TOKEN
+- id: vault-kv-secret-ds
+  type: qa
+  prompt: Which Vault provider data source reads a KV v2 secret?
+  answer: vault_kv_secret_v2

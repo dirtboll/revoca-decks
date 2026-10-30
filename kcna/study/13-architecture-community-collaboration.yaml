@@ -1,0 +1,90 @@
+cards:
+  - id: "sig-definition"
+    type: fill_blank
+    prompt: "A _____ is a Kubernetes Special Interest Group."
+    answer: "SIG"
+
+  - id: "dco-definition"
+    type: qa
+    prompt: "Which sign-off do many projects use instead of a CLA, while Kubernetes uses the CNCF CLA?"
+    answer: "Developer Certificate of Origin"
+
+  - id: "contributor-ladder"
+    type: qa
+    prompt: "What is the progression from contributor to reviewer to approver called?"
+    answer: "contributor ladder"
+
+  - id: "owners-file"
+    type: qa
+    prompt: "Which file lists who reviews and approves changes in a code area?"
+    answer: "OWNERS"
+
+  - id: "working-group-vs-sig"
+    type: qa
+    prompt: "Which group is temporary and cross-cutting, a SIG or a Working Group?"
+    answer: "Working Group"
+
+  - id: "release-team"
+    type: qa
+    prompt: "Which team coordinates a Kubernetes release?"
+    answer: "release team"
+
+  - id: "governing-board"
+    type: qa
+    prompt: "Which CNCF body handles business, marketing, and budget?"
+    answer: "Governing Board"
+
+  - id: "end-user-community"
+    type: qa
+    prompt: "Which CNCF group represents organizations using cloud native technology?"
+    answer: "End User Community"
+
+  - id: "cncf-glossary"
+    type: qa
+    prompt: "Which CNCF resource defines cloud native terms?"
+    answer: "CNCF glossary"
+
+  - id: "release-cadence"
+    type: qa
+    prompt: "How many Kubernetes minor releases are typically produced per year?"
+    answer: "3"
+
+  - id: "kubecon"
+    type: qa
+    prompt: "What is the flagship CNCF conference?"
+    answer: "KubeCon + CloudNativeCon"
+
+  - id: "cncf-cla"
+    type: qa
+    prompt: "Which contributor agreement does the Kubernetes project use?"
+    answer: "CNCF CLA"
+
+  - id: "reviewer-role"
+    type: qa
+    prompt: "Which contributor role reviews code but may not approve it?"
+    answer: "reviewer"
+
+  - id: "approver-role"
+    type: qa
+    prompt: "Which contributor role can approve changes for a code area?"
+    answer: "approver"
+
+  - id: "enhancement-freeze"
+    type: qa
+    prompt: "What milestone stops new enhancements from joining a release?"
+    answer: "enhancement freeze"
+
+  - id: "code-freeze"
+    type: qa
+    prompt: "What milestone restricts code changes before a release?"
+    answer: "code freeze"
+
+  - id: "kep-lifecycle"
+    type: fill_blank
+    prompt: "A KEP moves from alpha to beta to _____."
+    answer: "stable"
+
+  - id: "tag-vs-sig"
+    type: qa
+    prompt: "Which CNCF group provides cross-project technical advice, a TAG or a SIG?"
+    answer: "TAG"

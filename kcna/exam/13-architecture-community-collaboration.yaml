@@ -1,0 +1,120 @@
+cards:
+  - id: "x-sig"
+    type: multiple_choice
+    prompt: "What does SIG stand for in the Kubernetes community?"
+    options:
+      - "Software Integration Guide"
+      - "Special Interest Group"
+      - "Service Infrastructure Group"
+      - "Security Incident Group"
+    answer: "Special Interest Group"
+
+  - id: "x-dco"
+    type: multiple_choice
+    prompt: "What does DCO stand for in open source contribution?"
+    options:
+      - "Distributed Container Orchestration"
+      - "Deployment Control Object"
+      - "Developer Certificate of Origin"
+      - "Data Compliance Officer"
+    answer: "Developer Certificate of Origin"
+
+  - id: "x-kep"
+    type: multiple_choice
+    prompt: "What does KEP stand for?"
+    options:
+      - "Kubernetes Execution Plan"
+      - "Kernel Extension Package"
+      - "Kubernetes Enhancement Proposal"
+      - "Key Encryption Protocol"
+    answer: "Kubernetes Enhancement Proposal"
+
+  - id: "x-contributor-ladder"
+    type: multiple_choice
+    prompt: "What is the progression from contributor to reviewer to approver called?"
+    options:
+      - "Contributor ladder"
+      - "Release team"
+      - "OWNERS file"
+      - "KEP process"
+    answer: "Contributor ladder"
+
+  - id: "x-owners"
+    type: multiple_choice
+    prompt: "Which Kubernetes file lists reviewers and approvers for a code area?"
+    options:
+      - "CODEOWNERS"
+      - "OWNERS"
+      - "MAINTAINERS"
+      - "GOVERNANCE"
+    answer: "OWNERS"
+
+  - id: "x-working-group"
+    type: multiple_choice
+    prompt: "Which group is temporary and cross-cutting?"
+    options:
+      - "SIG"
+      - "TAG"
+      - "Governing Board"
+      - "Working Group"
+    answer: "Working Group"
+
+  - id: "x-governing-board"
+    type: multiple_choice
+    prompt: "Which CNCF body handles business, marketing, and budget?"
+    options:
+      - "Governing Board"
+      - "Technical Oversight Committee"
+      - "End User Community"
+      - "Release Team"
+    answer: "Governing Board"
+
+  - id: "x-cncf-cla"
+    type: multiple_choice
+    prompt: "Which contributor agreement does Kubernetes use?"
+    options:
+      - "DCO"
+      - "Apache CLA"
+      - "GPL"
+      - "CNCF CLA"
+    answer: "CNCF CLA"
+
+  - id: "x-reviewer"
+    type: multiple_choice
+    prompt: "Which contributor role reviews code but may not approve it?"
+    options:
+      - "Approver"
+      - "Maintainer"
+      - "Reviewer"
+      - "Contributor"
+    answer: "Reviewer"
+
+  - id: "x-approver"
+    type: multiple_choice
+    prompt: "Which contributor role can approve changes for a code area?"
+    options:
+      - "Reviewer"
+      - "Contributor"
+      - "Release manager"
+      - "Approver"
+    answer: "Approver"
+
+  - id: "x-enhancement-freeze"
+    type: multiple_choice
+    prompt: "What milestone stops new enhancements from joining a release?"
+    options:
+      - "Enhancement freeze"
+      - "Code freeze"
+      - "Release candidate"
+      - "Feature gate"
+    answer: "Enhancement freeze"
+
+  - id: "x-kep-lifecycle"
+    type: multiple_choice
+    prompt: "Which KEP stage comes after alpha and before stable?"
+    options:
+      - "Alpha"
+      - "Beta"
+      - "Stable"
+      - "Deprecated"
+    answer: "Beta"

@@ -1,0 +1,95 @@
+cards:
+  - id: "rollout-history-command"
+    type: qa
+    prompt: "Which kubectl command lists a Deployment's revisions?"
+    answer: "kubectl rollout history"
+
+  - id: "server-side-dry-run"
+    type: fill_blank
+    prompt: "The dry-run mode that validates against the API server is _____."
+    answer: "--dry-run=server"
+
+  - id: "kubectl-diff-command"
+    type: qa
+    prompt: "Which kubectl command shows the difference between local manifests and live state?"
+    answer: "kubectl diff"
+
+  - id: "debug-node-target"
+    type: qa
+    prompt: "Which kubectl debug target creates a privileged Pod on a node for node-level troubleshooting?"
+    answer: "node/"
+
+  - id: "logs-follow-flag"
+    type: fill_blank
+    prompt: "The kubectl logs flag that follows output is _____."
+    answer: "--follow"
+
+  - id: "deployment-revision-annotation"
+    type: qa
+    prompt: "Which annotation records a Deployment's revision on a ReplicaSet?"
+    answer: "deployment.kubernetes.io/revision"
+
+  - id: "readiness-failure-endpoint"
+    type: qa
+    prompt: "A Pod is Running but receives no Service traffic because its readiness probe fails. What happens to its endpoint?"
+    answer: "removed"
+
+  - id: "port-forward-command"
+    type: fill_blank
+    prompt: "The command that tunnels a local port to a Pod is kubectl _____."
+    answer: "port-forward"
+
+  - id: "exec-command"
+    type: fill_blank
+    prompt: "The command that runs a process inside a container is kubectl _____."
+    answer: "exec"
+
+  - id: "argocd-outofsync"
+    type: qa
+    prompt: "Which Argo CD status means live state differs from Git?"
+    answer: "OutOfSync"
+
+  - id: "argocd-selfheal"
+    type: qa
+    prompt: "Which Argo CD setting automatically reverts manual cluster changes?"
+    answer: "selfHeal"
+
+  - id: "imagepull-debug-first"
+    type: qa
+    prompt: "A new ReplicaSet shows ImagePullBackOff. What should you verify first?"
+    answer: "image name and tag"
+
+  - id: "rollback-migration-risk"
+    type: qa
+    prompt: "Which database change can make rolling back application code unsafe?"
+    answer: "irreversible migration"
+
+  - id: "argocd-sync-command"
+    type: qa
+    prompt: "Which Argo CD action applies the desired state from Git to the cluster?"
+    answer: "sync"
+
+  - id: "deployment-replicaset-check"
+    type: qa
+    prompt: "Which object should you inspect to see whether a Deployment created a new revision?"
+    answer: "ReplicaSet"
+
+  - id: "kubectl-cp"
+    type: qa
+    prompt: "Which kubectl command copies files to or from a container?"
+    answer: "kubectl cp"
+
+  - id: "logs-container-flag"
+    type: qa
+    prompt: "Which kubectl logs flag selects one container in a multi-container Pod?"
+    answer: "-c"
+
+  - id: "debug-pending-pvc"
+    type: qa
+    prompt: "A Pod is stuck ContainerCreating. Which command shows volume mount events?"
+    answer: "kubectl describe pod"
+
+  - id: "debug-describe-node"
+    type: qa
+    prompt: "Which command shows a node's conditions and allocated resources?"
+    answer: "kubectl describe node"

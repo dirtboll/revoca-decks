@@ -1,0 +1,150 @@
+cards:
+  - id: term-continuous-blank
+    type: fill_blank
+    prompt: "OpenGitOps: 'Continuous' means reconciliation continues to happen, not that it must be _____."
+    answer: instantaneous
+
+  - id: term-continuous-observe
+    type: qa
+    prompt: Does an agent need to observe actual state only when a commit is pushed?
+    answer: "No"
+
+  - id: term-continuous-not-realtime
+    type: qa
+    prompt: An agent reconciles every five minutes. Is that still continuous reconciliation?
+    answer: "Yes"
+
+  - id: term-declarative-what
+    type: fill_blank
+    prompt: A declarative description states what the operating state should be, not the _____ for achieving it.
+    answer: procedures
+
+  - id: term-declarative-separation
+    type: fill_blank
+    prompt: A declarative description separates configuration from the _____ used to achieve it, such as commands, API calls or scripts.
+    answer: implementation
+
+  - id: term-declarative-script
+    type: qa
+    prompt: Is a shell script that creates resources step by step declarative or imperative?
+    answer: imperative
+
+  - id: term-desired-state-def
+    type: qa
+    prompt: Which term means all configuration data sufficient to recreate a system so instances are behaviourally indistinguishable?
+    answer: desired state
+
+  - id: term-desired-state-data
+    type: qa
+    prompt: Does desired state generally include persistent application data such as database contents?
+    answer: "No"
+
+  - id: term-desired-state-credentials
+    type: fill_blank
+    prompt: Desired state generally excludes persistent application data but often includes _____ for accessing that data.
+    answer: credentials
+
+  - id: term-desired-state-recovery
+    type: fill_blank
+    prompt: Desired state often includes credentials and configuration for _____ tools running on the system.
+    answer: data recovery
+
+  - id: term-desired-state-backup
+    type: qa
+    prompt: A rebuilt environment behaves exactly like production. Which term describes the configuration that made this possible?
+    answer: desired state
+
+  - id: term-drift-def
+    type: qa
+    prompt: Which term describes actual state that has moved, or is moving, away from desired state?
+    answer: drift
+
+  - id: term-drift-in-process
+    type: fill_blank
+    prompt: Drift includes actual state that has moved or is in the _____ of moving away from desired state.
+    answer: process
+
+  - id: term-drift-manual-edit
+    type: qa
+    prompt: An operator runs kubectl edit on a GitOps-managed Deployment. What is the resulting condition called?
+    answer: drift
+
+  - id: term-reconciliation-def
+    type: qa
+    prompt: Which process ensures that actual state matches desired state?
+    answer: reconciliation
+
+  - id: term-reconciliation-trigger
+    type: fill_blank
+    prompt: Unlike traditional CI/CD, GitOps reconciliation is triggered by divergence rather than by pre-set _____.
+    answer: triggers
+
+  - id: term-reconciliation-intentional
+    type: fill_blank
+    prompt: Reconciliation can be triggered by unintentional drift or by an intentionally changed _____ state.
+    answer: desired
+
+  - id: term-software-system-policies
+    type: qa
+    prompt: A GitOps managed software system includes runtime environments, management agents and what else?
+    answer: policies
+
+  - id: term-software-system-environments
+    type: qa
+    prompt: In the OpenGitOps definition, what do runtime environments consist of?
+    answer: resources under management
+
+  - id: term-state-store-def
+    type: qa
+    prompt: Which system stores immutable versions of desired state declarations?
+    answer: state store
+
+  - id: term-state-store-auditing
+    type: fill_blank
+    prompt: A state store should provide access control and _____ over changes to desired state.
+    answer: auditing
+
+  - id: term-state-store-canonical
+    type: qa
+    prompt: Which system is the canonical example of a GitOps state store?
+    answer: Git
+
+  - id: term-state-store-required
+    type: qa
+    prompt: Is Git required in order to practise GitOps?
+    answer: "No"
+
+  - id: term-state-store-oci
+    type: qa
+    prompt: Which non-Git state store is commonly used for Gitless GitOps?
+    answer: OCI registry
+
+  - id: term-feedback-def
+    type: qa
+    prompt: In control theory, what represents how previous attempts to apply desired state affected actual state?
+    answer: feedback
+
+  - id: term-feedback-alerts
+    type: fill_blank
+    prompt: Based on feedback, an agent may add resources, roll back automatically, or send _____ to human operators.
+    answer: alerts
+
+  - id: term-feedback-closed-loop
+    type: fill_blank
+    prompt: GitOps operates in a closed _____ because observed results influence later reconciliation attempts.
+    answer: loop
+
+  - id: term-rollback-def
+    type: qa
+    prompt: GitOps rollback restores a previously recorded desired-state version and lets which process converge the system to it?
+    answer: reconciliation
+
+  - id: term-rollback-git
+    type: qa
+    prompt: Which Git command creates a new commit that reverses an earlier change?
+    answer: git revert
+
+  - id: term-rollback-version
+    type: fill_blank
+    prompt: A state store must retain complete version _____ so rollback to an earlier desired state is possible.
+    answer: history

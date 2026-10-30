@@ -1,0 +1,93 @@
+cards:
+- id: iac-definition
+  type: fill_blank
+  prompt: The practice of defining infrastructure in machine-readable files is _____.
+  answer: Infrastructure as Code
+- id: declarative-model
+  type: qa
+  prompt: What kind of provisioning model does Terraform use?
+  answer: Declarative
+- id: imperative-model
+  type: qa
+  prompt: What provisioning model specifies the exact steps to perform?
+  answer: Imperative
+- id: idempotent-blank
+  type: fill_blank
+  prompt: A provisioning process that converges to the same result on every run is _____.
+  answer: idempotent
+- id: version-control-benefit
+  type: qa
+  prompt: What practice gives infrastructure changes an auditable history and a rollback path?
+  answer: Version control
+- id: execution-plan
+  type: fill_blank
+  prompt: Terraform shows proposed changes before apply in an _____.
+  answer: execution plan
+- id: reproducibility
+  type: fill_blank
+  prompt: Rebuilding an identical environment from the same files demonstrates _____.
+  answer: reproducibility
+- id: multi-cloud
+  type: fill_blank
+  prompt: Using services from more than one cloud provider is called _____.
+  answer: multi-cloud
+- id: hybrid-cloud
+  type: fill_blank
+  prompt: Public cloud combined with on-premises infrastructure is a _____ deployment.
+  answer: hybrid cloud
+- id: provider-role
+  type: fill_blank
+  prompt: Terraform translates configuration into platform API calls through a _____.
+  answer: provider
+- id: providers-blank
+  type: fill_blank
+  prompt: Terraform stays service-agnostic by reaching platforms through pluggable _____.
+  answer: providers
+- id: no-agent
+  type: qa
+  prompt: Does Terraform require an agent installed on every managed host?
+  answer: 'No'
+- id: api-calls
+  type: qa
+  prompt: Terraform creates and changes infrastructure by calling what?
+  answer: APIs
+- id: code-review
+  type: qa
+  prompt: What IaC benefit lets infrastructure changes receive the same peer review as application code?
+  answer: Code review
+- id: environment-consistency
+  type: qa
+  prompt: What IaC benefit keeps development, staging, and production environments aligned?
+  answer: Consistency
+- id: automation-benefit
+  type: qa
+  prompt: What IaC benefit removes repeated manual provisioning work?
+  answer: Automation
+- id: desired-blank
+  type: fill_blank
+  prompt: Terraform configuration describes the _____ state of infrastructure.
+  answer: desired
+- id: manual-drift
+  type: qa
+  prompt: What is the result when infrastructure changes outside Terraform?
+  answer: Drift
+- id: drift-detection
+  type: qa
+  prompt: What IaC capability reveals that real infrastructure no longer matches its definition?
+  answer: Drift detection
+- id: real-infrastructure-blank
+  type: fill_blank
+  prompt: Terraform builds a plan by comparing configuration, state, and _____ infrastructure.
+  answer: real
+- id: vendor-lock
+  type: qa
+  prompt: Does adopting Terraform require committing to one cloud vendor?
+  answer: 'No'
+- id: modules-reuse
+  type: qa
+  prompt: What Terraform feature packages a reusable infrastructure pattern?
+  answer: Modules
+- id: policy-as-code
+  type: qa
+  prompt: What practice enforces organizational rules automatically during provisioning?
+  answer: Policy as code

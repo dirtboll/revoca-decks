@@ -1,0 +1,310 @@
+cards:
+  - id: ex-prin-count
+    type: multiple_choice
+    prompt: How many principles does OpenGitOps v1.0.0 define?
+    options:
+      - '3'
+      - '5'
+      - '4'
+      - '6'
+    answer: '4'
+
+  - id: ex-prin-declarative-name
+    type: multiple_choice
+    prompt: Which principle requires desired state to be expressed declaratively?
+    options:
+      - Versioned and Immutable
+      - Pulled Automatically
+      - Continuously Reconciled
+      - Declarative
+    answer: Declarative
+
+  - id: ex-prin-versioned-name
+    type: multiple_choice
+    prompt: Which principle requires immutability, versioning and complete history?
+    options:
+      - Versioned and Immutable
+      - Declarative
+      - Pulled Automatically
+      - Continuously Reconciled
+    answer: Versioned and Immutable
+
+  - id: ex-prin-pull-name
+    type: multiple_choice
+    prompt: Which principle states that agents automatically pull desired state?
+    options:
+      - Declarative
+      - Pulled Automatically
+      - Versioned and Immutable
+      - Continuously Reconciled
+    answer: Pulled Automatically
+
+  - id: ex-prin-reconcile-name
+    type: multiple_choice
+    prompt: Which principle states that agents observe and attempt to apply desired state?
+    options:
+      - Declarative
+      - Versioned and Immutable
+      - Continuously Reconciled
+      - Pulled Automatically
+    answer: Continuously Reconciled
+
+  - id: ex-prin-ci-push-violation
+    type: multiple_choice
+    prompt: CI holds cluster-admin credentials and runs kubectl apply. Which principle is most directly violated?
+    options:
+      - Declarative
+      - Versioned and Immutable
+      - Continuously Reconciled
+      - Pulled Automatically
+    answer: Pulled Automatically
+
+  - id: ex-prin-manual-window-violation
+    type: multiple_choice
+    prompt: An agent pulls from Git but checks for changes monthly. Which principle is missing?
+    options:
+      - Continuously Reconciled
+      - Declarative
+      - Versioned and Immutable
+      - Pulled Automatically
+    answer: Continuously Reconciled
+
+  - id: ex-prin-latest-violation
+    type: multiple_choice
+    prompt: Which practice most directly breaks versioned and immutable state?
+    options:
+      - Pinning by digest
+      - Using the latest tag
+      - Signing commits
+      - Tagging releases
+    answer: Using the latest tag
+
+  - id: ex-prin-latest-why
+    type: multiple_choice
+    prompt: Why does latest undermine versioned state?
+    options:
+      - Images cannot be pulled
+      - Registries reject tags
+      - No rollback target
+      - Git cannot store tags
+    answer: No rollback target
+
+  - id: ex-prin-helm-pin
+    type: multiple_choice
+    prompt: Which Helm practice supports production immutability?
+    options:
+      - Track a wildcard
+      - Use the default branch
+      - Omit the version
+      - Pin an exact version
+    answer: Pin an exact version
+
+  - id: ex-prin-remote-base-risk
+    type: multiple_choice
+    prompt: A Kustomize base tracks a remote branch. What is the risk?
+    options:
+      - It can change silently
+      - It cannot be patched
+      - Argo CD cannot render it
+      - Kustomize rejects remotes
+    answer: It can change silently
+
+  - id: ex-prin-declarative-scope
+    type: multiple_choice
+    prompt: What must be declarative under the first principle?
+    options:
+      - Infrastructure only
+      - All configuration
+      - Kubernetes manifests only
+      - The CI pipeline only
+    answer: All configuration
+
+  - id: ex-prin-imperative-elsewhere
+    type: multiple_choice
+    prompt: Which statement about imperative tooling is correct?
+    options:
+      - Forbidden everywhere
+      - It satisfies the principle
+      - Allowed outside desired state
+      - Required for reconciliation
+    answer: Allowed outside desired state
+
+  - id: ex-prin-triggers
+    type: multiple_choice
+    prompt: What is the role of triggers in pull-based GitOps?
+    options:
+      - Replace polling
+      - Make it push-based
+      - They are forbidden
+      - Accelerate observation only
+    answer: Accelerate observation only
+
+  - id: ex-prin-webhook-direction
+    type: multiple_choice
+    prompt: A webhook notifies the agent, which then fetches manifests. What is this?
+    options:
+      - Pull with an event
+      - Push from CI
+      - Imperative deployment
+      - Manual reconciliation
+    answer: Pull with an event
+
+  - id: ex-prin-reconcile-guarantee
+    type: multiple_choice
+    prompt: What does continuous reconciliation guarantee?
+    options:
+      - Convergence in one interval
+      - Repeated attempts, not success
+      - One sync per commit
+      - Human approval per attempt
+    answer: Repeated attempts, not success
+
+  - id: ex-prin-reconcile-failure
+    type: multiple_choice
+    prompt: A reconcile keeps failing on a bad image. Is the principle violated?
+    options:
+      - Yes, any failure counts
+      - Yes, the state is invalid
+      - No, attempts continue
+      - No, reconciliation is optional
+    answer: No, attempts continue
+
+  - id: ex-prin-ordering
+    type: multiple_choice
+    prompt: How are the four principles ordered?
+    options:
+      - Most to least important
+      - Only two are mandatory
+      - The fourth supersedes
+      - Numbered, not ranked
+    answer: Numbered, not ranked
+
+  - id: ex-prin-git-optional
+    type: multiple_choice
+    prompt: Which statement about Git is correct?
+    options:
+      - Canonical, not mandatory
+      - Mandatory
+      - Only GitHub works
+      - No VCS can store
+    answer: Canonical, not mandatory
+
+  - id: ex-prin-kubernetes-optional
+    type: multiple_choice
+    prompt: Which statement about Kubernetes is correct?
+    options:
+      - Kubernetes is required
+      - Principles are system-agnostic
+      - A service mesh is required
+      - Only containers qualify
+    answer: Principles are system-agnostic
+
+  - id: ex-prin-immutable-meaning
+    type: multiple_choice
+    prompt: What does immutability mean for stored state?
+    options:
+      - Commits are never reverted
+      - History may be rewritten
+      - Versions unaltered, history kept
+      - Only the newest is kept
+    answer: Versions unaltered, history kept
+
+  - id: ex-prin-precaution
+    type: multiple_choice
+    prompt: Which is a precaution, not part of immutability's definition?
+    options:
+      - Versioning
+      - Complete history
+      - Immutable versions
+      - Branch protection
+    answer: Branch protection
+
+  - id: ex-prin-yaml-only
+    type: multiple_choice
+    prompt: YAML in Git with no automated pull or reconcile is what?
+    options:
+      - Versioned config, not GitOps
+      - Full GitOps
+      - Continuous deployment
+      - Event-driven GitOps
+    answer: Versioned config, not GitOps
+
+  - id: ex-prin-oci-store
+    type: multiple_choice
+    prompt: An OCI registry stores immutable, versioned artifacts. Which principle does it satisfy?
+    options:
+      - Declarative
+      - Versioned and Immutable
+      - Pulled Automatically
+      - Continuously Reconciled
+    answer: Versioned and Immutable
+
+  - id: ex-prin-word-declaratively
+    type: multiple_choice
+    prompt: 'Complete the principle: desired state must be expressed _____.'
+    options:
+      - Imperatively
+      - Procedurally
+      - Declaratively
+      - Manually
+    answer: Declaratively
+
+  - id: ex-prin-word-stored
+    type: multiple_choice
+    prompt: 'Complete the principle: desired state is stored in a way that enforces _____.'
+    options:
+      - Encryption
+      - Compression
+      - Replication
+      - Immutability
+    answer: Immutability
+
+  - id: ex-prin-word-attempt
+    type: multiple_choice
+    prompt: 'Complete the principle: agents continuously observe and _____ to apply desired state.'
+    options:
+      - Attempt
+      - Guarantee
+      - Refuse
+      - Schedule
+    answer: Attempt
+
+  - id: ex-prin-violation-partial
+    type: multiple_choice
+    prompt: Only infrastructure is in Git; app config is applied by hand. Which principle is unmet?
+    options:
+      - Versioned and Immutable
+      - Declarative
+      - Pulled Automatically
+      - Continuously Reconciled
+    answer: Declarative
+
+  - id: ex-prin-violation-disabled
+    type: multiple_choice
+    prompt: An agent is switched off after a drift incident. Which principle is violated?
+    options:
+      - Declarative
+      - Versioned and Immutable
+      - Continuously Reconciled
+      - Pulled Automatically
+    answer: Continuously Reconciled
+
+  - id: ex-prin-new-commit-trigger
+    type: multiple_choice
+    prompt: A new commit triggers a sync. Which divergence caused it?
+    options:
+      - Drift
+      - A failed build
+      - A manual edit
+      - A new desired state
+    answer: A new desired state
+
+  - id: ex-prin-history-rollback
+    type: multiple_choice
+    prompt: Which store property enables rollback to an exact earlier state?
+    options:
+      - Complete version history
+      - Encryption at rest
+      - Low latency
+      - Public access
+    answer: Complete version history

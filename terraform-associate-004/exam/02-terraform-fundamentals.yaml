@@ -1,0 +1,127 @@
+cards:
+- id: mc-required-providers
+  type: multiple_choice
+  prompt: What does required_providers declare?
+  options:
+  - Plugin downloads
+  - Sources and versions
+  - Credentials
+  - Aliases
+  answer: Sources and versions
+- id: mc-lock-file
+  type: multiple_choice
+  prompt: Which file records provider versions?
+  options:
+  - terraform.tfstate
+  - .terraformignore
+  - .terraform.lock.hcl
+  - terraform.tfvars
+  answer: .terraform.lock.hcl
+- id: mc-init-upgrade
+  type: multiple_choice
+  prompt: How do you upgrade providers within constraints?
+  options:
+  - terraform init -reconfigure
+  - terraform providers mirror
+  - terraform apply -refresh-only
+  - terraform init -upgrade
+  answer: terraform init -upgrade
+- id: mc-pessimistic-range
+  type: multiple_choice
+  prompt: What does ~> 1.2.0 allow?
+  options:
+  - 1.2.x
+  - Any 1.x
+  - Exactly 1.2.0
+  - 2.0+
+  answer: 1.2.x
+- id: mc-provider-alias
+  type: multiple_choice
+  prompt: Which argument allows two AWS regions?
+  options:
+  - version
+  - alias
+  - source
+  - region
+  answer: alias
+- id: mc-alias-selection
+  type: multiple_choice
+  prompt: How does a resource select the west provider alias?
+  options:
+  - alias = aws.west
+  - provider aws.west
+  - provider = aws.west
+  - region = us-west-2
+  answer: provider = aws.west
+- id: mc-not-state-purpose
+  type: multiple_choice
+  prompt: Which is NOT a state purpose?
+  options:
+  - Mapping resources
+  - Tracking dependencies
+  - Caching attributes
+  - Encrypting secrets
+  answer: Encrypting secrets
+- id: mc-sensitive-state
+  type: multiple_choice
+  prompt: By default, how are sensitive values stored in state?
+  options:
+  - Plain text
+  - Encrypted with key
+  - Only hashes
+  - Only memory
+  answer: Plain text
+- id: mc-provider-install-dir
+  type: multiple_choice
+  prompt: Where are providers installed?
+  options:
+  - System PATH
+  - .terraform
+  - Home directory
+  - /etc/terraform
+  answer: .terraform
+- id: mc-default-registry
+  type: multiple_choice
+  prompt: What is the default provider registry host?
+  options:
+  - registry.hashicorp.com
+  - releases.hashicorp.com
+  - registry.terraform.io
+  - app.terraform.io
+  answer: registry.terraform.io
+- id: mc-object-binding
+  type: multiple_choice
+  prompt: What is the instance-to-object mapping?
+  options:
+  - One to many
+  - Many to one
+  - Optional
+  - One to one
+  answer: One to one
+- id: mc-commit-lock
+  type: multiple_choice
+  prompt: Why commit the lock file?
+  options:
+  - Reproduce versions
+  - Store state
+  - Cache credentials
+  - Configure backend
+  answer: Reproduce versions
+- id: mc-providers-lock
+  type: multiple_choice
+  prompt: Which command adds platform checksums?
+  options:
+  - terraform init -upgrade
+  - terraform providers lock
+  - terraform providers schema
+  - terraform lock
+  answer: terraform providers lock
+- id: mc-prerelease
+  type: multiple_choice
+  prompt: Does ~> match pre-releases?
+  options:
+  - 'Yes'
+  - Only >=
+  - 'No'
+  - Only Linux
+  answer: 'No'
