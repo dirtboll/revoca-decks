@@ -41,7 +41,7 @@ cards:
 
   - id: "service-no-endpoints"
     type: qa
-    prompt: "A Service has no endpoints. What should you check first?"
+    prompt: "A Service has no endpoints. What should you check first? Answer with the two-word likely cause."
     answer: "selector mismatch"
 
   - id: "dns-check-coredns"
@@ -76,7 +76,7 @@ cards:
 
   - id: "node-logs-journalctl"
     type: fill_blank
-    prompt: "The command to read kubelet logs is journalctl -u _____."
+    prompt: "The command to read kubelet logs is journalctl -u _____. Give the full systemd unit name including its suffix."
     answer: "kubelet.service"
 
   - id: "liveness-probe-role"
@@ -111,7 +111,7 @@ cards:
 
   - id: "evicted-pod"
     type: qa
-    prompt: "A Pod status is Evicted. What usually caused it?"
+    prompt: "A Pod status is Evicted. What usually caused it? Answer with three words."
     answer: "node resource pressure"
 
   - id: "apiserver-failure"
@@ -136,5 +136,775 @@ cards:
 
   - id: "pvc-mount-failure"
     type: qa
-    prompt: "A Pod is stuck ContainerCreating with a volume mount error. What should you check?"
+    prompt: "A Pod is stuck ContainerCreating with a volume mount error. What should you check? Answer as the claim abbreviation followed by events."
     answer: "PVC events"
+
+  - id: "phase-unknown"
+    type: fill_blank
+    prompt: "The Pod phase reported when the node hosting the Pod cannot be contacted is _____."
+    answer: "Unknown"
+
+  - id: "phase-succeeded"
+    type: fill_blank
+    prompt: "The Pod phase for a Pod whose containers all exited with code 0 and will not be restarted is _____."
+    answer: "Succeeded"
+
+  - id: "phase-failed"
+    type: fill_blank
+    prompt: "The Pod phase when all containers have terminated and at least one terminated in failure is _____."
+    answer: "Failed"
+
+  - id: "phase-image-download"
+    type: qa
+    prompt: "A Pod is still downloading a large container image. Which Pod phase is it in?"
+    answer: "Pending"
+
+  - id: "container-state-waiting"
+    type: fill_blank
+    prompt: "The container state that covers reasons such as ImagePullBackOff and CrashLoopBackOff is _____."
+    answer: "Waiting"
+
+  - id: "condition-podscheduled"
+    type: qa
+    prompt: "Which Pod condition becomes True once the Pod has been bound to a node?"
+    answer: "PodScheduled"
+
+  - id: "condition-containersready"
+    type: qa
+    prompt: "Which Pod condition is True when every container in the Pod passes its readiness check?"
+    answer: "ContainersReady"
+
+  - id: "status-containercreating"
+    type: qa
+    prompt: "Which status does kubectl get pods show while the sandbox is created and volumes are mounted, before containers start?"
+    answer: "ContainerCreating"
+
+  - id: "status-podinitializing"
+    type: qa
+    prompt: "Which status does kubectl get pods show after init containers finish but before the app containers have started?"
+    answer: "PodInitializing"
+
+  - id: "init-status-count"
+    type: qa
+    prompt: "A Pod shows the status Init:1/3. How many init containers have completed? Answer with a number."
+    answer: "1"
+
+  - id: "init-crashloop"
+    type: fill_blank
+    prompt: "A Pod whose init container keeps failing and restarting shows the status Init:_____."
+    answer: "CrashLoopBackOff"
+
+  - id: "reason-completed"
+    type: qa
+    prompt: "What termination reason does Kubernetes report for a container that exited with code 0?"
+    answer: "Completed"
+
+  - id: "reason-error"
+    type: qa
+    prompt: "What termination reason does Kubernetes report for a container that exited with a nonzero code and was not OOM-killed?"
+    answer: "Error"
+
+  - id: "restartcount-field"
+    type: qa
+    prompt: "Which containerStatuses field counts how many times a container has been restarted?"
+    answer: "restartCount"
+
+  - id: "laststate-field"
+    type: qa
+    prompt: "Which containerStatuses field shows the previous instance's termination reason and exit code?"
+    answer: "lastState"
+
+  - id: "errimagepull-fb"
+    type: fill_blank
+    prompt: "The waiting reason shown when an image pull first fails, before the kubelet starts backing off, is _____."
+    answer: "ErrImagePull"
+
+  - id: "imagepullsecrets-missing"
+    type: qa
+    prompt: "Pulls from a private registry fail with an authorization error and the image name is correct. Which Pod spec field is likely missing?"
+    answer: "imagePullSecrets"
+
+  - id: "errimageneverpull"
+    type: qa
+    prompt: "Which waiting reason appears when imagePullPolicy is Never and the image is not present on the node?"
+    answer: "ErrImageNeverPull"
+
+  - id: "invalidimagename"
+    type: qa
+    prompt: "Which waiting reason appears when the image reference cannot be parsed?"
+    answer: "InvalidImageName"
+
+  - id: "pullpolicy-latest"
+    type: qa
+    prompt: "Which imagePullPolicy does Kubernetes default to when the image tag is latest or omitted?"
+    answer: "Always"
+
+  - id: "pullpolicy-tagged"
+    type: qa
+    prompt: "Which imagePullPolicy does Kubernetes default to when the image has a specific tag other than latest?"
+    answer: "IfNotPresent"
+
+  - id: "createcontainerconfigerror"
+    type: fill_blank
+    prompt: "A container that references a missing ConfigMap or Secret waits with the reason _____."
+    answer: "CreateContainerConfigError"
+
+  - id: "exit-code-139"
+    type: qa
+    prompt: "Which container exit code indicates SIGSEGV (segmentation fault)?"
+    answer: "139"
+
+  - id: "exit-code-127"
+    type: fill_blank
+    prompt: "Exit code _____ means the shell could not find the command to run."
+    answer: "127"
+
+  - id: "exit-code-126"
+    type: fill_blank
+    prompt: "Exit code _____ means the command was found but could not be executed, often because of permissions."
+    answer: "126"
+
+  - id: "exit-code-1"
+    type: qa
+    prompt: "Which exit code typically signals a general application error?"
+    answer: "1"
+
+  - id: "exit-code-signal-offset"
+    type: qa
+    prompt: "Exit codes above 128 mean the process was killed by a signal. Which number do you subtract from the exit code to get the signal number?"
+    answer: "128"
+
+  - id: "exit-zero-crashloop"
+    type: qa
+    prompt: "A Deployment's container runs a script that exits 0 and keeps being restarted. Which status will the Pod eventually show?"
+    answer: "CrashLoopBackOff"
+
+  - id: "restartpolicy-default"
+    type: qa
+    prompt: "What is the default restartPolicy for a Pod?"
+    answer: "Always"
+
+  - id: "restartpolicy-job-invalid"
+    type: qa
+    prompt: "Which restartPolicy value is not allowed in a Job's Pod template?"
+    answer: "Always"
+
+  - id: "backoff-cap"
+    type: fill_blank
+    prompt: "The CrashLoopBackOff restart delay doubles after each crash and is capped at _____ minutes by default. Answer with a number."
+    answer: "5"
+
+  - id: "grace-period-default"
+    type: fill_blank
+    prompt: "By default the kubelet waits terminationGracePeriodSeconds of _____ seconds after SIGTERM before sending SIGKILL."
+    answer: "30"
+
+  - id: "termination-log-path"
+    type: fill_blank
+    prompt: "By default a container's termination message is read from the file _____."
+    answer: "/dev/termination-log"
+
+  - id: "termination-policy-fallback"
+    type: qa
+    prompt: "Which terminationMessagePolicy value uses the tail of the container log when the termination message file is empty and the container failed?"
+    answer: "FallbackToLogsOnError"
+
+  - id: "cpu-limit-throttle"
+    type: qa
+    prompt: "What happens to a container that tries to use more CPU than its limit? Answer with one word."
+    answer: "throttled"
+
+  - id: "insufficient-cpu-requests"
+    type: qa
+    prompt: "FailedScheduling says Insufficient cpu. Which container resources field does the scheduler compare against node allocatable capacity?"
+    answer: "requests"
+
+  - id: "describe-node-allocated"
+    type: qa
+    prompt: "Which section of kubectl describe node summarizes the CPU and memory requests and limits already committed on the node?"
+    answer: "Allocated resources"
+
+  - id: "qos-evicted-first"
+    type: qa
+    prompt: "Which QoS class is evicted first when a node is under memory pressure?"
+    answer: "BestEffort"
+
+  - id: "qos-evicted-last"
+    type: qa
+    prompt: "Which QoS class is evicted last when a node is under memory pressure?"
+    answer: "Guaranteed"
+
+  - id: "kubelet-evicts"
+    type: qa
+    prompt: "Which component evicts Pods when its node runs low on memory or disk?"
+    answer: "kubelet"
+
+  - id: "ephemeral-storage-evict"
+    type: qa
+    prompt: "A Pod is evicted for writing too much data to the node's local disk. Which resource name sets that limit?"
+    answer: "ephemeral-storage"
+
+  - id: "network-unavailable"
+    type: qa
+    prompt: "Which node condition is True when the node's network is not correctly configured?"
+    answer: "NetworkUnavailable"
+
+  - id: "failedscheduling-reason"
+    type: fill_blank
+    prompt: "The Event reason recorded when the scheduler cannot place a Pod is _____."
+    answer: "FailedScheduling"
+
+  - id: "untolerated-taint"
+    type: qa
+    prompt: "A FailedScheduling message says every node has an untolerated taint. What must the Pod declare to be allowed onto those nodes? Answer with one singular noun."
+    answer: "toleration"
+
+  - id: "nodeselector-mismatch"
+    type: qa
+    prompt: "FailedScheduling says no node matched the Pod's node selector. Which simple key-value Pod spec field should you compare with the node labels?"
+    answer: "nodeSelector"
+
+  - id: "hostport-conflict"
+    type: qa
+    prompt: "FailedScheduling says nodes didn't have free ports for the requested pod ports. Which container port field causes this?"
+    answer: "hostPort"
+
+  - id: "unbound-pvc-kind"
+    type: qa
+    prompt: "A Pod is Pending with 'pod has unbound immediate PersistentVolumeClaims'. Which resource kind should you inspect next?"
+    answer: "PersistentVolumeClaim"
+
+  - id: "failedmount-reason"
+    type: fill_blank
+    prompt: "The Event reason recorded when the kubelet cannot mount a Pod volume is _____."
+    answer: "FailedMount"
+
+  - id: "unhealthy-reason"
+    type: fill_blank
+    prompt: "The Event reason recorded when a liveness or readiness probe fails is _____."
+    answer: "Unhealthy"
+
+  - id: "failedcreate-reason"
+    type: qa
+    prompt: "Which Event reason does a ReplicaSet record when it cannot create a Pod?"
+    answer: "FailedCreate"
+
+  - id: "event-type-warning"
+    type: fill_blank
+    prompt: "Kubernetes Events have two types: Normal and _____."
+    answer: "Warning"
+
+  - id: "event-ttl"
+    type: fill_blank
+    prompt: "By default the API server keeps Events for _____ hour(s). Answer with a number."
+    answer: "1"
+
+  - id: "kubectl-events-cmd"
+    type: qa
+    prompt: "Which standalone kubectl subcommand (not kubectl get) lists Events?"
+    answer: "kubectl events"
+
+  - id: "describe-pod-cmd"
+    type: qa
+    prompt: "Which kubectl command prints a Pod's conditions, container states and recent Events in human-readable form? Give the command without the Pod name."
+    answer: "kubectl describe pod"
+
+  - id: "logs-container-flag"
+    type: fill_blank
+    prompt: "To read logs from one container in a multi-container Pod, pass its name with kubectl logs _____. Give the short flag."
+    answer: "-c"
+
+  - id: "logs-follow"
+    type: fill_blank
+    prompt: "The long-form kubectl logs flag that streams new output as it arrives is _____."
+    answer: "--follow"
+
+  - id: "logs-all-containers"
+    type: fill_blank
+    prompt: "kubectl logs mypod _____ prints logs from every container in the Pod. Give the flag without a value."
+    answer: "--all-containers"
+
+  - id: "logs-tail"
+    type: fill_blank
+    prompt: "kubectl logs mypod _____=20 prints only the last 20 lines."
+    answer: "--tail"
+
+  - id: "logs-since"
+    type: fill_blank
+    prompt: "kubectl logs mypod _____=1h prints only output from the last hour."
+    answer: "--since"
+
+  - id: "logs-crashed-long"
+    type: qa
+    prompt: "A container is in CrashLoopBackOff. Which kubectl command shows the output of the crashed instance? Give the command with the long-form flag and no Pod name."
+    answer: "kubectl logs --previous"
+
+  - id: "logs-deploy-pods"
+    type: qa
+    prompt: "kubectl logs deploy/web reads logs from how many of the Deployment's Pods by default? Answer with a number."
+    answer: "1"
+
+  - id: "pod-log-dir"
+    type: fill_blank
+    prompt: "On a node, container log files are stored under the directory _____."
+    answer: "/var/log/pods"
+
+  - id: "exec-separator"
+    type: fill_blank
+    prompt: "In kubectl exec -it mypod _____ sh, the missing token separates kubectl arguments from the container command."
+    answer: "--"
+
+  - id: "get-wide"
+    type: fill_blank
+    prompt: "kubectl get pods -o _____ adds the node name and Pod IP columns."
+    answer: "wide"
+
+  - id: "get-watch"
+    type: fill_blank
+    prompt: "kubectl get pods _____ keeps running and prints changes as they happen. Give the short flag."
+    answer: "-w"
+
+  - id: "get-all-namespaces"
+    type: fill_blank
+    prompt: "kubectl get pods _____ lists Pods in every namespace. Give the short flag."
+    answer: "-A"
+
+  - id: "get-label-selector"
+    type: fill_blank
+    prompt: "kubectl get pods _____ app=web lists only Pods carrying that label. Give the short flag."
+    answer: "-l"
+
+  - id: "show-labels-flag"
+    type: qa
+    prompt: "Which kubectl get flag adds a column showing each object's labels, useful for spotting Service selector typos?"
+    answer: "--show-labels"
+
+  - id: "field-selector-failed"
+    type: fill_blank
+    prompt: "kubectl get pods --field-selector status.phase=_____ lists Pods that terminated in error."
+    answer: "Failed"
+
+  - id: "port-forward-cmd"
+    type: qa
+    prompt: "Which kubectl command tunnels a local port to a Pod so you can test it directly, bypassing the Service?"
+    answer: "kubectl port-forward"
+
+  - id: "cluster-info-dump"
+    type: qa
+    prompt: "Which kubectl command dumps cluster state and Pod logs to help diagnose cluster problems?"
+    answer: "kubectl cluster-info dump"
+
+  - id: "api-resources-cmd"
+    type: qa
+    prompt: "Which kubectl command lists the resource types the API server supports?"
+    answer: "kubectl api-resources"
+
+  - id: "explain-cmd"
+    type: qa
+    prompt: "Which kubectl command shows documentation for a resource field such as pod.spec.containers?"
+    answer: "kubectl explain"
+
+  - id: "verbosity-6"
+    type: fill_blank
+    prompt: "kubectl get pods -v=_____ is the verbosity level that starts displaying requested resources (request URLs and response codes)."
+    answer: "6"
+
+  - id: "rollout-undo-cmd"
+    type: qa
+    prompt: "Which kubectl command reverts a Deployment to its previous revision?"
+    answer: "kubectl rollout undo"
+
+  - id: "rollout-history-cmd"
+    type: qa
+    prompt: "Which kubectl command lists a Deployment's recorded revisions?"
+    answer: "kubectl rollout history"
+
+  - id: "rollout-restart-cmd"
+    type: qa
+    prompt: "Which kubectl command restarts all Pods of a Deployment in a rolling fashion without editing its manifest?"
+    answer: "kubectl rollout restart"
+
+  - id: "progress-deadline-reason"
+    type: fill_blank
+    prompt: "A Deployment rollout that stops making progress gets a Progressing condition with reason _____."
+    answer: "ProgressDeadlineExceeded"
+
+  - id: "progress-deadline-default"
+    type: fill_blank
+    prompt: "The default progressDeadlineSeconds for a Deployment is _____."
+    answer: "600"
+
+  - id: "debug-ephemeral-term"
+    type: qa
+    prompt: "A distroless container has no shell, so kubectl exec fails. Which kind of temporary container can kubectl debug add to the running Pod? Answer with the two-word term."
+    answer: "ephemeral container"
+
+  - id: "ephemeralcontainers-field"
+    type: qa
+    prompt: "Which Pod spec field holds the containers added by kubectl debug?"
+    answer: "ephemeralContainers"
+
+  - id: "ephemeral-remove"
+    type: qa
+    prompt: "Can an ephemeral container be removed from a Pod after it has been added? Answer Yes or No."
+    answer: "No"
+
+  - id: "debug-copy-to"
+    type: qa
+    prompt: "Which kubectl debug flag creates a modified copy of the Pod instead of changing the original?"
+    answer: "--copy-to"
+
+  - id: "debug-target"
+    type: qa
+    prompt: "Which kubectl debug flag makes the debug container share the process namespace of a specific container?"
+    answer: "--target"
+
+  - id: "debug-node-host"
+    type: fill_blank
+    prompt: "kubectl debug node/<name> mounts the node's root filesystem in the debug container at _____."
+    answer: "/host"
+
+  - id: "startup-probe-scenario"
+    type: qa
+    prompt: "A healthy but slow-starting app keeps restarting, and Events show liveness failures during startup. Which probe should you add?"
+    answer: "startup probe"
+
+  - id: "readiness-no-restart"
+    type: qa
+    prompt: "When a readiness probe fails, does the kubelet restart the container? Answer Yes or No."
+    answer: "No"
+
+  - id: "probe-grpc"
+    type: qa
+    prompt: "Besides httpGet, tcpSocket and exec, which probe mechanism checks a gRPC health service?"
+    answer: "grpc"
+
+  - id: "probe-http-range"
+    type: qa
+    prompt: "Which HTTP status code range counts as success for an httpGet probe? Answer as low-high."
+    answer: "200-399"
+
+  - id: "probe-failure-threshold"
+    type: fill_blank
+    prompt: "The default failureThreshold for a probe is _____."
+    answer: "3"
+
+  - id: "probe-period"
+    type: fill_blank
+    prompt: "The default periodSeconds for a probe is _____."
+    answer: "10"
+
+  - id: "probe-timeout"
+    type: fill_blank
+    prompt: "The default timeoutSeconds for a probe is _____."
+    answer: "1"
+
+  - id: "notready-taint"
+    type: fill_blank
+    prompt: "The taint the node controller adds when a node's Ready condition is False is node.kubernetes.io/_____."
+    answer: "not-ready"
+
+  - id: "unreachable-taint"
+    type: fill_blank
+    prompt: "The taint the node controller adds when a node's Ready condition is Unknown is node.kubernetes.io/_____."
+    answer: "unreachable"
+
+  - id: "default-toleration-seconds"
+    type: fill_blank
+    prompt: "By default Pods tolerate the not-ready and unreachable taints for _____ seconds before being evicted."
+    answer: "300"
+
+  - id: "node-lease-ns"
+    type: fill_blank
+    prompt: "Node heartbeat Lease objects are stored in the _____ namespace."
+    answer: "kube-node-lease"
+
+  - id: "ready-unknown-cause"
+    type: qa
+    prompt: "A node's Ready condition shows Unknown. What has the control plane stopped receiving from its kubelet? Answer with one plural noun."
+    answer: "heartbeats"
+
+  - id: "cordon-status"
+    type: fill_blank
+    prompt: "After kubectl cordon, kubectl get nodes shows the node status as Ready,_____."
+    answer: "SchedulingDisabled"
+
+  - id: "uncordon-cmd"
+    type: qa
+    prompt: "Which kubectl command makes a node schedulable again after maintenance?"
+    answer: "kubectl uncordon"
+
+  - id: "drain-ignore-ds"
+    type: fill_blank
+    prompt: "kubectl drain fails on DaemonSet-managed Pods unless you pass _____."
+    answer: "--ignore-daemonsets"
+
+  - id: "drain-emptydir"
+    type: fill_blank
+    prompt: "kubectl drain needs the flag _____ to evict Pods that use emptyDir volumes."
+    answer: "--delete-emptydir-data"
+
+  - id: "drain-pdb"
+    type: qa
+    prompt: "kubectl drain keeps retrying because evicting a Pod would violate an availability budget. Which resource kind is blocking it?"
+    answer: "PodDisruptionBudget"
+
+  - id: "cni-missing"
+    type: qa
+    prompt: "New nodes stay NotReady and the kubelet says the network plugin is not ready. What has likely not been installed? Answer with the two-word term."
+    answer: "CNI plugin"
+
+  - id: "cni-conf-dir"
+    type: fill_blank
+    prompt: "By default the container runtime reads CNI network configuration files from _____."
+    answer: "/etc/cni/net.d"
+
+  - id: "node-problem-detector"
+    type: qa
+    prompt: "Which add-on reports kernel, hardware and runtime problems as node conditions and Events?"
+    answer: "node-problem-detector"
+
+  - id: "crictl-tool"
+    type: qa
+    prompt: "Which CLI talks directly to a CRI container runtime on a node, letting you list containers even when the API server is down?"
+    answer: "crictl"
+
+  - id: "crictl-ps"
+    type: qa
+    prompt: "Which crictl command lists running containers? Give the full command."
+    answer: "crictl ps"
+
+  - id: "crictl-pods"
+    type: qa
+    prompt: "Which crictl command lists Pod sandboxes on the node? Give the full command."
+    answer: "crictl pods"
+
+  - id: "kubelet-systemctl"
+    type: qa
+    prompt: "Which command shows whether the kubelet systemd service is active? Give the full command."
+    answer: "systemctl status kubelet"
+
+  - id: "kubelet-config-file"
+    type: fill_blank
+    prompt: "On a kubeadm node, the kubelet's configuration file is _____."
+    answer: "/var/lib/kubelet/config.yaml"
+
+  - id: "kubelet-healthz-port"
+    type: qa
+    prompt: "On which localhost port does the kubelet serve its /healthz endpoint by default?"
+    answer: "10248"
+
+  - id: "kubelet-api-port"
+    type: fill_blank
+    prompt: "The kubelet API listens on TCP port _____."
+    answer: "10250"
+
+  - id: "static-manifest-dir"
+    type: fill_blank
+    prompt: "On a kubeadm control-plane node, static Pod manifests for the control-plane components are in _____."
+    answer: "/etc/kubernetes/manifests"
+
+  - id: "control-plane-ns"
+    type: qa
+    prompt: "In which namespace do kubeadm control-plane Pods and CoreDNS run?"
+    answer: "kube-system"
+
+  - id: "apiserver-readyz"
+    type: qa
+    prompt: "Which API server endpoint reports whether it is ready to serve requests?"
+    answer: "/readyz"
+
+  - id: "apiserver-livez"
+    type: qa
+    prompt: "Which API server endpoint reports whether the server process is alive?"
+    answer: "/livez"
+
+  - id: "apiserver-healthz"
+    type: qa
+    prompt: "Which older API server health endpoint is deprecated in favor of /livez and /readyz?"
+    answer: "/healthz"
+
+  - id: "etcd-client-port"
+    type: fill_blank
+    prompt: "etcd serves client requests on TCP port _____."
+    answer: "2379"
+
+  - id: "etcd-peer-port"
+    type: qa
+    prompt: "On which TCP port do etcd members talk to each other (peer traffic)?"
+    answer: "2380"
+
+  - id: "etcd-endpoint-health"
+    type: qa
+    prompt: "Which etcdctl subcommand checks whether etcd endpoints are healthy? Give the two words after etcdctl."
+    answer: "endpoint health"
+
+  - id: "etcd-snapshot-save"
+    type: qa
+    prompt: "Which etcdctl subcommand takes a backup? Give the two words after etcdctl, without the filename."
+    answer: "snapshot save"
+
+  - id: "etcd-quorum-3"
+    type: qa
+    prompt: "How many members can a 3-member etcd cluster lose and still keep quorum?"
+    answer: "1"
+
+  - id: "etcd-quorum-5"
+    type: qa
+    prompt: "How many members can a 5-member etcd cluster lose and still keep quorum?"
+    answer: "2"
+
+  - id: "certs-check-expiration"
+    type: fill_blank
+    prompt: "The kubeadm command that shows when cluster certificates expire is kubeadm certs _____."
+    answer: "check-expiration"
+
+  - id: "certs-renew-all"
+    type: qa
+    prompt: "Which kubeadm command renews all cluster certificates? Give the full command."
+    answer: "kubeadm certs renew all"
+
+  - id: "audit-log-who"
+    type: qa
+    prompt: "Which API server log records which user deleted a resource and when? Answer with the two-word term."
+    answer: "audit log"
+
+  - id: "audit-level-metadata"
+    type: qa
+    prompt: "Which audit level records request metadata but not request or response bodies?"
+    answer: "Metadata"
+
+  - id: "localhost-8080"
+    type: fill_blank
+    prompt: "When kubectl has no kubeconfig it reports 'The connection to the server localhost:_____ was refused'."
+    answer: "8080"
+
+  - id: "kubeconfig-default"
+    type: fill_blank
+    prompt: "By default kubectl reads its configuration from the file _____."
+    answer: "~/.kube/config"
+
+  - id: "kubeconfig-env"
+    type: qa
+    prompt: "Which environment variable points kubectl at one or more kubeconfig files?"
+    answer: "KUBECONFIG"
+
+  - id: "current-context-cmd"
+    type: qa
+    prompt: "Which command shows the kubeconfig context kubectl is currently using?"
+    answer: "kubectl config current-context"
+
+  - id: "http-403"
+    type: qa
+    prompt: "Which HTTP status code does the API server return when a request is authenticated but authorization denies it? Answer with the number."
+    answer: "403"
+
+  - id: "http-401"
+    type: qa
+    prompt: "Which HTTP status code does the API server return when a request fails authentication? Answer with the number."
+    answer: "401"
+
+  - id: "auth-can-i-cmd"
+    type: qa
+    prompt: "Which kubectl command checks whether you are allowed to perform an action, such as listing Secrets?"
+    answer: "kubectl auth can-i"
+
+  - id: "impersonate-flag"
+    type: qa
+    prompt: "Which kubectl global flag impersonates another user when testing permissions?"
+    answer: "--as"
+
+  - id: "quota-exceeded"
+    type: qa
+    prompt: "A ReplicaSet cannot create Pods and its Events say 'exceeded quota'. Which namespaced resource kind limits total resource use?"
+    answer: "ResourceQuota"
+
+  - id: "limitrange-max"
+    type: qa
+    prompt: "Pod creation fails because a container's memory limit is above the namespace's per-container maximum. Which resource kind sets that maximum?"
+    answer: "LimitRange"
+
+  - id: "ns-terminating-finalizers"
+    type: qa
+    prompt: "A namespace is stuck in Terminating. Which metadata field usually holds it back?"
+    answer: "finalizers"
+
+  - id: "force-delete-flags"
+    type: qa
+    prompt: "Which kubectl delete flags remove a stuck Pod immediately without waiting for kubelet confirmation? Give them as --flag=value --flag."
+    answer: "--grace-period=0 --force"
+
+  - id: "no-matches-crd"
+    type: qa
+    prompt: "kubectl apply fails with 'no matches for kind' for a custom kind. Which resource kind is usually missing from the cluster?"
+    answer: "CustomResourceDefinition"
+
+  - id: "endpoints-not-ready"
+    type: qa
+    prompt: "Pods match a Service selector but are not Ready. Are they used as ready Service endpoints? Answer Yes or No."
+    answer: "No"
+
+  - id: "endpointslice-label"
+    type: qa
+    prompt: "Which label links an EndpointSlice to its Service?"
+    answer: "kubernetes.io/service-name"
+
+  - id: "targetport-mismatch"
+    type: qa
+    prompt: "A Service has endpoints, but connections are refused because the container listens on a different port. Which Service port field is likely wrong?"
+    answer: "targetPort"
+
+  - id: "kube-proxy-check"
+    type: qa
+    prompt: "Which per-node component programs Service virtual IP rules and should be checked when ClusterIP traffic is not forwarded?"
+    answer: "kube-proxy"
+
+  - id: "kube-dns-service"
+    type: qa
+    prompt: "What is the name of the Service in kube-system that fronts CoreDNS?"
+    answer: "kube-dns"
+
+  - id: "coredns-configmap"
+    type: qa
+    prompt: "Which ConfigMap in kube-system holds the CoreDNS Corefile?"
+    answer: "coredns"
+
+  - id: "resolv-conf"
+    type: qa
+    prompt: "Which file inside a container shows the nameserver and search domains the Pod uses?"
+    answer: "/etc/resolv.conf"
+
+  - id: "dns-test-fqdn"
+    type: qa
+    prompt: "Assuming the default cluster domain, what is the fully qualified DNS name of the API server's Service in the default namespace?"
+    answer: "kubernetes.default.svc.cluster.local"
+
+  - id: "dnspolicy-default"
+    type: qa
+    prompt: "What is the default dnsPolicy for a Pod?"
+    answer: "ClusterFirst"
+
+  - id: "ndots-default"
+    type: fill_blank
+    prompt: "For ClusterFirst DNS, the kubelet writes options ndots:_____ into the Pod's resolv.conf."
+    answer: "5"
+
+  - id: "netpol-block"
+    type: qa
+    prompt: "Pods stopped reaching each other right after a default-deny policy was applied. Which resource kind needs an allow rule?"
+    answer: "NetworkPolicy"
+
+  - id: "metrics-api-group"
+    type: qa
+    prompt: "kubectl top reads from which API group?"
+    answer: "metrics.k8s.io"
+
+  - id: "top-containers-flag"
+    type: qa
+    prompt: "Which kubectl top pod flag shows usage per container?"
+    answer: "--containers"
+
+  - id: "hpa-unknown"
+    type: fill_blank
+    prompt: "When an HPA cannot get metrics, kubectl get hpa shows its targets as _____."
+    answer: "<unknown>"

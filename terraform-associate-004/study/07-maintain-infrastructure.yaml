@@ -139,3 +139,575 @@ cards:
   type: qa
   prompt: Does terraform console hold a state lock?
   answer: 'Yes'
+- id: import-to-arg
+  type: fill_blank
+  prompt: The import block argument _____ gives the destination resource address.
+  answer: to
+- id: import-id-arg
+  type: fill_blank
+  prompt: The import block argument _____ gives the provider's identifier string for the existing object.
+  answer: id
+- id: import-to-required
+  type: qa
+  prompt: Which import block argument is always required?
+  answer: to
+- id: import-identity-arg
+  type: fill_blank
+  prompt: Since Terraform 1.12, an import block can use the _____ argument instead of id.
+  answer: identity
+- id: import-identity-exclusive
+  type: qa
+  prompt: Which import block argument cannot be combined with identity?
+  answer: id
+- id: resource-identity-term
+  type: qa
+  prompt: Which Terraform 1.12 concept lets providers describe the attributes that uniquely identify a resource for import?
+  answer: Resource identity
+- id: import-provider-arg
+  type: fill_blank
+  prompt: To import into a resource configured with an alias such as aws.west, set the import block's _____ meta-argument.
+  answer: provider
+- id: import-block-version
+  type: fill_blank
+  prompt: Import blocks were introduced in Terraform _____.
+  answer: '1.5'
+- id: import-for-each-version
+  type: fill_blank
+  prompt: Import blocks gained for_each support in Terraform _____.
+  answer: '1.7'
+- id: import-id-known
+  type: fill_blank
+  prompt: An import block's id may be an expression, but its value must be known during _____.
+  answer: plan
+- id: import-block-apply
+  type: qa
+  prompt: Import blocks change state when you run which command?
+  answer: terraform apply
+- id: import-plan-summary
+  type: fill_blank
+  prompt: 'A plan summary of ''Plan: 1 to _____, 0 to add, 0 to change, 0 to destroy.'' means one existing object will be adopted into state.'
+  answer: import
+- id: import-plan-line
+  type: fill_blank
+  prompt: Plan output reports '# aws_instance.web will be _____' for an import block target.
+  answer: imported
+- id: import-to-module
+  type: qa
+  prompt: Write the import to address for aws_instance.web declared inside module.app.
+  answer: module.app.aws_instance.web
+- id: import-to-line
+  type: qa
+  prompt: Write the import block line that sets the destination to aws_s3_bucket.logs.
+  answer: to = aws_s3_bucket.logs
+- id: import-cli-example
+  type: qa
+  prompt: Write the CLI command that imports EC2 instance i-abc123 into aws_instance.web.
+  answer: terraform import aws_instance.web i-abc123
+- id: import-cli-needs-block
+  type: fill_blank
+  prompt: Before running terraform import, a _____ block must exist for the target address.
+  answer: resource
+- id: import-cli-count
+  type: qa
+  prompt: How many resource addresses can a single terraform import CLI invocation import?
+  answer: One
+- id: import-cli-changes
+  type: qa
+  prompt: 'What does terraform import change: real infrastructure or only state?'
+  answer: Only state
+- id: import-cli-var-file
+  type: qa
+  prompt: Which flag lets terraform import load a variable definitions file? Include the leading dash.
+  answer: -var-file
+- id: import-reviewable
+  type: qa
+  prompt: 'Which import method lets you review the import in a plan before state changes: import block or terraform import command?'
+  answer: Import block
+- id: import-vcs-workflow
+  type: qa
+  prompt: A VCS-driven HCP Terraform workspace has no local CLI step. Which import method should you use?
+  answer: Import block
+- id: import-bulk
+  type: qa
+  prompt: Which import method can import many objects in one plan using for_each?
+  answer: Import block
+- id: generate-config-block-type
+  type: fill_blank
+  prompt: terraform plan -generate-config-out=generated.tf writes _____ blocks for import targets.
+  answer: resource
+- id: generate-config-needs
+  type: qa
+  prompt: What blocks must be present for -generate-config-out to generate anything?
+  answer: import
+- id: generate-config-status
+  type: fill_blank
+  prompt: Configuration generation with -generate-config-out is documented as an _____ feature.
+  answer: experimental
+- id: generate-config-conflict
+  type: qa
+  prompt: Generated config contains two conflicting arguments, such as ipv6_address_count and ipv6_addresses. How many of them should you remove before re-planning?
+  answer: One
+- id: generate-config-existing
+  type: qa
+  prompt: Configuration generation skips import targets that already have what in configuration?
+  answer: A resource block
+- id: generate-config-review
+  type: fill_blank
+  prompt: Generated configuration should be _____ and edited before you apply it.
+  answer: reviewed
+- id: import-count-address
+  type: qa
+  prompt: Write the address of the first instance of aws_instance.app, which uses count.
+  answer: aws_instance.app[0]
+- id: import-foreach-address
+  type: qa
+  prompt: Write the address of the instance with key "web" of aws_instance.app, which uses for_each.
+  answer: aws_instance.app["web"]
+- id: import-foreach-to
+  type: qa
+  prompt: In an import block with for_each, write the to address for aws_s3_bucket.this keyed by the current element's key.
+  answer: aws_s3_bucket.this[each.key]
+- id: import-foreach-id
+  type: qa
+  prompt: In an import block with for_each over a map of IDs, write the expression for the current ID.
+  answer: each.value
+- id: import-one-address
+  type: fill_blank
+  prompt: Each remote object should be imported into only _____ resource address.
+  answer: one
+- id: import-after-plan
+  type: qa
+  prompt: After a correct import, what should the next terraform plan report?
+  answer: No changes
+- id: import-destroy
+  type: qa
+  prompt: After import, which command would delete the imported object along with other managed objects?
+  answer: terraform destroy
+- id: import-vs-data
+  type: qa
+  prompt: You want Terraform to take ownership of an existing VPC's full lifecycle. Import it or read it with a data source?
+  answer: Import it
+- id: data-vs-import
+  type: qa
+  prompt: You only need to read attributes of a VPC owned by another team. Import it or use a data source?
+  answer: Use a data source
+- id: state-list-module
+  type: qa
+  prompt: Write the command that lists only state addresses inside module.app.
+  answer: terraform state list module.app
+- id: state-list-id
+  type: fill_blank
+  prompt: terraform state list _____=i-abc123 filters by remote object ID.
+  answer: -id
+- id: state-list-data-prefix
+  type: fill_blank
+  prompt: In terraform state list output, data source addresses begin with the prefix _____.
+  answer: data.
+- id: state-list-module-prefix
+  type: fill_blank
+  prompt: In state addresses, resources inside a child module begin with the prefix _____.
+  answer: module.
+- id: state-list-count-index
+  type: qa
+  prompt: terraform state list shows aws_instance.web[0]. Which meta-argument produced the [0] index?
+  answer: count
+- id: state-list-foreach-key
+  type: qa
+  prompt: terraform state list shows aws_instance.web["a"]. Which meta-argument produced the ["a"] key?
+  answer: for_each
+- id: state-show-one
+  type: fill_blank
+  prompt: terraform state show accepts exactly _____ resource address.
+  answer: one
+- id: state-show-data
+  type: qa
+  prompt: Write the command that shows the data source aws_ami.ubuntu from state.
+  answer: terraform state show data.aws_ami.ubuntu
+- id: state-show-vs-json
+  type: qa
+  prompt: 'For scripts and parsing, which is preferred: terraform state show or terraform show -json?'
+  answer: terraform show -json
+- id: show-plan-file
+  type: qa
+  prompt: Write the command that displays a saved plan file named tfplan in human-readable form.
+  answer: terraform show tfplan
+- id: show-no-args
+  type: qa
+  prompt: terraform show with no file argument displays the latest snapshot of what?
+  answer: State
+- id: show-no-color
+  type: qa
+  prompt: Which flag removes color codes from terraform show output? Include the leading dash.
+  answer: -no-color
+- id: show-json-resource-changes
+  type: fill_blank
+  prompt: In plan JSON from terraform show -json, the _____ key lists the planned actions for each resource.
+  answer: resource_changes
+- id: show-json-format-version
+  type: qa
+  prompt: Which top-level key in terraform show -json output gives the JSON format's version?
+  answer: format_version
+- id: state-dry-run
+  type: fill_blank
+  prompt: Add _____ to terraform state mv to preview the move without changing state.
+  answer: -dry-run
+- id: state-mv-example
+  type: qa
+  prompt: Write the command that renames aws_instance.a to aws_instance.b in state.
+  answer: terraform state mv aws_instance.a aws_instance.b
+- id: state-mv-into-module
+  type: qa
+  prompt: Write the command that moves aws_instance.a into module.app under the same name.
+  answer: terraform state mv aws_instance.a module.app.aws_instance.a
+- id: state-mv-count-foreach
+  type: qa
+  prompt: Converting a resource from count to for_each, which state subcommand moves aws_instance.web[0] to aws_instance.web["a"] imperatively?
+  answer: terraform state mv
+- id: moved-vs-state-mv
+  type: qa
+  prompt: Which declarative block is preferred over terraform state mv because the rename is reviewed in a plan?
+  answer: moved
+- id: removed-vs-state-rm
+  type: qa
+  prompt: Which declarative block is the configuration-driven alternative to terraform state rm?
+  answer: removed
+- id: state-rm-remote-effect
+  type: qa
+  prompt: What does terraform state rm do to the real remote object?
+  answer: Nothing
+- id: state-rm-next-plan
+  type: qa
+  prompt: 'After terraform state rm, the resource block is still in configuration. Which action will the next plan propose: create, update, or destroy?'
+  answer: Create
+- id: state-rm-module
+  type: fill_blank
+  prompt: terraform state rm module.legacy removes _____ resources in that module from state.
+  answer: all
+- id: state-push-force
+  type: fill_blank
+  prompt: terraform state push _____ skips the lineage and serial safety checks.
+  answer: -force
+- id: state-push-serial
+  type: fill_blank
+  prompt: terraform state push refuses to overwrite remote state when the lineage differs or the remote _____ is higher.
+  answer: serial
+- id: state-lineage
+  type: fill_blank
+  prompt: Every version of one state's history shares the same _____ value.
+  answer: lineage
+- id: state-serial
+  type: fill_blank
+  prompt: The state _____ number increases each time a new state version is written.
+  answer: serial
+- id: state-pull-backup
+  type: fill_blank
+  prompt: Before risky state surgery, save a copy with terraform state _____ > backup.tfstate.
+  answer: pull
+- id: state-pull-raw
+  type: qa
+  prompt: Which command outputs the raw state file format, including lineage and serial, for the configured backend?
+  answer: terraform state pull
+- id: state-backup-files
+  type: qa
+  prompt: State subcommands that modify local state automatically write what kind of file?
+  answer: Backup file
+- id: state-readonly-backup
+  type: qa
+  prompt: Does terraform state list write a backup file? Answer Yes or No.
+  answer: 'No'
+- id: replace-provider-auto-approve
+  type: qa
+  prompt: Which flag skips the confirmation prompt of terraform state replace-provider? Include the leading dash.
+  answer: -auto-approve
+- id: replace-provider-use
+  type: qa
+  prompt: Resources in state point to a deprecated provider source. Which state subcommand repoints them to the new source?
+  answer: replace-provider
+- id: output-single
+  type: qa
+  prompt: Write the command that prints only the output named lb_dns.
+  answer: terraform output lb_dns
+- id: output-raw-cmd
+  type: fill_blank
+  prompt: terraform output _____ lb_dns prints that string without quotes.
+  answer: -raw
+- id: output-raw-map
+  type: qa
+  prompt: terraform output -raw supports only primitive values. Which flag should you use for a map output? Include the leading dash.
+  answer: -json
+- id: output-sensitive-listing
+  type: qa
+  prompt: How does plain terraform output display a sensitive output in its listing?
+  answer: <sensitive>
+- id: output-source
+  type: qa
+  prompt: 'Where does terraform output read values from: configuration or state?'
+  answer: State
+- id: console-reads-state
+  type: fill_blank
+  prompt: terraform console can evaluate resource attribute references because it reads the current _____.
+  answer: state
+- id: console-exit
+  type: qa
+  prompt: Which command typed at the terraform console prompt leaves the console?
+  answer: exit
+- id: providers-command
+  type: qa
+  prompt: Which command lists the providers required by the configuration and its modules?
+  answer: terraform providers
+- id: providers-schema
+  type: fill_blank
+  prompt: terraform providers _____ -json prints provider schemas.
+  answer: schema
+- id: version-command
+  type: qa
+  prompt: Which command prints the Terraform CLI version and the versions of installed providers?
+  answer: terraform version
+- id: init-upgrade-fix
+  type: qa
+  prompt: A provider bug is fixed in a newer release allowed by your constraints. Which command upgrades it? Include the flag.
+  answer: terraform init -upgrade
+- id: log-level-debug
+  type: fill_blank
+  prompt: 'TF_LOG levels from most to least verbose: TRACE, _____, INFO, WARN, ERROR.'
+  answer: DEBUG
+- id: log-level-info
+  type: fill_blank
+  prompt: 'TF_LOG levels from most to least verbose: TRACE, DEBUG, _____, WARN, ERROR.'
+  answer: INFO
+- id: log-level-warn
+  type: fill_blank
+  prompt: 'TF_LOG levels from most to least verbose: TRACE, DEBUG, INFO, _____, ERROR.'
+  answer: WARN
+- id: log-level-least
+  type: qa
+  prompt: Which TF_LOG level is the least verbose?
+  answer: ERROR
+- id: log-json-level
+  type: fill_blank
+  prompt: TF_LOG=JSON logs at _____ level or higher.
+  answer: TRACE
+- id: log-json-audience
+  type: qa
+  prompt: 'Who is TF_LOG=JSON output primarily intended for: humans or tools?'
+  answer: Tools
+- id: log-export-bash
+  type: qa
+  prompt: Write the bash command that enables TRACE logging for the current shell session.
+  answer: export TF_LOG=TRACE
+- id: log-unset-bash
+  type: qa
+  prompt: Write the bash command that turns Terraform logging back off.
+  answer: unset TF_LOG
+- id: log-path-append
+  type: fill_blank
+  prompt: With TF_LOG_PATH set, Terraform _____ logs to the named file rather than overwriting it.
+  answer: appends
+- id: log-path-value
+  type: qa
+  prompt: Is the value of TF_LOG_PATH a directory or a file path?
+  answer: A file path
+- id: log-provider-debug
+  type: qa
+  prompt: Write the assignment that enables DEBUG logs only for provider plugins.
+  answer: TF_LOG_PROVIDER=DEBUG
+- id: log-core-scenario
+  type: qa
+  prompt: You want to see Terraform's own graph walk details but not provider plugin noise. Which variable do you set?
+  answer: TF_LOG_CORE
+- id: log-core-provider-levels
+  type: fill_blank
+  prompt: TF_LOG_CORE and TF_LOG_PROVIDER accept the same _____ as TF_LOG.
+  answer: levels
+- id: log-hcp
+  type: qa
+  prompt: 'In HCP Terraform, TF_LOG is set on a workspace as which category of variable: Terraform or environment?'
+  answer: Environment
+- id: log-when
+  type: qa
+  prompt: Should verbose logging normally stay enabled for every run or be enabled while troubleshooting?
+  answer: While troubleshooting
+- id: log-bug-report
+  type: qa
+  prompt: When filing a Terraform bug report, what should you include so maintainers can trace the problem?
+  answer: Debug log
+- id: log-default-stream
+  type: fill_blank
+  prompt: Without TF_LOG_PATH, detailed logs are written to standard _____.
+  answer: error
+- id: log-one-liner
+  type: qa
+  prompt: Write a bash line that runs terraform plan with TRACE logs saved to tf.log. Put TF_LOG first, then TF_LOG_PATH.
+  answer: TF_LOG=TRACE TF_LOG_PATH=tf.log terraform plan
+- id: error-types-fourth
+  type: qa
+  prompt: HashiCorp groups Terraform errors into language, state, core, and which fourth type?
+  answer: Provider
+- id: language-errors
+  type: fill_blank
+  prompt: Invalid syntax or references caught by terraform validate are _____ errors.
+  answer: language
+- id: core-errors
+  type: fill_blank
+  prompt: Bugs in Terraform's own engine are classified as _____ errors.
+  answer: core
+- id: provider-errors
+  type: fill_blank
+  prompt: Authentication or API failures raised by plugins are _____ errors.
+  answer: provider
+- id: state-errors
+  type: qa
+  prompt: Which error type covers mismatches between state and real infrastructure?
+  answer: State
+- id: tf-input-env
+  type: fill_blank
+  prompt: Setting the environment variable _____=0 disables interactive input prompts.
+  answer: TF_INPUT
+- id: tf-cli-args
+  type: qa
+  prompt: Which environment variable adds extra default arguments to every terraform command?
+  answer: TF_CLI_ARGS
+- id: tf-cli-args-plan
+  type: qa
+  prompt: Which environment variable adds default arguments only to terraform plan?
+  answer: TF_CLI_ARGS_plan
+- id: tf-data-dir
+  type: fill_blank
+  prompt: Set _____ to store per-directory data somewhere other than .terraform.
+  answer: TF_DATA_DIR
+- id: tf-workspace-env
+  type: qa
+  prompt: Which environment variable selects a CLI workspace without running terraform workspace select?
+  answer: TF_WORKSPACE
+- id: tf-in-automation
+  type: qa
+  prompt: Which environment variable, set to any non-empty value, removes hints about next commands for automated runs?
+  answer: TF_IN_AUTOMATION
+- id: tf-plugin-cache
+  type: qa
+  prompt: Which environment variable enables a shared provider plugin cache directory?
+  answer: TF_PLUGIN_CACHE_DIR
+- id: tf-cli-config-file
+  type: qa
+  prompt: Which environment variable points Terraform to a custom CLI configuration file?
+  answer: TF_CLI_CONFIG_FILE
+- id: import-cli-driven
+  type: fill_blank
+  prompt: The terraform import command is the _____-driven import method, while import blocks are configuration-driven.
+  answer: CLI
+- id: import-block-record
+  type: qa
+  prompt: Which import method leaves a version-controlled record of the import in configuration?
+  answer: Import block
+- id: import-block-no-config
+  type: qa
+  prompt: An import block targets aws_instance.web, no resource block exists, and -generate-config-out is not used. Does plan error or generate config?
+  answer: Error
+- id: generate-config-full-option
+  type: qa
+  prompt: Write the full plan option that writes generated configuration to generated.tf.
+  answer: -generate-config-out=generated.tf
+- id: generate-config-extension
+  type: qa
+  prompt: Which file extension should the -generate-config-out target use so Terraform loads it as configuration?
+  answer: .tf
+- id: state-list-per-line
+  type: qa
+  prompt: terraform state list prints one of what per line?
+  answer: Resource address
+- id: state-mv-args
+  type: fill_blank
+  prompt: terraform state mv takes a source address followed by a _____ address.
+  answer: destination
+- id: show-json-values
+  type: qa
+  prompt: Which top-level key in terraform show -json state output holds the outputs and root module resources?
+  answer: values
+- id: show-json-root-module
+  type: qa
+  prompt: Which key under values in terraform show -json output holds the root module's resources?
+  answer: root_module
+- id: show-json-planned-values
+  type: qa
+  prompt: Which top-level key in plan JSON holds the projected state after the plan is applied?
+  answer: planned_values
+- id: show-json-prior-state
+  type: qa
+  prompt: Which top-level key in plan JSON holds the state as it was before planning?
+  answer: prior_state
+- id: show-json-output-changes
+  type: qa
+  prompt: Which top-level key in plan JSON lists changes to output values?
+  answer: output_changes
+- id: show-json-tf-version
+  type: qa
+  prompt: Which top-level key in terraform show -json output records the Terraform version that produced it?
+  answer: terraform_version
+- id: log-provider-excludes
+  type: qa
+  prompt: TF_LOG_PROVIDER=TRACE is set and TF_LOG is not. Which logs are left out?
+  answer: Core logs
+- id: tf-env-prefix
+  type: qa
+  prompt: Which prefix do Terraform CLI environment variables such as TF_LOG share?
+  answer: TF_
+- id: tf-input-flag
+  type: qa
+  prompt: TF_INPUT=0 behaves like which command-line option? Include the leading dash and value.
+  answer: -input=false
+- id: error-scenario-lock
+  type: qa
+  prompt: terraform plan fails with 'Error acquiring the state lock'. Which error type is this?
+  answer: State
+- id: error-scenario-unsupported-arg
+  type: qa
+  prompt: terraform validate reports 'Unsupported argument' in main.tf. Which error type is this?
+  answer: Language
+- id: error-scenario-403
+  type: qa
+  prompt: A plan fails with an HTTP 403 returned by the cloud API. Which error type is this?
+  answer: Provider
+- id: error-scenario-panic
+  type: qa
+  prompt: Terraform crashes with a Go panic inside its graph walker. Which error type is this?
+  answer: Core
+- id: import-cli-verify
+  type: qa
+  prompt: After a CLI import, which command confirms that configuration matches the imported object?
+  answer: terraform plan
+- id: import-provider-line
+  type: qa
+  prompt: Write the import block line that selects the provider configuration aws.west.
+  answer: provider = aws.west
+- id: state-rm-example
+  type: qa
+  prompt: Write the command that stops tracking aws_instance.old without destroying it.
+  answer: terraform state rm aws_instance.old
+- id: state-push-example
+  type: qa
+  prompt: Write the command that uploads the local file fixed.tfstate to the configured backend.
+  answer: terraform state push fixed.tfstate
+- id: state-backup-flag
+  type: qa
+  prompt: Which flag sets the backup file path for state subcommands that modify local state? Include the leading dash.
+  answer: -backup
+- id: output-json-sensitive
+  type: fill_blank
+  prompt: terraform output -json prints _____ outputs in plain text, unlike the default listing.
+  answer: sensitive
+- id: log-path-export
+  type: qa
+  prompt: Write the bash command that sends logs to ./tf.log for the rest of the session.
+  answer: export TF_LOG_PATH=./tf.log
+- id: import-module-count-address
+  type: qa
+  prompt: Write the address of aws_instance.web inside the first instance of module.app, which uses count.
+  answer: module.app[0].aws_instance.web
+- id: import-module-foreach-address
+  type: qa
+  prompt: Write the address of aws_instance.web inside the instance of module.app keyed "east".
+  answer: module.app["east"].aws_instance.web
+- id: import-block-record-origin
+  type: fill_blank
+  prompt: After an import completes, you may delete the import block or keep it as a record of the resource's _____.
+  answer: origin

@@ -1,7 +1,7 @@
 cards:
   - id: "container-shares-kernel"
     type: qa
-    prompt: "Do containers share the host kernel or each run a full guest operating system?"
+    prompt: "Do containers share the host kernel or each run a full guest operating system? Answer host kernel or guest OS."
     answer: "host kernel"
 
   - id: "namespaces-isolation"
@@ -121,10 +121,722 @@ cards:
 
   - id: "container-log-path"
     type: qa
-    prompt: "Where does the kubelet write container logs on a node?"
+    prompt: "Which node directory holds the per-container log symlinks that node-level log agents commonly tail?"
     answer: "/var/log/containers"
 
   - id: "restartpolicy-always"
     type: qa
     prompt: "Which restartPolicy restarts a container regardless of exit status?"
     answer: "Always"
+
+  # --- containers vs VMs and Linux primitives ---
+  - id: "vm-hypervisor"
+    type: qa
+    prompt: "Which software layer runs virtual machines, each with its own guest kernel?"
+    answer: "hypervisor"
+
+  - id: "container-vs-image"
+    type: fill_blank
+    prompt: "A container is a running instance of a container _____."
+    answer: "image"
+
+  - id: "ns-pid"
+    type: qa
+    prompt: "Which Linux namespace type gives a container its own process ID numbering? Give the short name."
+    answer: "pid"
+
+  - id: "ns-net"
+    type: qa
+    prompt: "Which Linux namespace type gives a container its own interfaces, IP addresses, and routing table? Give the short name."
+    answer: "net"
+
+  - id: "ns-mnt"
+    type: fill_blank
+    prompt: "The _____ namespace (short name) gives a container its own view of filesystem mount points."
+    answer: "mnt"
+
+  - id: "ns-uts"
+    type: qa
+    prompt: "Which Linux namespace type isolates the hostname and domain name? Give the short name."
+    answer: "uts"
+
+  - id: "ns-user"
+    type: fill_blank
+    prompt: "The _____ namespace maps UIDs inside a container to different UIDs on the host."
+    answer: "user"
+
+  - id: "ns-ipc"
+    type: qa
+    prompt: "Which Linux namespace type isolates System V IPC and POSIX message queues? Give the short name."
+    answer: "ipc"
+
+  - id: "cgroups-expansion"
+    type: qa
+    prompt: "What does cgroups stand for?"
+    answer: "control groups"
+
+  - id: "cgroup-v2-unified"
+    type: fill_blank
+    prompt: "cgroup v2 uses a single _____ hierarchy instead of one hierarchy per controller."
+    answer: "unified"
+
+  - id: "cgroup-driver-match"
+    type: qa
+    prompt: "Which cgroup driver is recommended for both the kubelet and the container runtime on systemd-based hosts?"
+    answer: "systemd"
+
+  - id: "chroot-ancestor"
+    type: qa
+    prompt: "Which older Unix system call changes a process's apparent root directory and is an ancestor of container filesystem isolation?"
+    answer: "chroot"
+
+  - id: "capabilities-net-bind"
+    type: qa
+    prompt: "Which Linux capability lets a non-root process bind to ports below 1024?"
+    answer: "NET_BIND_SERVICE"
+
+  - id: "seccomp-runtime-default"
+    type: fill_blank
+    prompt: "The seccompProfile type that applies the container runtime's default syscall filter is _____."
+    answer: "RuntimeDefault"
+
+  - id: "hostusers-field"
+    type: qa
+    prompt: "Which Pod spec field, set to false, runs the Pod in its own user namespace?"
+    answer: "hostUsers"
+
+  # --- Pod internals ---
+  - id: "pause-container"
+    type: qa
+    prompt: "What is the name of the small infrastructure container that holds a Pod's shared namespaces?"
+    answer: "pause"
+
+  - id: "pod-shared-network"
+    type: fill_blank
+    prompt: "Containers in the same Pod reach each other over _____ because they share a network namespace."
+    answer: "localhost"
+
+  - id: "share-process-namespace"
+    type: qa
+    prompt: "Which Pod spec field lets containers in a Pod see each other's processes?"
+    answer: "shareProcessNamespace"
+
+  - id: "pod-shared-volume"
+    type: fill_blank
+    prompt: "An _____ volume is created empty when a Pod starts and is shared by its containers for the Pod's lifetime."
+    answer: "emptyDir"
+
+  - id: "emptydir-memory"
+    type: qa
+    prompt: "Which emptyDir medium value backs the volume with tmpfs in RAM?"
+    answer: "Memory"
+
+  - id: "hostnetwork-field"
+    type: qa
+    prompt: "Which Pod spec field makes a Pod use the node's network namespace?"
+    answer: "hostNetwork"
+
+  - id: "hostpid-field"
+    type: fill_blank
+    prompt: "The Pod spec field _____ shares the host's process ID namespace with the Pod."
+    answer: "hostPID"
+
+  # --- image anatomy ---
+  - id: "image-default-registry"
+    type: qa
+    prompt: "Which registry hostname does an image reference like nginx resolve to by default?"
+    answer: "docker.io"
+
+  - id: "image-default-tag"
+    type: fill_blank
+    prompt: "If an image reference omits a tag, the tag _____ is assumed."
+    answer: "latest"
+
+  - id: "image-digest-algorithm"
+    type: qa
+    prompt: "Which hash algorithm prefix appears in a typical image digest, as in @...:abc123?"
+    answer: "sha256"
+
+  - id: "image-digest-separator"
+    type: qa
+    prompt: "Which character separates the repository name from a digest in an image reference?"
+    answer: "@"
+
+  - id: "image-tag-mutable"
+    type: qa
+    prompt: "Can an image tag be moved to point to different content later? Answer Yes or No."
+    answer: "Yes"
+
+  - id: "image-digest-pull-policy"
+    type: fill_blank
+    prompt: "When an image is referenced by digest and imagePullPolicy is unset, the policy defaults to _____."
+    answer: "IfNotPresent"
+
+  - id: "image-manifest"
+    type: qa
+    prompt: "Which image document lists an image's config and layer digests?"
+    answer: "manifest"
+
+  - id: "image-index-multiarch"
+    type: fill_blank
+    prompt: "A multi-architecture image is described by an OCI image _____, which points to one manifest per platform."
+    answer: "index"
+
+  - id: "manifest-list-docker"
+    type: qa
+    prompt: "What is Docker's older name for a multi-architecture image index?"
+    answer: "manifest list"
+
+  - id: "layers-readonly"
+    type: qa
+    prompt: "Are image layers read-only or writable when a container runs?"
+    answer: "read-only"
+
+  - id: "writable-layer"
+    type: fill_blank
+    prompt: "File changes made at runtime go to a thin writable _____ layer on top of the read-only image layers."
+    answer: "container"
+
+  - id: "copy-on-write"
+    type: qa
+    prompt: "Which strategy copies a file from a read-only layer into the writable layer only when it is modified?"
+    answer: "copy-on-write"
+
+  - id: "overlay2-driver"
+    type: qa
+    prompt: "Which union filesystem storage driver is the common default for Docker and containerd on Linux?"
+    answer: "overlay2"
+
+  - id: "writable-layer-lost"
+    type: fill_blank
+    prompt: "Data stored only in a container's writable layer is _____ when the container is deleted."
+    answer: "lost"
+
+  - id: "layer-sharing"
+    type: fill_blank
+    prompt: "Two images built FROM the same base share those base _____ on disk and in the registry."
+    answer: "layers"
+
+  - id: "scratch-base"
+    type: qa
+    prompt: "Which special Dockerfile base image name means start from an empty filesystem?"
+    answer: "scratch"
+
+  - id: "alpine-libc"
+    type: qa
+    prompt: "Which C standard library does Alpine Linux use instead of glibc?"
+    answer: "musl"
+
+  # --- Dockerfile ---
+  - id: "dockerfile-from"
+    type: fill_blank
+    prompt: "Every Dockerfile build stage starts with a _____ instruction."
+    answer: "FROM"
+
+  - id: "dockerfile-run"
+    type: qa
+    prompt: "Which Dockerfile instruction executes a command at build time and commits the result as a new layer?"
+    answer: "RUN"
+
+  - id: "dockerfile-copy"
+    type: qa
+    prompt: "Which Dockerfile instruction copies files from the build context into the image without URL or archive extraction features?"
+    answer: "COPY"
+
+  - id: "dockerfile-add"
+    type: qa
+    prompt: "Which Dockerfile instruction can fetch remote URLs and auto-extract local tar archives?"
+    answer: "ADD"
+
+  - id: "dockerfile-workdir"
+    type: fill_blank
+    prompt: "The Dockerfile instruction _____ sets the working directory for later instructions and the container."
+    answer: "WORKDIR"
+
+  - id: "dockerfile-env"
+    type: qa
+    prompt: "Which Dockerfile instruction sets an environment variable that persists into running containers?"
+    answer: "ENV"
+
+  - id: "dockerfile-arg"
+    type: qa
+    prompt: "Which Dockerfile instruction defines a build-time variable that is not kept in the running container's environment?"
+    answer: "ARG"
+
+  - id: "dockerfile-user"
+    type: fill_blank
+    prompt: "The Dockerfile instruction _____ sets the UID or username the container process runs as."
+    answer: "USER"
+
+  - id: "dockerfile-expose"
+    type: qa
+    prompt: "Which Dockerfile instruction documents a listening port but does not publish it?"
+    answer: "EXPOSE"
+
+  - id: "dockerfile-label"
+    type: qa
+    prompt: "Which Dockerfile instruction adds key-value metadata to an image?"
+    answer: "LABEL"
+
+  - id: "dockerignore-file"
+    type: qa
+    prompt: "Which file excludes paths from the Docker build context?"
+    answer: ".dockerignore"
+
+  - id: "exec-form"
+    type: fill_blank
+    prompt: "ENTRYPOINT [\"/app\", \"--serve\"] uses the _____ form, which runs the binary directly as PID 1."
+    answer: "exec"
+
+  - id: "shell-form-signal"
+    type: qa
+    prompt: "In shell form, a command is wrapped in /bin/sh -c. Which signal often fails to reach the app as a result?"
+    answer: "SIGTERM"
+
+  - id: "layer-cache-order"
+    type: qa
+    prompt: "To maximize layer cache reuse, should rarely changing instructions go earlier or later in a Dockerfile?"
+    answer: "earlier"
+
+  - id: "multistage-copy-from"
+    type: fill_blank
+    prompt: "In a multi-stage build, COPY --_____=builder takes files out of an earlier stage named builder."
+    answer: "from"
+
+  - id: "docker-build-tag-flag"
+    type: qa
+    prompt: "Which docker build flag names and tags the resulting image? Give the short flag with its dash."
+    answer: "-t"
+
+  - id: "docker-push"
+    type: qa
+    prompt: "Which docker subcommand uploads an image to a registry?"
+    answer: "docker push"
+
+  - id: "buildx-multiplatform"
+    type: qa
+    prompt: "Which Docker CLI plugin, backed by BuildKit, builds images for multiple platforms?"
+    answer: "buildx"
+
+  - id: "buildpacks-no-dockerfile"
+    type: qa
+    prompt: "Which CNCF project turns application source code into OCI images without a Dockerfile?"
+    answer: "Cloud Native Buildpacks"
+
+  # --- Kubernetes command and args ---
+  - id: "k8s-command-overrides"
+    type: fill_blank
+    prompt: "In a Kubernetes container spec, the command field overrides the image's _____."
+    answer: "ENTRYPOINT"
+
+  - id: "k8s-args-overrides"
+    type: qa
+    prompt: "Which Kubernetes container field overrides the image's CMD?"
+    answer: "args"
+
+  - id: "k8s-healthcheck-ignored"
+    type: qa
+    prompt: "Does Kubernetes use a Dockerfile HEALTHCHECK to decide container health? Answer Yes or No."
+    answer: "No"
+
+  # --- OCI, CRI, and runtimes ---
+  - id: "oci-expansion"
+    type: qa
+    prompt: "What does OCI stand for?"
+    answer: "Open Container Initiative"
+
+  - id: "oci-runtime-spec"
+    type: fill_blank
+    prompt: "The OCI _____ specification defines how to run a container from an unpacked filesystem bundle."
+    answer: "runtime"
+
+  - id: "oci-image-spec"
+    type: fill_blank
+    prompt: "The OCI _____ specification defines the format of container images."
+    answer: "image"
+
+  - id: "oci-distribution-spec"
+    type: qa
+    prompt: "Which OCI specification standardizes the API for pushing and pulling content from registries?"
+    answer: "distribution"
+
+  - id: "oci-foundation"
+    type: qa
+    prompt: "Which foundation hosts the Open Container Initiative?"
+    answer: "Linux Foundation"
+
+  - id: "runc-role"
+    type: qa
+    prompt: "What is the reference implementation of the OCI runtime specification?"
+    answer: "runc"
+
+  - id: "crun-language"
+    type: qa
+    prompt: "Which OCI runtime is a lightweight alternative to runc written in C?"
+    answer: "crun"
+
+  - id: "low-level-runtime"
+    type: fill_blank
+    prompt: "runc is called a _____-level runtime because it only creates and runs containers from a bundle."
+    answer: "low"
+
+  - id: "cri-expansion"
+    type: qa
+    prompt: "What does CRI stand for?"
+    answer: "Container Runtime Interface"
+
+  - id: "cri-protocol"
+    type: fill_blank
+    prompt: "The kubelet talks to the container runtime over CRI using the _____ protocol."
+    answer: "gRPC"
+
+  - id: "cri-api-version"
+    type: qa
+    prompt: "Which CRI API version must container runtimes serve for current Kubernetes releases?"
+    answer: "v1"
+
+  - id: "cri-runpodsandbox"
+    type: qa
+    prompt: "Which CRI call does the kubelet make first to create a Pod's sandbox?"
+    answer: "RunPodSandbox"
+
+  - id: "cri-two-services"
+    type: fill_blank
+    prompt: "CRI defines two gRPC services: RuntimeService and _____."
+    answer: "ImageService"
+
+  - id: "containerd-runtime"
+    type: qa
+    prompt: "Which CNCF-graduated container runtime originated from Docker and is widely used as a Kubernetes CRI runtime?"
+    answer: "containerd"
+
+  - id: "crio-runtime"
+    type: qa
+    prompt: "Which CRI runtime was built specifically and only for Kubernetes?"
+    answer: "CRI-O"
+
+  - id: "containerd-socket"
+    type: qa
+    prompt: "What is containerd's default socket path on Linux?"
+    answer: "/run/containerd/containerd.sock"
+
+  - id: "runtime-endpoint-flag"
+    type: fill_blank
+    prompt: "The kubelet setting that points at the CRI socket is --container-runtime-_____."
+    answer: "endpoint"
+
+  - id: "containerd-k8s-namespace"
+    type: qa
+    prompt: "Which containerd namespace holds containers created through the Kubernetes CRI plugin?"
+    answer: "k8s.io"
+
+  - id: "containerd-shim"
+    type: fill_blank
+    prompt: "containerd starts a per-container _____ process so containers keep running if containerd restarts."
+    answer: "shim"
+
+  - id: "cri-dockerd"
+    type: qa
+    prompt: "Which adapter lets Docker Engine act as a CRI runtime after dockershim was removed?"
+    answer: "cri-dockerd"
+
+  - id: "docker-images-still-run"
+    type: qa
+    prompt: "After dockershim removal, can images built with docker build still run on containerd? Answer Yes or No."
+    answer: "Yes"
+
+  - id: "docker-uses-containerd"
+    type: qa
+    prompt: "Which high-level runtime does Docker Engine itself use under the hood to manage containers?"
+    answer: "containerd"
+
+  - id: "moby-project"
+    type: qa
+    prompt: "What is the open source project from which Docker Engine is assembled?"
+    answer: "Moby"
+
+  - id: "gvisor-sandbox"
+    type: qa
+    prompt: "Which sandboxed runtime intercepts syscalls with a user-space kernel, with runtime binary runsc?"
+    answer: "gVisor"
+
+  - id: "kata-containers"
+    type: qa
+    prompt: "Which runtime runs each Pod inside a lightweight virtual machine with its own kernel?"
+    answer: "Kata Containers"
+
+  - id: "firecracker-microvm"
+    type: qa
+    prompt: "Which open source microVM monitor from AWS powers Lambda and can back container sandboxes?"
+    answer: "Firecracker"
+
+  - id: "runtimeclass-kind"
+    type: qa
+    prompt: "Which Kubernetes resource kind selects a container runtime configuration such as gVisor for a Pod?"
+    answer: "RuntimeClass"
+
+  - id: "runtimeclassname-field"
+    type: fill_blank
+    prompt: "A Pod selects a RuntimeClass with the spec._____ field."
+    answer: "runtimeClassName"
+
+  - id: "runtimeclass-handler"
+    type: fill_blank
+    prompt: "A RuntimeClass names the CRI runtime configuration in its _____ field."
+    answer: "handler"
+
+  - id: "runtimeclass-api-group"
+    type: qa
+    prompt: "Which API group contains the RuntimeClass resource?"
+    answer: "node.k8s.io"
+
+  - id: "pod-overhead"
+    type: fill_blank
+    prompt: "A RuntimeClass can declare Pod _____, extra resources added to the Pod's requests for sandbox costs."
+    answer: "overhead"
+
+  # --- CLI tools ---
+  - id: "crictl-tool"
+    type: qa
+    prompt: "Which CLI inspects containers and Pods on a node through the CRI, regardless of runtime?"
+    answer: "crictl"
+
+  - id: "crictl-pods"
+    type: fill_blank
+    prompt: "The command crictl _____ lists Pod sandboxes on a node."
+    answer: "pods"
+
+  - id: "ctr-tool"
+    type: qa
+    prompt: "What is the name of containerd's own low-level debugging CLI?"
+    answer: "ctr"
+
+  - id: "nerdctl-tool"
+    type: qa
+    prompt: "Which Docker-compatible CLI works directly with containerd?"
+    answer: "nerdctl"
+
+  - id: "podman-daemonless"
+    type: qa
+    prompt: "Which Docker-compatible container engine runs without a central daemon and supports rootless containers?"
+    answer: "Podman"
+
+  - id: "buildah-tool"
+    type: qa
+    prompt: "Which tool from the Podman ecosystem specializes in building OCI images, with or without a Dockerfile?"
+    answer: "Buildah"
+
+  - id: "skopeo-tool"
+    type: qa
+    prompt: "Which tool inspects and copies images between registries without pulling them into local storage?"
+    answer: "Skopeo"
+
+  # --- registries ---
+  - id: "harbor-registry"
+    type: qa
+    prompt: "Which CNCF-graduated project is a container registry with RBAC, replication, and vulnerability scanning?"
+    answer: "Harbor"
+
+  - id: "pull-secret-type"
+    type: fill_blank
+    prompt: "The Secret type used for registry credentials is kubernetes.io/_____."
+    answer: "dockerconfigjson"
+
+  - id: "pull-secret-command"
+    type: qa
+    prompt: "Which kubectl create secret subtype builds a registry credential Secret?"
+    answer: "docker-registry"
+
+  - id: "pull-secret-serviceaccount"
+    type: qa
+    prompt: "Which object can carry imagePullSecrets so every Pod using it gets them automatically?"
+    answer: "ServiceAccount"
+
+  - id: "errimagepull-reason"
+    type: qa
+    prompt: "After repeated image pull failures, which waiting reason does a container show while the kubelet retries with delay?"
+    answer: "ImagePullBackOff"
+
+  - id: "image-gc-high-threshold"
+    type: fill_blank
+    prompt: "By default, kubelet image garbage collection starts when disk usage exceeds _____ percent."
+    answer: "85"
+
+  - id: "image-gc-low-threshold"
+    type: qa
+    prompt: "By default, kubelet image garbage collection frees space until disk usage falls to what percent?"
+    answer: "80"
+
+  # --- container lifecycle and termination ---
+  - id: "container-state-waiting"
+    type: qa
+    prompt: "Which container state covers pulling images or applying Secrets before the container starts?"
+    answer: "Waiting"
+
+  - id: "container-state-terminated"
+    type: fill_blank
+    prompt: "A container that ran and then exited, successfully or not, is in the _____ state."
+    answer: "Terminated"
+
+  - id: "restartpolicy-default"
+    type: qa
+    prompt: "What is the default Pod restartPolicy?"
+    answer: "Always"
+
+  - id: "errimagepull-first"
+    type: qa
+    prompt: "Which waiting reason appears when an image pull fails, before the kubelet starts backing off?"
+    answer: "ErrImagePull"
+
+  - id: "crashloopbackoff-reason"
+    type: qa
+    prompt: "Which waiting reason shows that a container keeps crashing and the kubelet is delaying restarts?"
+    answer: "CrashLoopBackOff"
+
+  - id: "crashloop-backoff-cap"
+    type: fill_blank
+    prompt: "The kubelet's restart back-off delay doubles after each crash and is capped at _____ minutes."
+    answer: "5"
+
+  - id: "exit-code-137"
+    type: qa
+    prompt: "Which exit code indicates a container was killed by SIGKILL, as in an OOM kill?"
+    answer: "137"
+
+  - id: "exit-code-sigterm"
+    type: fill_blank
+    prompt: "A process that exits because of SIGTERM reports exit code _____."
+    answer: "143"
+
+  - id: "termination-signal-first"
+    type: qa
+    prompt: "Which signal does the kubelet send first to stop a container gracefully?"
+    answer: "SIGTERM"
+
+  - id: "termination-grace-default"
+    type: fill_blank
+    prompt: "The default terminationGracePeriodSeconds is _____."
+    answer: "30"
+
+  - id: "termination-grace-field"
+    type: qa
+    prompt: "Which Pod spec field sets how long containers get to shut down before SIGKILL?"
+    answer: "terminationGracePeriodSeconds"
+
+  - id: "prestop-hook"
+    type: fill_blank
+    prompt: "The _____ lifecycle hook runs before a container receives its termination signal."
+    answer: "preStop"
+
+  - id: "poststart-hook-study"
+    type: qa
+    prompt: "Which container lifecycle hook runs right after a container is created?"
+    answer: "postStart"
+
+  - id: "termination-message-path"
+    type: qa
+    prompt: "What is the default terminationMessagePath inside a container?"
+    answer: "/dev/termination-log"
+
+  # --- probes ---
+  - id: "liveness-probe-effect"
+    type: fill_blank
+    prompt: "When a _____ probe fails past its threshold, the kubelet restarts the container."
+    answer: "liveness"
+
+  - id: "readiness-probe-effect"
+    type: qa
+    prompt: "Which probe, when failing, removes a Pod from Service endpoints without restarting it?"
+    answer: "readiness"
+
+  - id: "startup-probe-effect"
+    type: qa
+    prompt: "Which probe disables liveness and readiness checks until a slow-starting app is up?"
+    answer: "startup"
+
+  - id: "probe-mechanisms-grpc"
+    type: fill_blank
+    prompt: "Probe mechanisms are exec, httpGet, tcpSocket, and _____."
+    answer: "grpc"
+
+  - id: "probe-period-default"
+    type: qa
+    prompt: "What is the default probe periodSeconds?"
+    answer: "10"
+
+  - id: "probe-failure-default"
+    type: fill_blank
+    prompt: "The default probe failureThreshold is _____."
+    answer: "3"
+
+  # --- init, sidecar, and ephemeral containers ---
+  - id: "init-containers-sequential"
+    type: qa
+    prompt: "Do multiple init containers run in parallel or sequentially?"
+    answer: "sequentially"
+
+  - id: "init-failure-restart"
+    type: fill_blank
+    prompt: "If an init container fails and restartPolicy is Always or OnFailure, the kubelet _____ it until it succeeds."
+    answer: "restarts"
+
+  - id: "sidecar-restartpolicy"
+    type: qa
+    prompt: "Which restartPolicy value, set on an init container, makes it a native sidecar that keeps running?"
+    answer: "Always"
+
+  - id: "kubectl-debug-command"
+    type: qa
+    prompt: "Which kubectl subcommand adds an ephemeral container to a running Pod?"
+    answer: "kubectl debug"
+
+  - id: "kubectl-exec-separator"
+    type: qa
+    prompt: "In kubectl exec, which token separates kubectl's own arguments from the command to run in the container?"
+    answer: "--"
+
+  - id: "kubectl-logs-container-flag"
+    type: fill_blank
+    prompt: "kubectl logs selects a specific container in a multi-container Pod with the -_____ flag."
+    answer: "c"
+
+  - id: "kubectl-logs-previous"
+    type: qa
+    prompt: "Which kubectl logs flag shows logs from the previous, crashed instance of a container? Include the leading dashes."
+    answer: "--previous"
+
+  - id: "kubectl-set-image"
+    type: qa
+    prompt: "Which kubectl subcommand changes a Deployment container's image in place?"
+    answer: "kubectl set image"
+
+  # --- securityContext ---
+  - id: "runasnonroot-field"
+    type: fill_blank
+    prompt: "The securityContext field _____ makes the kubelet refuse to start a container that would run as UID 0."
+    answer: "runAsNonRoot"
+
+  - id: "privileged-field"
+    type: qa
+    prompt: "Which securityContext field gives a container nearly all host privileges?"
+    answer: "privileged"
+
+  - id: "allow-priv-escalation"
+    type: qa
+    prompt: "Which securityContext field stops a process from gaining more privileges than its parent, for example via setuid?"
+    answer: "allowPrivilegeEscalation"
+
+  - id: "capabilities-drop-all"
+    type: fill_blank
+    prompt: "A common hardening pattern is capabilities: drop: [\"_____\"] and then add back only what is needed."
+    answer: "ALL"
+
+  - id: "readonly-rootfs"
+    type: qa
+    prompt: "Which securityContext field makes a container's root filesystem read-only?"
+    answer: "readOnlyRootFilesystem"
+
+  - id: "rootless-containers"
+    type: qa
+    prompt: "What are containers called when the runtime itself runs as an unprivileged user? Answer in two words."
+    answer: "rootless containers"

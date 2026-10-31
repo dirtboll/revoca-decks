@@ -238,3 +238,1053 @@ cards:
       - "Canary"
       - "Cutover"
     answer: "Cutover"
+
+  - id: "x-continuous-deployment"
+    type: multiple_choice
+    prompt: "A team wants every change that passes the pipeline released to production with no human approval. Which practice is this?"
+    options:
+      - "Continuous integration"
+      - "Continuous deployment"
+      - "Continuous delivery"
+      - "Blue-green deployment"
+    answer: "Continuous deployment"
+
+  - id: "x-ci-goal"
+    type: multiple_choice
+    prompt: "What is the main goal of continuous integration?"
+    options:
+      - "Scale Pods on demand"
+      - "Encrypt build artifacts"
+      - "Merge and test changes often"
+      - "Release to prod automatically"
+    answer: "Merge and test changes often"
+
+  - id: "x-build-once"
+    type: multiple_choice
+    prompt: "A pipeline rebuilds the image separately for staging and production, and production behaves differently. Which principle was violated?"
+    options:
+      - "Shift left"
+      - "Least privilege"
+      - "Trunk-based development"
+      - "Build once, deploy many"
+    answer: "Build once, deploy many"
+
+  - id: "x-shift-left"
+    type: multiple_choice
+    prompt: "Running security scans on every pull request instead of after release is an example of what?"
+    options:
+      - "Shift left"
+      - "Cutover"
+      - "Dark launch"
+      - "Roll forward"
+    answer: "Shift left"
+
+  - id: "x-registry"
+    type: multiple_choice
+    prompt: "Where does a CI pipeline typically push a built container image?"
+    options:
+      - "Container registry"
+      - "etcd"
+      - "Kubelet cache"
+      - "Git repository"
+    answer: "Container registry"
+
+  - id: "x-iac"
+    type: multiple_choice
+    prompt: "Managing infrastructure through version-controlled declarative files is called what?"
+    options:
+      - "Configuration drift"
+      - "Continuous integration"
+      - "Platform as a service"
+      - "Infrastructure as code"
+    answer: "Infrastructure as code"
+
+  - id: "x-tekton"
+    type: multiple_choice
+    prompt: "Which project runs CI/CD pipelines as Kubernetes custom resources such as Task and PipelineRun?"
+    options:
+      - "Helm"
+      - "Flux"
+      - "Tekton"
+      - "Kustomize"
+    answer: "Tekton"
+
+  - id: "x-cdf"
+    type: multiple_choice
+    prompt: "Jenkins, Tekton, and Spinnaker are hosted by which foundation?"
+    options:
+      - "Apache Software Foundation"
+      - "CD Foundation"
+      - "CNCF"
+      - "OpenSSF"
+    answer: "CD Foundation"
+
+  - id: "x-dora-cfr"
+    type: multiple_choice
+    prompt: "Which DORA metric tracks the percentage of deployments that cause failures in production?"
+    options:
+      - "Change failure rate"
+      - "Lead time for changes"
+      - "Error budget"
+      - "Deployment frequency"
+    answer: "Change failure rate"
+
+  - id: "x-dora-lead-time"
+    type: multiple_choice
+    prompt: "Which DORA metric measures the time from code commit to running in production?"
+    options:
+      - "Change failure rate"
+      - "Deployment frequency"
+      - "Lead time for changes"
+      - "Mean time between failures"
+    answer: "Lead time for changes"
+
+  - id: "x-roll-forward"
+    type: multiple_choice
+    prompt: "Instead of reverting, a team ships a patched version to fix a bad release. What is this called?"
+    options:
+      - "Canary"
+      - "Rollback"
+      - "Recreate"
+      - "Roll forward"
+    answer: "Roll forward"
+
+  - id: "x-opengitops-count"
+    type: multiple_choice
+    prompt: "How many principles does OpenGitOps v1.0.0 define?"
+    options:
+      - "3"
+      - "4"
+      - "6"
+      - "5"
+    answer: "4"
+
+  - id: "x-opengitops-not"
+    type: multiple_choice
+    prompt: "Which is NOT one of the OpenGitOps principles?"
+    options:
+      - "Continuously Reconciled"
+      - "Pushed by CI"
+      - "Declarative"
+      - "Versioned and Immutable"
+    answer: "Pushed by CI"
+
+  - id: "x-opengitops-pulled"
+    type: multiple_choice
+    prompt: "Which OpenGitOps principle says software agents fetch desired state declarations from the source?"
+    options:
+      - "Versioned and Immutable"
+      - "Continuously Reconciled"
+      - "Declarative"
+      - "Pulled Automatically"
+    answer: "Pulled Automatically"
+
+  - id: "x-opengitops-reconciled"
+    type: multiple_choice
+    prompt: "Which OpenGitOps principle says agents keep observing actual state and applying desired state?"
+    options:
+      - "Versioned and Immutable"
+      - "Declarative"
+      - "Continuously Reconciled"
+      - "Pulled Automatically"
+    answer: "Continuously Reconciled"
+
+  - id: "x-opengitops-versioned"
+    type: multiple_choice
+    prompt: "Which OpenGitOps principle requires desired state to keep a complete version history?"
+    options:
+      - "Versioned and Immutable"
+      - "Continuously Reconciled"
+      - "Pulled Automatically"
+      - "Declarative"
+    answer: "Versioned and Immutable"
+
+  - id: "x-reconciliation"
+    type: multiple_choice
+    prompt: "A controller compares actual state with desired state and fixes the differences. What is this process called?"
+    options:
+      - "Reconciliation"
+      - "Admission"
+      - "Preemption"
+      - "Eviction"
+    answer: "Reconciliation"
+
+  - id: "x-gitops-rollback"
+    type: multiple_choice
+    prompt: "Under GitOps, what is the preferred way to roll back a bad change?"
+    options:
+      - "kubectl edit"
+      - "kubectl patch"
+      - "kubectl scale"
+      - "git revert"
+    answer: "git revert"
+
+  - id: "x-pull-security"
+    type: multiple_choice
+    prompt: "What is a security advantage of pull-based GitOps over push-based CD?"
+    options:
+      - "Faster image builds"
+      - "No cluster credentials in CI"
+      - "No container registry needed"
+      - "No Git repository needed"
+    answer: "No cluster credentials in CI"
+
+  - id: "x-selfheal-edit"
+    type: multiple_choice
+    prompt: "An engineer runs kubectl edit on a resource managed by Argo CD with selfHeal enabled. What happens?"
+    options:
+      - "The change is committed to Git"
+      - "Argo CD deletes the app"
+      - "Argo CD reverts the change"
+      - "Nothing until the next release"
+    answer: "Argo CD reverts the change"
+
+  - id: "x-argocd-outofsync"
+    type: multiple_choice
+    prompt: "How does Argo CD report an app whose live state differs from Git?"
+    options:
+      - "OutOfSync"
+      - "Suspended"
+      - "Degraded"
+      - "Missing"
+    answer: "OutOfSync"
+
+  - id: "x-argocd-degraded"
+    type: multiple_choice
+    prompt: "A Deployment managed by Argo CD has exceeded its progress deadline. Which health status does Argo CD show?"
+    options:
+      - "OutOfSync"
+      - "Healthy"
+      - "Progressing"
+      - "Degraded"
+    answer: "Degraded"
+
+  - id: "x-argocd-progressing"
+    type: multiple_choice
+    prompt: "Which Argo CD health status means resources are still rolling out?"
+    options:
+      - "Healthy"
+      - "Progressing"
+      - "Unknown"
+      - "Degraded"
+    answer: "Progressing"
+
+  - id: "x-argocd-appproject"
+    type: multiple_choice
+    prompt: "A platform team must limit which repos and namespaces a team's Argo CD apps may use. Which resource?"
+    options:
+      - "ClusterRole"
+      - "ApplicationSet"
+      - "AppProject"
+      - "Application"
+    answer: "AppProject"
+
+  - id: "x-argocd-appset"
+    type: multiple_choice
+    prompt: "A team needs the same app deployed to 30 clusters from one template. Which Argo CD resource fits?"
+    options:
+      - "AppProject"
+      - "ApplicationSet"
+      - "Application"
+      - "HelmRelease"
+    answer: "ApplicationSet"
+
+  - id: "x-app-of-apps"
+    type: multiple_choice
+    prompt: "Which Argo CD pattern uses a parent Application that deploys child Application manifests?"
+    options:
+      - "Fan-out"
+      - "Sidecar"
+      - "App of apps"
+      - "Ambassador"
+    answer: "App of apps"
+
+  - id: "x-sync-wave"
+    type: multiple_choice
+    prompt: "Which Argo CD mechanism makes a database resource apply before the app Deployment within one sync?"
+    options:
+      - "Refresh"
+      - "Prune"
+      - "Self-heal"
+      - "Sync waves"
+    answer: "Sync waves"
+
+  - id: "x-presync"
+    type: multiple_choice
+    prompt: "Which Argo CD hook fits a schema migration Job that must run before manifests are applied?"
+    options:
+      - "PreSync"
+      - "SyncFail"
+      - "PostSync"
+      - "Skip"
+    answer: "PreSync"
+
+  - id: "x-argocd-cli-sync"
+    type: multiple_choice
+    prompt: "Which CLI command triggers an Argo CD sync?"
+    options:
+      - "argocd app get"
+      - "argocd app sync"
+      - "argocd app diff"
+      - "argocd repo add"
+    answer: "argocd app sync"
+
+  - id: "x-argo-workflows"
+    type: multiple_choice
+    prompt: "Which Argo project orchestrates multi-step jobs as DAGs on Kubernetes?"
+    options:
+      - "Argo Workflows"
+      - "Argo Rollouts"
+      - "Argo Events"
+      - "Argo CD"
+    answer: "Argo Workflows"
+
+  - id: "x-argo-events"
+    type: multiple_choice
+    prompt: "Which Argo project triggers actions from webhooks, queues, and other event sources?"
+    options:
+      - "Argo CD"
+      - "Argo Rollouts"
+      - "Argo Workflows"
+      - "Argo Events"
+    answer: "Argo Events"
+
+  - id: "x-argo-maturity"
+    type: multiple_choice
+    prompt: "What is the CNCF maturity level of the Argo project?"
+    options:
+      - "Sandbox"
+      - "Archived"
+      - "Graduated"
+      - "Incubating"
+    answer: "Graduated"
+
+  - id: "x-graduated-gitops"
+    type: multiple_choice
+    prompt: "Which of these is a CNCF graduated GitOps project?"
+    options:
+      - "Flux"
+      - "Tekton"
+      - "Jenkins"
+      - "Spinnaker"
+    answer: "Flux"
+
+  - id: "x-flux-source-controller"
+    type: multiple_choice
+    prompt: "Which Flux component fetches artifacts from Git and Helm repositories?"
+    options:
+      - "kustomize-controller"
+      - "helm-controller"
+      - "notification-controller"
+      - "source-controller"
+    answer: "source-controller"
+
+  - id: "x-flux-helmrelease"
+    type: multiple_choice
+    prompt: "Which Flux object declares the desired state of a Helm chart installation?"
+    options:
+      - "Application"
+      - "Kustomization"
+      - "HelmRelease"
+      - "HelmRepository"
+    answer: "HelmRelease"
+
+  - id: "x-flux-ocirepository"
+    type: multiple_choice
+    prompt: "A team stores manifests as OCI artifacts in a registry instead of Git. Which Flux source kind should they use?"
+    options:
+      - "HelmRepository"
+      - "OCIRepository"
+      - "GitRepository"
+      - "Bucket"
+    answer: "OCIRepository"
+
+  - id: "x-flux-bootstrap"
+    type: multiple_choice
+    prompt: "Which command installs Flux and commits its manifests to a Git repository?"
+    options:
+      - "flux install"
+      - "flux create source"
+      - "flux reconcile"
+      - "flux bootstrap"
+    answer: "flux bootstrap"
+
+  - id: "x-flux-notification"
+    type: multiple_choice
+    prompt: "Which Flux controller sends alerts to Slack and receives Git webhooks?"
+    options:
+      - "kustomize-controller"
+      - "notification-controller"
+      - "source-controller"
+      - "helm-controller"
+    answer: "notification-controller"
+
+  - id: "x-flux-image-automation"
+    type: multiple_choice
+    prompt: "Which Flux controller commits updated image tags back to Git?"
+    options:
+      - "helm-controller"
+      - "image-reflector-controller"
+      - "image-automation-controller"
+      - "source-controller"
+    answer: "image-automation-controller"
+
+  - id: "x-flux-reconcile"
+    type: multiple_choice
+    prompt: "A team pushed a fix and does not want to wait for the Flux interval. Which command helps?"
+    options:
+      - "flux reconcile"
+      - "flux suspend"
+      - "flux bootstrap"
+      - "flux uninstall"
+    answer: "flux reconcile"
+
+  - id: "x-flagger"
+    type: multiple_choice
+    prompt: "Which progressive delivery operator from the Flux project automates canary analysis with mesh metrics?"
+    options:
+      - "Knative"
+      - "Flagger"
+      - "KEDA"
+      - "Argo Rollouts"
+    answer: "Flagger"
+
+  - id: "x-argo-rollouts-kind"
+    type: multiple_choice
+    prompt: "Which resource kind replaces a Deployment when using Argo Rollouts?"
+    options:
+      - "Rollout"
+      - "Canary"
+      - "ReplicaSet"
+      - "Release"
+    answer: "Rollout"
+
+  - id: "x-analysistemplate"
+    type: multiple_choice
+    prompt: "Which Argo Rollouts resource defines the Prometheus queries used to promote or abort a canary?"
+    options:
+      - "ServiceMonitor"
+      - "Experiment"
+      - "AnalysisTemplate"
+      - "Rollout"
+    answer: "AnalysisTemplate"
+
+  - id: "x-helm-release"
+    type: multiple_choice
+    prompt: "In Helm, what is a single installed instance of a chart called?"
+    options:
+      - "Template"
+      - "Revision"
+      - "Repository"
+      - "Release"
+    answer: "Release"
+
+  - id: "x-helm-chart-yaml"
+    type: multiple_choice
+    prompt: "Which file holds a Helm chart's name and version?"
+    options:
+      - "kustomization.yaml"
+      - "NOTES.txt"
+      - "Chart.yaml"
+      - "values.yaml"
+    answer: "Chart.yaml"
+
+  - id: "x-helm-values-yaml"
+    type: multiple_choice
+    prompt: "Which file holds a Helm chart's default configuration?"
+    options:
+      - "_helpers.tpl"
+      - "values.yaml"
+      - "Chart.yaml"
+      - "kustomization.yaml"
+    answer: "values.yaml"
+
+  - id: "x-helm-deps"
+    type: multiple_choice
+    prompt: "Where are a Helm 3 chart's dependencies declared?"
+    options:
+      - "Chart.yaml"
+      - "kustomization.yaml"
+      - "values.yaml"
+      - "requirements.lock.yaml"
+    answer: "Chart.yaml"
+
+  - id: "x-helm-upgrade-install"
+    type: multiple_choice
+    prompt: "Which command installs a release if missing or upgrades it if present?"
+    options:
+      - "helm install --replace"
+      - "helm apply"
+      - "helm rollback --force"
+      - "helm upgrade --install"
+    answer: "helm upgrade --install"
+
+  - id: "x-helm-template"
+    type: multiple_choice
+    prompt: "A pipeline needs plain rendered YAML from a chart without contacting the cluster. Which command?"
+    options:
+      - "helm install"
+      - "helm status"
+      - "helm template"
+      - "helm get manifest"
+    answer: "helm template"
+
+  - id: "x-helm-rollback"
+    type: multiple_choice
+    prompt: "A Helm upgrade broke an app. Which command returns release myapp to revision 3?"
+    options:
+      - "helm upgrade myapp 3"
+      - "helm rollback myapp 3"
+      - "helm undo myapp 3"
+      - "helm revert myapp 3"
+    answer: "helm rollback myapp 3"
+
+  - id: "x-helm-tiller"
+    type: multiple_choice
+    prompt: "Which component was removed in Helm 3?"
+    options:
+      - "Tiller"
+      - "Chart.yaml"
+      - "helm CLI"
+      - "values.yaml"
+    answer: "Tiller"
+
+  - id: "x-helm-storage"
+    type: multiple_choice
+    prompt: "Where does Helm 3 store release records by default?"
+    options:
+      - "Tiller's database"
+      - "ConfigMaps in kube-system"
+      - "A local SQLite file"
+      - "Secrets in release namespace"
+    answer: "Secrets in release namespace"
+
+  - id: "x-helm-set"
+    type: multiple_choice
+    prompt: "Which flag overrides a single chart value on the command line?"
+    options:
+      - "--dry-run"
+      - "--namespace"
+      - "--set"
+      - "--values"
+    answer: "--set"
+
+  - id: "x-helm-lint"
+    type: multiple_choice
+    prompt: "Which command checks a chart for problems before packaging?"
+    options:
+      - "helm verify"
+      - "helm test"
+      - "helm status"
+      - "helm lint"
+    answer: "helm lint"
+
+  - id: "x-helm-language"
+    type: multiple_choice
+    prompt: "Which template language does Helm use?"
+    options:
+      - "Jsonnet"
+      - "Go templates"
+      - "Mustache"
+      - "Jinja2"
+    answer: "Go templates"
+
+  - id: "x-artifact-hub"
+    type: multiple_choice
+    prompt: "Which CNCF project is a web app for finding Helm charts, policies, and other packages?"
+    options:
+      - "Artifact Hub"
+      - "OperatorHub"
+      - "Docker Hub"
+      - "Harbor"
+    answer: "Artifact Hub"
+
+  - id: "x-helm-oci"
+    type: multiple_choice
+    prompt: "Besides classic chart repositories, where can Helm 3 store charts?"
+    options:
+      - "OCI registries"
+      - "ConfigMaps"
+      - "etcd"
+      - "Git LFS"
+    answer: "OCI registries"
+
+  - id: "x-kustomize-file"
+    type: multiple_choice
+    prompt: "Which file defines a Kustomize build?"
+    options:
+      - "Chart.yaml"
+      - "values.yaml"
+      - "kustomization.yaml"
+      - "Kptfile"
+    answer: "kustomization.yaml"
+
+  - id: "x-kustomize-apply"
+    type: multiple_choice
+    prompt: "Which kubectl flag applies a Kustomize directory?"
+    options:
+      - "-f"
+      - "-k"
+      - "-R"
+      - "-o"
+    answer: "-k"
+
+  - id: "x-kustomize-vs-helm"
+    type: multiple_choice
+    prompt: "How does Kustomize differ from Helm?"
+    options:
+      - "Needs a server component"
+      - "Uses Go templates"
+      - "Stores releases in Secrets"
+      - "Patches YAML without templates"
+    answer: "Patches YAML without templates"
+
+  - id: "x-kustomize-overlay"
+    type: multiple_choice
+    prompt: "Prod must run 5 replicas while dev runs 1, both from a shared base. Which Kustomize concept fits?"
+    options:
+      - "Generator"
+      - "Chart"
+      - "Hook"
+      - "Overlay"
+    answer: "Overlay"
+
+  - id: "x-kustomize-images"
+    type: multiple_choice
+    prompt: "Which kustomization field changes an image tag without patching the Deployment?"
+    options:
+      - "namePrefix"
+      - "resources"
+      - "images"
+      - "configMapGenerator"
+    answer: "images"
+
+  - id: "x-kustomize-hash"
+    type: multiple_choice
+    prompt: "Why does Kustomize's configMapGenerator append a hash to the ConfigMap name?"
+    options:
+      - "To trigger rollouts on change"
+      - "To encrypt the data"
+      - "To bypass RBAC checks"
+      - "To shorten the name"
+    answer: "To trigger rollouts on change"
+
+  - id: "x-maxunavailable-default"
+    type: multiple_choice
+    prompt: "What is the default maxUnavailable for a Deployment rolling update?"
+    options:
+      - "1"
+      - "25%"
+      - "50%"
+      - "0"
+    answer: "25%"
+
+  - id: "x-maxsurge-default"
+    type: multiple_choice
+    prompt: "What is the default maxSurge for a Deployment rolling update?"
+    options:
+      - "10%"
+      - "100%"
+      - "25%"
+      - "0%"
+    answer: "25%"
+
+  - id: "x-full-capacity"
+    type: multiple_choice
+    prompt: "Which setting keeps the full replica count available throughout a rolling update?"
+    options:
+      - "minReadySeconds: 0"
+      - "maxUnavailable: 0"
+      - "maxSurge: 0"
+      - "replicas: 0"
+    answer: "maxUnavailable: 0"
+
+  - id: "x-rollout-status"
+    type: multiple_choice
+    prompt: "Which command waits and reports whether a Deployment rollout finished?"
+    options:
+      - "kubectl rollout history"
+      - "kubectl get events"
+      - "kubectl rollout resume"
+      - "kubectl rollout status"
+    answer: "kubectl rollout status"
+
+  - id: "x-rollout-history"
+    type: multiple_choice
+    prompt: "Which command lists the past revisions of a Deployment?"
+    options:
+      - "kubectl rollout history"
+      - "kubectl get rs"
+      - "kubectl describe pod"
+      - "kubectl rollout status"
+    answer: "kubectl rollout history"
+
+  - id: "x-to-revision"
+    type: multiple_choice
+    prompt: "Which flag selects a specific revision for kubectl rollout undo?"
+    options:
+      - "--revision"
+      - "--to-revision"
+      - "--version"
+      - "--rollback-to"
+    answer: "--to-revision"
+
+  - id: "x-rollout-restart"
+    type: multiple_choice
+    prompt: "Pods must pick up new ConfigMap env values without editing the Deployment spec. Which command?"
+    options:
+      - "kubectl rollout restart"
+      - "kubectl scale"
+      - "kubectl rollout undo"
+      - "kubectl rollout pause"
+    answer: "kubectl rollout restart"
+
+  - id: "x-rollout-pause"
+    type: multiple_choice
+    prompt: "Which command lets you batch several Deployment edits into a single rollout?"
+    options:
+      - "kubectl rollout history"
+      - "kubectl rollout undo"
+      - "kubectl rollout status"
+      - "kubectl rollout pause"
+    answer: "kubectl rollout pause"
+
+  - id: "x-new-revision"
+    type: multiple_choice
+    prompt: "Which change creates a new Deployment revision?"
+    options:
+      - "Running kubectl get"
+      - "Labeling the Deployment"
+      - "Changing the container image"
+      - "Scaling the replicas"
+    answer: "Changing the container image"
+
+  - id: "x-progress-deadline"
+    type: multiple_choice
+    prompt: "A rollout stalls and the Deployment later reports ProgressDeadlineExceeded. Which field sets that timeout?"
+    options:
+      - "activeDeadlineSeconds"
+      - "progressDeadlineSeconds"
+      - "minReadySeconds"
+      - "terminationGracePeriodSeconds"
+    answer: "progressDeadlineSeconds"
+
+  - id: "x-revision-limit-default"
+    type: multiple_choice
+    prompt: "What is the default revisionHistoryLimit of a Deployment?"
+    options:
+      - "3"
+      - "Unlimited"
+      - "5"
+      - "10"
+    answer: "10"
+
+  - id: "x-readiness-stall"
+    type: multiple_choice
+    prompt: "During a rolling update, new Pods start but never become Ready. What happens to the rollout?"
+    options:
+      - "It deletes the Deployment"
+      - "It switches to Recreate"
+      - "It stalls"
+      - "It completes anyway"
+    answer: "It stalls"
+
+  - id: "x-statefulset-ondelete"
+    type: multiple_choice
+    prompt: "Which StatefulSet update strategy waits for you to delete Pods manually?"
+    options:
+      - "OnDelete"
+      - "Partitioned"
+      - "RollingUpdate"
+      - "Recreate"
+    answer: "OnDelete"
+
+  - id: "x-statefulset-partition"
+    type: multiple_choice
+    prompt: "Which StatefulSet rollingUpdate field enables staged rollouts by Pod ordinal?"
+    options:
+      - "podManagementPolicy"
+      - "partition"
+      - "revisionHistoryLimit"
+      - "maxSurge"
+    answer: "partition"
+
+  - id: "x-recreate-use"
+    type: multiple_choice
+    prompt: "An app cannot tolerate two versions running at once. Which Deployment strategy fits?"
+    options:
+      - "Blue-green"
+      - "Canary"
+      - "RollingUpdate"
+      - "Recreate"
+    answer: "Recreate"
+
+  - id: "x-bluegreen-selector"
+    type: multiple_choice
+    prompt: "In plain Kubernetes, how can blue-green traffic be switched to the new version?"
+    options:
+      - "Restart kube-proxy"
+      - "Edit the Pod IPs"
+      - "Change the Service selector"
+      - "Scale up the old Deployment"
+    answer: "Change the Service selector"
+
+  - id: "x-traffic-mirroring"
+    type: multiple_choice
+    prompt: "Which technique sends a copy of live traffic to a new version and discards its responses?"
+    options:
+      - "Traffic mirroring"
+      - "Canary"
+      - "A/B testing"
+      - "Blue-green"
+    answer: "Traffic mirroring"
+
+  - id: "x-ab-testing"
+    type: multiple_choice
+    prompt: "Which technique routes users by header or cookie to compare conversion between two versions?"
+    options:
+      - "Recreate"
+      - "Blue-green"
+      - "Traffic mirroring"
+      - "A/B testing"
+    answer: "A/B testing"
+
+  - id: "x-gateway-weight"
+    type: multiple_choice
+    prompt: "Which Gateway API HTTPRoute backendRefs field splits traffic 90/10 between two Services?"
+    options:
+      - "weight"
+      - "matches"
+      - "priority"
+      - "timeout"
+    answer: "weight"
+
+  - id: "x-bluegreen-capacity"
+    type: multiple_choice
+    prompt: "Which release pattern briefly needs about double the normal capacity?"
+    options:
+      - "RollingUpdate"
+      - "Blue-green"
+      - "Feature flag"
+      - "Canary"
+    answer: "Blue-green"
+
+  - id: "x-canary-fail"
+    type: multiple_choice
+    prompt: "Automated canary analysis shows a high error rate. What should happen?"
+    options:
+      - "Scale up the canary"
+      - "Promote to 100%"
+      - "Abort and roll back"
+      - "Disable the metrics"
+    answer: "Abort and roll back"
+
+  - id: "x-dark-launch"
+    type: multiple_choice
+    prompt: "A feature is deployed to production but hidden from all users. What is this called?"
+    options:
+      - "Canary"
+      - "Rollback"
+      - "Dark launch"
+      - "Cutover"
+    answer: "Dark launch"
+
+  - id: "x-openfeature"
+    type: multiple_choice
+    prompt: "Which CNCF project defines a vendor-neutral feature flag API?"
+    options:
+      - "OpenTelemetry"
+      - "OpenFeature"
+      - "Open Policy Agent"
+      - "OpenCost"
+    answer: "OpenFeature"
+
+  - id: "x-12factor-config"
+    type: multiple_choice
+    prompt: "According to the Twelve-Factor App, where should config live?"
+    options:
+      - "Environment variables"
+      - "The source tree"
+      - "Hard-coded constants"
+      - "Container image layers"
+    answer: "Environment variables"
+
+  - id: "x-12factor-logs"
+    type: multiple_choice
+    prompt: "Where should a Twelve-Factor app write its logs?"
+    options:
+      - "Directly to a database"
+      - "To /var/log on the node"
+      - "To local rotating files"
+      - "To stdout as a stream"
+    answer: "To stdout as a stream"
+
+  - id: "x-configmap-size"
+    type: multiple_choice
+    prompt: "What is the size limit of a ConfigMap's data?"
+    options:
+      - "No limit"
+      - "10 MiB"
+      - "1 MiB"
+      - "64 KiB"
+    answer: "1 MiB"
+
+  - id: "x-secret-base64"
+    type: multiple_choice
+    prompt: "How are the values in a Secret's data field represented in the manifest?"
+    options:
+      - "Base64-encoded"
+      - "Compressed with gzip"
+      - "AES-encrypted"
+      - "SHA-256 hashed"
+    answer: "Base64-encoded"
+
+  - id: "x-sealed-secrets"
+    type: multiple_choice
+    prompt: "A team wants to commit encrypted Secrets to a public Git repo for GitOps. Which tool fits?"
+    options:
+      - "Trivy"
+      - "Sealed Secrets"
+      - "Kustomize"
+      - "Helm"
+    answer: "Sealed Secrets"
+
+  - id: "x-external-secrets"
+    type: multiple_choice
+    prompt: "Which operator syncs secrets from Vault or a cloud secret manager into Kubernetes Secrets?"
+    options:
+      - "Sealed Secrets"
+      - "Kyverno"
+      - "cert-manager"
+      - "External Secrets Operator"
+    answer: "External Secrets Operator"
+
+  - id: "x-env-update"
+    type: multiple_choice
+    prompt: "A ConfigMap consumed through environment variables is updated. When do running containers see the new values?"
+    options:
+      - "After the Pods restart"
+      - "Immediately"
+      - "On the next kubectl get"
+      - "Within 60 seconds"
+    answer: "After the Pods restart"
+
+  - id: "x-cosign"
+    type: multiple_choice
+    prompt: "Which tool signs container images as part of the Sigstore project?"
+    options:
+      - "Trivy"
+      - "Notary"
+      - "cosign"
+      - "Syft"
+    answer: "cosign"
+
+  - id: "x-sbom"
+    type: multiple_choice
+    prompt: "What lists all components and dependencies inside a software artifact?"
+    options:
+      - "CRD"
+      - "SLO"
+      - "CVE"
+      - "SBOM"
+    answer: "SBOM"
+
+  - id: "x-digest-pin"
+    type: multiple_choice
+    prompt: "Which image reference guarantees the exact same image is deployed every time?"
+    options:
+      - "Branch name tag"
+      - "Image digest"
+      - "latest tag"
+      - "Semantic version tag"
+    answer: "Image digest"
+
+  - id: "x-semver-minor"
+    type: multiple_choice
+    prompt: "In version 2.4.1, which number is the MINOR version?"
+    options:
+      - "4"
+      - "2.4"
+      - "1"
+      - "2"
+    answer: "4"
+
+  - id: "x-knative-serving"
+    type: multiple_choice
+    prompt: "A team wants request-driven containers that scale to zero when idle. Which component fits?"
+    options:
+      - "Argo Workflows"
+      - "Knative Serving"
+      - "Cluster Autoscaler"
+      - "Knative Eventing"
+    answer: "Knative Serving"
+
+  - id: "x-keda-scaledobject"
+    type: multiple_choice
+    prompt: "Which KEDA resource scales a Deployment based on queue length?"
+    options:
+      - "ScaledJob"
+      - "HorizontalPodAutoscaler"
+      - "ScaledObject"
+      - "TriggerAuthentication"
+    answer: "ScaledObject"
+
+  - id: "x-backstage"
+    type: multiple_choice
+    prompt: "Which CNCF project builds internal developer portals around a software catalog?"
+    options:
+      - "Grafana"
+      - "Argo CD"
+      - "Crossplane"
+      - "Backstage"
+    answer: "Backstage"
+
+  - id: "x-golden-path"
+    type: multiple_choice
+    prompt: "In platform engineering, what is an opinionated, supported self-service route to production called?"
+    options:
+      - "Happy path"
+      - "Golden path"
+      - "Critical path"
+      - "Hot path"
+    answer: "Golden path"
+
+  - id: "x-crossplane"
+    type: multiple_choice
+    prompt: "A team wants to provision cloud databases using Kubernetes manifests. Which CNCF project fits?"
+    options:
+      - "Crossplane"
+      - "Rook"
+      - "Helm"
+      - "KubeVirt"
+    answer: "Crossplane"
+
+  - id: "x-operator"
+    type: multiple_choice
+    prompt: "Which pattern pairs a custom controller with a CRD to automate day-2 operations of an app?"
+    options:
+      - "Sidecar"
+      - "Init container"
+      - "Ambassador"
+      - "Operator"
+    answer: "Operator"
+
+  - id: "x-kubectl-diff"
+    type: multiple_choice
+    prompt: "Which command previews the changes a manifest would make to live objects?"
+    options:
+      - "kubectl apply --force"
+      - "kubectl get -o yaml"
+      - "kubectl diff"
+      - "kubectl explain"
+    answer: "kubectl diff"
+
+  - id: "x-server-side-apply"
+    type: multiple_choice
+    prompt: "Which kubectl apply flag moves merging to the API server with field ownership tracking?"
+    options:
+      - "--prune"
+      - "--validate"
+      - "--server-side"
+      - "--force"
+    answer: "--server-side"

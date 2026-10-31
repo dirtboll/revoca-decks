@@ -88,3 +88,443 @@ cards:
       - "Longhorn"
       - "Harbor"
     answer: "Harbor"
+
+  - id: "x-def-not-listed"
+    type: multiple_choice
+    prompt: "Which is NOT given as an example technique in the CNCF cloud native definition?"
+    options:
+      - "Immutable infrastructure"
+      - "Monolithic VMs"
+      - "Service meshes"
+      - "Declarative APIs"
+    answer: "Monolithic VMs"
+
+  - id: "x-def-toil"
+    type: multiple_choice
+    prompt: "The CNCF definition says robust automation lets engineers make high-impact changes with minimal what?"
+    options:
+      - "Testing"
+      - "Cost"
+      - "Latency"
+      - "Toil"
+    answer: "Toil"
+
+  - id: "x-immutable"
+    type: multiple_choice
+    prompt: "A team patches running servers over SSH. Which cloud native principle would replace this practice?"
+    options:
+      - "Vertical scaling"
+      - "Manual change control"
+      - "Immutable infrastructure"
+      - "Pets model"
+    answer: "Immutable infrastructure"
+
+  - id: "x-cattle"
+    type: multiple_choice
+    prompt: "In the pets vs cattle analogy, how are cloud native servers treated?"
+    options:
+      - "As heirlooms"
+      - "As cattle"
+      - "As snowflakes"
+      - "As pets"
+    answer: "As cattle"
+
+  - id: "x-microservices"
+    type: multiple_choice
+    prompt: "Which architecture lets teams build and deploy small services independently?"
+    options:
+      - "Microservices"
+      - "Monolith"
+      - "Client-server"
+      - "Mainframe"
+    answer: "Microservices"
+
+  - id: "x-horizontal"
+    type: multiple_choice
+    prompt: "A web tier adds more Pod replicas under load. What kind of scaling is this?"
+    options:
+      - "Vertical scaling"
+      - "Diagonal scaling"
+      - "Horizontal scaling"
+      - "Manual scaling"
+    answer: "Horizontal scaling"
+
+  - id: "x-vpa"
+    type: multiple_choice
+    prompt: "Which autoscaler adjusts container CPU and memory requests?"
+    options:
+      - "Cluster Autoscaler"
+      - "HorizontalPodAutoscaler"
+      - "KEDA"
+      - "Vertical Pod Autoscaler"
+    answer: "Vertical Pod Autoscaler"
+
+  - id: "x-cluster-autoscaler"
+    type: multiple_choice
+    prompt: "Pods are Pending because every node is full. Which component adds nodes?"
+    options:
+      - "Cluster Autoscaler"
+      - "kube-scheduler"
+      - "HorizontalPodAutoscaler"
+      - "Vertical Pod Autoscaler"
+    answer: "Cluster Autoscaler"
+
+  - id: "x-hpa-metrics"
+    type: multiple_choice
+    prompt: "An HPA cannot read Pod CPU usage. Which component is most likely missing?"
+    options:
+      - "CoreDNS"
+      - "metrics-server"
+      - "etcd"
+      - "kube-proxy"
+    answer: "metrics-server"
+
+  - id: "x-hpa-v2"
+    type: multiple_choice
+    prompt: "Which HPA API version supports multiple and custom metrics?"
+    options:
+      - "apps/v1"
+      - "autoscaling/v1"
+      - "policy/v1"
+      - "autoscaling/v2"
+    answer: "autoscaling/v2"
+
+  - id: "x-serverless"
+    type: multiple_choice
+    prompt: "Which model hides server management and typically bills per execution?"
+    options:
+      - "Bare metal"
+      - "IaaS"
+      - "Serverless"
+      - "Colocation"
+    answer: "Serverless"
+
+  - id: "x-cold-start"
+    type: multiple_choice
+    prompt: "Requests to a function that scaled to zero are slow at first. What causes this?"
+    options:
+      - "Drift"
+      - "Cold start"
+      - "Preemption"
+      - "Throttling"
+    answer: "Cold start"
+
+  - id: "x-cloudevents"
+    type: multiple_choice
+    prompt: "Which CNCF specification standardizes how event data is described?"
+    options:
+      - "gRPC"
+      - "AsyncAPI"
+      - "OpenTelemetry"
+      - "CloudEvents"
+    answer: "CloudEvents"
+
+  - id: "x-faas"
+    type: multiple_choice
+    prompt: "What does FaaS stand for?"
+    options:
+      - "Function as a Service"
+      - "Fabric as a Service"
+      - "Framework as a Service"
+      - "Fleet as a Service"
+    answer: "Function as a Service"
+
+  - id: "x-oci-body"
+    type: multiple_choice
+    prompt: "Which body defines the container image and runtime specifications?"
+    options:
+      - "IETF"
+      - "CNCF TOC"
+      - "Open Container Initiative"
+      - "Docker Inc."
+    answer: "Open Container Initiative"
+
+  - id: "x-cri"
+    type: multiple_choice
+    prompt: "Which interface lets the kubelet use different container runtimes?"
+    options:
+      - "CSI"
+      - "CNI"
+      - "SMI"
+      - "CRI"
+    answer: "CRI"
+
+  - id: "x-cni"
+    type: multiple_choice
+    prompt: "Which interface standardizes Pod network plugins?"
+    options:
+      - "CNI"
+      - "CRI"
+      - "CSI"
+      - "OCI"
+    answer: "CNI"
+
+  - id: "x-csi"
+    type: multiple_choice
+    prompt: "Which interface lets storage vendors ship drivers outside the Kubernetes core code?"
+    options:
+      - "CNI"
+      - "CSI"
+      - "CRI"
+      - "OCI"
+    answer: "CSI"
+
+  - id: "x-runc"
+    type: multiple_choice
+    prompt: "Which is the OCI reference low-level container runtime?"
+    options:
+      - "CRI-O"
+      - "containerd"
+      - "runc"
+      - "Docker"
+    answer: "runc"
+
+  - id: "x-oci-distribution"
+    type: multiple_choice
+    prompt: "Which OCI specification standardizes registry push and pull APIs?"
+    options:
+      - "Runtime Spec"
+      - "Bundle Spec"
+      - "Distribution Spec"
+      - "Image Spec"
+    answer: "Distribution Spec"
+
+  - id: "x-gateway-api"
+    type: multiple_choice
+    prompt: "Which API is the role-oriented successor to Ingress?"
+    options:
+      - "NetworkPolicy"
+      - "Service Mesh Interface"
+      - "Ingress v2"
+      - "Gateway API"
+    answer: "Gateway API"
+
+  - id: "x-service-mesh"
+    type: multiple_choice
+    prompt: "Which layer adds mTLS, retries, and traffic shifting between services without app changes?"
+    options:
+      - "Admission webhook"
+      - "Service mesh"
+      - "Container runtime"
+      - "CNI plugin"
+    answer: "Service mesh"
+
+  - id: "x-envoy"
+    type: multiple_choice
+    prompt: "Which proxy does Istio use as its data plane?"
+    options:
+      - "Envoy"
+      - "HAProxy"
+      - "NGINX"
+      - "Traefik"
+    answer: "Envoy"
+
+  - id: "x-linkerd"
+    type: multiple_choice
+    prompt: "Which CNCF graduated service mesh uses its own Rust micro-proxy?"
+    options:
+      - "Istio"
+      - "Consul"
+      - "Linkerd"
+      - "Kuma"
+    answer: "Linkerd"
+
+  - id: "x-cncf-lf"
+    type: multiple_choice
+    prompt: "The CNCF is part of which organization?"
+    options:
+      - "Linux Foundation"
+      - "OpenJS Foundation"
+      - "Apache Software Foundation"
+      - "Eclipse Foundation"
+    answer: "Linux Foundation"
+
+  - id: "x-first-graduated"
+    type: multiple_choice
+    prompt: "Which project was the first to graduate in the CNCF?"
+    options:
+      - "Prometheus"
+      - "Kubernetes"
+      - "Envoy"
+      - "etcd"
+    answer: "Kubernetes"
+
+  - id: "x-graduation-audit"
+    type: multiple_choice
+    prompt: "Which is a requirement for a CNCF project to graduate?"
+    options:
+      - "Closed-source core"
+      - "Paid support contract"
+      - "Single-vendor ownership"
+      - "Third-party security audit"
+    answer: "Third-party security audit"
+
+  - id: "x-incubating"
+    type: multiple_choice
+    prompt: "A project has real production users and growing contributors but has not yet graduated. Which level is it most likely at?"
+    options:
+      - "Graduated"
+      - "Archived"
+      - "Sandbox"
+      - "Incubating"
+    answer: "Incubating"
+
+  - id: "x-landscape"
+    type: multiple_choice
+    prompt: "Where can you browse cloud native projects and products grouped by category?"
+    options:
+      - "Artifact Hub"
+      - "Docker Hub"
+      - "CNCF Landscape"
+      - "OperatorHub"
+    answer: "CNCF Landscape"
+
+  - id: "x-coredns"
+    type: multiple_choice
+    prompt: "Which CNCF graduated project provides Kubernetes cluster DNS?"
+    options:
+      - "CoreDNS"
+      - "Envoy"
+      - "Linkerd"
+      - "etcd"
+    answer: "CoreDNS"
+
+  - id: "x-opa"
+    type: multiple_choice
+    prompt: "Which CNCF graduated policy engine uses the Rego language?"
+    options:
+      - "Falco"
+      - "Open Policy Agent"
+      - "SPIRE"
+      - "Kyverno"
+    answer: "Open Policy Agent"
+
+  - id: "x-falco"
+    type: multiple_choice
+    prompt: "Which project detects anomalous syscalls in running containers?"
+    options:
+      - "Trivy"
+      - "Harbor"
+      - "Notary"
+      - "Falco"
+    answer: "Falco"
+
+  - id: "x-cilium"
+    type: multiple_choice
+    prompt: "Which CNI plugin is built on eBPF and is a CNCF graduated project?"
+    options:
+      - "Flannel"
+      - "Weave Net"
+      - "Cilium"
+      - "Calico"
+    answer: "Cilium"
+
+  - id: "x-rook"
+    type: multiple_choice
+    prompt: "Which project runs Ceph storage on Kubernetes?"
+    options:
+      - "Vitess"
+      - "Rook"
+      - "Longhorn"
+      - "etcd"
+    answer: "Rook"
+
+  - id: "x-kubevirt"
+    type: multiple_choice
+    prompt: "A team must run legacy virtual machines next to Pods. Which project fits?"
+    options:
+      - "KubeVirt"
+      - "Kata Containers"
+      - "KubeEdge"
+      - "Kubeflow"
+    answer: "KubeVirt"
+
+  - id: "x-kubeedge"
+    type: multiple_choice
+    prompt: "Which CNCF project extends Kubernetes to edge devices?"
+    options:
+      - "Kubeflow"
+      - "KubeEdge"
+      - "KubeVirt"
+      - "kind"
+    answer: "KubeEdge"
+
+  - id: "x-dapr"
+    type: multiple_choice
+    prompt: "Which project offers portable building-block APIs such as pub/sub and state through a sidecar?"
+    options:
+      - "Linkerd"
+      - "Envoy"
+      - "Dapr"
+      - "Knative"
+    answer: "Dapr"
+
+  - id: "x-finops"
+    type: multiple_choice
+    prompt: "Which practice aligns engineering, finance, and business on cloud spend?"
+    options:
+      - "DevOps"
+      - "SecOps"
+      - "GitOps"
+      - "FinOps"
+    answer: "FinOps"
+
+  - id: "x-opencost"
+    type: multiple_choice
+    prompt: "Which CNCF project allocates Kubernetes costs by namespace and workload?"
+    options:
+      - "OpenCost"
+      - "OpenEBS"
+      - "OpenFeature"
+      - "OpenTelemetry"
+    answer: "OpenCost"
+
+  - id: "x-declarative"
+    type: multiple_choice
+    prompt: "Which statement describes a declarative API?"
+    options:
+      - "You edit etcd directly"
+      - "You list ordered commands"
+      - "You specify the desired end state"
+      - "You SSH to each node"
+    answer: "You specify the desired end state"
+
+  - id: "x-circuit-breaker"
+    type: multiple_choice
+    prompt: "Which pattern prevents cascading failures by halting calls to an unhealthy service?"
+    options:
+      - "Circuit breaker"
+      - "Retry storm"
+      - "Sidecar"
+      - "Sticky session"
+    answer: "Circuit breaker"
+
+  - id: "x-cert-manager"
+    type: multiple_choice
+    prompt: "Which project automates TLS certificate issuance and renewal in clusters?"
+    options:
+      - "Harbor"
+      - "cert-manager"
+      - "SPIRE"
+      - "Vault"
+    answer: "cert-manager"
+
+  - id: "x-stateless"
+    type: multiple_choice
+    prompt: "Why do cloud native designs prefer stateless services?"
+    options:
+      - "They never crash"
+      - "They need no network"
+      - "They avoid containers"
+      - "Any replica can serve any request"
+    answer: "Any replica can serve any request"
+
+  - id: "x-self-healing"
+    type: multiple_choice
+    prompt: "A container crashes and the kubelet restarts it automatically. Which cloud native property is shown?"
+    options:
+      - "Self-healing"
+      - "Portability"
+      - "Observability"
+      - "Immutability"
+    answer: "Self-healing"

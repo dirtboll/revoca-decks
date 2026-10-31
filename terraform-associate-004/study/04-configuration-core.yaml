@@ -9,12 +9,12 @@ cards:
   answer: data
 - id: data-destroy
   type: qa
-  prompt: Are objects read by data sources destroyed by terraform destroy?
+  prompt: Are objects read by data sources destroyed by terraform destroy? Answer Yes or No.
   answer: 'No'
 - id: data-refresh
   type: qa
-  prompt: When does Terraform re-read a data source during normal operation?
-  answer: During each plan
+  prompt: During normal operation, in which phase does Terraform read a data source whose arguments are already known? Answer plan or apply.
+  answer: plan
 - id: resource-reference
   type: qa
   prompt: Write the reference to the id attribute of the resource aws_instance.web.
@@ -33,7 +33,7 @@ cards:
   answer: index
 - id: each-key
   type: fill_blank
-  prompt: The for_each attribute that gives a set member is each._____.
+  prompt: In a for_each resource over a map with an entry a = 1, the expression each._____ evaluates to "a".
   answer: key
 - id: path-module
   type: qa
@@ -89,7 +89,7 @@ cards:
   answer: optional
 - id: for-expression
   type: qa
-  prompt: Which expression transforms one collection into another?
+  prompt: Which expression transforms one collection into another? Answer with its keyword.
   answer: for
 - id: dynamic-block
   type: qa
@@ -129,7 +129,7 @@ cards:
   answer: templatefile
 - id: custom-functions
   type: qa
-  prompt: Can users define their own functions in Terraform configuration?
+  prompt: Can users define their own functions in Terraform configuration? Answer Yes or No.
   answer: 'No'
 - id: provider-function-prefix
   type: qa
@@ -165,7 +165,7 @@ cards:
   answer: nullable
 - id: nullable-default
   type: qa
-  prompt: What is the default value of nullable?
+  prompt: What is the default value of nullable? Answer true or false.
   answer: 'true'
 - id: nonsensitive-fn
   type: qa
@@ -181,19 +181,19 @@ cards:
   answer: terraform_data
 - id: replace-triggered-by-locals
   type: qa
-  prompt: Can replace_triggered_by reference a local value directly?
+  prompt: Can replace_triggered_by reference a local value directly? Answer Yes or No.
   answer: 'No'
 - id: count-known
   type: qa
-  prompt: Must count be known before Terraform performs remote actions?
+  prompt: Must count be known before Terraform performs remote actions? Answer Yes or No.
   answer: 'Yes'
 - id: for-each-known
   type: qa
-  prompt: Must for_each keys be known before Terraform performs remote actions?
+  prompt: Must for_each keys be known before Terraform performs remote actions? Answer Yes or No.
   answer: 'Yes'
 - id: for-each-sensitive
   type: qa
-  prompt: Can sensitive values be used as for_each keys?
+  prompt: Can sensitive values be used as for_each keys? Answer Yes or No.
   answer: 'No'
 - id: splat-symbol
   type: qa
@@ -201,7 +201,7 @@ cards:
   answer: '[*]'
 - id: splat-map
   type: qa
-  prompt: Can a splat expression iterate over a map?
+  prompt: Can a splat expression iterate over a map? Answer Yes or No.
   answer: 'No'
 - id: conditional-symbol
   type: qa
@@ -209,9 +209,1049 @@ cards:
   answer: '?'
 - id: template-interpolation
   type: fill_blank
-  prompt: Terraform string templates interpolate values with the _____ sequence.
+  prompt: Terraform string templates interpolate values with the _____ sequence (write the delimiters with nothing inside).
   answer: ${}
 - id: template-directive
   type: qa
   prompt: Which sequence begins a template directive such as an if?
   answer: '%{'
+- id: res-label-count
+  type: qa
+  prompt: How many labels does a resource block take? Answer with a digit.
+  answer: '2'
+- id: res-first-label
+  type: fill_blank
+  prompt: In resource "aws_instance" "web", the label aws_instance is the resource _____.
+  answer: type
+- id: res-second-label
+  type: fill_blank
+  prompt: In resource "aws_instance" "web", the label web is the resource's local _____.
+  answer: name
+- id: res-type-provider
+  type: qa
+  prompt: By default, which provider does the resource type google_compute_instance belong to? Answer with the provider's local name.
+  answer: google
+- id: res-name-unique-scope
+  type: qa
+  prompt: Within what scope must a resource's type and local name combination be unique? Answer with one word.
+  answer: module
+- id: res-known-after-apply
+  type: fill_blank
+  prompt: In a plan, an attribute whose value the provider determines only later in the run is shown as (known after _____).
+  answer: apply
+- id: res-new-object
+  type: qa
+  prompt: A resource block exists in configuration but has no object in state. What does apply do with it? Answer with one verb.
+  answer: create
+- id: res-removed-block
+  type: qa
+  prompt: A resource block is deleted from configuration while its object is still in state (no removed block). What does apply do to the object? Answer with one verb.
+  answer: destroy
+- id: res-force-new
+  type: fill_blank
+  prompt: When an argument that cannot be updated in place changes, Terraform destroys the object and _____ it.
+  answer: recreates
+- id: res-in-place
+  type: fill_blank
+  prompt: When the provider supports it, Terraform updates an existing object _____ instead of replacing it.
+  answer: in-place
+- id: res-provider-meta
+  type: qa
+  prompt: Which resource meta-argument selects a non-default provider configuration?
+  answer: provider
+- id: res-provider-alias-value
+  type: qa
+  prompt: Write the value of the provider meta-argument that selects the aws provider configuration with alias west.
+  answer: aws.west
+- id: res-timeouts
+  type: fill_blank
+  prompt: Some resource types accept a nested _____ block that sets how long create, update, and delete operations may take.
+  answer: timeouts
+- id: res-name-digit
+  type: qa
+  prompt: Can a resource local name start with a digit? Answer Yes or No.
+  answer: 'No'
+- id: identifier-extra-char
+  type: qa
+  prompt: Besides letters, digits, and underscores, which character may appear in Terraform identifiers? Answer with the character.
+  answer: '-'
+- id: res-argument-term
+  type: fill_blank
+  prompt: Inside a block body, an assignment such as ami = "ami-123" is called an _____.
+  answer: argument
+- id: res-attribute-term
+  type: qa
+  prompt: What is the term for a value a resource exports (such as id or arn) that other expressions can reference? Answer in singular.
+  answer: attribute
+- id: res-managed-term
+  type: qa
+  prompt: What kind of resources does Terraform call those declared with resource blocks, as opposed to data resources? Answer with one word.
+  answer: managed
+- id: data-resource-term
+  type: qa
+  prompt: What do the Terraform docs call a resource declared with a data block? Answer with two words.
+  answer: data resource
+- id: count-meta
+  type: fill_blank
+  prompt: The _____ meta-argument creates a fixed number of instances of one resource block.
+  answer: count
+- id: for-each-meta
+  type: fill_blank
+  prompt: The _____ meta-argument creates one instance per element of a map or a set of strings.
+  answer: for_each
+- id: count-and-for-each
+  type: qa
+  prompt: Can one resource block set both count and for_each? Answer Yes or No.
+  answer: 'No'
+- id: for-each-toset
+  type: qa
+  prompt: Which function converts a list of strings so it can be passed to for_each?
+  answer: toset
+- id: count-instance-address
+  type: qa
+  prompt: Write the address of the first instance of aws_instance.web created with count.
+  answer: aws_instance.web[0]
+- id: for-each-instance-address
+  type: qa
+  prompt: Write the address of the instance with key "a" of aws_instance.web created with for_each.
+  answer: aws_instance.web["a"]
+- id: each-value
+  type: fill_blank
+  prompt: In a for_each resource over a map with an entry a = 1, the expression each._____ evaluates to 1.
+  answer: value
+- id: set-each-key
+  type: qa
+  prompt: When for_each iterates over a set of strings, each.key is equal to which other value? Answer in the form each.x.
+  answer: each.value
+- id: count-zero
+  type: qa
+  prompt: What count value makes Terraform create no instances of a resource? Answer with a number.
+  answer: '0'
+- id: count-conditional
+  type: fill_blank
+  prompt: 'A common pattern to create a resource only when enabled is count = var.enabled ? 1 : _____.'
+  answer: '0'
+- id: count-ref-type
+  type: qa
+  prompt: A resource uses count. Referencing aws_instance.web without an index produces a list or a map? Answer list or map.
+  answer: list
+- id: for-each-ref-type
+  type: qa
+  prompt: A resource uses for_each. Referencing aws_instance.web without a key produces a list or a map? Answer list or map.
+  answer: map
+- id: count-churn
+  type: qa
+  prompt: 'Which meta-argument avoids replacing unrelated instances when an item is removed from the middle of the collection: count or for_each?'
+  answer: for_each
+- id: module-count
+  type: qa
+  prompt: Besides resource and data blocks, which block type accepts count and for_each? Answer with the block keyword.
+  answer: module
+- id: count-index-name
+  type: qa
+  prompt: Write the string template that names count instances web-0, web-1, and so on, including the double quotes.
+  answer: '"web-${count.index}"'
+- id: for-each-map-element
+  type: fill_blank
+  prompt: for_each accepts a map or a set of _____.
+  answer: strings
+- id: data-deferred-apply
+  type: qa
+  prompt: A data source argument depends on a value that is known only after apply. In which phase is the data source read? Answer plan or apply.
+  answer: apply
+- id: data-count
+  type: qa
+  prompt: Can a data block use the count meta-argument? Answer Yes or No.
+  answer: 'Yes'
+- id: data-scenario-vpc
+  type: qa
+  prompt: A config needs the ID of a VPC that another team manages outside this configuration. Which block keyword should look it up?
+  answer: data
+- id: data-in-state
+  type: qa
+  prompt: Does Terraform record data source results in state? Answer Yes or No.
+  answer: 'Yes'
+- id: data-most-recent
+  type: qa
+  prompt: Which aws_ami data source argument picks the newest image when several match the filters?
+  answer: most_recent
+- id: data-count-instance-ref
+  type: qa
+  prompt: Write the reference to the id of the second instance of data.aws_subnet.app, which uses count.
+  answer: data.aws_subnet.app[1].id
+- id: data-provider-arg
+  type: fill_blank
+  prompt: Like a resource, a data block can select an aliased plugin configuration with the _____ meta-argument.
+  answer: provider
+- id: local-ref
+  type: qa
+  prompt: Write the reference to the local value named common_tags.
+  answer: local.common_tags
+- id: module-output-ref
+  type: qa
+  prompt: Write the reference to the output vpc_id of the module block named network.
+  answer: module.network.vpc_id
+- id: module-resource-address
+  type: qa
+  prompt: Write the address of resource aws_vpc.main inside the module call named network.
+  answer: module.network.aws_vpc.main
+- id: path-root
+  type: qa
+  prompt: Which value gives the filesystem path of the root module?
+  answer: path.root
+- id: path-cwd
+  type: qa
+  prompt: Which value gives the original working directory from which Terraform was run?
+  answer: path.cwd
+- id: self-object
+  type: fill_blank
+  prompt: Inside provisioner and connection blocks, the parent resource is referenced through the _____ object.
+  answer: self
+- id: implicit-dependency
+  type: qa
+  prompt: When one resource's argument references another resource's attribute, what kind of dependency does Terraform infer? Answer with one word.
+  answer: implicit
+- id: dependency-graph
+  type: fill_blank
+  prompt: Terraform uses references between objects to build a dependency _____.
+  answer: graph
+- id: splat-count-ids
+  type: qa
+  prompt: Write a splat expression that returns all id values of aws_instance.web, which uses count.
+  answer: aws_instance.web[*].id
+- id: for-each-values-fn
+  type: qa
+  prompt: Which function turns the map of instances of a for_each resource into a list so you can apply a splat?
+  answer: values
+- id: legacy-splat
+  type: qa
+  prompt: What is the older attribute-only splat operator that predates [*]? Answer with the two characters.
+  answer: .*
+- id: index-syntax-map
+  type: qa
+  prompt: Write the expression that reads key "env" from the map var.tags using index (bracket) syntax.
+  answer: var.tags["env"]
+- id: list-first-index
+  type: qa
+  prompt: Lists and tuples are indexed starting from which number?
+  answer: '0'
+- id: var-label-count
+  type: qa
+  prompt: How many labels does a variable block take? Answer with a digit.
+  answer: '1'
+- id: var-type-arg
+  type: fill_blank
+  prompt: The variable argument _____ constrains which kinds of values are accepted.
+  answer: type
+- id: var-description-arg
+  type: fill_blank
+  prompt: The variable argument _____ documents the variable's purpose for callers.
+  answer: description
+- id: var-required-arg
+  type: qa
+  prompt: Omitting which variable argument makes the variable required?
+  answer: default
+- id: var-default-literal
+  type: qa
+  prompt: Can a variable's default value reference another variable or a resource attribute? Answer Yes or No.
+  answer: 'No'
+- id: var-type-omitted
+  type: qa
+  prompt: If a variable has no type argument, which type constraint keyword effectively applies?
+  answer: any
+- id: var-reserved-names
+  type: fill_blank
+  prompt: Variable names cannot be source, version, providers, count, for_each, lifecycle, depends_on, or _____.
+  answer: locals
+- id: input-false-flag
+  type: qa
+  prompt: Which option makes Terraform fail instead of prompting interactively for unset variables? Give the flag with its value.
+  answer: -input=false
+- id: tfvars-auto-file
+  type: qa
+  prompt: Which HCL variable definitions file in the root module directory is loaded automatically, apart from *.auto.tfvars files? Give the filename.
+  answer: terraform.tfvars
+- id: tfvars-json-file
+  type: qa
+  prompt: Which JSON variable definitions file is loaded automatically? Give the exact filename.
+  answer: terraform.tfvars.json
+- id: tfvars-vs-json
+  type: qa
+  prompt: 'Which wins: terraform.tfvars or terraform.tfvars.json?'
+  answer: terraform.tfvars.json
+- id: tfvars-assign
+  type: fill_blank
+  prompt: Each line in a .tfvars file assigns a value with the syntax name _____ value.
+  answer: '='
+- id: var-precedence-lowest
+  type: qa
+  prompt: 'Which variable source has the lowest precedence: environment variables, terraform.tfvars, *.auto.tfvars, or -var? Answer exactly as listed.'
+  answer: environment variables
+- id: var-cli-order
+  type: qa
+  prompt: When -var and -var-file options set the same variable several times, which occurrence wins? Answer first or last.
+  answer: last
+- id: tf-var-example
+  type: qa
+  prompt: Write the environment variable name that sets the input variable instance_type.
+  answer: TF_VAR_instance_type
+- id: undeclared-var-cli
+  type: qa
+  prompt: Using -var to set a variable that is not declared produces an error or a warning?
+  answer: error
+- id: undeclared-var-file
+  type: qa
+  prompt: A .tfvars file sets a variable that is not declared. Does Terraform produce an error or a warning?
+  answer: warning
+- id: child-var-set
+  type: fill_blank
+  prompt: Input variables of a child configuration are set as arguments in the parent's calling _____ block.
+  answer: module
+- id: var-flag-single
+  type: qa
+  prompt: Which flag sets one input variable on the command line? Include the leading dash.
+  answer: -var
+- id: sensitive-plan-display
+  type: fill_blank
+  prompt: In plan output, a redacted variable value appears as (_____ value).
+  answer: sensitive
+- id: var-analogy
+  type: fill_blank
+  prompt: Input variables are like function _____ in a programming language.
+  answer: arguments
+- id: output-value-arg
+  type: fill_blank
+  prompt: The only required argument of an output block is _____.
+  answer: value
+- id: output-label
+  type: fill_blank
+  prompt: In output "instance_ip" { ... }, the label instance_ip is the output's _____.
+  answer: name
+- id: output-description
+  type: qa
+  prompt: Which output argument explains the output's purpose to readers?
+  answer: description
+- id: output-sensitive-error
+  type: fill_blank
+  prompt: If a root module output references a sensitive value without sensitive = true, Terraform reports an _____.
+  answer: error
+- id: output-command
+  type: qa
+  prompt: Which command prints root module output values from the state?
+  answer: terraform output
+- id: output-json-flag
+  type: qa
+  prompt: Which terraform output flag prints all outputs as machine-readable JSON? Include the leading dash.
+  answer: -json
+- id: output-raw-flag
+  type: qa
+  prompt: Which terraform output flag prints one string output without quotes for shell scripts? Include the leading dash.
+  answer: -raw
+- id: output-child-shown
+  type: qa
+  prompt: After apply, does the CLI show a child module's outputs that the root module does not re-export? Answer Yes or No.
+  answer: 'No'
+- id: output-stored-where
+  type: qa
+  prompt: Where does Terraform persist root module output values between runs? Answer with one word.
+  answer: state
+- id: output-sensitive-listing
+  type: fill_blank
+  prompt: When terraform output lists all outputs, a redacted output's value is shown as <_____>.
+  answer: sensitive
+- id: output-json-plaintext
+  type: qa
+  prompt: Does terraform output -json show sensitive values in plain text? Answer Yes or No.
+  answer: 'Yes'
+- id: output-analogy
+  type: fill_blank
+  prompt: Output values are like a function's _____ values.
+  answer: return
+- id: output-depends-on
+  type: qa
+  prompt: Which output argument adds an explicit dependency and should be used only as a last resort?
+  answer: depends_on
+- id: locals-block
+  type: fill_blank
+  prompt: Local values are declared inside a _____ block.
+  answer: locals
+- id: local-prefix
+  type: qa
+  prompt: Values declared in a locals block are referenced with which singular prefix? Answer without the dot.
+  answer: local
+- id: locals-override
+  type: qa
+  prompt: Can a local value be overridden from the command line the way a variable can? Answer Yes or No.
+  answer: 'No'
+- id: locals-reference-each-other
+  type: qa
+  prompt: Can one local value reference another local value? Answer Yes or No.
+  answer: 'Yes'
+- id: locals-purpose
+  type: qa
+  prompt: Which block keyword names an expression reused several times within one module?
+  answer: locals
+- id: locals-scope
+  type: qa
+  prompt: Are local values visible outside the module that declares them? Answer Yes or No.
+  answer: 'No'
+- id: locals-analogy
+  type: fill_blank
+  prompt: Local values are like a function's temporary local _____.
+  answer: variables
+- id: primitive-bool
+  type: fill_blank
+  prompt: Terraform's primitive types are string, number, and _____.
+  answer: bool
+- id: number-single-type
+  type: qa
+  prompt: Terraform uses one numeric type for both whole and fractional values. What is its keyword?
+  answer: number
+- id: null-value
+  type: qa
+  prompt: Which value represents absence and, when assigned to an argument, behaves as if the argument were omitted?
+  answer: 'null'
+- id: collection-three
+  type: fill_blank
+  prompt: The three collection types are list, map, and _____.
+  answer: set
+- id: structural-two
+  type: fill_blank
+  prompt: The two structural types are object and _____.
+  answer: tuple
+- id: any-keyword
+  type: qa
+  prompt: Which type keyword is a placeholder that accepts any type?
+  answer: any
+- id: list-string-constraint
+  type: qa
+  prompt: Write the type constraint for a list of strings.
+  answer: list(string)
+- id: map-number-constraint
+  type: qa
+  prompt: Write the type constraint for a map of numbers.
+  answer: map(number)
+- id: set-string-constraint
+  type: qa
+  prompt: Write the type constraint for a set of strings.
+  answer: set(string)
+- id: object-constraint
+  type: qa
+  prompt: Write the object type constraint with one string attribute named name. Use no spaces.
+  answer: object({name=string})
+- id: tuple-constraint
+  type: qa
+  prompt: Write the tuple type constraint for a string followed by a number. Use no spaces.
+  answer: tuple([string,number])
+- id: map-object-constraint
+  type: qa
+  prompt: Write the type constraint for a map whose values are objects with one number attribute named port. Use no spaces.
+  answer: map(object({port=number}))
+- id: optional-default-value
+  type: qa
+  prompt: With the attribute type optional(string, "dev"), what value does an omitted attribute get? Answer without quotes.
+  answer: dev
+- id: map-key-type
+  type: qa
+  prompt: Map keys are always of which type?
+  answer: string
+- id: string-to-number
+  type: qa
+  prompt: Can the string "hello" be automatically converted to a number? Answer Yes or No.
+  answer: 'No'
+- id: set-index-access
+  type: qa
+  prompt: Can you read a set element by index, as in var.zones[0]? Answer Yes or No.
+  answer: 'No'
+- id: list-literal-brackets
+  type: qa
+  prompt: Which pair of brackets delimits a list or tuple literal? Answer with the pair.
+  answer: '[]'
+- id: map-literal-braces
+  type: qa
+  prompt: Which pair of brackets delimits a map or object literal? Answer with the pair.
+  answer: '{}'
+- id: map-literal-colon
+  type: fill_blank
+  prompt: In a map literal, each key and value can be separated by = or by _____.
+  answer: ':'
+- id: object-for-mixed
+  type: qa
+  prompt: Which type keyword fits a value with attributes name (a string) and port (a number)?
+  answer: object
+- id: string-quote-char
+  type: qa
+  prompt: Which quote character delimits Terraform string literals? Answer with the character.
+  answer: '"'
+- id: heredoc-standard
+  type: qa
+  prompt: Write the standard heredoc opener for a marker named EOT.
+  answer: <<EOT
+- id: heredoc-indented
+  type: qa
+  prompt: Write the heredoc opener that strips common leading indentation, for a marker named EOT.
+  answer: <<-EOT
+- id: comment-hash
+  type: qa
+  prompt: Which character begins the idiomatic single-line comment in Terraform?
+  answer: '#'
+- id: comment-slashes
+  type: qa
+  prompt: 'Besides #, which two-character sequence also begins a single-line comment?'
+  answer: //
+- id: comment-block-end
+  type: fill_blank
+  prompt: A multi-line comment starts with /* and ends with _____.
+  answer: '*/'
+- id: escape-interpolation
+  type: qa
+  prompt: How do you write a literal ${ in a string so it does not start interpolation?
+  answer: $${
+- id: escape-directive
+  type: qa
+  prompt: How do you write a literal %{ in a string so it does not start a directive?
+  answer: '%%{'
+- id: type-function
+  type: qa
+  prompt: Which function, available only in terraform console, returns the type of a value?
+  answer: type
+- id: tf-file-ext
+  type: qa
+  prompt: Which file extension do Terraform configuration files in native syntax use? Include the dot.
+  answer: .tf
+- id: tf-json-ext
+  type: qa
+  prompt: Which file extension marks a configuration file written in JSON syntax? Include the leading dot.
+  answer: .tf.json
+- id: module-directory
+  type: fill_blank
+  prompt: A Terraform module is the set of .tf files in a single _____.
+  answer: directory
+- id: override-file
+  type: fill_blank
+  prompt: Files named override.tf or ending in _____.tf are merged on top of the normal configuration.
+  answer: _override
+- id: hcl-block-labels
+  type: fill_blank
+  prompt: In HCL, a block has a type, zero or more _____, and a body in braces.
+  answer: labels
+- id: hcl-encoding
+  type: qa
+  prompt: Which character encoding must Terraform configuration files use?
+  answer: UTF-8
+- id: op-modulo
+  type: qa
+  prompt: Which arithmetic operator returns the remainder of a division?
+  answer: '%'
+- id: op-equal
+  type: qa
+  prompt: Which operator tests two values for equality?
+  answer: ==
+- id: op-not-equal
+  type: qa
+  prompt: Which operator tests two values for inequality?
+  answer: '!='
+- id: op-and
+  type: qa
+  prompt: Which operator is logical AND?
+  answer: '&&'
+- id: op-or
+  type: qa
+  prompt: Which operator is logical OR?
+  answer: '||'
+- id: op-not
+  type: qa
+  prompt: Which operator is logical NOT?
+  answer: '!'
+- id: no-string-plus
+  type: qa
+  prompt: Does the + operator concatenate strings in Terraform? Answer Yes or No.
+  answer: 'No'
+- id: conditional-colon
+  type: qa
+  prompt: In a conditional expression, which character separates the true result from the false result?
+  answer: ':'
+- id: for-list-brackets
+  type: qa
+  prompt: Which brackets around a for expression produce a tuple (list) result? Answer with the pair.
+  answer: '[]'
+- id: for-map-braces
+  type: qa
+  prompt: Which brackets around a for expression produce an object (map) result? Answer with the pair.
+  answer: '{}'
+- id: for-map-arrow
+  type: qa
+  prompt: In a for expression that builds a map, which symbol separates the key expression from the value expression?
+  answer: =>
+- id: for-if-filter
+  type: fill_blank
+  prompt: A for expression filters elements with a trailing _____ clause.
+  answer: if
+- id: for-list-index
+  type: qa
+  prompt: 'In [for i, v in var.list : v], what does i hold? Answer with one word.'
+  answer: index
+- id: for-map-key
+  type: qa
+  prompt: 'In [for k, v in var.map : v], what does k hold? Answer with one word.'
+  answer: key
+- id: for-grouping
+  type: fill_blank
+  prompt: Adding _____ after the value expression of a map for expression groups duplicate keys into lists.
+  answer: '...'
+- id: for-upper-result
+  type: qa
+  prompt: 'What does [for s in ["a","b"] : upper(s)] return? Write it in list syntax with no spaces.'
+  answer: '["A","B"]'
+- id: splat-null
+  type: fill_blank
+  prompt: Applying a [*] splat to a null value returns an empty _____.
+  answer: list
+- id: dynamic-content
+  type: fill_blank
+  prompt: Inside a dynamic block, the generated block's arguments go in a nested _____ block.
+  answer: content
+- id: dynamic-iterator
+  type: fill_blank
+  prompt: The dynamic block argument _____ renames the temporary variable that holds the current element.
+  answer: iterator
+- id: dynamic-default-name
+  type: qa
+  prompt: In dynamic "ingress" with no iterator argument, what name holds the current element? Answer with the name only.
+  answer: ingress
+- id: dynamic-value-expr
+  type: qa
+  prompt: In dynamic "ingress" with no iterator argument, write the expression for the current element's value.
+  answer: ingress.value
+- id: dynamic-for-each
+  type: fill_blank
+  prompt: A dynamic block's source collection goes in its _____ argument.
+  answer: for_each
+- id: dynamic-meta-args
+  type: qa
+  prompt: Can a dynamic block generate meta-argument blocks such as lifecycle? Answer Yes or No.
+  answer: 'No'
+- id: dynamic-overuse
+  type: qa
+  prompt: HashiCorp warns that overusing which block type makes configuration hard to read?
+  answer: dynamic
+- id: template-endif
+  type: qa
+  prompt: Which directive closes a %{ if } template section? Write it with no spaces.
+  answer: '%{endif}'
+- id: template-endfor
+  type: qa
+  prompt: Which directive closes a %{ for } template section? Write it with no spaces.
+  answer: '%{endfor}'
+- id: template-strip
+  type: fill_blank
+  prompt: Adding a _____ character just inside the braces of a template sequence strips adjacent whitespace.
+  answer: '~'
+- id: expand-args
+  type: fill_blank
+  prompt: To pass a list's elements as separate function arguments, write min(var.nums_____).
+  answer: '...'
+- id: fn-max-value
+  type: qa
+  prompt: What does max(5, 12, 9) return?
+  answer: '12'
+- id: fn-min-value
+  type: qa
+  prompt: What does min(3, 1, 7) return?
+  answer: '1'
+- id: fn-abs-value
+  type: qa
+  prompt: What does abs(-4) return?
+  answer: '4'
+- id: fn-ceil-value
+  type: qa
+  prompt: What does ceil(4.1) return?
+  answer: '5'
+- id: fn-floor-value
+  type: qa
+  prompt: What does floor(4.9) return?
+  answer: '4'
+- id: fn-pow-value
+  type: qa
+  prompt: What does pow(2, 3) return?
+  answer: '8'
+- id: fn-signum-value
+  type: qa
+  prompt: What does signum(-7) return?
+  answer: '-1'
+- id: fn-parseint-value
+  type: qa
+  prompt: What does parseint("FF", 16) return?
+  answer: '255'
+- id: fn-length-string
+  type: qa
+  prompt: What does length("hello") return?
+  answer: '5'
+- id: fn-join-value
+  type: qa
+  prompt: What does join(",", ["a","b","c"]) return? Answer without quotes.
+  answer: a,b,c
+- id: fn-split
+  type: fill_blank
+  prompt: The _____ function divides a string into a list at each occurrence of a separator.
+  answer: split
+- id: fn-upper-value
+  type: qa
+  prompt: What does upper("abc") return? Answer without quotes.
+  answer: ABC
+- id: fn-title-value
+  type: qa
+  prompt: What does title("hello world") return? Answer without quotes.
+  answer: Hello World
+- id: fn-format-value
+  type: qa
+  prompt: What does format("%s-%d", "web", 3) return? Answer without quotes.
+  answer: web-3
+- id: fn-formatlist
+  type: fill_blank
+  prompt: The _____ function applies a format string to each element of one or more lists and returns a list.
+  answer: formatlist
+- id: fn-replace-value
+  type: qa
+  prompt: What does replace("a-b-c", "-", "_") return? Answer without quotes.
+  answer: a_b_c
+- id: fn-substr-value
+  type: qa
+  prompt: What does substr("hello", 1, 3) return? Answer without quotes.
+  answer: ell
+- id: fn-trimspace
+  type: fill_blank
+  prompt: The _____ function removes leading and trailing whitespace from a string.
+  answer: trimspace
+- id: fn-trimprefix
+  type: fill_blank
+  prompt: The _____ function removes a given prefix from the start of a string.
+  answer: trimprefix
+- id: fn-chomp
+  type: fill_blank
+  prompt: The _____ function removes newline characters from the end of a string.
+  answer: chomp
+- id: fn-regexall
+  type: fill_blank
+  prompt: The _____ function returns every match of a regular expression as a list, and an empty list if none match.
+  answer: regexall
+- id: fn-regex
+  type: fill_blank
+  prompt: The _____ function returns the first regular expression match and raises an error if there is none.
+  answer: regex
+- id: fn-strrev-value
+  type: qa
+  prompt: What does strrev("abc") return? Answer without quotes.
+  answer: cba
+- id: fn-startswith
+  type: fill_blank
+  prompt: The _____ function returns true when a string begins with a given prefix.
+  answer: startswith
+- id: fn-strcontains
+  type: fill_blank
+  prompt: The _____ function returns true when a string contains a given substring.
+  answer: strcontains
+- id: fn-length-list
+  type: qa
+  prompt: What does length(["a","b"]) return?
+  answer: '2'
+- id: fn-element-wrap
+  type: qa
+  prompt: What does element(["a","b","c"], 3) return? Answer without quotes.
+  answer: a
+- id: fn-index
+  type: fill_blank
+  prompt: The _____ function returns the position of a given value in a list.
+  answer: index
+- id: fn-contains-value
+  type: qa
+  prompt: What does contains(["a","b"], "c") return?
+  answer: 'false'
+- id: fn-concat
+  type: fill_blank
+  prompt: The _____ function joins two or more lists into one list.
+  answer: concat
+- id: fn-distinct
+  type: fill_blank
+  prompt: The _____ function removes duplicate elements from a list.
+  answer: distinct
+- id: fn-keys
+  type: fill_blank
+  prompt: The _____ function returns a lexically sorted list of a map's key names.
+  answer: keys
+- id: fn-values
+  type: fill_blank
+  prompt: The _____ function returns a list of a map's elements, ordered by key.
+  answer: values
+- id: fn-zipmap
+  type: fill_blank
+  prompt: The _____ function builds a map from a list of keys and a list of values.
+  answer: zipmap
+- id: fn-range-value
+  type: qa
+  prompt: What does range(3) return? Write it in list syntax with no spaces.
+  answer: '[0,1,2]'
+- id: fn-slice-value
+  type: qa
+  prompt: What does slice(["a","b","c","d"], 1, 3) return? Write it in list syntax with no spaces.
+  answer: '["b","c"]'
+- id: fn-sort
+  type: fill_blank
+  prompt: The _____ function orders a list of strings lexicographically.
+  answer: sort
+- id: fn-reverse
+  type: fill_blank
+  prompt: The _____ function returns a list with its elements in the opposite order.
+  answer: reverse
+- id: fn-coalesce-value
+  type: qa
+  prompt: What does coalesce("", "b", "c") return? Answer without quotes.
+  answer: b
+- id: fn-compact
+  type: fill_blank
+  prompt: The _____ function removes null and empty-string elements from a list of strings.
+  answer: compact
+- id: fn-one
+  type: fill_blank
+  prompt: The _____ function returns the only element of a list, null for an empty list, and an error if the list has several elements.
+  answer: one
+- id: fn-sum-value
+  type: qa
+  prompt: What does sum([1, 2, 3]) return?
+  answer: '6'
+- id: fn-alltrue
+  type: fill_blank
+  prompt: The _____ function returns true only when every element of a collection is true.
+  answer: alltrue
+- id: fn-anytrue
+  type: fill_blank
+  prompt: The _____ function returns true when at least one element of a collection is true.
+  answer: anytrue
+- id: fn-setproduct
+  type: fill_blank
+  prompt: The _____ function returns every combination of elements drawn from several sets or lists.
+  answer: setproduct
+- id: fn-setunion
+  type: fill_blank
+  prompt: The _____ function returns a set containing the elements of all given sets.
+  answer: setunion
+- id: fn-setintersection
+  type: fill_blank
+  prompt: The _____ function returns only the elements common to all given sets.
+  answer: setintersection
+- id: fn-setsubtract
+  type: fill_blank
+  prompt: The _____ function returns the elements of the first set that are not in the second.
+  answer: setsubtract
+- id: fn-chunklist
+  type: fill_blank
+  prompt: The _____ function splits a list into fixed-size chunks.
+  answer: chunklist
+- id: fn-coalescelist
+  type: fill_blank
+  prompt: The _____ function returns the first list argument that is not empty.
+  answer: coalescelist
+- id: fn-lookup-value
+  type: qa
+  prompt: What does lookup({a = "x"}, "b", "none") return? Answer without quotes.
+  answer: none
+- id: fn-merge-precedence
+  type: qa
+  prompt: 'When merge receives several maps that share a key, whose value wins: the first or the last map? Answer first or last.'
+  answer: last
+- id: fn-flatten-value
+  type: qa
+  prompt: What does flatten([["a"], ["b","c"]]) return? Write it in list syntax with no spaces.
+  answer: '["a","b","c"]'
+- id: fn-toset-length
+  type: qa
+  prompt: What does length(toset(["a","a","b"])) return?
+  answer: '2'
+- id: fn-jsondecode
+  type: fill_blank
+  prompt: The _____ function parses a JSON string into a Terraform value.
+  answer: jsondecode
+- id: fn-yamlencode
+  type: fill_blank
+  prompt: The _____ function converts a Terraform value into a YAML string.
+  answer: yamlencode
+- id: fn-yamldecode
+  type: fill_blank
+  prompt: The _____ function parses a YAML string into a Terraform value.
+  answer: yamldecode
+- id: fn-base64encode
+  type: fill_blank
+  prompt: The _____ function encodes a string in Base64.
+  answer: base64encode
+- id: fn-base64decode
+  type: qa
+  prompt: Which function decodes a Base64 string back into a UTF-8 string?
+  answer: base64decode
+- id: fn-urlencode
+  type: fill_blank
+  prompt: The _____ function escapes a string for use in a URL query component.
+  answer: urlencode
+- id: fn-csvdecode
+  type: fill_blank
+  prompt: The _____ function parses CSV text into a list of maps.
+  answer: csvdecode
+- id: fn-tonumber
+  type: fill_blank
+  prompt: The _____ function converts a value to a number.
+  answer: tonumber
+- id: fn-tostring
+  type: fill_blank
+  prompt: The _____ function converts a primitive value to a string.
+  answer: tostring
+- id: fn-tolist
+  type: fill_blank
+  prompt: The _____ function converts a set or tuple to a list.
+  answer: tolist
+- id: fn-tomap
+  type: fill_blank
+  prompt: The _____ function converts an object value to a map.
+  answer: tomap
+- id: fn-sensitive
+  type: qa
+  prompt: Which function marks a value as sensitive so it is redacted in CLI output?
+  answer: sensitive
+- id: fn-file
+  type: fill_blank
+  prompt: The _____ function reads the contents at a path on disk and returns them as a string.
+  answer: file
+- id: fn-fileexists
+  type: fill_blank
+  prompt: The _____ function returns true if a file exists at a given path.
+  answer: fileexists
+- id: fn-fileset
+  type: fill_blank
+  prompt: The _____ function returns the set of file paths in a directory that match a glob pattern.
+  answer: fileset
+- id: fn-filebase64
+  type: qa
+  prompt: Which function reads a file and returns its contents Base64-encoded?
+  answer: filebase64
+- id: fn-basename-value
+  type: qa
+  prompt: What does basename("/a/b/c.txt") return? Answer without quotes.
+  answer: c.txt
+- id: fn-dirname-value
+  type: qa
+  prompt: What does dirname("/a/b/c.txt") return? Answer without quotes.
+  answer: /a/b
+- id: fn-pathexpand
+  type: fill_blank
+  prompt: The _____ function expands a leading ~ in a path to the user's home directory.
+  answer: pathexpand
+- id: fn-abspath
+  type: fill_blank
+  prompt: The _____ function converts a relative path to an absolute path.
+  answer: abspath
+- id: fn-file-runtime
+  type: qa
+  prompt: Can file() read a file that a resource creates during the same apply? Answer Yes or No.
+  answer: 'No'
+- id: templatefile-ext
+  type: qa
+  prompt: Which file extension do the docs recommend for templatefile templates? Include the dot.
+  answer: .tftpl
+- id: fn-timestamp
+  type: fill_blank
+  prompt: The _____ function returns the current UTC date and time.
+  answer: timestamp
+- id: fn-timestamp-format
+  type: qa
+  prompt: Which RFC format does timestamp() return? Answer in the form RFC NNNN.
+  answer: RFC 3339
+- id: fn-plantimestamp
+  type: qa
+  prompt: Which function returns a UTC timestamp fixed at the time the plan was created?
+  answer: plantimestamp
+- id: fn-formatdate
+  type: fill_blank
+  prompt: The _____ function renders a timestamp using a format specification such as "YYYY-MM-DD".
+  answer: formatdate
+- id: fn-timeadd
+  type: fill_blank
+  prompt: The _____ function adds a duration such as "10m" to a timestamp.
+  answer: timeadd
+- id: fn-uuid
+  type: qa
+  prompt: Which function generates a new random UUID every time it is evaluated?
+  answer: uuid
+- id: fn-sha256
+  type: qa
+  prompt: Which function computes the SHA-256 hash of a string and returns it as hex?
+  answer: sha256
+- id: fn-filebase64sha256
+  type: qa
+  prompt: Which function returns the Base64-encoded SHA-256 hash of a file's contents, often used for Lambda source_code_hash?
+  answer: filebase64sha256
+- id: fn-cidrhost-value
+  type: qa
+  prompt: What does cidrhost("10.0.0.0/24", 5) return? Answer without quotes.
+  answer: 10.0.0.5
+- id: fn-cidrsubnet-value
+  type: qa
+  prompt: What does cidrsubnet("10.0.0.0/16", 8, 2) return? Answer without quotes.
+  answer: 10.0.2.0/24
+- id: fn-cidrsubnet-prefix
+  type: fill_blank
+  prompt: cidrsubnet("10.0.0.0/16", 4, 0) returns a prefix of length /_____.
+  answer: '20'
+- id: fn-cidrnetmask-value
+  type: qa
+  prompt: What does cidrnetmask("10.0.0.0/16") return? Answer without quotes.
+  answer: 255.255.0.0
+- id: fn-cidrsubnets
+  type: fill_blank
+  prompt: The _____ function allocates several consecutive subnet prefixes of possibly different sizes in one call.
+  answer: cidrsubnets
+- id: fn-provider-syntax
+  type: qa
+  prompt: Write the call syntax pattern for a provider-defined function named FUNC from provider NAME, with empty parentheses.
+  answer: provider::NAME::FUNC()
+- id: prov-local-exec
+  type: qa
+  prompt: Which provisioner runs a command on the machine where Terraform runs?
+  answer: local-exec
+- id: prov-remote-exec
+  type: qa
+  prompt: Which provisioner runs commands on the remote resource after it is created?
+  answer: remote-exec
+- id: prov-file
+  type: qa
+  prompt: Which provisioner copies files or directories to the newly created resource?
+  answer: file
+- id: prov-last-resort
+  type: fill_blank
+  prompt: HashiCorp recommends using provisioners only as a last _____.
+  answer: resort
+- id: prov-destroy-time
+  type: fill_blank
+  prompt: A provisioner with when = _____ runs before its resource is deleted.
+  answer: destroy
+- id: prov-on-failure
+  type: fill_blank
+  prompt: The provisioner setting on_failure = _____ lets the apply proceed despite a provisioner error.
+  answer: continue
+- id: prov-tainted
+  type: qa
+  prompt: If a creation-time provisioner fails, how does Terraform mark the resource? Answer with one word.
+  answer: tainted
+- id: prov-connection
+  type: fill_blank
+  prompt: remote-exec needs a _____ block that describes how to reach the host over SSH or WinRM.
+  answer: connection
+- id: tfdata-output
+  type: qa
+  prompt: terraform_data copies the value of its input argument to which attribute?
+  answer: output
+- id: tfdata-triggers
+  type: qa
+  prompt: Which terraform_data argument forces the resource to be replaced when its value changes?
+  answer: triggers_replace
+- id: tfdata-null-resource
+  type: qa
+  prompt: Which built-in resource type is the recommended replacement for null_resource?
+  answer: terraform_data

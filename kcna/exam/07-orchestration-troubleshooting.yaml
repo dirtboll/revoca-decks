@@ -198,3 +198,913 @@ cards:
       - "Service selector"
       - "Image tag"
     answer: "PVC status and events"
+
+  - id: "x-errimagepull-typo"
+    type: multiple_choice
+    prompt: "A Pod shows ErrImagePull for the image ngnix:1.27. What is the most likely cause?"
+    options:
+      - "Image name typo"
+      - "Missing toleration"
+      - "CPU limit too low"
+      - "Readiness probe failing"
+    answer: "Image name typo"
+
+  - id: "x-private-registry"
+    type: multiple_choice
+    prompt: "Pulls from a private registry fail with an authorization error. Which Pod field should reference the registry credentials?"
+    options:
+      - "securityContext"
+      - "imagePullSecrets"
+      - "nodeSelector"
+      - "tolerations"
+    answer: "imagePullSecrets"
+
+  - id: "x-createcontainerconfigerror"
+    type: multiple_choice
+    prompt: "A Pod shows CreateContainerConfigError. What is the likely cause?"
+    options:
+      - "Image not found"
+      - "Node out of disk"
+      - "Missing ConfigMap or Secret"
+      - "No Service endpoints"
+    answer: "Missing ConfigMap or Secret"
+
+  - id: "x-errimageneverpull"
+    type: multiple_choice
+    prompt: "imagePullPolicy is Never and the image is not cached on the node. Which reason appears?"
+    options:
+      - "ImagePullBackOff"
+      - "InvalidImageName"
+      - "CrashLoopBackOff"
+      - "ErrImageNeverPull"
+    answer: "ErrImageNeverPull"
+
+  - id: "x-pull-policy-latest"
+    type: multiple_choice
+    prompt: "An image is referenced with the latest tag and no imagePullPolicy. Which policy applies?"
+    options:
+      - "Always"
+      - "IfNotPresent"
+      - "Never"
+      - "OnFailure"
+    answer: "Always"
+
+  - id: "x-exit-143"
+    type: multiple_choice
+    prompt: "A container terminated with exit code 143. Which signal ended it?"
+    options:
+      - "SIGKILL"
+      - "SIGTERM"
+      - "SIGSEGV"
+      - "SIGHUP"
+    answer: "SIGTERM"
+
+  - id: "x-exit-127"
+    type: multiple_choice
+    prompt: "A container exits immediately with code 127. What is the likely cause?"
+    options:
+      - "Out of memory"
+      - "Image pull failure"
+      - "Command not found"
+      - "Probe timeout"
+    answer: "Command not found"
+
+  - id: "x-exit-139"
+    type: multiple_choice
+    prompt: "Exit code 139 corresponds to which signal?"
+    options:
+      - "SIGTERM"
+      - "SIGKILL"
+      - "SIGINT"
+      - "SIGSEGV"
+    answer: "SIGSEGV"
+
+  - id: "x-exit-zero-crashloop"
+    type: multiple_choice
+    prompt: "A Deployment container runs a script that exits 0, and the Pod enters CrashLoopBackOff. Why?"
+    options:
+      - "restartPolicy is Always"
+      - "Liveness probe failed"
+      - "Image is missing"
+      - "Node is cordoned"
+    answer: "restartPolicy is Always"
+
+  - id: "x-oom-limit"
+    type: multiple_choice
+    prompt: "Last State shows Reason OOMKilled with exit code 137. Which setting is most likely too low?"
+    options:
+      - "CPU limit"
+      - "Memory limit"
+      - "CPU request"
+      - "Probe timeout"
+    answer: "Memory limit"
+
+  - id: "x-cpu-limit"
+    type: multiple_choice
+    prompt: "A container keeps hitting its CPU limit. What happens to it?"
+    options:
+      - "It is OOMKilled"
+      - "It is evicted"
+      - "It is throttled"
+      - "It is rescheduled"
+    answer: "It is throttled"
+
+  - id: "x-insufficient-memory"
+    type: multiple_choice
+    prompt: "FailedScheduling reports Insufficient memory on all nodes, though actual usage is low. What is the best first fix?"
+    options:
+      - "Raise the liveness timeout"
+      - "Add a readiness probe"
+      - "Change the Service type"
+      - "Lower memory requests"
+    answer: "Lower memory requests"
+
+  - id: "x-untolerated-taint"
+    type: multiple_choice
+    prompt: "FailedScheduling mentions an untolerated taint on every node. What does the Pod need?"
+    options:
+      - "A matching toleration"
+      - "A PriorityClass"
+      - "A larger memory limit"
+      - "A hostPort"
+    answer: "A matching toleration"
+
+  - id: "x-unbound-pvc"
+    type: multiple_choice
+    prompt: "A Pod is Pending with 'pod has unbound immediate PersistentVolumeClaims'. What should you inspect next?"
+    options:
+      - "The container logs"
+      - "The PVC and its events"
+      - "The Service selector"
+      - "The Ingress rules"
+    answer: "The PVC and its events"
+
+  - id: "x-hostport-conflict"
+    type: multiple_choice
+    prompt: "Pods requesting the same hostPort stay Pending once every node runs one. Why?"
+    options:
+      - "Image pull failure"
+      - "DNS failure"
+      - "Host port conflict"
+      - "RBAC denial"
+    answer: "Host port conflict"
+
+  - id: "x-cordoned"
+    type: multiple_choice
+    prompt: "A node shows Ready,SchedulingDisabled. Which command was run against it?"
+    options:
+      - "kubectl taint"
+      - "kubectl label"
+      - "kubectl uncordon"
+      - "kubectl cordon"
+    answer: "kubectl cordon"
+
+  - id: "x-drain-daemonset"
+    type: multiple_choice
+    prompt: "kubectl drain refuses to continue because of DaemonSet-managed Pods. Which flag lets it proceed?"
+    options:
+      - "--ignore-daemonsets"
+      - "--force-daemonsets"
+      - "--skip-daemonsets"
+      - "--delete-daemonsets"
+    answer: "--ignore-daemonsets"
+
+  - id: "x-drain-pdb"
+    type: multiple_choice
+    prompt: "kubectl drain keeps retrying one Pod's eviction. Which object most likely blocks it?"
+    options:
+      - "ResourceQuota"
+      - "PodDisruptionBudget"
+      - "LimitRange"
+      - "NetworkPolicy"
+    answer: "PodDisruptionBudget"
+
+  - id: "x-uncordon"
+    type: multiple_choice
+    prompt: "Node maintenance is finished. Which command lets the scheduler place Pods on it again?"
+    options:
+      - "kubectl drain"
+      - "kubectl cordon"
+      - "kubectl uncordon"
+      - "kubectl taint"
+    answer: "kubectl uncordon"
+
+  - id: "x-unreachable-eviction"
+    type: multiple_choice
+    prompt: "A node becomes unreachable. By default, about how long until its Pods are evicted?"
+    options:
+      - "30 seconds"
+      - "1 minute"
+      - "1 hour"
+      - "5 minutes"
+    answer: "5 minutes"
+
+  - id: "x-node-lease"
+    type: multiple_choice
+    prompt: "Where are node heartbeat Lease objects stored?"
+    options:
+      - "kube-node-lease namespace"
+      - "kube-system namespace"
+      - "default namespace"
+      - "kube-public namespace"
+    answer: "kube-node-lease namespace"
+
+  - id: "x-notready-cni"
+    type: multiple_choice
+    prompt: "Newly joined nodes stay NotReady and the kubelet says the network plugin is not ready. What is likely missing?"
+    options:
+      - "CSI driver"
+      - "CNI plugin"
+      - "Ingress controller"
+      - "metrics-server"
+    answer: "CNI plugin"
+
+  - id: "x-node-condition-network"
+    type: multiple_choice
+    prompt: "Which node condition reports that the node's network is not configured correctly?"
+    options:
+      - "DiskPressure"
+      - "PIDPressure"
+      - "NetworkUnavailable"
+      - "MemoryPressure"
+    answer: "NetworkUnavailable"
+
+  - id: "x-pidpressure"
+    type: multiple_choice
+    prompt: "A node is running out of process IDs. Which condition becomes True?"
+    options:
+      - "MemoryPressure"
+      - "DiskPressure"
+      - "NetworkUnavailable"
+      - "PIDPressure"
+    answer: "PIDPressure"
+
+  - id: "x-readiness-fail-effect"
+    type: multiple_choice
+    prompt: "A Pod's readiness probe starts failing. What happens?"
+    options:
+      - "Removed from Service endpoints"
+      - "Container is restarted"
+      - "Pod is evicted"
+      - "Node is cordoned"
+    answer: "Removed from Service endpoints"
+
+  - id: "x-liveness-fail-effect"
+    type: multiple_choice
+    prompt: "A liveness probe exceeds its failureThreshold. What does the kubelet do?"
+    options:
+      - "Removes the endpoint only"
+      - "Restarts the container"
+      - "Deletes the Pod"
+      - "Reschedules the Pod"
+    answer: "Restarts the container"
+
+  - id: "x-probe-failure-threshold"
+    type: multiple_choice
+    prompt: "What is the default failureThreshold for probes?"
+    options:
+      - "1"
+      - "5"
+      - "3"
+      - "10"
+    answer: "3"
+
+  - id: "x-probe-period"
+    type: multiple_choice
+    prompt: "What is the default periodSeconds for probes?"
+    options:
+      - "1"
+      - "5"
+      - "30"
+      - "10"
+    answer: "10"
+
+  - id: "x-probe-grpc"
+    type: multiple_choice
+    prompt: "An app exposes the standard gRPC health service. Which probe mechanism fits best?"
+    options:
+      - "grpc"
+      - "httpGet"
+      - "tcpSocket"
+      - "exec"
+    answer: "grpc"
+
+  - id: "x-progress-deadline"
+    type: multiple_choice
+    prompt: "A rollout stalls and the Deployment shows ProgressDeadlineExceeded. What is the default deadline?"
+    options:
+      - "60 seconds"
+      - "600 seconds"
+      - "300 seconds"
+      - "3600 seconds"
+    answer: "600 seconds"
+
+  - id: "x-rollout-undo"
+    type: multiple_choice
+    prompt: "A new Deployment version is crashing. Which command returns to the previous revision?"
+    options:
+      - "kubectl rollout pause"
+      - "kubectl rollout status"
+      - "kubectl rollout undo"
+      - "kubectl rollout restart"
+    answer: "kubectl rollout undo"
+
+  - id: "x-rollout-history"
+    type: multiple_choice
+    prompt: "Which command lists a Deployment's revisions?"
+    options:
+      - "kubectl rollout status"
+      - "kubectl get events"
+      - "kubectl describe rs"
+      - "kubectl rollout history"
+    answer: "kubectl rollout history"
+
+  - id: "x-rollout-restart"
+    type: multiple_choice
+    prompt: "Which command recreates all of a Deployment's Pods without editing its manifest?"
+    options:
+      - "kubectl rollout restart"
+      - "kubectl rollout undo"
+      - "kubectl rollout resume"
+      - "kubectl replace"
+    answer: "kubectl rollout restart"
+
+  - id: "x-logs-container"
+    type: multiple_choice
+    prompt: "kubectl logs errors because the Pod has several containers. Which flag selects one?"
+    options:
+      - "-p"
+      - "-c"
+      - "-f"
+      - "-l"
+    answer: "-c"
+
+  - id: "x-logs-follow"
+    type: multiple_choice
+    prompt: "Which kubectl logs flag streams output continuously?"
+    options:
+      - "-p"
+      - "-c"
+      - "-f"
+      - "-w"
+    answer: "-f"
+
+  - id: "x-logs-tail"
+    type: multiple_choice
+    prompt: "You only need the last 50 log lines. Which flag?"
+    options:
+      - "--since=50"
+      - "--limit=50"
+      - "--lines=50"
+      - "--tail=50"
+    answer: "--tail=50"
+
+  - id: "x-events-warning"
+    type: multiple_choice
+    prompt: "Which command shows only Warning events?"
+    options:
+      - "kubectl get events --field-selector type=Warning"
+      - "kubectl logs --warnings"
+      - "kubectl describe events"
+      - "kubectl top events"
+    answer: "kubectl get events --field-selector type=Warning"
+
+  - id: "x-event-ttl"
+    type: multiple_choice
+    prompt: "An incident happened three hours ago, but kubectl get events shows nothing about it. Why?"
+    options:
+      - "Events live only in kube-system"
+      - "Events expire after 1 hour"
+      - "Events need metrics-server"
+      - "Events are never stored"
+    answer: "Events expire after 1 hour"
+
+  - id: "x-ephemeral-debug"
+    type: multiple_choice
+    prompt: "A distroless container has no shell. Which command lets you debug it in place with an ephemeral container?"
+    options:
+      - "kubectl exec"
+      - "kubectl attach"
+      - "kubectl debug"
+      - "kubectl cp"
+    answer: "kubectl debug"
+
+  - id: "x-debug-copy"
+    type: multiple_choice
+    prompt: "You want to debug a Pod without modifying the original. Which kubectl debug flag?"
+    options:
+      - "--target"
+      - "--image"
+      - "--attach"
+      - "--copy-to"
+    answer: "--copy-to"
+
+  - id: "x-debug-node"
+    type: multiple_choice
+    prompt: "Which command starts a debugging Pod on a node with the host filesystem at /host?"
+    options:
+      - "kubectl debug node/<node>"
+      - "kubectl exec node/<node>"
+      - "kubectl attach node/<node>"
+      - "kubectl proxy node/<node>"
+    answer: "kubectl debug node/<node>"
+
+  - id: "x-crictl"
+    type: multiple_choice
+    prompt: "The API server is down. Which tool lists containers directly on a node?"
+    options:
+      - "kubectl"
+      - "crictl"
+      - "kubeadm"
+      - "etcdctl"
+    answer: "crictl"
+
+  - id: "x-static-pod-path"
+    type: multiple_choice
+    prompt: "On a kubeadm control-plane node, where do you fix a broken kube-apiserver manifest?"
+    options:
+      - "/var/lib/etcd"
+      - "/etc/cni/net.d"
+      - "/etc/kubernetes/manifests"
+      - "/var/log/pods"
+    answer: "/etc/kubernetes/manifests"
+
+  - id: "x-kubelet-logs"
+    type: multiple_choice
+    prompt: "The kubelet runs as a systemd service. Which command reads its logs?"
+    options:
+      - "kubectl logs kubelet"
+      - "crictl logs kubelet"
+      - "systemctl logs kubelet"
+      - "journalctl -u kubelet"
+    answer: "journalctl -u kubelet"
+
+  - id: "x-readyz"
+    type: multiple_choice
+    prompt: "Which API server endpoint checks whether it is ready to serve requests?"
+    options:
+      - "/readyz"
+      - "/livez"
+      - "/metrics"
+      - "/version"
+    answer: "/readyz"
+
+  - id: "x-livez"
+    type: multiple_choice
+    prompt: "Which API server endpoint indicates whether the process should be restarted?"
+    options:
+      - "/readyz"
+      - "/livez"
+      - "/metrics"
+      - "/openapi/v2"
+    answer: "/livez"
+
+  - id: "x-etcd-quorum"
+    type: multiple_choice
+    prompt: "How many failed members can a 3-member etcd cluster tolerate while keeping quorum?"
+    options:
+      - "0"
+      - "2"
+      - "1"
+      - "3"
+    answer: "1"
+
+  - id: "x-etcd-health"
+    type: multiple_choice
+    prompt: "Which command checks etcd endpoint health?"
+    options:
+      - "etcdctl member add"
+      - "kubectl get etcd"
+      - "etcdctl snapshot save"
+      - "etcdctl endpoint health"
+    answer: "etcdctl endpoint health"
+
+  - id: "x-etcd-client-port"
+    type: multiple_choice
+    prompt: "Which port does the API server use to reach etcd?"
+    options:
+      - "2379"
+      - "2380"
+      - "6443"
+      - "10250"
+    answer: "2379"
+
+  - id: "x-apiserver-port"
+    type: multiple_choice
+    prompt: "kubectl cannot reach a kubeadm cluster's API server on its default secure port. Which port is that?"
+    options:
+      - "2379"
+      - "6443"
+      - "10250"
+      - "10256"
+    answer: "6443"
+
+  - id: "x-kubelet-port"
+    type: multiple_choice
+    prompt: "The API server cannot fetch logs from a node. Which kubelet API port should be reachable?"
+    options:
+      - "6443"
+      - "2379"
+      - "10250"
+      - "10259"
+    answer: "10250"
+
+  - id: "x-cert-expired"
+    type: multiple_choice
+    prompt: "kubectl reports 'x509: certificate has expired' on a kubeadm cluster. Which command confirms certificate expiry dates?"
+    options:
+      - "kubeadm token list"
+      - "kubectl get csr"
+      - "kubeadm upgrade plan"
+      - "kubeadm certs check-expiration"
+    answer: "kubeadm certs check-expiration"
+
+  - id: "x-localhost-8080"
+    type: multiple_choice
+    prompt: "kubectl says the connection to the server localhost:8080 was refused. What is the likely cause?"
+    options:
+      - "No kubeconfig loaded"
+      - "kubelet stopped"
+      - "CoreDNS down"
+      - "etcd lost quorum"
+    answer: "No kubeconfig loaded"
+
+  - id: "x-current-context"
+    type: multiple_choice
+    prompt: "kubectl shows resources from the wrong cluster. Which command shows the active context?"
+    options:
+      - "kubectl cluster-info dump"
+      - "kubectl config current-context"
+      - "kubectl get contexts"
+      - "kubectl config view-context"
+    answer: "kubectl config current-context"
+
+  - id: "x-403-forbidden"
+    type: multiple_choice
+    prompt: "A user gets HTTP 403 Forbidden when listing Secrets. Which layer denied the request?"
+    options:
+      - "Authentication"
+      - "Scheduling"
+      - "Authorization"
+      - "Networking"
+    answer: "Authorization"
+
+  - id: "x-401-unauthorized"
+    type: multiple_choice
+    prompt: "A request fails with HTTP 401 Unauthorized. Which layer rejected it?"
+    options:
+      - "Authorization"
+      - "Admission"
+      - "Scheduling"
+      - "Authentication"
+    answer: "Authentication"
+
+  - id: "x-auth-can-i"
+    type: multiple_choice
+    prompt: "Which command checks whether a ServiceAccount is allowed to list Pods?"
+    options:
+      - "kubectl auth can-i"
+      - "kubectl auth whoami"
+      - "kubectl get rolebindings"
+      - "kubectl describe sa"
+    answer: "kubectl auth can-i"
+
+  - id: "x-quota"
+    type: multiple_choice
+    prompt: "A ReplicaSet records FailedCreate with 'exceeded quota'. Which object is responsible?"
+    options:
+      - "LimitRange"
+      - "ResourceQuota"
+      - "PodDisruptionBudget"
+      - "PriorityClass"
+    answer: "ResourceQuota"
+
+  - id: "x-limitrange"
+    type: multiple_choice
+    prompt: "A Pod is rejected because its memory limit exceeds the namespace's per-container maximum. Which object sets that maximum?"
+    options:
+      - "ResourceQuota"
+      - "StorageClass"
+      - "LimitRange"
+      - "RuntimeClass"
+    answer: "LimitRange"
+
+  - id: "x-ns-terminating"
+    type: multiple_choice
+    prompt: "A namespace has been Terminating for hours. What usually blocks deletion?"
+    options:
+      - "Labels"
+      - "Annotations"
+      - "Selectors"
+      - "Finalizers"
+    answer: "Finalizers"
+
+  - id: "x-no-matches-kind"
+    type: multiple_choice
+    prompt: "kubectl apply fails with 'no matches for kind' for a custom kind. What is missing?"
+    options:
+      - "CustomResourceDefinition"
+      - "ServiceAccount"
+      - "StorageClass"
+      - "ClusterRole"
+    answer: "CustomResourceDefinition"
+
+  - id: "x-hpa-unknown"
+    type: multiple_choice
+    prompt: "An HPA shows <unknown> CPU targets while metrics-server is healthy. What is a likely cause?"
+    options:
+      - "No PodDisruptionBudget"
+      - "No CPU requests set"
+      - "No readiness probe"
+      - "No Ingress"
+    answer: "No CPU requests set"
+
+  - id: "x-targetport"
+    type: multiple_choice
+    prompt: "A Service has endpoints, but connections are refused. The app listens on 8080 and the Service uses targetPort 80. What should you fix?"
+    options:
+      - "nodePort"
+      - "selector"
+      - "targetPort"
+      - "clusterIP"
+    answer: "targetPort"
+
+  - id: "x-endpointslices"
+    type: multiple_choice
+    prompt: "Which command shows the Pod IPs backing a Service?"
+    options:
+      - "kubectl get ingress"
+      - "kubectl get nodes"
+      - "kubectl top pods"
+      - "kubectl get endpointslices"
+    answer: "kubectl get endpointslices"
+
+  - id: "x-kube-proxy"
+    type: multiple_choice
+    prompt: "ClusterIP traffic fails on only one node. Which per-node component should you check?"
+    options:
+      - "kube-proxy"
+      - "kube-scheduler"
+      - "CoreDNS"
+      - "etcd"
+    answer: "kube-proxy"
+
+  - id: "x-dnspolicy-default"
+    type: multiple_choice
+    prompt: "A Pod with dnsPolicy Default cannot resolve Service names. Why?"
+    options:
+      - "CoreDNS is not installed"
+      - "It uses the node's DNS"
+      - "The Service has no selector"
+      - "Its readiness probe fails"
+    answer: "It uses the node's DNS"
+
+  - id: "x-resolv-conf"
+    type: multiple_choice
+    prompt: "Which file should you inspect inside a Pod to check its DNS search domains?"
+    options:
+      - "/etc/hosts"
+      - "/etc/nsswitch.conf"
+      - "/etc/resolv.conf"
+      - "/etc/hostname"
+    answer: "/etc/resolv.conf"
+
+  - id: "x-dns-test"
+    type: multiple_choice
+    prompt: "Which name is a good first test of cluster DNS from inside a Pod?"
+    options:
+      - "localhost"
+      - "node.local"
+      - "apiserver.internal"
+      - "kubernetes.default"
+    answer: "kubernetes.default"
+
+  - id: "x-coredns-config"
+    type: multiple_choice
+    prompt: "CoreDNS needs a custom forwarder. Which object holds its Corefile?"
+    options:
+      - "coredns ConfigMap"
+      - "kube-dns Service"
+      - "kube-proxy ConfigMap"
+      - "kubelet config file"
+    answer: "coredns ConfigMap"
+
+  - id: "x-netpol-deny"
+    type: multiple_choice
+    prompt: "After a default-deny policy is applied, Pods cannot talk. Which resource needs an allow rule?"
+    options:
+      - "Service"
+      - "NetworkPolicy"
+      - "Ingress"
+      - "EndpointSlice"
+    answer: "NetworkPolicy"
+
+  - id: "x-qos-evict"
+    type: multiple_choice
+    prompt: "Under node memory pressure, which QoS class is evicted first?"
+    options:
+      - "Burstable"
+      - "Guaranteed"
+      - "BestEffort"
+      - "Critical"
+    answer: "BestEffort"
+
+  - id: "x-ephemeral-storage-evict"
+    type: multiple_choice
+    prompt: "A Pod is evicted for writing too much to local disk. Which resource limit applies?"
+    options:
+      - "storage"
+      - "memory"
+      - "hugepages-2Mi"
+      - "ephemeral-storage"
+    answer: "ephemeral-storage"
+
+  - id: "x-kubelet-evicts"
+    type: multiple_choice
+    prompt: "Which component evicts Pods when a node runs low on memory?"
+    options:
+      - "kubelet"
+      - "kube-scheduler"
+      - "kube-controller-manager"
+      - "kube-proxy"
+    answer: "kubelet"
+
+  - id: "x-init-crash"
+    type: multiple_choice
+    prompt: "A Pod shows Init:CrashLoopBackOff. Where is the failure?"
+    options:
+      - "The main container"
+      - "An init container"
+      - "The Service"
+      - "The scheduler"
+    answer: "An init container"
+
+  - id: "x-init-logs"
+    type: multiple_choice
+    prompt: "How do you read logs from an init container named setup in Pod app?"
+    options:
+      - "kubectl logs app --init"
+      - "kubectl describe setup"
+      - "kubectl logs app -c setup"
+      - "kubectl logs setup"
+    answer: "kubectl logs app -c setup"
+
+  - id: "x-force-delete"
+    type: multiple_choice
+    prompt: "A Pod is stuck Terminating on a node that was permanently removed. Which command removes it?"
+    options:
+      - "kubectl delete pod app --now"
+      - "kubectl drain app"
+      - "kubectl rollout undo app"
+      - "kubectl delete pod app --grace-period=0 --force"
+    answer: "kubectl delete pod app --grace-period=0 --force"
+
+  - id: "x-npd"
+    type: multiple_choice
+    prompt: "Which add-on surfaces kernel deadlocks and hardware issues as node conditions?"
+    options:
+      - "node-problem-detector"
+      - "metrics-server"
+      - "kube-state-metrics"
+      - "cluster-autoscaler"
+    answer: "node-problem-detector"
+
+  - id: "x-metrics-api"
+    type: multiple_choice
+    prompt: "kubectl top fails with 'Metrics API not available'. Which API group is not being served?"
+    options:
+      - "apps"
+      - "metrics.k8s.io"
+      - "batch"
+      - "autoscaling"
+    answer: "metrics.k8s.io"
+
+  - id: "x-describe-first"
+    type: multiple_choice
+    prompt: "A Pod never started any container. Which command is most useful first?"
+    options:
+      - "kubectl logs"
+      - "kubectl top pod"
+      - "kubectl describe pod"
+      - "kubectl exec"
+    answer: "kubectl describe pod"
+
+  - id: "x-get-wide"
+    type: multiple_choice
+    prompt: "Which command shows the node each Pod runs on?"
+    options:
+      - "kubectl get pods -A"
+      - "kubectl get pods -w"
+      - "kubectl get pods --show-labels"
+      - "kubectl get pods -o wide"
+    answer: "kubectl get pods -o wide"
+
+  - id: "x-show-labels"
+    type: multiple_choice
+    prompt: "You suspect a Service selector typo. Which kubectl get flag reveals Pod labels?"
+    options:
+      - "--show-labels"
+      - "--selector"
+      - "--watch"
+      - "--output-labels"
+    answer: "--show-labels"
+
+  - id: "x-port-forward"
+    type: multiple_choice
+    prompt: "You want to test one Pod directly, bypassing its Service. Which command?"
+    options:
+      - "kubectl proxy"
+      - "kubectl port-forward"
+      - "kubectl expose"
+      - "kubectl attach"
+    answer: "kubectl port-forward"
+
+  - id: "x-audit-log"
+    type: multiple_choice
+    prompt: "Which source tells you who deleted a ConfigMap and when?"
+    options:
+      - "kubelet log"
+      - "CoreDNS log"
+      - "API server audit log"
+      - "container log"
+    answer: "API server audit log"
+
+  - id: "x-verbosity"
+    type: multiple_choice
+    prompt: "Which kubectl flag prints the API requests it sends?"
+    options:
+      - "--debug"
+      - "--trace"
+      - "-o yaml"
+      - "-v=6"
+    answer: "-v=6"
+
+  - id: "x-api-resources"
+    type: multiple_choice
+    prompt: "Which command lists the resource kinds the API server supports?"
+    options:
+      - "kubectl api-resources"
+      - "kubectl explain"
+      - "kubectl api-versions"
+      - "kubectl get all"
+    answer: "kubectl api-resources"
+
+  - id: "x-phase-unknown"
+    type: multiple_choice
+    prompt: "A Pod's phase is Unknown. What does that indicate?"
+    options:
+      - "Image pull failed"
+      - "Node not reporting status"
+      - "Probe failed"
+      - "Init container failed"
+    answer: "Node not reporting status"
+
+  - id: "x-phase-pending-image"
+    type: multiple_choice
+    prompt: "A Pod is still downloading a large image. Which phase is it in?"
+    options:
+      - "Running"
+      - "Unknown"
+      - "Pending"
+      - "Succeeded"
+    answer: "Pending"
+
+  - id: "x-job-restartpolicy"
+    type: multiple_choice
+    prompt: "Which restartPolicy is invalid in a Job's Pod template?"
+    options:
+      - "OnFailure"
+      - "Never"
+      - "IfNotPresent"
+      - "Always"
+    answer: "Always"
+
+  - id: "x-grace-period"
+    type: multiple_choice
+    prompt: "After SIGTERM, how long does the kubelet wait by default before SIGKILL?"
+    options:
+      - "30 seconds"
+      - "10 seconds"
+      - "60 seconds"
+      - "5 minutes"
+    answer: "30 seconds"
+
+  - id: "x-backoff-cap"
+    type: multiple_choice
+    prompt: "What is the maximum CrashLoopBackOff restart delay by default?"
+    options:
+      - "30 seconds"
+      - "5 minutes"
+      - "1 minute"
+      - "10 minutes"
+    answer: "5 minutes"
+
+  - id: "x-podscheduled"
+    type: multiple_choice
+    prompt: "Which Pod condition becomes True once the Pod is bound to a node?"
+    options:
+      - "Initialized"
+      - "ContainersReady"
+      - "PodScheduled"
+      - "Ready"
+    answer: "PodScheduled"

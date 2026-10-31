@@ -118,3 +118,593 @@ cards:
       - "Stable"
       - "Deprecated"
     answer: "Beta"
+
+  - id: "x-cncf-parent"
+    type: multiple_choice
+    prompt: "The CNCF is a sub-foundation of which organization?"
+    options:
+      - "Linux Foundation"
+      - "Apache Software Foundation"
+      - "OpenJS Foundation"
+      - "Eclipse Foundation"
+    answer: "Linux Foundation"
+
+  - id: "x-k8s-donor"
+    type: multiple_choice
+    prompt: "Which company created Kubernetes and donated it to the CNCF?"
+    options:
+      - "Red Hat"
+      - "Google"
+      - "Docker"
+      - "Microsoft"
+    answer: "Google"
+
+  - id: "x-borg"
+    type: multiple_choice
+    prompt: "Kubernetes drew on lessons from which internal Google system?"
+    options:
+      - "Mesos"
+      - "Swarm"
+      - "Borg"
+      - "Nomad"
+    answer: "Borg"
+
+  - id: "x-first-graduated"
+    type: multiple_choice
+    prompt: "Which was the first CNCF project to graduate?"
+    options:
+      - "Prometheus"
+      - "Envoy"
+      - "containerd"
+      - "Kubernetes"
+    answer: "Kubernetes"
+
+  - id: "x-k8s-license"
+    type: multiple_choice
+    prompt: "Which license does Kubernetes use?"
+    options:
+      - "Apache 2.0"
+      - "GPLv3"
+      - "MIT"
+      - "BSL 1.1"
+    answer: "Apache 2.0"
+
+  - id: "x-k8s-numeronym"
+    type: multiple_choice
+    prompt: "What does the 8 in K8s represent?"
+    options:
+      - "Version 8"
+      - "Eight omitted letters"
+      - "Eight components"
+      - "Eight founders"
+    answer: "Eight omitted letters"
+
+  - id: "x-kubecon-organizer"
+    type: multiple_choice
+    prompt: "Who organizes KubeCon + CloudNativeCon?"
+    options:
+      - "Google"
+      - "Docker"
+      - "CNCF"
+      - "Red Hat"
+    answer: "CNCF"
+
+  - id: "x-toc-votes"
+    type: multiple_choice
+    prompt: "A project wants to move from Incubating to Graduated. Which body votes on it?"
+    options:
+      - "Governing Board"
+      - "Kubernetes Steering Committee"
+      - "End User Community"
+      - "Technical Oversight Committee"
+    answer: "Technical Oversight Committee"
+
+  - id: "x-steering"
+    type: multiple_choice
+    prompt: "Which body oversees governance of the Kubernetes project itself?"
+    options:
+      - "Kubernetes Steering Committee"
+      - "CNCF Governing Board"
+      - "SIG Architecture"
+      - "Release Team"
+    answer: "Kubernetes Steering Committee"
+
+  - id: "x-tag-meaning"
+    type: multiple_choice
+    prompt: "What does TAG stand for in the CNCF?"
+    options:
+      - "Technical Architecture Guild"
+      - "Technical Advisory Group"
+      - "Team Approval Gate"
+      - "Toolkit Advisory Group"
+    answer: "Technical Advisory Group"
+
+  - id: "x-sig-owns-code"
+    type: multiple_choice
+    prompt: "Which Kubernetes group type owns code and subprojects?"
+    options:
+      - "Working Group"
+      - "Governing Board"
+      - "SIG"
+      - "End User Community"
+    answer: "SIG"
+
+  - id: "x-wg-for-crosscut"
+    type: multiple_choice
+    prompt: "Several SIGs need a time-bound effort on one shared problem. What should they form?"
+    options:
+      - "SIG"
+      - "Subproject"
+      - "Committee"
+      - "Working Group"
+    answer: "Working Group"
+
+  - id: "x-sig-kubeadm"
+    type: multiple_choice
+    prompt: "You want to propose a kubeadm change. Which SIG owns it?"
+    options:
+      - "SIG Cluster Lifecycle"
+      - "SIG Node"
+      - "SIG CLI"
+      - "SIG Apps"
+    answer: "SIG Cluster Lifecycle"
+
+  - id: "x-sig-kubectl"
+    type: multiple_choice
+    prompt: "A kubectl bug report belongs to which SIG?"
+    options:
+      - "SIG API Machinery"
+      - "SIG CLI"
+      - "SIG Node"
+      - "SIG Apps"
+    answer: "SIG CLI"
+
+  - id: "x-sig-gateway"
+    type: multiple_choice
+    prompt: "A Gateway API proposal belongs to which SIG?"
+    options:
+      - "SIG Apps"
+      - "SIG Auth"
+      - "SIG Network"
+      - "SIG Multicluster"
+    answer: "SIG Network"
+
+  - id: "x-sig-csi"
+    type: multiple_choice
+    prompt: "A CSI volume snapshot issue belongs to which SIG?"
+    options:
+      - "SIG Node"
+      - "SIG Apps"
+      - "SIG Network"
+      - "SIG Storage"
+    answer: "SIG Storage"
+
+  - id: "x-sig-rbac"
+    type: multiple_choice
+    prompt: "A change to RBAC authorization belongs to which SIG?"
+    options:
+      - "SIG Auth"
+      - "SIG Security"
+      - "SIG API Machinery"
+      - "SIG CLI"
+    answer: "SIG Auth"
+
+  - id: "x-sig-kubelet"
+    type: multiple_choice
+    prompt: "A kubelet eviction bug belongs to which SIG?"
+    options:
+      - "SIG Scheduling"
+      - "SIG Node"
+      - "SIG Apps"
+      - "SIG Autoscaling"
+    answer: "SIG Node"
+
+  - id: "x-sig-statefulset"
+    type: multiple_choice
+    prompt: "A StatefulSet controller enhancement belongs to which SIG?"
+    options:
+      - "SIG Storage"
+      - "SIG Node"
+      - "SIG Apps"
+      - "SIG Architecture"
+    answer: "SIG Apps"
+
+  - id: "x-sig-crd"
+    type: multiple_choice
+    prompt: "A CRD validation enhancement belongs to which SIG?"
+    options:
+      - "SIG Apps"
+      - "SIG CLI"
+      - "SIG Auth"
+      - "SIG API Machinery"
+    answer: "SIG API Machinery"
+
+  - id: "x-sig-docs"
+    type: multiple_choice
+    prompt: "You found an error on kubernetes.io. Which SIG maintains it?"
+    options:
+      - "SIG Docs"
+      - "SIG Release"
+      - "SIG Contributor Experience"
+      - "SIG Testing"
+    answer: "SIG Docs"
+
+  - id: "x-sig-contribex"
+    type: multiple_choice
+    prompt: "Which SIG runs the contributor guide and mentoring programs?"
+    options:
+      - "SIG Docs"
+      - "SIG Contributor Experience"
+      - "SIG Release"
+      - "SIG Architecture"
+    answer: "SIG Contributor Experience"
+
+  - id: "x-sig-release-team"
+    type: multiple_choice
+    prompt: "Which SIG owns the release team?"
+    options:
+      - "SIG Testing"
+      - "SIG Architecture"
+      - "SIG Release"
+      - "Steering Committee"
+    answer: "SIG Release"
+
+  - id: "x-src"
+    type: multiple_choice
+    prompt: "You found a Kubernetes vulnerability. Who should receive the private report?"
+    options:
+      - "A public Slack channel"
+      - "A GitHub issue"
+      - "The release team"
+      - "Security Response Committee"
+    answer: "Security Response Committee"
+
+  - id: "x-coc-committee"
+    type: multiple_choice
+    prompt: "A community member reports harassment at a SIG meeting. Which group handles it?"
+    options:
+      - "Code of Conduct Committee"
+      - "Steering Committee"
+      - "SIG Contributor Experience"
+      - "Release team"
+    answer: "Code of Conduct Committee"
+
+  - id: "x-prow"
+    type: multiple_choice
+    prompt: "Which system runs /lgtm and /approve commands on Kubernetes pull requests?"
+    options:
+      - "Jenkins"
+      - "Prow"
+      - "Dependabot"
+      - "Argo Workflows"
+    answer: "Prow"
+
+  - id: "x-tide"
+    type: multiple_choice
+    prompt: "Which Prow component merges pull requests once required labels are present?"
+    options:
+      - "Hook"
+      - "Deck"
+      - "Tide"
+      - "Crier"
+    answer: "Tide"
+
+  - id: "x-hold"
+    type: multiple_choice
+    prompt: "A PR is approved, but it must not merge until a dependency lands. Which command?"
+    options:
+      - "/close"
+      - "/assign"
+      - "/retest"
+      - "/hold"
+    answer: "/hold"
+
+  - id: "x-retest"
+    type: multiple_choice
+    prompt: "A flaky test failed on your PR. Which command reruns the failed jobs?"
+    options:
+      - "/retest"
+      - "/rerun"
+      - "/restart"
+      - "/again"
+    answer: "/retest"
+
+  - id: "x-lgtm"
+    type: multiple_choice
+    prompt: "Which command does a reviewer use to say the code looks good?"
+    options:
+      - "/approve"
+      - "/lgtm"
+      - "/ok-to-test"
+      - "/merge"
+    answer: "/lgtm"
+
+  - id: "x-ok-to-test"
+    type: multiple_choice
+    prompt: "Tests do not run on a PR from a non-member until a member comments what?"
+    options:
+      - "/retest"
+      - "/lgtm"
+      - "/ok-to-test"
+      - "/approve"
+    answer: "/ok-to-test"
+
+  - id: "x-owners-aliases"
+    type: multiple_choice
+    prompt: "Which file defines named groups of people used across OWNERS files?"
+    options:
+      - "CODEOWNERS"
+      - "MAINTAINERS"
+      - "sigs.yaml"
+      - "OWNERS_ALIASES"
+    answer: "OWNERS_ALIASES"
+
+  - id: "x-member-sponsors"
+    type: multiple_choice
+    prompt: "How many sponsors does Kubernetes org membership require?"
+    options:
+      - "2"
+      - "1"
+      - "3"
+      - "5"
+    answer: "2"
+
+  - id: "x-subproject-owner"
+    type: multiple_choice
+    prompt: "Which contributor ladder role is highest within a single subproject?"
+    options:
+      - "Reviewer"
+      - "Subproject owner"
+      - "Approver"
+      - "Member"
+    answer: "Subproject owner"
+
+  - id: "x-dco-requirement"
+    type: multiple_choice
+    prompt: "A project requires DCO. What must each commit include?"
+    options:
+      - "A GPG signature"
+      - "A CLA link"
+      - "A Signed-off-by line"
+      - "A ticket number"
+    answer: "A Signed-off-by line"
+
+  - id: "x-dco-flag"
+    type: multiple_choice
+    prompt: "Which git commit flag adds a DCO sign-off?"
+    options:
+      - "-a"
+      - "-m"
+      - "--amend"
+      - "-s"
+    answer: "-s"
+
+  - id: "x-easycla"
+    type: multiple_choice
+    prompt: "Which tool verifies CLA status on Kubernetes pull requests?"
+    options:
+      - "EasyCLA"
+      - "Tide"
+      - "Dependabot"
+      - "OpenSSF Scorecard"
+    answer: "EasyCLA"
+
+  - id: "x-kep-repo"
+    type: multiple_choice
+    prompt: "Where are KEPs tracked?"
+    options:
+      - "kubernetes/community"
+      - "kubernetes/enhancements"
+      - "kubernetes/kubernetes"
+      - "kubernetes/website"
+    answer: "kubernetes/enhancements"
+
+  - id: "x-prr"
+    type: multiple_choice
+    prompt: "Which KEP review checks monitoring, scalability, and rollback readiness?"
+    options:
+      - "API review"
+      - "Docs review"
+      - "Production Readiness Review"
+      - "Release notes review"
+    answer: "Production Readiness Review"
+
+  - id: "x-kep-exception"
+    type: multiple_choice
+    prompt: "A KEP missed enhancement freeze but is critical. What can its owner file?"
+    options:
+      - "A new KEP"
+      - "A patch release"
+      - "A feature gate"
+      - "An exception request"
+    answer: "An exception request"
+
+  - id: "x-after-enhancement-freeze"
+    type: multiple_choice
+    prompt: "Which release milestone comes after enhancement freeze?"
+    options:
+      - "Code freeze"
+      - "KEP creation"
+      - "Sandbox review"
+      - "Alpha graduation"
+    answer: "Code freeze"
+
+  - id: "x-release-cadence"
+    type: multiple_choice
+    prompt: "About how often does Kubernetes ship a new minor release?"
+    options:
+      - "Every month"
+      - "Three times a year"
+      - "Twice a year"
+      - "Once a year"
+    answer: "Three times a year"
+
+  - id: "x-supported-branches"
+    type: multiple_choice
+    prompt: "For how many recent minor releases does Kubernetes maintain release branches?"
+    options:
+      - "1"
+      - "2"
+      - "3"
+      - "4"
+    answer: "3"
+
+  - id: "x-kubestronaut"
+    type: multiple_choice
+    prompt: "Which CNCF program recognizes holders of all five Kubernetes certifications?"
+    options:
+      - "CNCF Ambassador"
+      - "Golden Badge"
+      - "K8s Hero"
+      - "Kubestronaut"
+    answer: "Kubestronaut"
+
+  - id: "x-ambassadors"
+    type: multiple_choice
+    prompt: "Which CNCF program recognizes advocates who speak, write, and teach about cloud native?"
+    options:
+      - "CNCF Ambassadors"
+      - "Kubestronauts"
+      - "TOC"
+      - "Release Managers"
+    answer: "CNCF Ambassadors"
+
+  - id: "x-lfx"
+    type: multiple_choice
+    prompt: "A student wants a paid, mentored open source internship on a CNCF project. Which program fits?"
+    options:
+      - "KubeCon"
+      - "LFX Mentorship"
+      - "CNCF Sandbox"
+      - "EasyCLA"
+    answer: "LFX Mentorship"
+
+  - id: "x-graduation-orgs"
+    type: multiple_choice
+    prompt: "Graduation requires committers from at least how many organizations?"
+    options:
+      - "1"
+      - "3"
+      - "2"
+      - "5"
+    answer: "2"
+
+  - id: "x-graduation-badge"
+    type: multiple_choice
+    prompt: "Which badge must a CNCF project hold to graduate?"
+    options:
+      - "SLSA Level 4"
+      - "ISO 27001"
+      - "SOC 2"
+      - "OpenSSF Best Practices"
+    answer: "OpenSSF Best Practices"
+
+  - id: "x-graduation-audit"
+    type: multiple_choice
+    prompt: "Which audit must a CNCF project complete before graduating?"
+    options:
+      - "Third-party security audit"
+      - "Financial audit"
+      - "Trademark audit"
+      - "No audit"
+    answer: "Third-party security audit"
+
+  - id: "x-vendor-neutral"
+    type: multiple_choice
+    prompt: "Why do companies donate projects to the CNCF?"
+    options:
+      - "Proprietary licensing"
+      - "Vendor-neutral governance"
+      - "Guaranteed revenue"
+      - "Exclusive control"
+    answer: "Vendor-neutral governance"
+
+  - id: "x-lazy-consensus"
+    type: multiple_choice
+    prompt: "A SIG proposal is accepted after a review period passes with no objections. Which model is this?"
+    options:
+      - "Majority vote"
+      - "Unanimous vote"
+      - "Lazy consensus"
+      - "Benevolent dictator"
+    answer: "Lazy consensus"
+
+  - id: "x-landscape"
+    type: multiple_choice
+    prompt: "You need to find projects in the service mesh category. Which CNCF resource helps?"
+    options:
+      - "CNCF glossary"
+      - "KEP repository"
+      - "OWNERS file"
+      - "CNCF Landscape"
+    answer: "CNCF Landscape"
+
+  - id: "x-sre"
+    type: multiple_choice
+    prompt: "Which role owns SLOs and error budgets for production services?"
+    options:
+      - "SRE"
+      - "Scrum master"
+      - "UX designer"
+      - "Product owner"
+    answer: "SRE"
+
+  - id: "x-platform-engineering"
+    type: multiple_choice
+    prompt: "A team builds a self-service internal developer platform. Which discipline is this?"
+    options:
+      - "FinOps"
+      - "Platform engineering"
+      - "Site design"
+      - "QA testing"
+    answer: "Platform engineering"
+
+  - id: "x-finops"
+    type: multiple_choice
+    prompt: "Leadership wants each team accountable for its cloud costs. Which practice fits?"
+    options:
+      - "DevSecOps"
+      - "GitOps"
+      - "FinOps"
+      - "ChatOps"
+    answer: "FinOps"
+
+  - id: "x-devsecops"
+    type: multiple_choice
+    prompt: "Security scans move into CI from day one. Which practice is this?"
+    options:
+      - "FinOps"
+      - "ChatOps"
+      - "NoOps"
+      - "DevSecOps"
+    answer: "DevSecOps"
+
+  - id: "x-blameless"
+    type: multiple_choice
+    prompt: "After an outage, the team analyzes system causes without blaming individuals. What is this called?"
+    options:
+      - "Blameless postmortem"
+      - "Root cause blame"
+      - "Incident freeze"
+      - "Change advisory board"
+    answer: "Blameless postmortem"
+
+  - id: "x-good-first-issue"
+    type: multiple_choice
+    prompt: "A newcomer wants beginner-friendly tasks. Which label should they search for?"
+    options:
+      - "help wanted"
+      - "good first issue"
+      - "priority/critical-urgent"
+      - "lifecycle/stale"
+    answer: "good first issue"
+
+  - id: "x-community-repo"
+    type: multiple_choice
+    prompt: "Where are SIG charters and the contributor guide kept?"
+    options:
+      - "kubernetes/enhancements"
+      - "kubernetes/test-infra"
+      - "kubernetes/community"
+      - "kubernetes/website"
+    answer: "kubernetes/community"

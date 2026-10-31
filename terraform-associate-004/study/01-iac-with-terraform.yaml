@@ -91,3 +91,379 @@ cards:
   type: qa
   prompt: What practice enforces organizational rules automatically during provisioning?
   answer: Policy as code
+- id: iac-acronym
+  type: qa
+  prompt: What does the acronym IaC stand for?
+  answer: Infrastructure as Code
+- id: hcl-acronym
+  type: qa
+  prompt: What does HCL stand for in Terraform?
+  answer: HashiCorp Configuration Language
+- id: terraform-vendor
+  type: qa
+  prompt: Which company created Terraform?
+  answer: HashiCorp
+- id: hcl-native
+  type: qa
+  prompt: What is Terraform's native configuration language? Answer with the acronym.
+  answer: HCL
+- id: tf-extension
+  type: fill_blank
+  prompt: Terraform configuration files in native syntax use the _____ file extension.
+  answer: .tf
+- id: tf-json-extension
+  type: fill_blank
+  prompt: Terraform configuration files in JSON syntax use the _____ file extension.
+  answer: .tf.json
+- id: json-alt-syntax
+  type: qa
+  prompt: Besides native HCL, which data format can Terraform configuration files be written in?
+  answer: JSON
+- id: terraform-language-go
+  type: qa
+  prompt: In which programming language is the Terraform CLI written?
+  answer: Go
+- id: single-binary
+  type: fill_blank
+  prompt: The Terraform CLI is distributed as a single executable _____.
+  answer: binary
+- id: hcp-acronym
+  type: qa
+  prompt: What does HCP stand for in HCP Terraform?
+  answer: HashiCorp Cloud Platform
+- id: hcp-former-name
+  type: qa
+  prompt: What was HCP Terraform called before it was renamed?
+  answer: Terraform Cloud
+- id: tfe-self-hosted
+  type: qa
+  prompt: Which product is the self-hosted distribution of HCP Terraform?
+  answer: Terraform Enterprise
+- id: imperative-script
+  type: qa
+  prompt: A shell script runs cloud CLI create commands one after another. Is it declarative or imperative?
+  answer: Imperative
+- id: declarative-what-how
+  type: fill_blank
+  prompt: Declarative configuration describes WHAT the result should be; the tool works out _____ to get there.
+  answer: how
+- id: block-order
+  type: qa
+  prompt: Does the order of resource blocks across .tf files determine creation order? Answer Yes or No.
+  answer: 'No'
+- id: dependency-graph
+  type: fill_blank
+  prompt: Terraform orders create, update, and destroy operations using a dependency _____.
+  answer: graph
+- id: count-reduce
+  type: qa
+  prompt: A resource's count changes from 5 to 3. How many instances does the next plan destroy?
+  answer: '2'
+- id: count-reapply
+  type: qa
+  prompt: A configuration with count = 3 is applied twice without changes. How many instances exist afterward?
+  answer: '3'
+- id: no-changes-message
+  type: fill_blank
+  prompt: When real infrastructure already matches configuration, plan reports "_____. Your infrastructure matches the configuration."
+  answer: No changes
+- id: cross-cloud-implicit
+  type: fill_blank
+  prompt: When a DNS record in one provider uses an attribute of a load balancer from another provider, Terraform infers an _____ dependency.
+  answer: implicit
+- id: workflow-third-stage
+  type: fill_blank
+  prompt: 'Terraform''s core workflow has three stages: Write, Plan, and _____.'
+  answer: Apply
+- id: workflow-first-stage
+  type: qa
+  prompt: Which stage of the core Terraform workflow is where you author configuration as code?
+  answer: Write
+- id: deploy-step-scope
+  type: fill_blank
+  prompt: HashiCorp's deployment steps are _____, Author, Initialize, Plan, and Apply.
+  answer: Scope
+- id: deploy-step-initialize
+  type: fill_blank
+  prompt: HashiCorp's deployment steps are Scope, Author, _____, Plan, and Apply.
+  answer: Initialize
+- id: deploy-step-author
+  type: qa
+  prompt: In HashiCorp's deployment steps, which step is writing the configuration for your infrastructure?
+  answer: Author
+- id: deploy-step-installs
+  type: qa
+  prompt: In HashiCorp's deployment steps, which step installs the plugins Terraform needs?
+  answer: Initialize
+- id: deploy-step-identify
+  type: qa
+  prompt: In HashiCorp's deployment steps, which step identifies the infrastructure for your project?
+  answer: Scope
+- id: deploy-step-count
+  type: qa
+  prompt: How many steps are in HashiCorp's Scope-to-Apply deployment process? Answer with a number.
+  answer: '5'
+- id: deploy-step-last
+  type: qa
+  prompt: Which deployment step makes the planned changes to infrastructure?
+  answer: Apply
+- id: state-tracks
+  type: fill_blank
+  prompt: Terraform records the real infrastructure it manages in its _____ file.
+  answer: state
+- id: state-not-commit
+  type: qa
+  prompt: 'Which file should normally be kept out of Git because it can contain secrets: main.tf or terraform.tfstate?'
+  answer: terraform.tfstate
+- id: refresh-only-drift
+  type: qa
+  prompt: Which plan option shows drift without proposing infrastructure changes? Include the leading dash.
+  answer: -refresh-only
+- id: console-change-plan
+  type: qa
+  prompt: Someone edits a Terraform-managed resource in the cloud console. Does the next normal plan propose changing it back to match configuration? Answer Yes or No.
+  answer: 'Yes'
+- id: immutable-infra
+  type: qa
+  prompt: What infrastructure approach replaces servers instead of modifying them in place? Answer with the two-word term.
+  answer: Immutable infrastructure
+- id: mutable-infra
+  type: fill_blank
+  prompt: Infrastructure that is changed in place after deployment is called _____ infrastructure.
+  answer: mutable
+- id: snowflake-server
+  type: qa
+  prompt: What two-word term describes a hand-configured server that is unique and hard to reproduce?
+  answer: Snowflake server
+- id: pets-cattle
+  type: qa
+  prompt: In the pets vs cattle analogy, which describes servers that are replaced rather than repaired?
+  answer: Cattle
+- id: forces-replacement
+  type: fill_blank
+  prompt: Changing an argument that cannot be updated in place causes the plan to show that it _____ replacement.
+  answer: forces
+- id: packer-images
+  type: qa
+  prompt: Which HashiCorp tool builds machine images for immutable infrastructure?
+  answer: Packer
+- id: vault-secrets
+  type: qa
+  prompt: Which HashiCorp product manages secrets that Terraform can read through a provider?
+  answer: Vault
+- id: config-mgmt-category
+  type: qa
+  prompt: Ansible, Chef, and Puppet primarily belong to which tool category? Answer with the two-word category.
+  answer: Configuration management
+- id: provisioning-category
+  type: fill_blank
+  prompt: Terraform is primarily an infrastructure _____ tool rather than a configuration management tool.
+  answer: provisioning
+- id: cloudformation-aws
+  type: qa
+  prompt: Which AWS-native IaC service manages only AWS resources?
+  answer: CloudFormation
+- id: bicep-azure
+  type: qa
+  prompt: Which Azure-native declarative language compiles to ARM templates?
+  answer: Bicep
+- id: pull-model
+  type: fill_blank
+  prompt: Chef and Puppet traditionally use agents on each server in a _____-based model.
+  answer: pull
+- id: install-software-tool
+  type: qa
+  prompt: 'Which tool category is better suited to installing packages inside existing servers: provisioning or configuration management?'
+  answer: Configuration management
+- id: provisioners-last-resort
+  type: qa
+  prompt: 'How does HashiCorp describe provisioners: as a first choice or a last resort? Answer with two words.'
+  answer: last resort
+- id: sentinel-framework
+  type: qa
+  prompt: What is HashiCorp's own policy-as-code framework called?
+  answer: Sentinel
+- id: opa-acronym
+  type: qa
+  prompt: What does OPA stand for in policy as code?
+  answer: Open Policy Agent
+- id: self-documenting
+  type: fill_blank
+  prompt: Because configuration describes every resource, IaC makes infrastructure _____-documenting.
+  answer: self
+- id: human-error
+  type: qa
+  prompt: Manual console provisioning is especially prone to what kind of mistake? Answer with the two-word term.
+  answer: Human error
+- id: per-env-variables
+  type: fill_blank
+  prompt: Differences between environments are usually supplied to the same configuration through input _____.
+  answer: variables
+- id: registry-share
+  type: qa
+  prompt: Where can teams find and share public Terraform providers and modules? Answer with the two-word name.
+  answer: Terraform Registry
+- id: teardown-command
+  type: qa
+  prompt: Which command tears down every resource in a temporary environment?
+  answer: terraform destroy
+- id: ci-automation-env
+  type: qa
+  prompt: Which environment variable tells Terraform it is running in automation so it adjusts its output?
+  answer: TF_IN_AUTOMATION
+- id: pr-plan-review
+  type: fill_blank
+  prompt: Teams often post terraform _____ output to a pull request so reviewers see changes before merge.
+  answer: plan
+- id: risk-reduction
+  type: qa
+  prompt: Previewing every change in a plan before apply primarily reduces what? Answer with one word.
+  answer: Risk
+- id: not-portable
+  type: qa
+  prompt: Can a configuration of AWS resources be applied to Azure unchanged just by switching providers? Answer Yes or No.
+  answer: 'No'
+- id: same-workflow
+  type: fill_blank
+  prompt: Terraform's multi-cloud value is one consistent _____ across providers, not portable resource definitions.
+  answer: workflow
+- id: fault-tolerance
+  type: qa
+  prompt: Which multi-cloud benefit helps a service survive an outage at one provider? Answer with the two-word term.
+  answer: Fault tolerance
+- id: dns-high-level
+  type: fill_blank
+  prompt: Terraform manages low-level components such as compute and networking as well as high-level ones such as _____ entries.
+  answer: DNS
+- id: saas-manage
+  type: qa
+  prompt: Can Terraform manage SaaS settings such as monitoring alerts, not only cloud VMs? Answer Yes or No.
+  answer: 'Yes'
+- id: vsphere-provider
+  type: qa
+  prompt: Which provider manages on-premises VMware infrastructure in a hybrid setup? Give the provider's local name.
+  answer: vsphere
+- id: helm-provider
+  type: qa
+  prompt: Which provider installs Helm charts into a Kubernetes cluster? Give the local name.
+  answer: helm
+- id: kubernetes-provider
+  type: qa
+  prompt: Which provider manages Kubernetes objects such as namespaces and config maps? Give the local name.
+  answer: kubernetes
+- id: resource-type-prefix
+  type: fill_blank
+  prompt: In the resource type aws_instance, the prefix before the first _____ identifies the provider.
+  answer: underscore
+- id: resource-block
+  type: qa
+  prompt: Which block type declares an infrastructure object for Terraform to create and manage?
+  answer: resource
+- id: data-block
+  type: qa
+  prompt: Which block type reads information about existing infrastructure without managing it?
+  answer: data
+- id: root-module
+  type: fill_blank
+  prompt: The .tf files in the directory where you run Terraform form the _____ module.
+  answer: root
+- id: working-directory
+  type: qa
+  prompt: What two-word term names the directory containing the configuration Terraform runs against?
+  answer: Working directory
+- id: file-name-free
+  type: qa
+  prompt: Must the main configuration file be named main.tf for Terraform to load it? Answer Yes or No.
+  answer: 'No'
+- id: variables-file
+  type: fill_blank
+  prompt: By convention, input variable declarations live in a file named _____.
+  answer: variables.tf
+- id: outputs-file
+  type: fill_blank
+  prompt: By convention, output value declarations live in a file named _____.
+  answer: outputs.tf
+- id: why-track
+  type: qa
+  prompt: 'Which Terraform artifact lets it track real infrastructure between runs: the lock file or the state file?'
+  answer: State file
+- id: standardize-modules
+  type: fill_blank
+  prompt: Terraform standardizes configurations across teams with reusable components called _____.
+  answer: modules
+- id: api-any
+  type: qa
+  prompt: Terraform can manage any platform or service that exposes what kind of interface? Answer with the acronym.
+  answer: API
+- id: lock-in-reduce
+  type: fill_blank
+  prompt: Using one tool across many vendors reduces vendor _____.
+  answer: lock-in
+- id: exam-version-004
+  type: fill_blank
+  prompt: The Terraform Associate 004 exam tests Terraform version _____.
+  answer: '1.12'
+- id: exam-version-003
+  type: qa
+  prompt: Which Terraform version did the Terraform Associate 003 exam test?
+  answer: '1.3'
+- id: exam-duration
+  type: qa
+  prompt: How long is the Terraform Associate 004 exam? Answer with a number of hours.
+  answer: '1'
+- id: credential-years
+  type: qa
+  prompt: For how many years is the Terraform Associate credential valid? Answer with a number.
+  answer: '2'
+- id: new-4h-write-only
+  type: fill_blank
+  prompt: 004 added ephemeral values and _____ arguments to the sensitive-data objective.
+  answer: write-only
+- id: new-4f-lifecycle
+  type: qa
+  prompt: Which lifecycle argument, new in the 004 objectives alongside depends_on, creates the replacement before destroying the original?
+  answer: create_before_destroy
+- id: new-4g-conditions
+  type: fill_blank
+  prompt: 004 added an objective on validating configuration using custom _____.
+  answer: conditions
+- id: new-8c-project
+  type: qa
+  prompt: Which HCP Terraform container for grouping workspaces was added to the 004 objectives? Answer with the singular noun.
+  answer: project
+- id: exam-format
+  type: qa
+  prompt: Is the Terraform Associate 004 exam delivered at a test center or online proctored? Answer with two words.
+  answer: Online proctored
+- id: hcp-content
+  type: qa
+  prompt: Which hosted Terraform service has its own objective group (8) on the 004 exam? Answer with the two-word product name.
+  answer: HCP Terraform
+- id: console-repl
+  type: qa
+  prompt: Which command opens an interactive prompt for evaluating Terraform expressions?
+  answer: terraform console
+- id: git-history
+  type: fill_blank
+  prompt: Storing configuration in Git provides a full _____ of who changed infrastructure and when.
+  answer: history
+- id: golden-image
+  type: qa
+  prompt: What two-word term describes a pre-built, approved machine image used as the base for new servers?
+  answer: Golden image
+- id: config-source-truth
+  type: qa
+  prompt: 'In declarative IaC, which is the source of truth for desired infrastructure: the configuration or the cloud console?'
+  answer: Configuration
+- id: graph-command
+  type: qa
+  prompt: Which command outputs Terraform's dependency graph in DOT format?
+  answer: terraform graph
+- id: no-code-provisioning
+  type: fill_blank
+  prompt: HCP Terraform _____ provisioning lets users deploy approved modules without writing any configuration.
+  answer: no-code
+- id: audit-trail
+  type: fill_blank
+  prompt: Version-controlled IaC gives auditors a record of infrastructure changes known as an audit _____.
+  answer: trail

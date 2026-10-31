@@ -208,3 +208,1053 @@ cards:
       - Alerts
       - Logs
     answer: Logs
+
+  - id: ex-tool-api-server
+    type: multiple_choice
+    prompt: The Argo CD web UI and CLI talk to which component?
+    options:
+      - API server
+      - Repo server
+      - Application controller
+      - Redis
+    answer: API server
+
+  - id: ex-tool-redis-role
+    type: multiple_choice
+    prompt: What is Redis used for in Argo CD?
+    options:
+      - Storing desired state
+      - Caching
+      - Running hooks
+      - Signing commits
+    answer: Caching
+
+  - id: ex-tool-dex
+    type: multiple_choice
+    prompt: Argo CD must offer SSO through an LDAP or SAML provider via its bundled broker. Which component?
+    options:
+      - Redis
+      - Repo server
+      - Dex
+      - Notifications controller
+    answer: Dex
+
+  - id: ex-tool-statefulset
+    type: multiple_choice
+    prompt: How is the Argo CD application controller deployed?
+    options:
+      - DaemonSet
+      - CronJob
+      - Job
+      - StatefulSet
+    answer: StatefulSet
+
+  - id: ex-tool-appproject
+    type: multiple_choice
+    prompt: A platform team must stop one team's Applications from deploying to kube-system. Which resource enforces this?
+    options:
+      - AppProject
+      - ApplicationSet
+      - ConfigMap
+      - Sync wave
+    answer: AppProject
+
+  - id: ex-tool-sourcerepos
+    type: multiple_choice
+    prompt: Which AppProject field restricts the allowed Git repositories?
+    options:
+      - destinations
+      - sourceRepos
+      - roles
+      - syncWindows
+    answer: sourceRepos
+
+  - id: ex-tool-default-project
+    type: multiple_choice
+    prompt: Which Argo CD project exists right after a fresh install?
+    options:
+      - admin
+      - system
+      - default
+      - argocd
+    answer: default
+
+  - id: ex-tool-api-group
+    type: multiple_choice
+    prompt: What is the API group of the Argo CD Application kind?
+    options:
+      - fluxcd.io
+      - apps
+      - argocd.io
+      - argoproj.io
+    answer: argoproj.io
+
+  - id: ex-tool-rbac-cm
+    type: multiple_choice
+    prompt: Where are Argo CD RBAC policies configured?
+    options:
+      - argocd-rbac-cm
+      - argocd-cm
+      - argocd-notifications-cm
+      - argocd-cmd-params-cm
+    answer: argocd-rbac-cm
+
+  - id: ex-tool-readonly
+    type: multiple_choice
+    prompt: Which built-in Argo CD role grants view-only access?
+    options:
+      - role:viewer
+      - role:readonly
+      - role:guest
+      - role:audit
+    answer: role:readonly
+
+  - id: ex-tool-initial-admin
+    type: multiple_choice
+    prompt: Where is the generated initial Argo CD admin password stored?
+    options:
+      - argocd-cm
+      - argocd-rbac-cm
+      - argocd-initial-admin-secret
+      - argocd-ssh-known-hosts-cm
+    answer: argocd-initial-admin-secret
+
+  - id: ex-tool-in-cluster
+    type: multiple_choice
+    prompt: What does Argo CD call the cluster it is installed in?
+    options:
+      - local
+      - default
+      - management
+      - in-cluster
+    answer: in-cluster
+
+  - id: ex-tool-cluster-add
+    type: multiple_choice
+    prompt: Which command registers a remote cluster with Argo CD?
+    options:
+      - argocd cluster add
+      - argocd repo add
+      - argocd proj create
+      - kubectl config use-context
+    answer: argocd cluster add
+
+  - id: ex-tool-cluster-secret
+    type: multiple_choice
+    prompt: How does Argo CD store registered cluster credentials?
+    options:
+      - ConfigMaps
+      - Labeled Secrets
+      - Git commits
+      - Redis keys
+    answer: Labeled Secrets
+
+  - id: ex-tool-core-login
+    type: multiple_choice
+    prompt: Only Argo CD Core is installed. How does the CLI log in?
+    options:
+      - argocd login --sso
+      - argocd login --insecure
+      - argocd login --core
+      - argocd login --grpc-web
+    answer: argocd login --core
+
+  - id: ex-tool-health-progressing
+    type: multiple_choice
+    prompt: A Deployment is still rolling out new pods. Which health status does Argo CD show?
+    options:
+      - Degraded
+      - Missing
+      - Suspended
+      - Progressing
+    answer: Progressing
+
+  - id: ex-tool-health-missing
+    type: multiple_choice
+    prompt: A resource is defined in Git but absent from the cluster. Which health status applies?
+    options:
+      - Missing
+      - Unknown
+      - Degraded
+      - Suspended
+    answer: Missing
+
+  - id: ex-tool-health-suspended
+    type: multiple_choice
+    prompt: An Argo Rollout is paused waiting for promotion. Which health status applies?
+    options:
+      - Progressing
+      - Suspended
+      - Degraded
+      - Healthy
+    answer: Suspended
+
+  - id: ex-tool-lua
+    type: multiple_choice
+    prompt: A CRD needs custom health logic in Argo CD. Which language is used?
+    options:
+      - Rego
+      - CUE
+      - Lua
+      - Starlark
+    answer: Lua
+
+  - id: ex-tool-hard-refresh
+    type: multiple_choice
+    prompt: Argo CD keeps showing stale manifests from its cache. Which action regenerates them?
+    options:
+      - Sync
+      - Rollback
+      - Terminate
+      - Hard refresh
+    answer: Hard refresh
+
+  - id: ex-tool-poll-key
+    type: multiple_choice
+    prompt: Which argocd-cm key changes the Git polling interval?
+    options:
+      - timeout.reconciliation
+      - resource.exclusions
+      - url
+      - admin.enabled
+    answer: timeout.reconciliation
+
+  - id: ex-tool-default-poll
+    type: multiple_choice
+    prompt: How often does Argo CD poll Git by default?
+    options:
+      - Every 10 seconds
+      - About every 3 minutes
+      - Every hour
+      - Never
+    answer: About every 3 minutes
+
+  - id: ex-tool-webhook
+    type: multiple_choice
+    prompt: Argo CD notices new commits only after several minutes. What is the fastest fix?
+    options:
+      - Enable prune
+      - Add sync waves
+      - Configure a Git webhook
+      - Scale the API server
+    answer: Configure a Git webhook
+
+  - id: ex-tool-create-namespace
+    type: multiple_choice
+    prompt: A sync fails because the destination namespace does not exist. Which option fixes it?
+    options:
+      - PruneLast=true
+      - Replace=true
+      - Validate=false
+      - CreateNamespace=true
+    answer: CreateNamespace=true
+
+  - id: ex-tool-ssa-crd
+    type: multiple_choice
+    prompt: Applying a large CRD fails because metadata.annotations is too long. Which sync option helps?
+    options:
+      - ServerSideApply=true
+      - PruneLast=true
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true
+    answer: ServerSideApply=true
+
+  - id: ex-tool-skipdryrun
+    type: multiple_choice
+    prompt: A custom resource fails dry-run because its CRD is created in the same sync. Which option helps?
+    options:
+      - PruneLast=true
+      - SkipDryRunOnMissingResource=true
+      - RespectIgnoreDifferences=true
+      - FailOnSharedResource=true
+    answer: SkipDryRunOnMissingResource=true
+
+  - id: ex-tool-prunelast
+    type: multiple_choice
+    prompt: Old resources should be deleted only after new ones are healthy. Which sync option?
+    options:
+      - Prune=false
+      - Replace=true
+      - PruneLast=true
+      - CreateNamespace=true
+    answer: PruneLast=true
+
+  - id: ex-tool-prune-false
+    type: multiple_choice
+    prompt: One ConfigMap must never be pruned by Argo CD. What should it carry?
+    options:
+      - Sync wave -1
+      - PostSync hook
+      - "selfHeal: false"
+      - Prune=false sync option
+    answer: Prune=false sync option
+
+  - id: ex-tool-hpa-ignore
+    type: multiple_choice
+    prompt: An HPA changes replicas and Argo CD keeps reporting OutOfSync. Which field fixes this?
+    options:
+      - ignoreDifferences
+      - prune
+      - syncWindows
+      - allowEmpty
+    answer: ignoreDifferences
+
+  - id: ex-tool-allowempty
+    type: multiple_choice
+    prompt: What does allowEmpty permit in automated sync?
+    options:
+      - Empty commits
+      - Pruning all resources
+      - Empty namespaces
+      - Skipping hooks
+    answer: Pruning all resources
+
+  - id: ex-tool-retry
+    type: multiple_choice
+    prompt: Syncs fail transiently on admission webhook timeouts. Which syncPolicy setting helps?
+    options:
+      - prune
+      - allowEmpty
+      - retry
+      - selfHeal
+    answer: retry
+
+  - id: ex-tool-sync-windows
+    type: multiple_choice
+    prompt: Production syncs must be blocked during business hours. Which feature fits?
+    options:
+      - Sync waves
+      - Sync hooks
+      - Sync options
+      - Sync windows
+    answer: Sync windows
+
+  - id: ex-tool-wave-order
+    type: multiple_choice
+    prompt: Resources sit in waves -1, 0 and 2. Which wave applies first?
+    options:
+      - "-1"
+      - "0"
+      - "2"
+      - All at once
+    answer: "-1"
+
+  - id: ex-tool-wave-default
+    type: multiple_choice
+    prompt: Which sync wave do resources without the annotation get?
+    options:
+      - "1"
+      - "0"
+      - "-1"
+      - "10"
+    answer: "0"
+
+  - id: ex-tool-presync-migration
+    type: multiple_choice
+    prompt: A database schema migration must run before new pods deploy. Which hook?
+    options:
+      - PostSync
+      - SyncFail
+      - PreSync
+      - Skip
+    answer: PreSync
+
+  - id: ex-tool-postsync-tests
+    type: multiple_choice
+    prompt: Smoke tests should run after the app is synced and healthy. Which hook?
+    options:
+      - PreSync
+      - Sync
+      - SyncFail
+      - PostSync
+    answer: PostSync
+
+  - id: ex-tool-syncfail
+    type: multiple_choice
+    prompt: A cleanup Job should run only when a sync fails. Which hook?
+    options:
+      - SyncFail
+      - PostSync
+      - PreSync
+      - Skip
+    answer: SyncFail
+
+  - id: ex-tool-phase-order
+    type: multiple_choice
+    prompt: In which order do Argo CD sync phases run?
+    options:
+      - Sync, PreSync, PostSync
+      - PreSync, Sync, PostSync
+      - PostSync, Sync, PreSync
+      - PreSync, PostSync, Sync
+    answer: PreSync, Sync, PostSync
+
+  - id: ex-tool-before-hook-creation
+    type: multiple_choice
+    prompt: A hook Job with a fixed name fails because the old one still exists. Which delete policy fixes this?
+    options:
+      - HookFailed
+      - PruneLast
+      - BeforeHookCreation
+      - Skip
+    answer: BeforeHookCreation
+
+  - id: ex-tool-tracking-label
+    type: multiple_choice
+    prompt: Label-based Argo CD tracking uses which label?
+    options:
+      - app.kubernetes.io/name
+      - app.kubernetes.io/managed-by
+      - app.kubernetes.io/part-of
+      - app.kubernetes.io/instance
+    answer: app.kubernetes.io/instance
+
+  - id: ex-tool-tracking-annotation
+    type: multiple_choice
+    prompt: Which annotation does Argo CD annotation-based tracking use?
+    options:
+      - argocd.argoproj.io/tracking-id
+      - argocd.argoproj.io/instance
+      - argocd.argoproj.io/sync-wave
+      - argocd.argoproj.io/hook
+    answer: argocd.argoproj.io/tracking-id
+
+  - id: ex-tool-app-history
+    type: multiple_choice
+    prompt: Which command lists the deployment IDs used for an Argo CD rollback?
+    options:
+      - argocd app list
+      - argocd app history
+      - argocd app logs
+      - argocd app manifests
+    answer: argocd app history
+
+  - id: ex-tool-app-wait
+    type: multiple_choice
+    prompt: A CI job must block until an Argo CD app is synced and healthy. Which command fits?
+    options:
+      - argocd app get
+      - argocd app diff
+      - argocd app wait
+      - argocd app history
+    answer: argocd app wait
+
+  - id: ex-tool-app-diff
+    type: multiple_choice
+    prompt: Which command previews differences between Git and the live cluster?
+    options:
+      - argocd app history
+      - argocd app wait
+      - argocd app set
+      - argocd app diff
+    answer: argocd app diff
+
+  - id: ex-tool-image-updater
+    type: multiple_choice
+    prompt: A team wants Argo CD apps to follow new image tags automatically. Which tool fits?
+    options:
+      - Argo CD Image Updater
+      - Argo Events
+      - Argo Workflows
+      - Argo Rollouts
+    answer: Argo CD Image Updater
+
+  - id: ex-tool-image-updater-git
+    type: multiple_choice
+    prompt: Image Updater changes must be recorded in the repository. Which write-back method?
+    options:
+      - argocd
+      - git
+      - kubectl
+      - helm
+    answer: git
+
+  - id: ex-tool-rollouts
+    type: multiple_choice
+    prompt: Which Argo project adds canary and blue-green strategies?
+    options:
+      - Argo Events
+      - Argo Workflows
+      - Argo Rollouts
+      - Argo CD Image Updater
+    answer: Argo Rollouts
+
+  - id: ex-tool-appset-cluster
+    type: multiple_choice
+    prompt: One Application per registered cluster should be generated. Which generator?
+    options:
+      - List
+      - Git
+      - SCM Provider
+      - Cluster
+    answer: Cluster
+
+  - id: ex-tool-appset-pr
+    type: multiple_choice
+    prompt: Each open pull request needs a preview environment. Which generator?
+    options:
+      - Pull Request
+      - Cluster
+      - Matrix
+      - List
+    answer: Pull Request
+
+  - id: ex-tool-appset-matrix
+    type: multiple_choice
+    prompt: Every app directory must deploy to every cluster. Which generator combines both inputs?
+    options:
+      - List
+      - Matrix
+      - Pull Request
+      - SCM Provider
+    answer: Matrix
+
+  - id: ex-tool-manifest-paths
+    type: multiple_choice
+    prompt: In a monorepo, every webhook refreshes all apps. Which annotation narrows this?
+    options:
+      - argocd.argoproj.io/sync-wave
+      - argocd.argoproj.io/refresh
+      - argocd.argoproj.io/manifest-generate-paths
+      - argocd.argoproj.io/compare-options
+    answer: argocd.argoproj.io/manifest-generate-paths
+
+  - id: ex-tool-flux-toolkit
+    type: multiple_choice
+    prompt: What is the set of Flux controllers and APIs called?
+    options:
+      - Kubebuilder
+      - Operator SDK
+      - Carvel
+      - GitOps Toolkit
+    answer: GitOps Toolkit
+
+  - id: ex-tool-flux-ns
+    type: multiple_choice
+    prompt: Into which namespace does flux bootstrap install controllers by default?
+    options:
+      - flux-system
+      - kube-system
+      - flux
+      - gitops
+    answer: flux-system
+
+  - id: ex-tool-kustomize-controller
+    type: multiple_choice
+    prompt: Which Flux controller applies manifests from a source to the cluster?
+    options:
+      - source-controller
+      - kustomize-controller
+      - notification-controller
+      - image-reflector-controller
+    answer: kustomize-controller
+
+  - id: ex-tool-helm-controller
+    type: multiple_choice
+    prompt: Which Flux controller reconciles HelmRelease objects?
+    options:
+      - source-controller
+      - kustomize-controller
+      - helm-controller
+      - image-automation-controller
+    answer: helm-controller
+
+  - id: ex-tool-image-reflector
+    type: multiple_choice
+    prompt: Which Flux controller scans registries for new image tags?
+    options:
+      - image-automation-controller
+      - source-controller
+      - helm-controller
+      - image-reflector-controller
+    answer: image-reflector-controller
+
+  - id: ex-tool-image-automation
+    type: multiple_choice
+    prompt: Which Flux controller commits new image tags back to Git?
+    options:
+      - image-automation-controller
+      - image-reflector-controller
+      - kustomize-controller
+      - notification-controller
+    answer: image-automation-controller
+
+  - id: ex-tool-imagepolicy
+    type: multiple_choice
+    prompt: Flux must pick the highest 1.x image tag. Which kind defines that rule?
+    options:
+      - ImageRepository
+      - ImagePolicy
+      - ImageUpdateAutomation
+      - HelmRelease
+    answer: ImagePolicy
+
+  - id: ex-tool-imagepolicy-marker
+    type: multiple_choice
+    prompt: How does Flux know which YAML field to update with a new image tag?
+    options:
+      - A pod annotation
+      - A Git hook
+      - A comment marker
+      - A Helm hook
+    answer: A comment marker
+
+  - id: ex-tool-dependson
+    type: multiple_choice
+    prompt: CRDs in one Flux Kustomization must be applied before CRs in another. Which field?
+    options:
+      - healthChecks
+      - postBuild
+      - targetNamespace
+      - dependsOn
+    answer: dependsOn
+
+  - id: ex-tool-flux-wait
+    type: multiple_choice
+    prompt: A Flux Kustomization should report Ready only when all its workloads are ready. Which setting?
+    options:
+      - "wait: true"
+      - "prune: true"
+      - "force: true"
+      - "suspend: true"
+    answer: "wait: true"
+
+  - id: ex-tool-flux-force
+    type: multiple_choice
+    prompt: A Flux apply fails because an immutable Job field changed. Which setting recreates the object?
+    options:
+      - "wait: true"
+      - "force: true"
+      - "prune: true"
+      - "suspend: true"
+    answer: "force: true"
+
+  - id: ex-tool-flux-suspend
+    type: multiple_choice
+    prompt: During an incident, Flux must stop reconciling one Kustomization. Which command?
+    options:
+      - flux uninstall
+      - flux delete kustomization
+      - flux suspend kustomization
+      - flux reconcile kustomization
+    answer: flux suspend kustomization
+
+  - id: ex-tool-flux-reconcile-now
+    type: multiple_choice
+    prompt: Flux should apply a new commit now instead of waiting for the interval. Which command?
+    options:
+      - flux get kustomizations
+      - flux check --pre
+      - flux logs
+      - flux reconcile kustomization --with-source
+    answer: flux reconcile kustomization --with-source
+
+  - id: ex-tool-flux-requestedat
+    type: multiple_choice
+    prompt: flux reconcile works by setting which annotation?
+    options:
+      - reconcile.fluxcd.io/requestedAt
+      - fluxcd.io/sync
+      - kustomize.toolkit.fluxcd.io/prune
+      - fluxcd.io/automated
+    answer: reconcile.fluxcd.io/requestedAt
+
+  - id: ex-tool-flux-check-pre
+    type: multiple_choice
+    prompt: Which command checks cluster prerequisites before installing Flux?
+    options:
+      - flux install --export
+      - flux check --pre
+      - flux get all
+      - flux stats
+    answer: flux check --pre
+
+  - id: ex-tool-gotk-sync
+    type: multiple_choice
+    prompt: Which bootstrap file defines the GitRepository and Kustomization that make Flux manage itself?
+    options:
+      - gotk-components.yaml
+      - flux-sync.yaml
+      - gotk-sync.yaml
+      - bootstrap.yaml
+    answer: gotk-sync.yaml
+
+  - id: ex-tool-gotk-components
+    type: multiple_choice
+    prompt: Which bootstrap file contains the Flux controller manifests?
+    options:
+      - gotk-sync.yaml
+      - flux-system.yaml
+      - controllers.yaml
+      - gotk-components.yaml
+    answer: gotk-components.yaml
+
+  - id: ex-tool-flux-inventory
+    type: multiple_choice
+    prompt: How does a Flux Kustomization know which objects to garbage collect?
+    options:
+      - Its status inventory
+      - Owner references
+      - Helm release Secrets
+      - Git tags
+    answer: Its status inventory
+
+  - id: ex-tool-prune-disabled
+    type: multiple_choice
+    prompt: One PVC must survive removal from Git under Flux. What should it carry?
+    options:
+      - A dependsOn entry
+      - "A prune: disabled annotation"
+      - A suspend flag
+      - A health check
+    answer: "A prune: disabled annotation"
+
+  - id: ex-tool-flux-tenancy
+    type: multiple_choice
+    prompt: Tenant Kustomizations must apply only with that tenant's RBAC. Which field?
+    options:
+      - targetNamespace
+      - sourceRef
+      - serviceAccountName
+      - dependsOn
+    answer: serviceAccountName
+
+  - id: ex-tool-flux-stalled
+    type: multiple_choice
+    prompt: Which condition shows a Flux object cannot progress without intervention?
+    options:
+      - Ready
+      - Reconciling
+      - Healthy
+      - Stalled
+    answer: Stalled
+
+  - id: ex-tool-flux-receiver
+    type: multiple_choice
+    prompt: Flux should reconcile immediately when GitHub sends a push event. Which kind?
+    options:
+      - Receiver
+      - Provider
+      - Alert
+      - ImagePolicy
+    answer: Receiver
+
+  - id: ex-tool-flux-commit-status
+    type: multiple_choice
+    prompt: Flux should mark commits as deployed on GitHub. Which Provider type?
+    options:
+      - slack
+      - github
+      - generic
+      - msteams
+    answer: github
+
+  - id: ex-tool-flux-severity-error
+    type: multiple_choice
+    prompt: A Flux Alert should forward only failures. Which eventSeverity value?
+    options:
+      - info
+      - warning
+      - error
+      - critical
+    answer: error
+
+  - id: ex-tool-helm-drift
+    type: multiple_choice
+    prompt: Someone edits a resource that a HelmRelease manages. Which HelmRelease feature reverts it?
+    options:
+      - Values from
+      - Chart verification
+      - Helm tests
+      - Drift detection
+    answer: Drift detection
+
+  - id: ex-tool-helm-remediation
+    type: multiple_choice
+    prompt: A HelmRelease upgrade fails. Which block configures automatic retries or rollback?
+    options:
+      - upgrade.remediation
+      - install.crds
+      - test.enable
+      - driftDetection
+    answer: upgrade.remediation
+
+  - id: ex-tool-flagger
+    type: multiple_choice
+    prompt: Which Flux-family project automates canary analysis?
+    options:
+      - Argo Events
+      - Flagger
+      - Tekton
+      - Kyverno
+    answer: Flagger
+
+  - id: ex-tool-tofu
+    type: multiple_choice
+    prompt: A team wants Flux to reconcile Terraform modules. Which project fits?
+    options:
+      - Atlantis
+      - helm-controller
+      - tofu-controller
+      - Flagger
+    answer: tofu-controller
+
+  - id: ex-tool-crossplane
+    type: multiple_choice
+    prompt: Cloud infrastructure should be managed as Kubernetes custom resources reconciled by GitOps. Which project?
+    options:
+      - Flagger
+      - Dex
+      - Loki
+      - Crossplane
+    answer: Crossplane
+
+  - id: ex-tool-openshift
+    type: multiple_choice
+    prompt: Red Hat OpenShift GitOps is based on which engine?
+    options:
+      - Argo CD
+      - Flux
+      - Fleet
+      - Jenkins X
+    answer: Argo CD
+
+  - id: ex-tool-azure-flux
+    type: multiple_choice
+    prompt: The Azure Arc and AKS GitOps extension uses which engine?
+    options:
+      - Argo CD
+      - Flux
+      - Fleet
+      - Spinnaker
+    answer: Flux
+
+  - id: ex-tool-fleet
+    type: multiple_choice
+    prompt: Which Rancher project runs GitOps across very large fleets of clusters?
+    options:
+      - Flagger
+      - Kustomize
+      - Fleet
+      - Tanka
+    answer: Fleet
+
+  - id: ex-tool-weaveworks
+    type: multiple_choice
+    prompt: Which company created Flux?
+    options:
+      - Intuit
+      - Google
+      - Red Hat
+      - Weaveworks
+    answer: Weaveworks
+
+  - id: ex-tool-intuit
+    type: multiple_choice
+    prompt: At which company did Argo CD originate?
+    options:
+      - Intuit
+      - Weaveworks
+      - Google
+      - Rancher
+    answer: Intuit
+
+  - id: ex-tool-builtin-ui
+    type: multiple_choice
+    prompt: Which engine ships a built-in web UI?
+    options:
+      - Flux
+      - Argo CD
+      - Kustomize
+      - Helm
+    answer: Argo CD
+
+  - id: ex-tool-tekton
+    type: multiple_choice
+    prompt: Which Kubernetes-native CI framework defines Tasks and Pipelines as custom resources?
+    options:
+      - Argo CD
+      - Flux
+      - Tekton
+      - Helm
+    answer: Tekton
+
+  - id: ex-tool-kubeconform
+    type: multiple_choice
+    prompt: CI must validate manifests against Kubernetes schemas before merge. Which tool?
+    options:
+      - kubeseal
+      - Flagger
+      - Dex
+      - kubeconform
+    answer: kubeconform
+
+  - id: ex-tool-conftest
+    type: multiple_choice
+    prompt: CI must test manifests against OPA Rego policies. Which tool?
+    options:
+      - Conftest
+      - Kyverno
+      - kubeseal
+      - Tanka
+    answer: Conftest
+
+  - id: ex-tool-admission
+    type: multiple_choice
+    prompt: The cluster must reject non-compliant objects no matter who applies them. Which control fits?
+    options:
+      - CI linter
+      - Admission policy engine
+      - Git hook
+      - Helm test
+    answer: Admission policy engine
+
+  - id: ex-tool-skip-ci
+    type: multiple_choice
+    prompt: A CI bot's manifest commit retriggers the pipeline endlessly. What is a quick fix?
+    options:
+      - Disable prune
+      - Use a mutable tag
+      - Add [skip ci] to the commit
+      - Enable selfHeal
+    answer: Add [skip ci] to the commit
+
+  - id: ex-tool-ci-no-kubeconfig
+    type: multiple_choice
+    prompt: Which credential should a GitOps CI pipeline NOT hold?
+    options:
+      - Registry push token
+      - Git write token
+      - Build cache key
+      - Cluster admin kubeconfig
+    answer: Cluster admin kubeconfig
+
+  - id: ex-tool-dora-df
+    type: multiple_choice
+    prompt: Which DORA metric does a history of merged deployment commits most directly measure?
+    options:
+      - Deployment frequency
+      - Change failure rate
+      - Time to restore service
+      - Uptime
+    answer: Deployment frequency
+
+  - id: ex-tool-notif-cm
+    type: multiple_choice
+    prompt: Where are Argo CD notification triggers and templates defined?
+    options:
+      - argocd-cm
+      - argocd-notifications-cm
+      - argocd-rbac-cm
+      - argocd-cmd-params-cm
+    answer: argocd-notifications-cm
+
+  - id: ex-tool-notif-subscribe
+    type: multiple_choice
+    prompt: How does an Application subscribe to Slack notifications?
+    options:
+      - A label
+      - A sync option
+      - An annotation
+      - A finalizer
+    answer: An annotation
+
+  - id: ex-tool-trigger-degraded
+    type: multiple_choice
+    prompt: Which trigger notifies when an app's health becomes Degraded?
+    options:
+      - on-sync-failed
+      - on-deployed
+      - on-sync-running
+      - on-health-degraded
+    answer: on-health-degraded
+
+  - id: ex-tool-trigger-sync-failed
+    type: multiple_choice
+    prompt: Which trigger fires when a sync operation fails?
+    options:
+      - on-sync-failed
+      - on-health-degraded
+      - on-sync-status-unknown
+      - on-created
+    answer: on-sync-failed
+
+  - id: ex-tool-controller-port
+    type: multiple_choice
+    prompt: Which port serves Argo CD application controller metrics?
+    options:
+      - "8083"
+      - "8082"
+      - "8084"
+      - "9090"
+    answer: "8082"
+
+  - id: ex-tool-repo-port
+    type: multiple_choice
+    prompt: Which port serves Argo CD repo server metrics?
+    options:
+      - "8082"
+      - "8080"
+      - "8084"
+      - "8083"
+    answer: "8084"
+
+  - id: ex-tool-sync-total
+    type: multiple_choice
+    prompt: Which Argo CD metric counts sync operations?
+    options:
+      - argocd_app_info
+      - argocd_cluster_info
+      - argocd_git_request_total
+      - argocd_app_sync_total
+    answer: argocd_app_sync_total
+
+  - id: ex-tool-servicemonitor
+    type: multiple_choice
+    prompt: With the Prometheus Operator, which kind scrapes the Argo CD metrics Services?
+    options:
+      - ServiceMonitor
+      - PrometheusRule
+      - AlertmanagerConfig
+      - Probe
+    answer: ServiceMonitor
+
+  - id: ex-tool-otel
+    type: multiple_choice
+    prompt: Which project standardizes trace, metric and log instrumentation?
+    options:
+      - Grafana
+      - OpenTelemetry
+      - Loki
+      - Alertmanager
+    answer: OpenTelemetry
+
+  - id: ex-tool-loki
+    type: multiple_choice
+    prompt: Which project stores controller logs for LogQL queries?
+    options:
+      - Jaeger
+      - Prometheus
+      - Loki
+      - Tempo
+    answer: Loki
+
+  - id: ex-tool-flux-events
+    type: multiple_choice
+    prompt: Without controller log access, where can operators see Flux reconciliation failures?
+    options:
+      - etcd snapshots
+      - Git tags
+      - Helm values
+      - Kubernetes events
+    answer: Kubernetes events
+
+  - id: ex-tool-commit-status-argocd
+    type: multiple_choice
+    prompt: Argo CD should set commit statuses on GitHub after syncs. Which notification service?
+    options:
+      - github
+      - slack
+      - webhook
+      - email
+    answer: github

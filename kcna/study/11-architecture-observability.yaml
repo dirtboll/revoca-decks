@@ -103,3 +103,528 @@ cards:
     type: qa
     prompt: "Which component exposes resource usage rather than Kubernetes object state?"
     answer: "metrics-server"
+
+  - id: "observability-definition"
+    type: qa
+    prompt: "Which term means understanding a system's internal state from the telemetry it emits?"
+    answer: "observability"
+
+  - id: "traces-for-latency"
+    type: qa
+    prompt: "Which telemetry signal best shows which downstream service adds latency to a single request?"
+    answer: "traces"
+
+  - id: "metric-type-counter"
+    type: fill_blank
+    prompt: "A Prometheus _____ only increases, or resets to zero when the process restarts."
+    answer: "counter"
+
+  - id: "metric-type-gauge"
+    type: fill_blank
+    prompt: "A Prometheus _____ can go up and down, like current memory in use."
+    answer: "gauge"
+
+  - id: "metric-type-histogram"
+    type: fill_blank
+    prompt: "A Prometheus _____ samples observations into configurable buckets."
+    answer: "histogram"
+
+  - id: "metric-type-summary"
+    type: qa
+    prompt: "Which Prometheus metric type calculates quantiles on the client side?"
+    answer: "summary"
+
+  - id: "histogram-le-label"
+    type: fill_blank
+    prompt: "Histogram bucket series carry the upper-bound label _____."
+    answer: "le"
+
+  - id: "histogram-bucket-suffix"
+    type: qa
+    prompt: "Which suffix do the per-bucket series of a Prometheus histogram end with?"
+    answer: "_bucket"
+
+  - id: "counter-total-suffix"
+    type: fill_blank
+    prompt: "By convention, Prometheus counter names end with the suffix _____."
+    answer: "_total"
+
+  - id: "promql-rate"
+    type: qa
+    prompt: "Which PromQL function computes a counter's per-second average rate of increase over a time range?"
+    answer: "rate"
+
+  - id: "promql-increase"
+    type: fill_blank
+    prompt: "The PromQL function _____ returns the total growth of a counter over a time range."
+    answer: "increase"
+
+  - id: "promql-histogram-quantile"
+    type: fill_blank
+    prompt: "The PromQL function _____ estimates a percentile such as p99 from histogram buckets."
+    answer: "histogram_quantile"
+
+  - id: "promql-range-vector"
+    type: qa
+    prompt: "What kind of vector does http_requests_total[5m] return? Answer with two words."
+    answer: "range vector"
+
+  - id: "promql-instant-vector"
+    type: qa
+    prompt: "What kind of vector does http_requests_total, with no square brackets, return? Answer with two words."
+    answer: "instant vector"
+
+  - id: "promql-regex-matcher"
+    type: qa
+    prompt: "Which PromQL label matcher operator selects label values that match a regular expression?"
+    answer: "=~"
+
+  - id: "promql-negative-regex"
+    type: fill_blank
+    prompt: "The PromQL matcher operator _____ excludes label values that match a regular expression."
+    answer: "!~"
+
+  - id: "prometheus-up-metric"
+    type: fill_blank
+    prompt: "Prometheus records the series _____ with value 1 for each successful scrape and 0 for a failed one."
+    answer: "up"
+
+  - id: "auto-instance-label"
+    type: fill_blank
+    prompt: "Prometheus automatically attaches the labels job and _____ to every scraped series."
+    answer: "instance"
+
+  - id: "default-metrics-path"
+    type: qa
+    prompt: "Which HTTP path does Prometheus scrape by default? Give the path including the leading slash."
+    answer: "/metrics"
+
+  - id: "prometheus-port"
+    type: fill_blank
+    prompt: "The Prometheus server's web UI and API listen on port _____ by default."
+    answer: "9090"
+
+  - id: "alertmanager-port"
+    type: qa
+    prompt: "Which port does Alertmanager listen on by default?"
+    answer: "9093"
+
+  - id: "node-exporter-port"
+    type: qa
+    prompt: "Which port does node-exporter listen on by default?"
+    answer: "9100"
+
+  - id: "pushgateway"
+    type: fill_blank
+    prompt: "The Prometheus _____ lets short-lived batch jobs push metrics so Prometheus can scrape them later."
+    answer: "Pushgateway"
+
+  - id: "exporter-term"
+    type: fill_blank
+    prompt: "A program that translates a third-party system's metrics into Prometheus format is called an _____."
+    answer: "exporter"
+
+  - id: "scrape-interval-default"
+    type: fill_blank
+    prompt: "Prometheus's default global scrape_interval is _____. Answer with a duration such as 30s."
+    answer: "1m"
+
+  - id: "retention-default"
+    type: qa
+    prompt: "What is Prometheus's default local storage retention time? Answer with a duration such as 30d."
+    answer: "15d"
+
+  - id: "remote-write"
+    type: qa
+    prompt: "Which Prometheus config key sends samples to an external long-term storage system?"
+    answer: "remote_write"
+
+  - id: "recording-rule"
+    type: fill_blank
+    prompt: "A _____ rule precomputes an expensive PromQL expression and saves the result as a new series."
+    answer: "recording"
+
+  - id: "alert-for-clause"
+    type: fill_blank
+    prompt: "In an alerting rule, the _____ clause sets how long a condition must stay true before the alert fires."
+    answer: "for"
+
+  - id: "alert-pending-state"
+    type: qa
+    prompt: "Which alert state means the condition is true but its for duration has not yet elapsed?"
+    answer: "pending"
+
+  - id: "alert-firing-state"
+    type: qa
+    prompt: "Which alert state means Prometheus is actively sending the alert to Alertmanager?"
+    answer: "firing"
+
+  - id: "kubernetes-sd"
+    type: qa
+    prompt: "Which Prometheus scrape config key discovers targets from the Kubernetes API?"
+    answer: "kubernetes_sd_configs"
+
+  - id: "high-cardinality"
+    type: qa
+    prompt: "Using unbounded values like user IDs as label values causes which Prometheus problem? Answer with two words."
+    answer: "high cardinality"
+
+  - id: "tsdb-acronym"
+    type: qa
+    prompt: "Give the four-letter abbreviation for the kind of database Prometheus uses to store samples."
+    answer: "TSDB"
+
+  - id: "openmetrics"
+    type: qa
+    prompt: "Which specification standardizes and extends the Prometheus text exposition format?"
+    answer: "OpenMetrics"
+
+  - id: "prometheus-federation"
+    type: qa
+    prompt: "Which Prometheus feature lets one server scrape selected series from another Prometheus server?"
+    answer: "federation"
+
+  - id: "first-graduated-project"
+    type: qa
+    prompt: "Prometheus was the second CNCF project to graduate. Which project graduated first?"
+    answer: "Kubernetes"
+
+  - id: "servicemonitor"
+    type: fill_blank
+    prompt: "The Prometheus Operator custom resource _____ selects Services whose endpoints Prometheus should scrape."
+    answer: "ServiceMonitor"
+
+  - id: "podmonitor"
+    type: qa
+    prompt: "Which Prometheus Operator custom resource scrapes Pods directly, without going through a Service?"
+    answer: "PodMonitor"
+
+  - id: "prometheusrule"
+    type: qa
+    prompt: "Which Prometheus Operator custom resource holds alerting and recording rules?"
+    answer: "PrometheusRule"
+
+  - id: "kube-prometheus-stack"
+    type: qa
+    prompt: "Which community Helm chart bundles the Prometheus Operator, Grafana, Alertmanager, node-exporter, and kube-state-metrics?"
+    answer: "kube-prometheus-stack"
+
+  - id: "alertmanager-inhibition"
+    type: fill_blank
+    prompt: "Alertmanager _____ suppresses alerts while a related, higher-priority alert is firing."
+    answer: "inhibition"
+
+  - id: "alertmanager-silence"
+    type: fill_blank
+    prompt: "A time-limited mute of matching alerts in Alertmanager is called a _____."
+    answer: "silence"
+
+  - id: "alertmanager-grouping"
+    type: qa
+    prompt: "Which Alertmanager feature combines many similar alerts into one notification?"
+    answer: "grouping"
+
+  - id: "alertmanager-receiver"
+    type: qa
+    prompt: "In Alertmanager config, what is a notification destination such as Slack or PagerDuty called?"
+    answer: "receiver"
+
+  - id: "thanos"
+    type: fill_blank
+    prompt: "_____ is a CNCF project that adds long-term object storage and a global query view to Prometheus, often via a sidecar."
+    answer: "Thanos"
+
+  - id: "cortex"
+    type: qa
+    prompt: "Which CNCF project provides horizontally scalable, multi-tenant long-term storage that receives Prometheus remote_write?"
+    answer: "Cortex"
+
+  - id: "loki"
+    type: fill_blank
+    prompt: "Grafana _____ is a log aggregation system that indexes only labels, not full log content."
+    answer: "Loki"
+
+  - id: "logql"
+    type: qa
+    prompt: "What is the name of Loki's query language?"
+    answer: "LogQL"
+
+  - id: "grafana-cncf"
+    type: qa
+    prompt: "Is Grafana a CNCF-hosted project? Answer Yes or No."
+    answer: "No"
+
+  - id: "grafana-data-source"
+    type: qa
+    prompt: "In Grafana, what is the connection to a backend such as Prometheus or Loki called? Answer with two words."
+    answer: "data source"
+
+  - id: "log-to-stderr"
+    type: fill_blank
+    prompt: "Containerized applications should write logs to stdout and _____."
+    answer: "stderr"
+
+  - id: "node-pod-log-dir"
+    type: qa
+    prompt: "On a node, under which directory are Pod container log files stored? Give the full path."
+    answer: "/var/log/pods"
+
+  - id: "log-max-size"
+    type: fill_blank
+    prompt: "The kubelet setting containerLogMaxSize defaults to _____."
+    answer: "10Mi"
+
+  - id: "log-max-files"
+    type: qa
+    prompt: "What is the kubelet's default containerLogMaxFiles value?"
+    answer: "5"
+
+  - id: "log-rotation-component"
+    type: qa
+    prompt: "Which node component rotates container log files?"
+    answer: "kubelet"
+
+  - id: "node-agent-daemonset"
+    type: fill_blank
+    prompt: "A node-level logging agent is usually deployed on every node as a _____."
+    answer: "DaemonSet"
+
+  - id: "streaming-sidecar"
+    type: qa
+    prompt: "An app writes logs only to a file. Which kind of helper container can stream that file to its own stdout? Answer with one word."
+    answer: "sidecar"
+
+  - id: "native-cluster-logging"
+    type: qa
+    prompt: "Does Kubernetes provide built-in cluster-level log storage? Answer Yes or No."
+    answer: "No"
+
+  - id: "logs-on-pod-deletion"
+    type: qa
+    prompt: "What happens to a Pod's container log files on the node when the Pod is deleted? Answer with one word."
+    answer: "deleted"
+
+  - id: "structured-logging"
+    type: qa
+    prompt: "What is logging in a machine-parseable format, such as JSON key-value pairs, called? Answer with two words."
+    answer: "structured logging"
+
+  - id: "fluentd"
+    type: qa
+    prompt: "Which CNCF graduated project is a unified logging layer whose ecosystem includes Fluent Bit?"
+    answer: "Fluentd"
+
+  - id: "audit-metadata"
+    type: qa
+    prompt: "Which Kubernetes audit level records request metadata but not request or response bodies?"
+    answer: "Metadata"
+
+  - id: "audit-requestresponse"
+    type: fill_blank
+    prompt: "The most detailed Kubernetes audit level is _____."
+    answer: "RequestResponse"
+
+  - id: "audit-none"
+    type: qa
+    prompt: "Which Kubernetes audit level records nothing for matching requests?"
+    answer: "None"
+
+  - id: "span-definition"
+    type: fill_blank
+    prompt: "In tracing, a single named and timed operation is called a _____."
+    answer: "span"
+
+  - id: "root-span"
+    type: fill_blank
+    prompt: "The first span of a trace, which has no parent, is the _____ span."
+    answer: "root"
+
+  - id: "trace-id"
+    type: qa
+    prompt: "Which identifier is shared by every span in the same trace? Answer with two words."
+    answer: "trace ID"
+
+  - id: "context-propagation"
+    type: qa
+    prompt: "Passing trace identifiers from service to service in request headers is called what? Answer with two words."
+    answer: "context propagation"
+
+  - id: "traceparent-header"
+    type: fill_blank
+    prompt: "The W3C Trace Context HTTP header that carries the trace ID and parent span ID is _____."
+    answer: "traceparent"
+
+  - id: "head-sampling"
+    type: qa
+    prompt: "Which sampling approach decides whether to keep a trace when its first span starts? Answer head or tail."
+    answer: "head"
+
+  - id: "tail-sampling"
+    type: qa
+    prompt: "Which sampling approach can keep only error traces because it decides after the spans complete? Answer head or tail."
+    answer: "tail"
+
+  - id: "otel-baggage"
+    type: fill_blank
+    prompt: "OpenTelemetry _____ carries user-defined key-value pairs across service boundaries alongside trace context."
+    answer: "baggage"
+
+  - id: "jaeger-ui-port"
+    type: qa
+    prompt: "Which port serves the Jaeger UI by default?"
+    answer: "16686"
+
+  - id: "otel-merger"
+    type: fill_blank
+    prompt: "OpenTelemetry was formed by merging OpenCensus and _____."
+    answer: "OpenTracing"
+
+  - id: "otlp-grpc-port"
+    type: fill_blank
+    prompt: "OTLP over gRPC uses port _____ by default."
+    answer: "4317"
+
+  - id: "otlp-http-port"
+    type: qa
+    prompt: "Which port does OTLP over HTTP use by default?"
+    answer: "4318"
+
+  - id: "otel-connectors"
+    type: fill_blank
+    prompt: "Collector components that link two pipelines, acting as an exporter for one and a receiver for the other, are called _____."
+    answer: "connectors"
+
+  - id: "otel-extensions"
+    type: qa
+    prompt: "Which Collector components add capabilities such as health checks without touching telemetry data? Answer in plural form."
+    answer: "extensions"
+
+  - id: "otel-pipelines"
+    type: fill_blank
+    prompt: "In Collector config, receivers, processors, and exporters are wired together under service._____."
+    answer: "pipelines"
+
+  - id: "otel-gateway"
+    type: qa
+    prompt: "Which Collector deployment pattern runs a central, standalone pool that receives telemetry from many agents? Answer with one word."
+    answer: "gateway"
+
+  - id: "otel-zero-code"
+    type: fill_blank
+    prompt: "OpenTelemetry _____ instrumentation adds telemetry without changing application code. Answer with the hyphenated term."
+    answer: "zero-code"
+
+  - id: "otel-semconv"
+    type: qa
+    prompt: "Which OpenTelemetry specification defines standard attribute names such as http.request.method? Answer with two words."
+    answer: "semantic conventions"
+
+  - id: "otel-batch-processor"
+    type: qa
+    prompt: "Which Collector processor groups telemetry before export to reduce outgoing requests? Give the component name."
+    answer: "batch"
+
+  - id: "otel-profiles"
+    type: qa
+    prompt: "Beyond metrics, logs, and traces, which signal has OpenTelemetry been adding for continuous profiling data?"
+    answer: "profiles"
+
+  - id: "otel-instrumentation-crd"
+    type: qa
+    prompt: "Which OpenTelemetry Operator custom resource configures automatic instrumentation injection into Pods?"
+    answer: "Instrumentation"
+
+  - id: "otel-api-sdk"
+    type: fill_blank
+    prompt: "In OpenTelemetry, libraries depend only on the API, while applications install the _____ that implements it."
+    answer: "SDK"
+
+  - id: "metrics-api-group"
+    type: fill_blank
+    prompt: "metrics-server serves resource metrics through the API group _____."
+    answer: "metrics.k8s.io"
+
+  - id: "custom-metrics-api"
+    type: qa
+    prompt: "Which API group serves application metrics, for example from Prometheus Adapter, to the HPA?"
+    answer: "custom.metrics.k8s.io"
+
+  - id: "external-metrics-api"
+    type: qa
+    prompt: "Which API group serves metrics not tied to any Kubernetes object, such as a cloud queue length?"
+    answer: "external.metrics.k8s.io"
+
+  - id: "cadvisor"
+    type: fill_blank
+    prompt: "The kubelet embeds _____, which collects container CPU and memory usage."
+    answer: "cAdvisor"
+
+  - id: "metrics-server-hpa"
+    type: qa
+    prompt: "Besides kubectl top, which built-in Kubernetes autoscaler reads metrics-server data? Give the acronym."
+    answer: "HPA"
+
+  - id: "prometheus-adapter"
+    type: qa
+    prompt: "Which component exposes Prometheus queries through the Kubernetes custom metrics API?"
+    answer: "Prometheus Adapter"
+
+  - id: "component-metrics-format"
+    type: qa
+    prompt: "Kubernetes system components expose /metrics in which project's text format?"
+    answer: "Prometheus"
+
+  - id: "golden-signals"
+    type: fill_blank
+    prompt: "Latency, traffic, errors, and saturation are the four _____ signals."
+    answer: "golden"
+
+  - id: "sli-expansion"
+    type: fill_blank
+    prompt: "SLI stands for service level _____."
+    answer: "indicator"
+
+  - id: "burn-rate"
+    type: fill_blank
+    prompt: "How fast a service consumes its error budget relative to the SLO is its _____ rate."
+    answer: "burn"
+
+  - id: "mttr"
+    type: qa
+    prompt: "Which acronym names the average time taken to restore service after a failure?"
+    answer: "MTTR"
+
+  - id: "p99-notation"
+    type: qa
+    prompt: "Which percentile notation describes the latency that 99% of requests are faster than?"
+    answer: "p99"
+
+  - id: "blackbox-exporter"
+    type: qa
+    prompt: "Which Prometheus exporter probes endpoints from the outside over HTTP, TCP, or ICMP? Answer in the form <name> exporter."
+    answer: "blackbox exporter"
+
+  - id: "synthetic-monitoring"
+    type: qa
+    prompt: "Running scripted test requests against a service to check availability is called what? Answer with two words."
+    answer: "synthetic monitoring"
+
+  - id: "hubble"
+    type: fill_blank
+    prompt: "_____ is the observability layer of Cilium that shows network flows between workloads."
+    answer: "Hubble"
+
+  - id: "ebpf"
+    type: qa
+    prompt: "Which Linux kernel technology lets tools observe syscalls and network traffic without changing app code? Give the acronym."
+    answer: "eBPF"
+
+  - id: "mesh-telemetry"
+    type: qa
+    prompt: "Which infrastructure layer can emit request metrics for every service without code changes by proxying traffic? Answer with two words."
+    answer: "service mesh"
+
+  - id: "opencost"
+    type: qa
+    prompt: "Which CNCF project measures and allocates Kubernetes workload costs?"
+    answer: "OpenCost"

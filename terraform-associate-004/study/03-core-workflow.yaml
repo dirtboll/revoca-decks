@@ -21,11 +21,11 @@ cards:
   answer: terraform validate
 - id: validate-remote
   type: qa
-  prompt: Does terraform validate check remote provider APIs?
+  prompt: Does terraform validate check remote provider APIs? Answer Yes or No.
   answer: 'No'
 - id: validate-init
   type: qa
-  prompt: Must a working directory be initialized before terraform validate succeeds?
+  prompt: Must a working directory be initialized before terraform validate succeeds? Answer Yes or No.
   answer: 'Yes'
 - id: plan-purpose
   type: qa
@@ -49,7 +49,7 @@ cards:
   answer: -target
 - id: target-guidance
   type: qa
-  prompt: Should -target be used for routine changes?
+  prompt: Should -target be used for routine changes? Answer Yes or No.
   answer: 'No'
 - id: plan-replace
   type: qa
@@ -69,7 +69,7 @@ cards:
   answer: terraform apply tfplan
 - id: apply-saved-flags
   type: qa
-  prompt: Can planning flags be added when applying a saved plan file?
+  prompt: Can planning flags be added when applying a saved plan file? Answer Yes or No.
   answer: 'No'
 - id: destroy-command
   type: fill_blank
@@ -97,7 +97,7 @@ cards:
   answer: -diff
 - id: fmt-custom
   type: qa
-  prompt: Does terraform fmt support custom formatting rules?
+  prompt: Does terraform fmt support custom formatting rules? Answer Yes or No.
   answer: 'No'
 - id: parallelism
   type: qa
@@ -105,7 +105,7 @@ cards:
   answer: '10'
 - id: refresh-default
   type: qa
-  prompt: Do plan and apply refresh state by default?
+  prompt: Do plan and apply refresh state by default? Answer Yes or No.
   answer: 'Yes'
 - id: refresh-false
   type: qa
@@ -113,13 +113,525 @@ cards:
   answer: -refresh=false
 - id: resource-graph
   type: qa
-  prompt: What structure does Terraform use to order operations?
+  prompt: What structure, built from resource dependencies, does Terraform use to order operations? Answer in the form '<word> graph'.
   answer: Dependency graph
 - id: implicit-edge
   type: qa
-  prompt: What creates an implicit dependency between two resources?
+  prompt: What creates an implicit dependency between two resources? Answer with the two-word phrase '<noun> references'.
   answer: Attribute references
 - id: graph-parallel
   type: qa
-  prompt: Does Terraform execute independent graph nodes in parallel?
+  prompt: Does Terraform execute independent graph nodes in parallel? Answer Yes or No.
   answer: 'Yes'
+- id: wf-write-step
+  type: fill_blank
+  prompt: The first step of the core workflow, _____, means authoring infrastructure as code.
+  answer: write
+- id: wf-plan-step
+  type: qa
+  prompt: Which core workflow step previews changes before they are made?
+  answer: Plan
+- id: wf-apply-step
+  type: qa
+  prompt: Which core workflow step provisions or changes real infrastructure?
+  answer: Apply
+- id: wf-vcs
+  type: fill_blank
+  prompt: In team workflows, Terraform configuration is stored and reviewed in _____ control.
+  answer: version
+- id: wf-speculative-cli
+  type: qa
+  prompt: What is a plan created by terraform plan without the -out option called?
+  answer: Speculative plan
+- id: wf-speculative-hcp
+  type: fill_blank
+  prompt: HCP Terraform runs _____ plans for pull requests; such plans cannot be applied.
+  answer: speculative
+- id: wf-tf-json
+  type: fill_blank
+  prompt: Configuration files written in JSON syntax use the extension _____.
+  answer: .tf.json
+- id: wf-file-order
+  type: qa
+  prompt: Does the order of .tf files within a directory affect how Terraform evaluates them? Answer Yes or No.
+  answer: 'No'
+- id: wf-subdirs
+  type: fill_blank
+  prompt: Terraform loads .tf files only from the working directory itself, not from its _____.
+  answer: subdirectories
+- id: wf-override
+  type: fill_blank
+  prompt: Files named override.tf or ending in _____ are merged over the other configuration files.
+  answer: _override.tf
+- id: init-first-run
+  type: qa
+  prompt: Which command must run in a freshly cloned configuration before plan or apply will work?
+  answer: terraform init
+- id: init-dotdir
+  type: fill_blank
+  prompt: terraform init creates a hidden directory named _____ in the working directory.
+  answer: .terraform
+- id: init-lockfile
+  type: qa
+  prompt: Which file does terraform init create or update to record selected provider versions and checksums?
+  answer: .terraform.lock.hcl
+- id: init-gitignore
+  type: qa
+  prompt: Which directory created by init should be excluded from version control?
+  answer: .terraform
+- id: init-upgrade
+  type: fill_blank
+  prompt: The init flag _____ upgrades providers and modules to the newest versions allowed by constraints.
+  answer: -upgrade
+- id: init-migrate
+  type: qa
+  prompt: Which init flag copies existing state to a newly configured backend?
+  answer: -migrate-state
+- id: init-backend-config
+  type: fill_blank
+  prompt: The init flag _____ supplies values for a partial backend configuration.
+  answer: -backend-config
+- id: init-safe
+  type: qa
+  prompt: Is it safe to run terraform init more than once in the same directory? Answer Yes or No.
+  answer: 'Yes'
+- id: init-modules
+  type: qa
+  prompt: Besides providers and the backend, what does terraform init install for module blocks? Answer with one plural noun.
+  answer: modules
+- id: init-get-false
+  type: fill_blank
+  prompt: The init flag _____ skips installing child modules.
+  answer: -get=false
+- id: input-false
+  type: qa
+  prompt: Which flag disables interactive prompts for missing input? Give the flag including the leading dash and its value.
+  answer: -input=false
+- id: init-lockfile-readonly
+  type: fill_blank
+  prompt: The init option _____ fails instead of updating the dependency lock file.
+  answer: -lockfile=readonly
+- id: init-plugin-dir
+  type: qa
+  prompt: Which init flag installs providers from a local directory instead of a registry?
+  answer: -plugin-dir
+- id: init-from-module
+  type: qa
+  prompt: Which init flag copies a module's source into an empty working directory before initializing?
+  answer: -from-module
+- id: global-chdir
+  type: qa
+  prompt: Which global option, placed before the subcommand, runs Terraform as if it were in another directory?
+  answer: -chdir
+- id: init-new-provider
+  type: qa
+  prompt: You add a new provider to required_providers. Which command must run before plan succeeds?
+  answer: terraform init
+- id: init-registry
+  type: fill_blank
+  prompt: By default, terraform init downloads providers from the public Terraform _____.
+  answer: Registry
+- id: init-modules-dir
+  type: fill_blank
+  prompt: Downloaded remote modules are stored under .terraform/_____.
+  answer: modules
+- id: init-providers-dir
+  type: fill_blank
+  prompt: Installed provider plugins are stored under .terraform/_____.
+  answer: providers
+- id: tf-data-dir
+  type: qa
+  prompt: Which environment variable changes the location of the per-directory .terraform data directory?
+  answer: TF_DATA_DIR
+- id: validate-json
+  type: fill_blank
+  prompt: The validate flag _____ produces machine-readable output for editors and CI.
+  answer: -json
+- id: validate-undeclared
+  type: qa
+  prompt: A configuration references var.region, but no variable block declares region. Which command reports this without creating a plan?
+  answer: terraform validate
+- id: validate-vs-fmt
+  type: qa
+  prompt: Which command checks only style, not correctness? Answer fmt or validate.
+  answer: fmt
+- id: validate-schema
+  type: fill_blank
+  prompt: terraform validate checks argument names and types against provider _____.
+  answer: schemas
+- id: validate-ci-backend
+  type: qa
+  prompt: A CI job only runs validate and has no backend credentials. Which init flag avoids configuring the backend?
+  answer: -backend=false
+- id: plan-refresh-step
+  type: fill_blank
+  prompt: Before computing changes, plan by default performs a _____ to read the current state of remote objects.
+  answer: refresh
+- id: plan-var
+  type: fill_blank
+  prompt: The plan flag _____ sets a single input variable on the command line.
+  answer: -var
+- id: plan-var-file
+  type: qa
+  prompt: Which plan and apply flag loads variable values from a named file?
+  answer: -var-file
+- id: plan-auto-tfvars
+  type: fill_blank
+  prompt: Terraform automatically loads terraform.tfvars and any file ending in _____.
+  answer: .auto.tfvars
+- id: plan-tf-var
+  type: fill_blank
+  prompt: Environment variables with the prefix _____ set input variable values.
+  answer: TF_VAR_
+- id: plan-var-precedence
+  type: qa
+  prompt: A variable is set in TF_VAR_region, in terraform.tfvars, and with a -var flag. Which source wins? Answer with the flag name.
+  answer: -var
+- id: plan-var-last-wins
+  type: qa
+  prompt: The same variable is set by two -var-file flags. Does the first or the last one win? Answer first or last.
+  answer: last
+- id: plan-refresh-only
+  type: qa
+  prompt: Which plan flag creates a plan that only updates state to match real infrastructure?
+  answer: -refresh-only
+- id: plan-destroy-preview
+  type: qa
+  prompt: Which full command previews what terraform destroy would do without destroying anything?
+  answer: terraform plan -destroy
+- id: plan-normal-mode
+  type: fill_blank
+  prompt: The default planning mode, which proposes changes to match configuration, is called _____ mode.
+  answer: normal
+- id: plan-modes-third
+  type: qa
+  prompt: The three planning modes are normal, destroy, and which other mode?
+  answer: refresh-only
+- id: plan-lock-timeout
+  type: fill_blank
+  prompt: The flag _____ makes Terraform retry acquiring a state lock for a given duration.
+  answer: -lock-timeout
+- id: plan-lock-timeout-default
+  type: qa
+  prompt: What is the default value of -lock-timeout?
+  answer: 0s
+- id: plan-lock-false
+  type: qa
+  prompt: Which flag disables state locking for plan or apply? Give the flag with its value.
+  answer: -lock=false
+- id: plan-parallelism
+  type: fill_blank
+  prompt: The flag _____ limits the number of concurrent operations during plan or apply.
+  answer: -parallelism
+- id: plan-no-color
+  type: qa
+  prompt: Which flag removes color codes from output, which is useful in log files?
+  answer: -no-color
+- id: plan-json-ui
+  type: qa
+  prompt: Which flag makes plan or apply emit machine-readable JSON UI messages?
+  answer: -json
+- id: plan-compact-warnings
+  type: fill_blank
+  prompt: The flag _____ shows warnings in a shortened summary form.
+  answer: -compact-warnings
+- id: plan-exit-error
+  type: qa
+  prompt: With -detailed-exitcode, what exit code indicates an error?
+  answer: '1'
+- id: plan-exit-plain
+  type: qa
+  prompt: Without -detailed-exitcode, what exit code does a successful plan that has pending changes return?
+  answer: '0'
+- id: plan-file-binary
+  type: fill_blank
+  prompt: Saved plan files use an opaque _____ format that is not meant to be read directly.
+  answer: binary
+- id: plan-show
+  type: qa
+  prompt: Which command displays a saved plan file in human-readable form?
+  answer: terraform show
+- id: plan-show-json
+  type: qa
+  prompt: Write the full command that renders the saved plan tfplan as JSON.
+  answer: terraform show -json tfplan
+- id: plan-file-secrets
+  type: fill_blank
+  prompt: Protect saved plan files because they can contain _____ values in cleartext.
+  answer: sensitive
+- id: plan-stale
+  type: fill_blank
+  prompt: If state changes after a plan is saved, applying that plan fails because the plan is _____.
+  answer: stale
+- id: apply-saved-prompt
+  type: qa
+  prompt: Does applying a saved plan file prompt for approval? Answer Yes or No.
+  answer: 'No'
+- id: sym-create
+  type: qa
+  prompt: In plan output, which symbol marks a resource to be created?
+  answer: +
+- id: sym-destroy
+  type: qa
+  prompt: In plan output, which symbol marks a resource to be destroyed?
+  answer: '-'
+- id: sym-update
+  type: qa
+  prompt: In plan output, which symbol marks an in-place update?
+  answer: '~'
+- id: sym-replace
+  type: qa
+  prompt: In plan output, which symbol marks a resource that will be destroyed and then re-created?
+  answer: -/+
+- id: sym-cbd
+  type: qa
+  prompt: In plan output, which symbol marks a replacement that creates the new object before destroying the old one?
+  answer: +/-
+- id: sym-read
+  type: qa
+  prompt: In plan output, which symbol marks a data source that will be read during apply?
+  answer: <=
+- id: plan-summary
+  type: fill_blank
+  prompt: 'Plan output ends with a summary such as ''Plan: 1 to add, 2 to change, 0 to _____.'''
+  answer: destroy
+- id: plan-forces
+  type: fill_blank
+  prompt: In plan output, the comment '# forces _____' marks an attribute change that requires a new object.
+  answer: replacement
+- id: plan-known-after
+  type: fill_blank
+  prompt: Attributes whose values are unknown until creation appear as (known after _____).
+  answer: apply
+- id: plan-drift-note
+  type: fill_blank
+  prompt: When refresh finds out-of-band changes, plan notes that objects have changed outside of _____.
+  answer: Terraform
+- id: refresh-false-risk
+  type: fill_blank
+  prompt: Using -refresh=false can speed up plan but may miss _____ in remote objects.
+  answer: drift
+- id: target-module
+  type: qa
+  prompt: What address, used with -target, selects every resource in the module named network? Give only the address.
+  answer: module.network
+- id: target-deps
+  type: qa
+  prompt: When you target a resource, does Terraform also include the resources it depends on? Answer Yes or No.
+  answer: 'Yes'
+- id: replace-syntax
+  type: qa
+  prompt: Write the flag that forces replacement of aws_instance.web, in the form -flag=address with no quotes.
+  answer: -replace=aws_instance.web
+- id: taint-deprecated
+  type: qa
+  prompt: Which deprecated command did the -replace option supersede?
+  answer: terraform taint
+- id: taint-provisioner
+  type: fill_blank
+  prompt: If a creation-time provisioner fails, Terraform marks the resource as _____.
+  answer: tainted
+- id: taint-next-plan
+  type: qa
+  prompt: What does the next plan propose for a tainted resource? Answer update, replacement, or no-op.
+  answer: replacement
+- id: apply-implicit-plan
+  type: fill_blank
+  prompt: Without a saved plan file, terraform apply first creates a new _____ and asks for approval.
+  answer: plan
+- id: apply-yes
+  type: qa
+  prompt: What exact text must you type to approve an interactive apply?
+  answer: 'yes'
+- id: apply-rollback
+  type: qa
+  prompt: Does Terraform automatically roll back resources created earlier in a failed apply? Answer Yes or No.
+  answer: 'No'
+- id: apply-records-state
+  type: fill_blank
+  prompt: After apply, Terraform records the IDs and attributes of managed objects in _____.
+  answer: state
+- id: apply-local-state
+  type: qa
+  prompt: With the local backend, which file stores state after apply?
+  answer: terraform.tfstate
+- id: apply-local-backup
+  type: qa
+  prompt: Which local file keeps the previous state after Terraform writes a new one?
+  answer: terraform.tfstate.backup
+- id: apply-outputs
+  type: fill_blank
+  prompt: After a successful apply, Terraform prints the values of root module _____.
+  answer: outputs
+- id: tf-in-automation
+  type: qa
+  prompt: Which environment variable, set to any non-empty value, adjusts Terraform's output for automated pipelines?
+  answer: TF_IN_AUTOMATION
+- id: tf-cli-args
+  type: fill_blank
+  prompt: The environment variable _____ adds default arguments to every Terraform command.
+  answer: TF_CLI_ARGS
+- id: tf-cli-args-plan
+  type: qa
+  prompt: Which environment variable adds extra arguments only to terraform plan?
+  answer: TF_CLI_ARGS_plan
+- id: tf-input
+  type: qa
+  prompt: Setting which environment variable to false makes Terraform behave as if -input=false were passed?
+  answer: TF_INPUT
+- id: destroy-order
+  type: fill_blank
+  prompt: terraform destroy removes resources in _____ dependency order.
+  answer: reverse
+- id: destroy-target
+  type: fill_blank
+  prompt: To destroy only one resource with the destroy command, add the _____ flag.
+  answer: -target
+- id: destroy-auto-approve
+  type: qa
+  prompt: Which flag lets terraform destroy run without a confirmation prompt?
+  answer: -auto-approve
+- id: destroy-prevent
+  type: fill_blank
+  prompt: The lifecycle argument _____ makes Terraform reject any plan that would destroy the resource.
+  answer: prevent_destroy
+- id: destroy-prevent-removed
+  type: qa
+  prompt: Does prevent_destroy still protect the object if its resource block is deleted from configuration? Answer Yes or No.
+  answer: 'No'
+- id: destroy-remove-block
+  type: fill_blank
+  prompt: Deleting a resource block from configuration and then applying will _____ the real object.
+  answer: destroy
+- id: destroy-default-order
+  type: qa
+  prompt: By default, when a change forces replacement, does Terraform destroy first or create first? Answer 'destroy first' or 'create first'.
+  answer: destroy first
+- id: destroy-cbd
+  type: qa
+  prompt: Which lifecycle argument makes Terraform create the replacement object before destroying the old one?
+  answer: create_before_destroy
+- id: fmt-write-false
+  type: fill_blank
+  prompt: The fmt option _____ (flag with its value) prevents rewriting source files.
+  answer: -write=false
+- id: fmt-list-false
+  type: qa
+  prompt: Which fmt option stops it from listing files whose formatting changed? Give the flag with its value.
+  answer: -list=false
+- id: fmt-stdin
+  type: qa
+  prompt: Which single-character argument makes terraform fmt read configuration from standard input?
+  answer: '-'
+- id: fmt-indent
+  type: qa
+  prompt: How many spaces does canonical Terraform style use for each indentation level?
+  answer: '2'
+- id: fmt-align
+  type: fill_blank
+  prompt: terraform fmt aligns the _____ signs of consecutive single-line arguments.
+  answer: equals
+- id: fmt-tfvars
+  type: fill_blank
+  prompt: Besides .tf files, terraform fmt also formats variable definition files ending in _____.
+  answer: .tfvars
+- id: fmt-ci-gate
+  type: qa
+  prompt: Write the fmt command that fails if any file in the directory tree needs formatting, without rewriting. List -check before -recursive.
+  answer: terraform fmt -check -recursive
+- id: fmt-default-scope
+  type: qa
+  prompt: By default, which directory does terraform fmt process? Answer with the two-word phrase '<adjective> directory'.
+  answer: current directory
+- id: style-separator
+  type: qa
+  prompt: Per the style guide, which character separates words in resource and variable names? Answer with the character's name.
+  answer: underscore
+- id: style-meta-first
+  type: fill_blank
+  prompt: The style guide places the count and for_each meta-arguments _____ in a resource block.
+  answer: first
+- id: style-comment
+  type: qa
+  prompt: Which character does the style guide recommend for both single-line and multi-line comments?
+  answer: '#'
+- id: style-variables-file
+  type: fill_blank
+  prompt: By convention, input variable declarations go in _____.tf.
+  answer: variables
+- id: style-outputs-file
+  type: fill_blank
+  prompt: By convention, output declarations go in _____.tf.
+  answer: outputs
+- id: style-main-file
+  type: fill_blank
+  prompt: By convention, resource and data source blocks go in _____.tf.
+  answer: main
+- id: style-terraform-file
+  type: fill_blank
+  prompt: The style guide suggests a file named _____.tf for the terraform block with required_version and required_providers.
+  answer: terraform
+- id: style-providers-file
+  type: qa
+  prompt: Which file does the style guide suggest for provider blocks?
+  answer: providers.tf
+- id: style-variable-desc
+  type: qa
+  prompt: Besides type, which argument does the style guide say every variable should declare?
+  answer: description
+- id: graph-command
+  type: qa
+  prompt: Which command outputs Terraform's dependency graph?
+  answer: terraform graph
+- id: graph-format
+  type: qa
+  prompt: In which graph description language does terraform graph print its output?
+  answer: DOT
+- id: graph-tool
+  type: qa
+  prompt: Which Graphviz program renders terraform graph output as an image?
+  answer: dot
+- id: graph-dag
+  type: fill_blank
+  prompt: Terraform's resource graph is a directed _____ graph.
+  answer: acyclic
+- id: graph-cycle
+  type: qa
+  prompt: Two resources reference each other's attributes. What one-word error does Terraform report?
+  answer: Cycle
+- id: graph-depends-on
+  type: fill_blank
+  prompt: The meta-argument _____ declares a hidden dependency that references cannot express.
+  answer: depends_on
+- id: graph-last-resort
+  type: fill_blank
+  prompt: HashiCorp recommends using depends_on only as a last _____.
+  answer: resort
+- id: graph-phases
+  type: qa
+  prompt: Does Terraform walk the dependency graph during plan only or during both plan and apply? Answer plan or both.
+  answer: both
+- id: cli-version
+  type: qa
+  prompt: Which command prints the Terraform CLI version?
+  answer: terraform version
+- id: cli-console
+  type: qa
+  prompt: Which command opens an interactive prompt for evaluating expressions?
+  answer: terraform console
+- id: cli-output
+  type: qa
+  prompt: Which command prints root module output values from state?
+  answer: terraform output
+- id: cli-output-raw
+  type: fill_blank
+  prompt: terraform output _____ NAME prints a string output without quotes.
+  answer: -raw
+- id: cli-providers
+  type: qa
+  prompt: Which command lists the providers required by the configuration and its modules?
+  answer: terraform providers
+- id: cli-test
+  type: qa
+  prompt: Which command runs test files ending in .tftest.hcl?
+  answer: terraform test

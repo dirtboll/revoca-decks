@@ -168,3 +168,713 @@ cards:
       - "Egress"
       - "None"
     answer: "Egress"
+
+  - id: "x-pod-shared-netns"
+    type: multiple_choice
+    prompt: "Two containers in one Pod need to talk. How do they reach each other?"
+    options:
+      - "Through a NodePort"
+      - "Over localhost"
+      - "Through an Ingress"
+      - "Through a headless Service"
+    answer: "Over localhost"
+
+  - id: "x-pod-ip-model"
+    type: multiple_choice
+    prompt: "Which statement matches the Kubernetes network model?"
+    options:
+      - "Each container gets a public IP"
+      - "Pods share the node IP via NAT"
+      - "Only Services have IPs"
+      - "Each Pod gets a cluster-unique IP"
+    answer: "Each Pod gets a cluster-unique IP"
+
+  - id: "x-pause-container"
+    type: multiple_choice
+    prompt: "Which container holds a Pod's network namespace while app containers restart?"
+    options:
+      - "init"
+      - "sidecar"
+      - "pause"
+      - "ephemeral"
+    answer: "pause"
+
+  - id: "x-cni-config-dir"
+    type: multiple_choice
+    prompt: "Where would you look for the CNI network config on a node?"
+    options:
+      - "/etc/kubernetes/manifests"
+      - "/var/lib/kubelet"
+      - "/opt/cni/bin"
+      - "/etc/cni/net.d"
+    answer: "/etc/cni/net.d"
+
+  - id: "x-cni-caller"
+    type: multiple_choice
+    prompt: "Which component calls the CNI plugin to set up a Pod's network?"
+    options:
+      - "kube-scheduler"
+      - "Container runtime"
+      - "kube-proxy"
+      - "CoreDNS"
+    answer: "Container runtime"
+
+  - id: "x-calico"
+    type: multiple_choice
+    prompt: "A team wants BGP-based Pod routing and strong NetworkPolicy support. Which CNI fits?"
+    options:
+      - "Flannel"
+      - "CoreDNS"
+      - "Calico"
+      - "MetalLB"
+    answer: "Calico"
+
+  - id: "x-flannel-netpol"
+    type: multiple_choice
+    prompt: "NetworkPolicies are applied but ignored. The cluster runs only Flannel. Why?"
+    options:
+      - "Flannel does not enforce policy"
+      - "Policies need a ClusterRole"
+      - "Policies need a restart"
+      - "CoreDNS is down"
+    answer: "Flannel does not enforce policy"
+
+  - id: "x-cilium-ebpf"
+    type: multiple_choice
+    prompt: "Which CNI replaces iptables-based Service handling with eBPF programs?"
+    options:
+      - "Flannel"
+      - "Weave Net"
+      - "Multus"
+      - "Cilium"
+    answer: "Cilium"
+
+  - id: "x-multus"
+    type: multiple_choice
+    prompt: "A Pod needs a second network interface for a storage network. Which tool helps?"
+    options:
+      - "MetalLB"
+      - "CoreDNS"
+      - "Multus"
+      - "kube-proxy"
+    answer: "Multus"
+
+  - id: "x-vxlan"
+    type: multiple_choice
+    prompt: "Which technique do overlay networks commonly use to carry Pod traffic between nodes?"
+    options:
+      - "NodePort mapping"
+      - "VXLAN encapsulation"
+      - "DNS round robin"
+      - "Port forwarding"
+    answer: "VXLAN encapsulation"
+
+  - id: "x-svc-default-type"
+    type: multiple_choice
+    prompt: "A Service manifest has no type field. What type is created?"
+    options:
+      - "ClusterIP"
+      - "NodePort"
+      - "LoadBalancer"
+      - "ExternalName"
+    answer: "ClusterIP"
+
+  - id: "x-svc-nodeport-use"
+    type: multiple_choice
+    prompt: "You need to reach a Service on every node's IP at a fixed port, without a cloud LB. Which type?"
+    options:
+      - "ClusterIP"
+      - "ExternalName"
+      - "Headless"
+      - "NodePort"
+    answer: "NodePort"
+
+  - id: "x-svc-lb-use"
+    type: multiple_choice
+    prompt: "On a cloud provider, which Service type gets an external IP from a provisioned load balancer?"
+    options:
+      - "LoadBalancer"
+      - "NodePort"
+      - "ClusterIP"
+      - "ExternalName"
+    answer: "LoadBalancer"
+
+  - id: "x-svc-externalname"
+    type: multiple_choice
+    prompt: "Pods should call db as an alias for db.example.com outside the cluster. Which Service type?"
+    options:
+      - "ClusterIP"
+      - "NodePort"
+      - "ExternalName"
+      - "LoadBalancer"
+    answer: "ExternalName"
+
+  - id: "x-headless-use"
+    type: multiple_choice
+    prompt: "A StatefulSet needs stable per-Pod DNS names. What kind of Service governs it?"
+    options:
+      - "NodePort Service"
+      - "Headless Service"
+      - "ExternalName Service"
+      - "LoadBalancer Service"
+    answer: "Headless Service"
+
+  - id: "x-headless-field"
+    type: multiple_choice
+    prompt: "Which setting creates a headless Service?"
+    options:
+      - "type: Headless"
+      - "selector: {}"
+      - "port: 0"
+      - "clusterIP: None"
+    answer: "clusterIP: None"
+
+  - id: "x-targetport"
+    type: multiple_choice
+    prompt: "A Service listens on 80 but the app container listens on 8080. Which field is 8080?"
+    options:
+      - "port"
+      - "targetPort"
+      - "nodePort"
+      - "hostPort"
+    answer: "targetPort"
+
+  - id: "x-nodeport-range"
+    type: multiple_choice
+    prompt: "Which value is a valid default NodePort?"
+    options:
+      - "8080"
+      - "443"
+      - "30080"
+      - "40000"
+    answer: "30080"
+
+  - id: "x-session-affinity"
+    type: multiple_choice
+    prompt: "Users must stick to the same backend Pod by client IP. Which setting?"
+    options:
+      - "sessionAffinity: ClientIP"
+      - "externalTrafficPolicy: Local"
+      - "clusterIP: None"
+      - "type: NodePort"
+    answer: "sessionAffinity: ClientIP"
+
+  - id: "x-ext-traffic-local"
+    type: multiple_choice
+    prompt: "A LoadBalancer app must see the real client source IP. Which setting helps?"
+    options:
+      - "sessionAffinity: ClientIP"
+      - "internalTrafficPolicy: Cluster"
+      - "clusterIP: None"
+      - "externalTrafficPolicy: Local"
+    answer: "externalTrafficPolicy: Local"
+
+  - id: "x-metallb"
+    type: multiple_choice
+    prompt: "A bare-metal cluster's LoadBalancer Services stay Pending. What adds LB support?"
+    options:
+      - "CoreDNS"
+      - "Flannel"
+      - "MetalLB"
+      - "kube-proxy"
+    answer: "MetalLB"
+
+  - id: "x-lb-pending"
+    type: multiple_choice
+    prompt: "On a cloud cluster, a LoadBalancer Service has no external IP. Which component should you check?"
+    options:
+      - "kube-scheduler"
+      - "cloud-controller-manager"
+      - "CoreDNS"
+      - "kubelet"
+    answer: "cloud-controller-manager"
+
+  - id: "x-svc-sctp"
+    type: multiple_choice
+    prompt: "Which protocol is NOT valid for a Service port?"
+    options:
+      - "ICMP"
+      - "TCP"
+      - "UDP"
+      - "SCTP"
+    answer: "ICMP"
+
+  - id: "x-svc-no-selector"
+    type: multiple_choice
+    prompt: "A Service without a selector should point at an external database IP. What do you create?"
+    options:
+      - "Ingress"
+      - "NetworkPolicy"
+      - "IngressClass"
+      - "EndpointSlice"
+    answer: "EndpointSlice"
+
+  - id: "x-readiness-endpoints"
+    type: multiple_choice
+    prompt: "A Pod is Running but its readiness probe fails. What happens to Service traffic?"
+    options:
+      - "Pod is removed from endpoints"
+      - "Pod is restarted"
+      - "Pod is rescheduled"
+      - "Service is deleted"
+    answer: "Pod is removed from endpoints"
+
+  - id: "x-kube-proxy-ipvs"
+    type: multiple_choice
+    prompt: "Which kube-proxy mode uses the kernel's IP Virtual Server?"
+    options:
+      - "iptables"
+      - "userspace"
+      - "ipvs"
+      - "nftables"
+    answer: "ipvs"
+
+  - id: "x-kube-proxy-runs"
+    type: multiple_choice
+    prompt: "How is kube-proxy typically deployed?"
+    options:
+      - "Single Deployment"
+      - "DaemonSet on each node"
+      - "StatefulSet"
+      - "CronJob"
+    answer: "DaemonSet on each node"
+
+  - id: "x-clusterip-ping"
+    type: multiple_choice
+    prompt: "Why does ping to a ClusterIP often fail while TCP to its port works?"
+    options:
+      - "DNS is broken"
+      - "CNI is missing"
+      - "The Pod is not ready"
+      - "It is a virtual IP"
+    answer: "It is a virtual IP"
+
+  - id: "x-service-cidr"
+    type: multiple_choice
+    prompt: "Which kube-apiserver flag defines the Service IP range?"
+    options:
+      - "--pod-network-cidr"
+      - "--service-cluster-ip-range"
+      - "--cluster-dns"
+      - "--node-cidr-mask-size"
+    answer: "--service-cluster-ip-range"
+
+  - id: "x-expose-cmd"
+    type: multiple_choice
+    prompt: "Which command creates a Service for Deployment web on port 80?"
+    options:
+      - "kubectl create ingress web"
+      - "kubectl port-forward deployment/web 80"
+      - "kubectl expose deployment web --port=80"
+      - "kubectl run web --port=80"
+    answer: "kubectl expose deployment web --port=80"
+
+  - id: "x-port-forward"
+    type: multiple_choice
+    prompt: "A developer wants local access to a Pod without creating a Service. Which command?"
+    options:
+      - "kubectl port-forward"
+      - "kubectl expose"
+      - "kubectl proxy"
+      - "kubectl attach"
+    answer: "kubectl port-forward"
+
+  - id: "x-dual-stack"
+    type: multiple_choice
+    prompt: "Which Service field requests both IPv4 and IPv6 when available but tolerates single stack?"
+    options:
+      - "ipFamilyPolicy: RequireDualStack"
+      - "ipFamilies: IPv6"
+      - "ipFamilyPolicy: SingleStack"
+      - "ipFamilyPolicy: PreferDualStack"
+    answer: "ipFamilyPolicy: PreferDualStack"
+
+  - id: "x-dns-cluster-domain"
+    type: multiple_choice
+    prompt: "What is the default cluster domain suffix?"
+    options:
+      - "svc.local"
+      - "k8s.local"
+      - "cluster.local"
+      - "kube.internal"
+    answer: "cluster.local"
+
+  - id: "x-kube-dns-svc"
+    type: multiple_choice
+    prompt: "What is the name of the cluster DNS Service in kube-system, even with CoreDNS?"
+    options:
+      - "coredns-svc"
+      - "kube-dns"
+      - "cluster-dns"
+      - "dns-server"
+    answer: "kube-dns"
+
+  - id: "x-corefile"
+    type: multiple_choice
+    prompt: "Where do you change CoreDNS forwarding behavior?"
+    options:
+      - "The Corefile in its ConfigMap"
+      - "The kubelet config"
+      - "/etc/hosts on each node"
+      - "The kube-proxy ConfigMap"
+    answer: "The Corefile in its ConfigMap"
+
+  - id: "x-dnspolicy-default"
+    type: multiple_choice
+    prompt: "Which dnsPolicy is applied when a Pod omits it?"
+    options:
+      - "Default"
+      - "None"
+      - "ClusterFirstWithHostNet"
+      - "ClusterFirst"
+    answer: "ClusterFirst"
+
+  - id: "x-dnspolicy-none"
+    type: multiple_choice
+    prompt: "A Pod must use only custom nameservers. Which dnsPolicy plus field?"
+    options:
+      - "None with dnsConfig"
+      - "Default with hostAliases"
+      - "ClusterFirst with dnsConfig"
+      - "None with hostAliases"
+    answer: "None with dnsConfig"
+
+  - id: "x-dnspolicy-hostnet"
+    type: multiple_choice
+    prompt: "A hostNetwork Pod cannot resolve Service names. Which dnsPolicy fixes it?"
+    options:
+      - "Default"
+      - "None"
+      - "ClusterFirstWithHostNet"
+      - "ClusterFirst"
+    answer: "ClusterFirstWithHostNet"
+
+  - id: "x-statefulset-dns"
+    type: multiple_choice
+    prompt: "Which DNS name reaches Pod db-1 of headless Service db in namespace data?"
+    options:
+      - "db.db-1.data.svc.cluster.local"
+      - "db-1.db.data.svc.cluster.local"
+      - "db-1.data.pod.cluster.local"
+      - "db-1.db.svc.data.cluster.local"
+    answer: "db-1.db.data.svc.cluster.local"
+
+  - id: "x-srv-records"
+    type: multiple_choice
+    prompt: "Which DNS record type exposes a Service's named port and protocol?"
+    options:
+      - "MX"
+      - "TXT"
+      - "PTR"
+      - "SRV"
+    answer: "SRV"
+
+  - id: "x-dns-port-53"
+    type: multiple_choice
+    prompt: "An egress policy blocks name resolution. Which port must you allow to kube-dns?"
+    options:
+      - "443"
+      - "53"
+      - "6443"
+      - "10250"
+    answer: "53"
+
+  - id: "x-ingress-controller"
+    type: multiple_choice
+    prompt: "An Ingress was created but nothing routes traffic. What is most likely missing?"
+    options:
+      - "A NodePort range"
+      - "A headless Service"
+      - "An Ingress controller"
+      - "A NetworkPolicy"
+    answer: "An Ingress controller"
+
+  - id: "x-ingressclass"
+    type: multiple_choice
+    prompt: "Two Ingress controllers run in a cluster. How does an Ingress pick one?"
+    options:
+      - "spec.ingressClassName"
+      - "spec.controller"
+      - "metadata.namespace"
+      - "spec.selector"
+    answer: "spec.ingressClassName"
+
+  - id: "x-pathtype-prefix"
+    type: multiple_choice
+    prompt: "Which pathType lets /api match /api/v1?"
+    options:
+      - "Exact"
+      - "Regex"
+      - "Wildcard"
+      - "Prefix"
+    answer: "Prefix"
+
+  - id: "x-ingress-host"
+    type: multiple_choice
+    prompt: "One IP must serve shop.example.com and blog.example.com with different backends. What Ingress feature?"
+    options:
+      - "Session affinity"
+      - "Headless Services"
+      - "Host-based rules"
+      - "ipBlock rules"
+    answer: "Host-based rules"
+
+  - id: "x-ingress-tls"
+    type: multiple_choice
+    prompt: "How does an Ingress get a certificate for HTTPS?"
+    options:
+      - "A ConfigMap in spec.rules"
+      - "A TLS Secret in spec.tls"
+      - "A ServiceAccount token"
+      - "A NodePort annotation"
+    answer: "A TLS Secret in spec.tls"
+
+  - id: "x-ingress-tcp"
+    type: multiple_choice
+    prompt: "A team must expose a raw TCP database port with a Kubernetes-standard routing API. Which fits?"
+    options:
+      - "Gateway API TCPRoute"
+      - "Ingress Prefix path"
+      - "ExternalName Service"
+      - "Headless Service"
+    answer: "Gateway API TCPRoute"
+
+  - id: "x-gw-roles"
+    type: multiple_choice
+    prompt: "In Gateway API, which resource does a platform operator create to define listeners?"
+    options:
+      - "HTTPRoute"
+      - "GatewayClass"
+      - "ReferenceGrant"
+      - "Gateway"
+    answer: "Gateway"
+
+  - id: "x-gw-class"
+    type: multiple_choice
+    prompt: "Which Gateway API resource names the controller that implements Gateways?"
+    options:
+      - "GatewayClass"
+      - "Gateway"
+      - "HTTPRoute"
+      - "IngressClass"
+    answer: "GatewayClass"
+
+  - id: "x-gw-httproute"
+    type: multiple_choice
+    prompt: "An app team wants to route /checkout to their Service. Which Gateway API resource do they write?"
+    options:
+      - "Gateway"
+      - "GatewayClass"
+      - "HTTPRoute"
+      - "EndpointSlice"
+    answer: "HTTPRoute"
+
+  - id: "x-gw-weights"
+    type: multiple_choice
+    prompt: "How do you send 10% of traffic to a canary Service with Gateway API?"
+    options:
+      - "Two GatewayClasses"
+      - "backendRefs weights"
+      - "A NetworkPolicy"
+      - "A readiness gate"
+    answer: "backendRefs weights"
+
+  - id: "x-gw-refgrant"
+    type: multiple_choice
+    prompt: "An HTTPRoute in ns team-a must target a Service in ns team-b. What is needed?"
+    options:
+      - "ClusterRoleBinding"
+      - "NetworkPolicy"
+      - "ExternalName Service"
+      - "ReferenceGrant"
+    answer: "ReferenceGrant"
+
+  - id: "x-gw-install"
+    type: multiple_choice
+    prompt: "How is Gateway API typically added to a cluster?"
+    options:
+      - "Enabling a kubelet flag"
+      - "Installing its CRDs"
+      - "Upgrading CoreDNS"
+      - "Switching kube-proxy mode"
+    answer: "Installing its CRDs"
+
+  - id: "x-netpol-and"
+    type: multiple_choice
+    prompt: "A from entry has namespaceSelector team=a and podSelector app=web in the same item. Which Pods are allowed?"
+    options:
+      - "All Pods in team=a namespaces"
+      - "All app=web Pods anywhere"
+      - "app=web Pods in team=a namespaces"
+      - "No Pods"
+    answer: "app=web Pods in team=a namespaces"
+
+  - id: "x-netpol-ipblock"
+    type: multiple_choice
+    prompt: "Which NetworkPolicy peer allows egress to an external CIDR?"
+    options:
+      - "ipBlock"
+      - "podSelector"
+      - "namespaceSelector"
+      - "serviceSelector"
+    answer: "ipBlock"
+
+  - id: "x-netpol-deny-rules"
+    type: multiple_choice
+    prompt: "How do you block one Pod's traffic with standard NetworkPolicy?"
+    options:
+      - "Add a deny rule"
+      - "Set action: Drop"
+      - "Use priority: 0"
+      - "Select it and allow nothing"
+    answer: "Select it and allow nothing"
+
+  - id: "x-netpol-allow-dns"
+    type: multiple_choice
+    prompt: "After an egress deny-all, Pods cannot resolve names. What fixes it?"
+    options:
+      - "Restart CoreDNS"
+      - "Add a headless Service"
+      - "Allow egress to port 53"
+      - "Set hostNetwork"
+    answer: "Allow egress to port 53"
+
+  - id: "x-netpol-ns-label"
+    type: multiple_choice
+    prompt: "Which namespace label can a namespaceSelector use without adding labels yourself?"
+    options:
+      - "kubernetes.io/namespace"
+      - "kubernetes.io/metadata.name"
+      - "k8s.io/ns-name"
+      - "metadata.namespace"
+    answer: "kubernetes.io/metadata.name"
+
+  - id: "x-netpol-l7"
+    type: multiple_choice
+    prompt: "A team needs to allow only HTTP GET /health between Pods. What is true?"
+    options:
+      - "Standard NetworkPolicy is L3/L4 only"
+      - "Use ipBlock with a path"
+      - "Use podSelector with verbs"
+      - "Use policyTypes: HTTP"
+    answer: "Standard NetworkPolicy is L3/L4 only"
+
+  - id: "x-netpol-stateful"
+    type: multiple_choice
+    prompt: "Ingress from A to B is allowed. Must you allow B's replies to A separately?"
+    options:
+      - "Yes, add an egress rule"
+      - "Yes, add an ipBlock"
+      - "Only for UDP"
+      - "No, replies are allowed"
+    answer: "No, replies are allowed"
+
+  - id: "x-mesh-sidecar"
+    type: multiple_choice
+    prompt: "How does a classic service mesh insert itself into Pod traffic?"
+    options:
+      - "Sidecar proxy in each Pod"
+      - "A CNI plugin per node only"
+      - "A modified kubelet"
+      - "An ExternalName Service"
+    answer: "Sidecar proxy in each Pod"
+
+  - id: "x-mesh-envoy"
+    type: multiple_choice
+    prompt: "Which proxy powers Istio's data plane?"
+    options:
+      - "NGINX"
+      - "HAProxy"
+      - "Envoy"
+      - "Traefik"
+    answer: "Envoy"
+
+  - id: "x-mesh-ambient"
+    type: multiple_choice
+    prompt: "Istio ambient mode removes sidecars. Which component handles L4 mTLS per node?"
+    options:
+      - "waypoint"
+      - "ztunnel"
+      - "istiod"
+      - "pilot-agent"
+    answer: "ztunnel"
+
+  - id: "x-mesh-peerauth"
+    type: multiple_choice
+    prompt: "Which Istio resource enforces STRICT mTLS for a namespace?"
+    options:
+      - "VirtualService"
+      - "DestinationRule"
+      - "Gateway"
+      - "PeerAuthentication"
+    answer: "PeerAuthentication"
+
+  - id: "x-mesh-east-west"
+    type: multiple_choice
+    prompt: "What is service-to-service traffic inside a cluster called?"
+    options:
+      - "North-south traffic"
+      - "East-west traffic"
+      - "Ingress traffic"
+      - "Egress traffic"
+    answer: "East-west traffic"
+
+  - id: "x-mesh-features"
+    type: multiple_choice
+    prompt: "Which is NOT a typical service mesh feature?"
+    options:
+      - "Mutual TLS"
+      - "Retries and timeouts"
+      - "Persistent volume provisioning"
+      - "Traffic splitting"
+    answer: "Persistent volume provisioning"
+
+  - id: "x-linkerd"
+    type: multiple_choice
+    prompt: "Which CNCF graduated mesh uses its own Rust micro-proxy instead of Envoy?"
+    options:
+      - "Linkerd"
+      - "Istio"
+      - "Consul"
+      - "Kuma"
+    answer: "Linkerd"
+
+  - id: "x-apiserver-port"
+    type: multiple_choice
+    prompt: "Which port does kube-apiserver listen on by default?"
+    options:
+      - "2379"
+      - "10250"
+      - "8080"
+      - "6443"
+    answer: "6443"
+
+  - id: "x-kubelet-port"
+    type: multiple_choice
+    prompt: "Which port serves the kubelet API?"
+    options:
+      - "6443"
+      - "2380"
+      - "10250"
+      - "10256"
+    answer: "10250"
+
+  - id: "x-mtu"
+    type: multiple_choice
+    prompt: "Small requests work across nodes but large transfers hang on an overlay. Likely cause?"
+    options:
+      - "Wrong Service type"
+      - "MTU mismatch"
+      - "Missing IngressClass"
+      - "Bad readiness probe"
+    answer: "MTU mismatch"
+
+  - id: "x-hostaliases"
+    type: multiple_choice
+    prompt: "A Pod needs a static hostname entry in /etc/hosts. Which field?"
+    options:
+      - "hostAliases"
+      - "dnsConfig"
+      - "hostNetwork"
+      - "subdomain"
+    answer: "hostAliases"

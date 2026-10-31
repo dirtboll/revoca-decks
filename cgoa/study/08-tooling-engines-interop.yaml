@@ -31,7 +31,7 @@ cards:
 
   - id: tool-autosync-rollback
     type: qa
-    prompt: Can Argo CD roll an application back while automated sync is enabled?
+    prompt: Can Argo CD roll an application back while automated sync is enabled? Answer Yes or No.
     answer: "No"
 
   - id: tool-autosync-condition
@@ -81,7 +81,7 @@ cards:
 
   - id: tool-graduated
     type: qa
-    prompt: Are Argo CD and Flux CNCF graduated projects?
+    prompt: Are Argo CD and Flux CNCF graduated projects? Answer Yes or No.
     answer: "Yes"
 
   - id: tool-alternative-engine
@@ -133,3 +133,838 @@ cards:
     type: qa
     prompt: What immutable identifier should CI record for a built image?
     answer: digest
+
+  - id: tool-argocd-api-server
+    type: qa
+    prompt: Which Argo CD component exposes the gRPC/REST API used by the web UI and CLI?
+    answer: API server
+
+  - id: tool-argocd-redis
+    type: qa
+    prompt: Which Argo CD component is used as a cache?
+    answer: Redis
+
+  - id: tool-argocd-dex
+    type: qa
+    prompt: Which bundled Argo CD component brokers SSO to external identity providers such as LDAP or SAML?
+    answer: Dex
+
+  - id: tool-argocd-oidc
+    type: fill_blank
+    prompt: Instead of Dex, Argo CD can authenticate directly against an existing _____ provider.
+    answer: OIDC
+
+  - id: tool-argocd-notifications-controller
+    type: qa
+    prompt: Which Argo CD component sends notifications about application events?
+    answer: notifications controller
+
+  - id: tool-argocd-controller-statefulset
+    type: fill_blank
+    prompt: The Argo CD application controller is deployed as a Kubernetes _____.
+    answer: StatefulSet
+
+  - id: tool-argocd-namespace
+    type: fill_blank
+    prompt: Argo CD is conventionally installed into the _____ namespace.
+    answer: argocd
+
+  - id: tool-argocd-application-kind
+    type: qa
+    prompt: Which Argo CD custom resource kind defines a source, a destination and a sync policy?
+    answer: Application
+
+  - id: tool-argocd-appproject
+    type: qa
+    prompt: Which Argo CD custom resource groups Applications and restricts their sources and destinations?
+    answer: AppProject
+
+  - id: tool-argocd-default-project
+    type: fill_blank
+    prompt: A fresh Argo CD install includes a permissive project named _____.
+    answer: default
+
+  - id: tool-argocd-api-group
+    type: qa
+    prompt: What is the API group of Argo CD custom resources?
+    answer: argoproj.io
+
+  - id: tool-argocd-sourcerepos
+    type: qa
+    prompt: Which AppProject field allow-lists the repositories Applications may use?
+    answer: sourceRepos
+
+  - id: tool-argocd-destinations
+    type: qa
+    prompt: Which AppProject field allow-lists the clusters and namespaces Applications may deploy to?
+    answer: destinations
+
+  - id: tool-argocd-cm
+    type: qa
+    prompt: Which ConfigMap holds Argo CD's main settings?
+    answer: argocd-cm
+
+  - id: tool-argocd-rbac-cm
+    type: qa
+    prompt: Which ConfigMap holds Argo CD's RBAC configuration?
+    answer: argocd-rbac-cm
+
+  - id: tool-argocd-policy-csv
+    type: fill_blank
+    prompt: Argo CD RBAC rules are written under the _____ key of argocd-rbac-cm.
+    answer: policy.csv
+
+  - id: tool-argocd-casbin
+    type: qa
+    prompt: Which authorization library does Argo CD RBAC build on?
+    answer: Casbin
+
+  - id: tool-argocd-readonly-role
+    type: qa
+    prompt: Besides role:admin, which built-in Argo CD role exists?
+    answer: role:readonly
+
+  - id: tool-argocd-initial-secret
+    type: qa
+    prompt: Which Secret holds the generated initial Argo CD admin password?
+    answer: argocd-initial-admin-secret
+
+  - id: tool-argocd-in-cluster
+    type: fill_blank
+    prompt: Argo CD names the cluster it runs in _____ by default.
+    answer: in-cluster
+
+  - id: tool-argocd-local-url
+    type: qa
+    prompt: Which server URL does Argo CD use to reach the cluster it runs in?
+    answer: https://kubernetes.default.svc
+
+  - id: tool-argocd-cluster-secret
+    type: fill_blank
+    prompt: "Argo CD stores each registered external destination as a Secret labeled argocd.argoproj.io/secret-type: _____."
+    answer: cluster
+
+  - id: tool-argocd-cluster-add
+    type: qa
+    prompt: Which argocd CLI command registers an external cluster? Give the command without arguments.
+    answer: argocd cluster add
+
+  - id: tool-argocd-login-core
+    type: qa
+    prompt: Which argocd login flag talks to Kubernetes directly when only Argo CD Core is installed? Give the flag with its leading dashes.
+    answer: "--core"
+
+  - id: tool-sync-status-values
+    type: fill_blank
+    prompt: Argo CD sync status is Synced, _____ or Unknown.
+    answer: OutOfSync
+
+  - id: tool-health-progressing
+    type: qa
+    prompt: Which Argo CD health status means a resource is not healthy yet but is still working toward it?
+    answer: Progressing
+
+  - id: tool-health-suspended
+    type: qa
+    prompt: Which Argo CD health status applies to a paused rollout or a suspended CronJob?
+    answer: Suspended
+
+  - id: tool-health-missing
+    type: qa
+    prompt: Which Argo CD health status means a resource defined in Git does not exist in the cluster?
+    answer: Missing
+
+  - id: tool-argocd-lua-health
+    type: qa
+    prompt: In which scripting language are custom Argo CD health checks written?
+    answer: Lua
+
+  - id: tool-argocd-hard-refresh
+    type: fill_blank
+    prompt: A _____ refresh in Argo CD invalidates the manifest cache and regenerates manifests from the repository.
+    answer: hard
+
+  - id: tool-argocd-reconcile-timeout
+    type: qa
+    prompt: Which argocd-cm key sets how often Argo CD polls repositories for changes?
+    answer: timeout.reconciliation
+
+  - id: tool-argocd-default-poll
+    type: fill_blank
+    prompt: By default Argo CD polls Git for changes about every _____ minutes. Answer with a number.
+    answer: "3"
+
+  - id: tool-argocd-webhook-path
+    type: qa
+    prompt: Which Argo CD API path receives Git webhook events?
+    answer: /api/webhook
+
+  - id: tool-argocd-manifest-paths
+    type: qa
+    prompt: Which Argo CD annotation limits webhook-triggered refreshes in a monorepo to apps whose paths changed?
+    answer: argocd.argoproj.io/manifest-generate-paths
+
+  - id: tool-sync-createnamespace
+    type: qa
+    prompt: Which Argo CD sync option creates the destination namespace if it does not exist?
+    answer: CreateNamespace=true
+
+  - id: tool-sync-prunelast
+    type: qa
+    prompt: Which Argo CD sync option deletes pruned resources only after everything else is synced and healthy?
+    answer: PruneLast=true
+
+  - id: tool-sync-ssa
+    type: qa
+    prompt: Which Argo CD sync option avoids the 'annotation too long' error for large CRDs?
+    answer: ServerSideApply=true
+
+  - id: tool-sync-skipdryrun
+    type: qa
+    prompt: Which Argo CD sync option lets a custom resource sync even though its CRD does not exist yet?
+    answer: SkipDryRunOnMissingResource=true
+
+  - id: tool-sync-applyoutofsynconly
+    type: qa
+    prompt: Which Argo CD sync option skips resources that are already in sync, to reduce API server load?
+    answer: ApplyOutOfSyncOnly=true
+
+  - id: tool-sync-options-annotation
+    type: fill_blank
+    prompt: Per-resource sync options are set with the annotation argocd.argoproj.io/_____.
+    answer: sync-options
+
+  - id: tool-prune-false-annotation
+    type: fill_blank
+    prompt: "Annotating a resource with argocd.argoproj.io/sync-options: Prune=_____ stops Argo CD from pruning it."
+    answer: "false"
+
+  - id: tool-allowempty
+    type: qa
+    prompt: Which automated sync setting lets Argo CD prune every resource of an app when the source has none?
+    answer: allowEmpty
+
+  - id: tool-sync-retry
+    type: qa
+    prompt: Which syncPolicy block makes Argo CD retry failed syncs with backoff?
+    answer: retry
+
+  - id: tool-ignore-differences
+    type: qa
+    prompt: Which Application field makes Argo CD ignore drift in fields such as replicas managed by an HPA?
+    answer: ignoreDifferences
+
+  - id: tool-respect-ignore
+    type: qa
+    prompt: Which sync option keeps ignored fields from being overwritten during a sync as well as during diffing?
+    answer: RespectIgnoreDifferences=true
+
+  - id: tool-sync-windows
+    type: qa
+    prompt: Which AppProject feature allows or denies syncs during scheduled time periods? Answer with two words.
+    answer: sync windows
+
+  - id: tool-sync-wave-annotation
+    type: qa
+    prompt: Which annotation assigns an Argo CD resource to a sync wave?
+    answer: argocd.argoproj.io/sync-wave
+
+  - id: tool-sync-wave-default
+    type: fill_blank
+    prompt: Resources without a sync-wave annotation belong to wave _____.
+    answer: "0"
+
+  - id: tool-sync-wave-order
+    type: qa
+    prompt: Does Argo CD apply lower or higher sync waves first? Answer lower or higher.
+    answer: lower
+
+  - id: tool-hook-annotation
+    type: fill_blank
+    prompt: Argo CD resource hooks are declared with the annotation argocd.argoproj.io/_____.
+    answer: hook
+
+  - id: tool-hook-presync
+    type: qa
+    prompt: Which Argo CD hook runs before manifests are applied, for example a database migration?
+    answer: PreSync
+
+  - id: tool-hook-postsync
+    type: qa
+    prompt: Which Argo CD hook runs after all resources are synced and healthy, for example smoke tests?
+    answer: PostSync
+
+  - id: tool-hook-syncfail
+    type: qa
+    prompt: Which Argo CD hook runs when a sync operation fails?
+    answer: SyncFail
+
+  - id: tool-hook-succeeded
+    type: qa
+    prompt: Which Argo CD hook delete policy removes a hook resource once it completes successfully?
+    answer: HookSucceeded
+
+  - id: tool-hook-before-creation
+    type: fill_blank
+    prompt: The hook delete policy _____ deletes the previous hook resource before a new one is created.
+    answer: BeforeHookCreation
+
+  - id: tool-tracking-label
+    type: qa
+    prompt: Which label does Argo CD's label-based resource tracking use?
+    answer: app.kubernetes.io/instance
+
+  - id: tool-tracking-annotation
+    type: fill_blank
+    prompt: Annotation-based tracking in Argo CD uses the argocd.argoproj.io/_____ annotation.
+    answer: tracking-id
+
+  - id: tool-argocd-app-diff
+    type: qa
+    prompt: Which argocd CLI command shows differences between desired and live state for an app? Give the command without arguments.
+    answer: argocd app diff
+
+  - id: tool-argocd-app-sync
+    type: qa
+    prompt: Which argocd CLI command triggers a sync of an app? Give the command without arguments.
+    answer: argocd app sync
+
+  - id: tool-argocd-app-history
+    type: qa
+    prompt: Which argocd CLI command lists an app's deployed revisions and their IDs? Give the command without arguments.
+    answer: argocd app history
+
+  - id: tool-argocd-app-rollback
+    type: fill_blank
+    prompt: "`argocd app _____ myapp 3` redeploys history entry 3 of myapp."
+    answer: rollback
+
+  - id: tool-argocd-app-wait
+    type: qa
+    prompt: Which argocd CLI command blocks until an app is synced and healthy, which is useful in CI? Give the command without arguments.
+    answer: argocd app wait
+
+  - id: tool-appset-cluster-gen
+    type: fill_blank
+    prompt: The ApplicationSet _____ generator creates one Application per destination registered in Argo CD.
+    answer: Cluster
+
+  - id: tool-appset-git-gen
+    type: qa
+    prompt: Which ApplicationSet generator creates Applications from directories or files in a repository?
+    answer: Git
+
+  - id: tool-appset-matrix
+    type: fill_blank
+    prompt: The ApplicationSet _____ generator combines every parameter set of one generator with every set of another.
+    answer: Matrix
+
+  - id: tool-appset-pr-gen
+    type: qa
+    prompt: Which ApplicationSet generator creates preview environments for open pull requests? Answer with the generator name.
+    answer: Pull Request
+
+  - id: tool-image-updater
+    type: qa
+    prompt: Which Argo ecosystem tool watches registries and updates the image versions of Argo CD Applications?
+    answer: Argo CD Image Updater
+
+  - id: tool-image-updater-git
+    type: fill_blank
+    prompt: Argo CD Image Updater's _____ write-back method commits new versions to the repository instead of overriding app parameters.
+    answer: git
+
+  - id: tool-argo-rollout-kind
+    type: qa
+    prompt: Which Argo Rollouts kind replaces a Deployment to enable canary and blue-green strategies?
+    answer: Rollout
+
+  - id: tool-argo-workflows
+    type: qa
+    prompt: Which Argo project orchestrates Kubernetes-native workflows of containerized steps?
+    answer: Argo Workflows
+
+  - id: tool-argo-events
+    type: qa
+    prompt: Which Argo project provides event-driven dependencies and triggers?
+    answer: Argo Events
+
+  - id: tool-argocd-origin
+    type: qa
+    prompt: At which company did Argo CD originate?
+    answer: Intuit
+
+  - id: tool-flux-origin
+    type: qa
+    prompt: Which company created Flux and coined the term GitOps?
+    answer: Weaveworks
+
+  - id: tool-flux-toolkit
+    type: qa
+    prompt: What is the set of Flux controllers and APIs called?
+    answer: GitOps Toolkit
+
+  - id: tool-flux-namespace
+    type: fill_blank
+    prompt: Flux installs its controllers into the _____ namespace by default.
+    answer: flux-system
+
+  - id: tool-kustomize-controller
+    type: qa
+    prompt: Which Flux controller applies a Kustomization's manifests to the cluster?
+    answer: kustomize-controller
+
+  - id: tool-helm-controller
+    type: qa
+    prompt: Which Flux controller reconciles HelmRelease objects?
+    answer: helm-controller
+
+  - id: tool-notification-controller
+    type: qa
+    prompt: Which Flux controller handles both inbound webhooks and outbound alerts?
+    answer: notification-controller
+
+  - id: tool-image-reflector
+    type: qa
+    prompt: Which Flux controller scans container registries for image tags?
+    answer: image-reflector-controller
+
+  - id: tool-image-automation
+    type: qa
+    prompt: Which Flux controller commits updated image references back to Git?
+    answer: image-automation-controller
+
+  - id: tool-imagerepository
+    type: qa
+    prompt: Which Flux kind tells the image reflector which registry repository to scan?
+    answer: ImageRepository
+
+  - id: tool-imagepolicy
+    type: qa
+    prompt: Which Flux kind selects the newest acceptable image tag, for example within a semver range?
+    answer: ImagePolicy
+
+  - id: tool-imageupdateautomation
+    type: qa
+    prompt: Which Flux kind defines how and where image updates are committed to Git?
+    answer: ImageUpdateAutomation
+
+  - id: tool-imagepolicy-marker
+    type: fill_blank
+    prompt: "Flux finds fields to update through a comment marker of the form `# {\"$_____\": \"flux-system:app\"}`."
+    answer: imagepolicy
+
+  - id: tool-imagepolicy-numerical
+    type: fill_blank
+    prompt: A Flux ImagePolicy orders tags with a semver, alphabetical or _____ policy.
+    answer: numerical
+
+  - id: tool-flux-sourceref
+    type: qa
+    prompt: Which Flux Kustomization field references the source object that supplies manifests?
+    answer: sourceRef
+
+  - id: tool-flux-path
+    type: qa
+    prompt: Which Flux Kustomization field selects the directory inside the source artifact?
+    answer: path
+
+  - id: tool-flux-dependson
+    type: qa
+    prompt: Which Flux field makes one Kustomization wait until another is ready, for example CRDs before CRs?
+    answer: dependsOn
+
+  - id: tool-flux-wait
+    type: fill_blank
+    prompt: "Setting `spec._____: true` makes a Flux Kustomization report Ready only after all applied resources are ready."
+    answer: wait
+
+  - id: tool-flux-healthchecks
+    type: qa
+    prompt: Which Flux Kustomization field lists specific objects whose health gates the Kustomization's readiness?
+    answer: healthChecks
+
+  - id: tool-flux-retryinterval
+    type: qa
+    prompt: Which Flux Kustomization field sets how soon to retry after a failed reconciliation?
+    answer: retryInterval
+
+  - id: tool-flux-force
+    type: fill_blank
+    prompt: "Setting `spec._____: true` lets Flux recreate objects whose immutable fields changed."
+    answer: force
+
+  - id: tool-flux-targetnamespace
+    type: qa
+    prompt: Which Flux Kustomization field overrides the namespace of all applied objects?
+    answer: targetNamespace
+
+  - id: tool-flux-sa-impersonation
+    type: qa
+    prompt: Which Flux Kustomization field makes the controller apply changes as a tenant's service account?
+    answer: serviceAccountName
+
+  - id: tool-flux-inventory
+    type: fill_blank
+    prompt: Flux records applied objects for garbage collection in the Kustomization's `.status._____`.
+    answer: inventory
+
+  - id: tool-flux-prune-disabled
+    type: fill_blank
+    prompt: "The annotation `kustomize.toolkit.fluxcd.io/prune: _____` stops Flux from garbage collecting an object."
+    answer: disabled
+
+  - id: tool-flux-reconcile-disabled
+    type: qa
+    prompt: Which Flux annotation key, set to disabled, stops Flux from updating an object in the cluster?
+    answer: kustomize.toolkit.fluxcd.io/reconcile
+
+  - id: tool-flux-ready
+    type: fill_blank
+    prompt: Flux objects report success through the _____ condition, which kubectl wait can watch.
+    answer: Ready
+
+  - id: tool-flux-stalled
+    type: qa
+    prompt: Which kstatus condition shows that a Flux object cannot make progress without intervention?
+    answer: Stalled
+
+  - id: tool-flux-suspend
+    type: qa
+    prompt: Which flux CLI command pauses reconciliation of a Kustomization? Give the command without the object name.
+    answer: flux suspend kustomization
+
+  - id: tool-flux-resume
+    type: fill_blank
+    prompt: "`flux _____ kustomization apps` restarts reconciliation after it was paused."
+    answer: resume
+
+  - id: tool-flux-reconcile
+    type: qa
+    prompt: Which flux CLI verb triggers reconciliation immediately instead of waiting for the interval? Give the command name with the flux prefix.
+    answer: flux reconcile
+
+  - id: tool-flux-with-source
+    type: qa
+    prompt: Which flag makes flux reconcile kustomization fetch its source first? Give the flag with its leading dashes.
+    answer: "--with-source"
+
+  - id: tool-flux-requestedat
+    type: fill_blank
+    prompt: Flux reconciles on demand when the reconcile.fluxcd.io/_____ annotation changes.
+    answer: requestedAt
+
+  - id: tool-flux-check-pre
+    type: qa
+    prompt: Which flux command verifies cluster prerequisites before installation? Give the command with its flag.
+    answer: flux check --pre
+
+  - id: tool-flux-get-ks
+    type: qa
+    prompt: Which flux command lists Kustomizations with their ready status? Give the command with the plural kind.
+    answer: flux get kustomizations
+
+  - id: tool-flux-diff
+    type: qa
+    prompt: Which flux command previews the changes a local Kustomization would make to the cluster? Give the command without arguments.
+    answer: flux diff kustomization
+
+  - id: tool-flux-tree
+    type: qa
+    prompt: Which flux command shows the tree of objects a Kustomization manages? Give the command without arguments.
+    answer: flux tree kustomization
+
+  - id: tool-flux-events
+    type: qa
+    prompt: Which flux command shows Kubernetes events for Flux objects?
+    answer: flux events
+
+  - id: tool-flux-logs
+    type: qa
+    prompt: Which flux command shows Flux controller logs?
+    answer: flux logs
+
+  - id: tool-gotk-sync
+    type: fill_blank
+    prompt: flux bootstrap commits gotk-components.yaml and gotk-_____.yaml into the flux-system directory.
+    answer: sync
+
+  - id: tool-flux-bootstrap-github
+    type: qa
+    prompt: Which flux bootstrap subcommand targets a repository hosted on GitHub?
+    answer: github
+
+  - id: tool-flux-receiver
+    type: qa
+    prompt: Which Flux kind exposes a webhook endpoint so that a Git push triggers reconciliation?
+    answer: Receiver
+
+  - id: tool-flux-hook-path
+    type: fill_blank
+    prompt: A Flux Receiver's webhook URL path starts with /_____/ followed by a generated hash.
+    answer: hook
+
+  - id: tool-flux-severity-values
+    type: fill_blank
+    prompt: Flux event severity is either info or _____.
+    answer: error
+
+  - id: tool-flux-commit-status
+    type: fill_blank
+    prompt: A Flux Provider of type github posts commit _____ updates back to the repository.
+    answer: status
+
+  - id: tool-helmrelease-drift
+    type: fill_blank
+    prompt: "HelmRelease `spec._____.mode: enabled` makes helm-controller correct drift from the release manifest."
+    answer: driftDetection
+
+  - id: tool-helmrelease-remediation
+    type: qa
+    prompt: Which HelmRelease block, under install or upgrade, configures retries and rollback after a failure?
+    answer: remediation
+
+  - id: tool-helmrelease-test
+    type: fill_blank
+    prompt: "Setting HelmRelease `spec.test._____: true` runs Helm tests after an install or upgrade."
+    answer: enable
+
+  - id: tool-flagger
+    type: qa
+    prompt: Which progressive delivery operator from the Flux project automates canaries using a Canary resource?
+    answer: Flagger
+
+  - id: tool-tofu-controller
+    type: qa
+    prompt: Which Flux-ecosystem controller reconciles Terraform and OpenTofu? Answer with its hyphenated name.
+    answer: tofu-controller
+
+  - id: tool-fleet
+    type: qa
+    prompt: Which Rancher GitOps engine is built for very large fleets of clusters?
+    answer: Fleet
+
+  - id: tool-openshift-gitops
+    type: qa
+    prompt: Red Hat OpenShift GitOps is based on which engine?
+    answer: Argo CD
+
+  - id: tool-azure-flux
+    type: qa
+    prompt: The Azure Arc and AKS GitOps extension is built on which engine?
+    answer: Flux
+
+  - id: tool-gitlab-flux
+    type: qa
+    prompt: GitLab's recommended GitOps integration for Kubernetes uses which engine?
+    answer: Flux
+
+  - id: tool-crossplane
+    type: qa
+    prompt: Which CNCF project lets a GitOps engine manage cloud infrastructure through Kubernetes custom resources?
+    answer: Crossplane
+
+  - id: tool-flux-no-ui
+    type: qa
+    prompt: Which of Argo CD and Flux ships a built-in web UI?
+    answer: Argo CD
+
+  - id: tool-tekton
+    type: qa
+    prompt: Which Kubernetes-native CI/CD framework defines Tasks and Pipelines as custom resources?
+    answer: Tekton
+
+  - id: tool-skip-ci
+    type: fill_blank
+    prompt: Adding [_____ ci] to a bot's manifest-update commit message stops many CI systems from triggering again.
+    answer: skip
+
+  - id: tool-kubeconform
+    type: qa
+    prompt: Which tool, the maintained successor of kubeval, validates manifests against Kubernetes schemas in CI?
+    answer: kubeconform
+
+  - id: tool-conftest
+    type: qa
+    prompt: Which tool tests configuration files against OPA Rego policies in CI?
+    answer: Conftest
+
+  - id: tool-kyverno
+    type: qa
+    prompt: Which Kubernetes-native policy engine writes policies as YAML instead of Rego?
+    answer: Kyverno
+
+  - id: tool-gatekeeper
+    type: qa
+    prompt: Which OPA-based admission controller enforces Rego policies in a Kubernetes cluster?
+    answer: Gatekeeper
+
+  - id: tool-dora-deploy-freq
+    type: qa
+    prompt: Which DORA metric measures how often an organization deploys to production?
+    answer: deployment frequency
+
+  - id: tool-dora-cfr
+    type: fill_blank
+    prompt: The DORA metric change _____ rate measures the share of deployments that degrade service in production.
+    answer: failure
+
+  - id: tool-argocd-notif-cm
+    type: qa
+    prompt: Which ConfigMap holds Argo CD notification triggers, templates and services?
+    answer: argocd-notifications-cm
+
+  - id: tool-argocd-notif-secret
+    type: qa
+    prompt: Which Secret stores the service tokens used by Argo CD notifications?
+    answer: argocd-notifications-secret
+
+  - id: tool-argocd-trigger-succeeded
+    type: qa
+    prompt: Which Argo CD notification trigger fires when a sync succeeds?
+    answer: on-sync-succeeded
+
+  - id: tool-argocd-trigger-degraded
+    type: qa
+    prompt: Which Argo CD notification trigger fires when an app's health becomes Degraded?
+    answer: on-health-degraded
+
+  - id: tool-argocd-subscribe
+    type: fill_blank
+    prompt: An Application subscribes to notifications through annotations prefixed notifications.argoproj.io/_____.
+    answer: subscribe
+
+  - id: tool-argocd-github-service
+    type: qa
+    prompt: Which Argo CD notification service can set commit statuses on GitHub?
+    answer: github
+
+  - id: tool-argocd-controller-port
+    type: fill_blank
+    prompt: The Argo CD application controller exposes Prometheus metrics on port _____.
+    answer: "8082"
+
+  - id: tool-argocd-server-port
+    type: fill_blank
+    prompt: The Argo CD API server exposes Prometheus metrics on port _____.
+    answer: "8083"
+
+  - id: tool-argocd-repo-port
+    type: qa
+    prompt: On which port does the Argo CD repo server expose metrics?
+    answer: "8084"
+
+  - id: tool-argocd-sync-total
+    type: qa
+    prompt: Which Argo CD counter metric counts application sync operations?
+    answer: argocd_app_sync_total
+
+  - id: tool-argocd-reconcile-hist
+    type: fill_blank
+    prompt: argocd_app_reconcile is a _____ metric of reconciliation durations.
+    answer: histogram
+
+  - id: tool-servicemonitor
+    type: qa
+    prompt: Which Prometheus Operator kind configures scraping of a Service's metrics endpoint?
+    answer: ServiceMonitor
+
+  - id: tool-flux-k8s-events
+    type: fill_blank
+    prompt: Flux controllers record progress and failures as Kubernetes _____ on the objects they reconcile.
+    answer: events
+
+  - id: tool-otel
+    type: qa
+    prompt: Which CNCF project provides vendor-neutral APIs and SDKs for traces, metrics and logs?
+    answer: OpenTelemetry
+
+  - id: tool-loki
+    type: qa
+    prompt: Which Grafana project aggregates logs and is queried with LogQL?
+    answer: Loki
+
+  - id: tool-jaeger
+    type: qa
+    prompt: Which distributed tracing backend, originally built at Uber, is a CNCF project?
+    answer: Jaeger
+
+  - id: tool-argocd-automated-block
+    type: fill_blank
+    prompt: Argo CD auto-sync is turned on by adding an _____ block under spec.syncPolicy.
+    answer: automated
+
+  - id: tool-argocd-selfheal-field
+    type: fill_blank
+    prompt: "In an Argo CD Application, `automated: {prune: true, _____: true}` reverts manual changes made in the cluster."
+    answer: selfHeal
+
+  - id: tool-argocd-syncoptions-field
+    type: fill_blank
+    prompt: Application-wide Argo CD sync options are listed under `spec.syncPolicy._____`.
+    answer: syncOptions
+
+  - id: tool-argocd-destination-server
+    type: fill_blank
+    prompt: An Application's spec.destination gives a namespace plus either a cluster name or a cluster API _____ URL.
+    answer: server
+
+  - id: tool-argocd-app-create
+    type: fill_blank
+    prompt: "`argocd app _____ guestbook --repo <url> --path guestbook --dest-server <url>` defines a new Application."
+    answer: create
+
+  - id: tool-argocd-project-field
+    type: fill_blank
+    prompt: An Argo CD Application joins an AppProject through its `spec._____` field.
+    answer: project
+
+  - id: tool-flux-interval-duration
+    type: fill_blank
+    prompt: Flux intervals are Go duration strings, so ten minutes is written as _____.
+    answer: 10m
+
+  - id: tool-flux-source-apigroup
+    type: fill_blank
+    prompt: Flux GitRepository objects belong to the API group _____.toolkit.fluxcd.io.
+    answer: source
+
+  - id: tool-flux-ks-apigroup
+    type: fill_blank
+    prompt: A Flux Kustomization belongs to the API group _____.toolkit.fluxcd.io, which tells it apart from a kustomization.yaml file.
+    answer: kustomize
+
+  - id: tool-flux-hr-apigroup
+    type: fill_blank
+    prompt: A Flux HelmRelease belongs to the API group _____.toolkit.fluxcd.io.
+    answer: helm
+
+  - id: tool-flux-alert-eventsources
+    type: fill_blank
+    prompt: A Flux Alert selects the objects it reports on in `spec._____`.
+    answer: eventSources
+
+  - id: tool-flux-alert-providerref
+    type: fill_blank
+    prompt: A Flux Alert points at its delivery target through `spec._____`.
+    answer: providerRef
+
+  - id: tool-flux-uninstall
+    type: fill_blank
+    prompt: "`flux _____` removes the Flux controllers and CRDs from a cluster."
+    answer: uninstall
+
+  - id: tool-argocd-notif-template
+    type: fill_blank
+    prompt: Argo CD notifications pair a trigger, which decides when to notify, with a _____, which defines the message content.
+    answer: template
+
+  - id: tool-argocd-notif-service
+    type: fill_blank
+    prompt: In Argo CD notifications, a _____ such as Slack or email defines where messages are delivered.
+    answer: service
+
+  - id: tool-flux-alertmanager-provider
+    type: fill_blank
+    prompt: A Flux Provider of type _____ forwards Flux events to the Prometheus alert router.
+    answer: alertmanager

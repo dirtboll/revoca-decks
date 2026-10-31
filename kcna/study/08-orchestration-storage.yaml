@@ -6,12 +6,12 @@ cards:
 
   - id: "emptydir-container-restart"
     type: qa
-    prompt: "Does an emptyDir volume survive a container restart within the same Pod?"
+    prompt: "Does an emptyDir volume survive a container restart within the same Pod? Answer Yes or No."
     answer: "Yes"
 
   - id: "emptydir-pod-deletion"
     type: qa
-    prompt: "Does an emptyDir volume survive deletion of its Pod?"
+    prompt: "Does an emptyDir volume survive deletion of its Pod? Answer Yes or No."
     answer: "No"
 
   - id: "pvc-request-object"
@@ -103,3 +103,553 @@ cards:
     type: qa
     prompt: "Which annotation marks a StorageClass as the default?"
     answer: "storageclass.kubernetes.io/is-default-class"
+
+  - id: "emptydir-medium-memory"
+    type: fill_blank
+    prompt: "Setting an emptyDir volume's medium to _____ backs it with tmpfs (RAM)."
+    answer: "Memory"
+
+  - id: "emptydir-sizelimit"
+    type: fill_blank
+    prompt: "The emptyDir field that caps how much space the volume may use is _____."
+    answer: "sizeLimit"
+
+  - id: "emptydir-scratch-share"
+    type: qa
+    prompt: "Which volume type is the usual choice for scratch space shared by containers in the same Pod?"
+    answer: "emptyDir"
+
+  - id: "hostpath-directoryorcreate"
+    type: qa
+    prompt: "Which hostPath type creates the directory if it does not already exist?"
+    answer: "DirectoryOrCreate"
+
+  - id: "hostpath-fileorcreate"
+    type: qa
+    prompt: "Which hostPath type creates an empty file if nothing exists at the path?"
+    answer: "FileOrCreate"
+
+  - id: "hostpath-socket"
+    type: qa
+    prompt: "Which hostPath type requires a UNIX socket to exist at the path?"
+    answer: "Socket"
+
+  - id: "downwardapi-volume"
+    type: qa
+    prompt: "Which volume type exposes a Pod's own labels and annotations as files?"
+    answer: "downwardAPI"
+
+  - id: "projected-volume"
+    type: qa
+    prompt: "Which volume type combines Secret, ConfigMap, downwardAPI and serviceAccountToken sources into one directory?"
+    answer: "projected"
+
+  - id: "secret-volume-tmpfs"
+    type: fill_blank
+    prompt: "Secret volumes are backed by _____, so their files are not written to the node's disk."
+    answer: "tmpfs"
+
+  - id: "sa-token-path"
+    type: fill_blank
+    prompt: "A Pod's default API access token is mounted under /var/run/secrets/kubernetes.io/_____."
+    answer: "serviceaccount"
+
+  - id: "configmap-size-limit"
+    type: fill_blank
+    prompt: "The data stored in a single ConfigMap cannot exceed _____ MiB. Answer with a number."
+    answer: "1"
+
+  - id: "configmap-items"
+    type: qa
+    prompt: "Which configMap volume field selects specific keys and the file paths they are written to?"
+    answer: "items"
+
+  - id: "volume-defaultmode"
+    type: qa
+    prompt: "Which Secret or ConfigMap volume field sets the default permission bits on the projected files?"
+    answer: "defaultMode"
+
+  - id: "subpath-no-update"
+    type: qa
+    prompt: "Does a ConfigMap file mounted with subPath receive updates when the ConfigMap changes? Answer Yes or No."
+    answer: "No"
+
+  - id: "env-no-update"
+    type: qa
+    prompt: "Do environment variables populated from a ConfigMap change inside a running container when the ConfigMap is edited? Answer Yes or No."
+    answer: "No"
+
+  - id: "immutable-field"
+    type: qa
+    prompt: "Which ConfigMap and Secret field prevents further changes and reduces API server watch load?"
+    answer: "immutable"
+
+  - id: "gitrepo-deprecated"
+    type: qa
+    prompt: "Which deprecated volume type cloned a Git repository into a Pod?"
+    answer: "gitRepo"
+
+  - id: "generic-ephemeral-field"
+    type: fill_blank
+    prompt: "A Pod declares a generic, PVC-backed volume that lives only as long as the Pod using the volumes-list field _____."
+    answer: "ephemeral"
+
+  - id: "generic-ephemeral-pvc-name"
+    type: qa
+    prompt: "A Pod named app has a generic ephemeral volume named scratch. What is the name of the PVC Kubernetes creates for it?"
+    answer: "app-scratch"
+
+  - id: "generic-ephemeral-delete"
+    type: qa
+    prompt: "Is the PVC behind a generic ephemeral volume deleted when its Pod is deleted? Answer Yes or No."
+    answer: "Yes"
+
+  - id: "ephemeral-storage-resource"
+    type: fill_blank
+    prompt: "The container resource name used to request and limit local scratch disk is _____."
+    answer: "ephemeral-storage"
+
+  - id: "mountpath-field"
+    type: fill_blank
+    prompt: "In volumeMounts, the field that sets where the volume appears inside the container is _____."
+    answer: "mountPath"
+
+  - id: "subpath-field"
+    type: fill_blank
+    prompt: "The volumeMounts field that mounts a single subdirectory or file of a volume instead of its root is _____."
+    answer: "subPath"
+
+  - id: "readonly-mount"
+    type: qa
+    prompt: "Which volumeMounts field mounts a volume read-only?"
+    answer: "readOnly"
+
+  - id: "volumemount-name"
+    type: qa
+    prompt: "Which volumeMounts field must match the name of an entry in the Pod's volumes list?"
+    answer: "name"
+
+  - id: "mountpropagation-field"
+    type: fill_blank
+    prompt: "The volumeMounts field that controls whether mounts are shared between the host and the container is _____."
+    answer: "mountPropagation"
+
+  - id: "claimname-field"
+    type: qa
+    prompt: "In a Pod's persistentVolumeClaim volume source, which field names the PVC to use?"
+    answer: "claimName"
+
+  - id: "fsgroup-field"
+    type: fill_blank
+    prompt: "The Pod securityContext field that sets group ownership of mounted volumes so non-root containers can write is _____."
+    answer: "fsGroup"
+
+  - id: "fsgroupchangepolicy"
+    type: qa
+    prompt: "Which fsGroupChangePolicy value skips the recursive ownership change when the volume root already has the right ownership?"
+    answer: "OnRootMismatch"
+
+  - id: "pv-scope"
+    type: fill_blank
+    prompt: "A PersistentVolume is not namespaced; it is _____-scoped."
+    answer: "cluster"
+
+  - id: "pvc-scope"
+    type: qa
+    prompt: "Is a PersistentVolumeClaim cluster-scoped or namespaced? Answer with one word."
+    answer: "namespaced"
+
+  - id: "storageclass-scope"
+    type: qa
+    prompt: "Is a StorageClass cluster-scoped or namespaced? Answer with one hyphenated word."
+    answer: "cluster-scoped"
+
+  - id: "pv-capacity-field"
+    type: fill_blank
+    prompt: "A PV declares its size in spec.capacity._____."
+    answer: "storage"
+
+  - id: "pvc-request-field"
+    type: qa
+    prompt: "Which PVC field do you edit to request more space? Give the full path starting with spec."
+    answer: "spec.resources.requests.storage"
+
+  - id: "gi-suffix"
+    type: qa
+    prompt: "Which quantity suffix means gibibytes in Kubernetes resource values?"
+    answer: "Gi"
+
+  - id: "pv-pvc-one-to-one"
+    type: qa
+    prompt: "How many PVCs can be bound to a single PV at the same time? Answer with a number."
+    answer: "1"
+
+  - id: "claimref-field"
+    type: qa
+    prompt: "Which PV field records the claim it is bound to?"
+    answer: "claimRef"
+
+  - id: "static-provisioning"
+    type: qa
+    prompt: "What is it called when an administrator creates PVs ahead of time for claims to bind? Answer with two words."
+    answer: "static provisioning"
+
+  - id: "dynamic-provisioning"
+    type: qa
+    prompt: "What is it called when a StorageClass creates a PV on demand for a new PVC? Answer with two words."
+    answer: "dynamic provisioning"
+
+  - id: "durable-reference"
+    type: qa
+    prompt: "A Pod needs storage that outlives it. Which resource kind should the Pod reference directly?"
+    answer: "PersistentVolumeClaim"
+
+  - id: "pvc-used-by"
+    type: qa
+    prompt: "Which field in kubectl describe pvc output lists the Pods using the claim?"
+    answer: "Used By"
+
+  - id: "pv-phase-available"
+    type: fill_blank
+    prompt: "A free PV that is not yet bound to any claim is in phase _____."
+    answer: "Available"
+
+  - id: "pv-phase-bound"
+    type: qa
+    prompt: "Which phase do both a PV and a PVC show once they are paired?"
+    answer: "Bound"
+
+  - id: "pv-phase-released"
+    type: fill_blank
+    prompt: "A PV whose claim was deleted, but which has not yet been reclaimed, is in phase _____."
+    answer: "Released"
+
+  - id: "pv-phase-failed"
+    type: fill_blank
+    prompt: "A PV whose automatic reclamation did not succeed is in phase _____."
+    answer: "Failed"
+
+  - id: "pvc-phase-lost"
+    type: fill_blank
+    prompt: "A PVC whose bound PV no longer exists is in phase _____."
+    answer: "Lost"
+
+  - id: "pvc-phase-pending"
+    type: qa
+    prompt: "Which phase does a PVC show before it has been bound to a PV?"
+    answer: "Pending"
+
+  - id: "released-rebind"
+    type: qa
+    prompt: "A Retained PV is Released. Which field must an admin clear before a new claim can bind to it?"
+    answer: "claimRef"
+
+  - id: "storageclass-reclaim-default"
+    type: fill_blank
+    prompt: "If a StorageClass does not set reclaimPolicy, dynamically provisioned PVs get the policy _____."
+    answer: "Delete"
+
+  - id: "recycle-deprecated"
+    type: fill_blank
+    prompt: "The deprecated reclaim policy that scrubbed a volume with a basic rm -rf is _____."
+    answer: "Recycle"
+
+  - id: "pvc-protection-finalizer"
+    type: fill_blank
+    prompt: "The finalizer that keeps a PVC in use by a Pod from being removed is kubernetes.io/_____."
+    answer: "pvc-protection"
+
+  - id: "pv-protection-finalizer"
+    type: fill_blank
+    prompt: "The finalizer that keeps a bound PV from being removed is kubernetes.io/_____."
+    answer: "pv-protection"
+
+  - id: "pvc-shrink"
+    type: qa
+    prompt: "Can you shrink a bound PVC by lowering its requested size? Answer Yes or No."
+    answer: "No"
+
+  - id: "binding-mode-default"
+    type: fill_blank
+    prompt: "The default volumeBindingMode of a StorageClass is _____."
+    answer: "Immediate"
+
+  - id: "immediate-zone-risk"
+    type: fill_blank
+    prompt: "With Immediate binding, a zonal disk may be provisioned in a different _____ than the one where the Pod can be scheduled."
+    answer: "zone"
+
+  - id: "wffc-pending-normal"
+    type: qa
+    prompt: "A PVC using WaitForFirstConsumer is Pending and no Pod uses it yet. Is that an error? Answer Yes or No."
+    answer: "No"
+
+  - id: "storageclass-provisioner-field"
+    type: qa
+    prompt: "Which StorageClass field names the volume plugin or CSI driver that creates volumes?"
+    answer: "provisioner"
+
+  - id: "storageclass-parameters"
+    type: qa
+    prompt: "Which StorageClass field passes provisioner-specific settings such as disk type?"
+    answer: "parameters"
+
+  - id: "storageclass-mountoptions"
+    type: qa
+    prompt: "Which StorageClass field passes options such as nfsvers to the mount command?"
+    answer: "mountOptions"
+
+  - id: "storageclass-allowedtopologies"
+    type: qa
+    prompt: "Which StorageClass field restricts the zones where volumes may be provisioned?"
+    answer: "allowedTopologies"
+
+  - id: "pvc-storageclassname"
+    type: qa
+    prompt: "Which PVC field names the StorageClass to use?"
+    answer: "storageClassName"
+
+  - id: "storageclassname-empty"
+    type: qa
+    prompt: "Which storageClassName value in a PVC requests a PV with no class and disables dynamic provisioning? Answer with two words."
+    answer: "empty string"
+
+  - id: "defaultstorageclass-admission"
+    type: qa
+    prompt: "Which admission controller adds the default StorageClass to PVCs that do not name one?"
+    answer: "DefaultStorageClass"
+
+  - id: "volumeattributesclass"
+    type: qa
+    prompt: "Which API object defines mutable volume attributes, such as IOPS or throughput, that can be changed on an existing PVC?"
+    answer: "VolumeAttributesClass"
+
+  - id: "volumemode-default"
+    type: fill_blank
+    prompt: "The default volumeMode for a PV is _____."
+    answer: "Filesystem"
+
+  - id: "volumemode-block"
+    type: fill_blank
+    prompt: "Setting volumeMode to _____ presents the volume to the Pod as a raw device with no filesystem."
+    answer: "Block"
+
+  - id: "volumedevices-field"
+    type: fill_blank
+    prompt: "A container consumes a raw block volume through the field _____ instead of volumeMounts."
+    answer: "volumeDevices"
+
+  - id: "rwx-abbrev"
+    type: qa
+    prompt: "What is the abbreviation for the ReadWriteMany access mode?"
+    answer: "RWX"
+
+  - id: "rox-abbrev"
+    type: qa
+    prompt: "What is the abbreviation for the ReadOnlyMany access mode?"
+    answer: "ROX"
+
+  - id: "rwop-abbrev"
+    type: qa
+    prompt: "What is the abbreviation for the ReadWriteOncePod access mode?"
+    answer: "RWOP"
+
+  - id: "rwo-same-node"
+    type: qa
+    prompt: "Can two Pods on the same node both mount a ReadWriteOnce volume? Answer Yes or No."
+    answer: "Yes"
+
+  - id: "multi-attach-error"
+    type: qa
+    prompt: "Which hyphenated term appears in the error when a ReadWriteOnce volume is still attached to a different node?"
+    answer: "Multi-Attach"
+
+  - id: "nfs-volume"
+    type: qa
+    prompt: "Which in-tree volume type mounts a network file share and supports ReadWriteMany?"
+    answer: "nfs"
+
+  - id: "local-volume"
+    type: qa
+    prompt: "Which volume type represents a disk attached to one specific node and supports only static provisioning?"
+    answer: "local"
+
+  - id: "local-nodeaffinity"
+    type: fill_blank
+    prompt: "A local PersistentVolume must set _____ so that Pods using it land on the right node."
+    answer: "nodeAffinity"
+
+  - id: "no-provisioner"
+    type: fill_blank
+    prompt: "A StorageClass for statically created local PVs uses the provisioner kubernetes.io/_____."
+    answer: "no-provisioner"
+
+  - id: "csi-expansion"
+    type: qa
+    prompt: "What does CSI stand for?"
+    answer: "Container Storage Interface"
+
+  - id: "csi-grpc"
+    type: qa
+    prompt: "Which RPC framework do CSI drivers implement?"
+    answer: "gRPC"
+
+  - id: "csi-out-of-tree"
+    type: qa
+    prompt: "Are CSI drivers developed in-tree or out-of-tree? Answer with one hyphenated word."
+    answer: "out-of-tree"
+
+  - id: "csi-migration"
+    type: qa
+    prompt: "Which feature redirects in-tree volume plugins, such as awsElasticBlockStore, to the matching CSI drivers? Answer with two words."
+    answer: "CSI migration"
+
+  - id: "flexvolume"
+    type: qa
+    prompt: "Which older out-of-tree volume plugin mechanism, based on executables on each node, is deprecated in favor of CSI?"
+    answer: "FlexVolume"
+
+  - id: "csi-node-daemonset"
+    type: qa
+    prompt: "Which workload kind usually runs a CSI driver's node plugin?"
+    answer: "DaemonSet"
+
+  - id: "csi-kubelet-mount"
+    type: qa
+    prompt: "Which Kubernetes component calls the CSI driver's NodePublishVolume to mount a volume for a Pod?"
+    answer: "kubelet"
+
+  - id: "external-provisioner"
+    type: qa
+    prompt: "Which CSI sidecar watches PVCs and calls CreateVolume on the driver?"
+    answer: "external-provisioner"
+
+  - id: "external-attacher"
+    type: qa
+    prompt: "Which CSI sidecar watches VolumeAttachment objects and attaches volumes to nodes?"
+    answer: "external-attacher"
+
+  - id: "external-resizer"
+    type: qa
+    prompt: "Which CSI sidecar handles PVC expansion requests?"
+    answer: "external-resizer"
+
+  - id: "node-driver-registrar"
+    type: qa
+    prompt: "Which CSI sidecar registers the driver with the kubelet on each node?"
+    answer: "node-driver-registrar"
+
+  - id: "csi-snapshotter"
+    type: qa
+    prompt: "Which CSI sidecar watches VolumeSnapshotContent objects and calls the driver to take snapshots?"
+    answer: "csi-snapshotter"
+
+  - id: "csidriver-object"
+    type: qa
+    prompt: "Which cluster-scoped object tells Kubernetes about an installed CSI driver and its capabilities?"
+    answer: "CSIDriver"
+
+  - id: "csinode-object"
+    type: fill_blank
+    prompt: "The _____ object records which CSI drivers are installed on a particular node."
+    answer: "CSINode"
+
+  - id: "volumeattachment-object"
+    type: fill_blank
+    prompt: "The _____ object records that a CSI volume is attached to a specific node."
+    answer: "VolumeAttachment"
+
+  - id: "csistoragecapacity"
+    type: qa
+    prompt: "Which object lets the scheduler consider how much capacity a CSI driver has left in a topology segment?"
+    answer: "CSIStorageCapacity"
+
+  - id: "storage-api-group"
+    type: fill_blank
+    prompt: "StorageClass, CSIDriver and VolumeAttachment belong to the API group _____."
+    answer: "storage.k8s.io"
+
+  - id: "snapshot-api-group"
+    type: fill_blank
+    prompt: "VolumeSnapshot belongs to the API group _____."
+    answer: "snapshot.storage.k8s.io"
+
+  - id: "volumesnapshotclass"
+    type: fill_blank
+    prompt: "A _____ defines the CSI driver and deletion policy used when taking VolumeSnapshots."
+    answer: "VolumeSnapshotClass"
+
+  - id: "volumesnapshotcontent"
+    type: fill_blank
+    prompt: "The cluster-scoped object that represents an actual snapshot on the storage system is _____."
+    answer: "VolumeSnapshotContent"
+
+  - id: "snapshot-readytouse"
+    type: qa
+    prompt: "Which VolumeSnapshot status field shows the snapshot can be used to restore a volume?"
+    answer: "readyToUse"
+
+  - id: "restore-datasource"
+    type: fill_blank
+    prompt: "To restore a VolumeSnapshot into a new PVC, point the PVC's _____ field at the snapshot."
+    answer: "dataSource"
+
+  - id: "pvc-clone"
+    type: fill_blank
+    prompt: "Setting a new PVC's dataSource to an existing PVC creates a volume _____ of that PVC."
+    answer: "clone"
+
+  - id: "datasourceref"
+    type: qa
+    prompt: "Which PVC field, more general than dataSource, can reference any volume populator object?"
+    answer: "dataSourceRef"
+
+  - id: "quota-requests-storage"
+    type: qa
+    prompt: "Which ResourceQuota key caps the total storage requested by all PVCs in a namespace?"
+    answer: "requests.storage"
+
+  - id: "sts-pvc-name"
+    type: fill_blank
+    prompt: "A StatefulSet named web with a claim template named data creates the PVC _____ for ordinal 0."
+    answer: "data-web-0"
+
+  - id: "sts-retention-field"
+    type: fill_blank
+    prompt: "The StatefulSet field that controls whether PVCs are deleted when the StatefulSet is scaled down or deleted is _____."
+    answer: "persistentVolumeClaimRetentionPolicy"
+
+  - id: "sts-scale-down-default"
+    type: qa
+    prompt: "By default, are a StatefulSet's PVCs deleted when it scales down? Answer Yes or No."
+    answer: "No"
+
+  - id: "sts-retention-delete"
+    type: qa
+    prompt: "Besides Retain, which value can a StatefulSet's whenScaled or whenDeleted setting take?"
+    answer: "Delete"
+
+  - id: "rook-maturity"
+    type: qa
+    prompt: "What is Rook's CNCF maturity level?"
+    answer: "Graduated"
+
+  - id: "vitess"
+    type: qa
+    prompt: "Which CNCF graduated project scales MySQL through sharding?"
+    answer: "Vitess"
+
+  - id: "tikv"
+    type: qa
+    prompt: "Which CNCF graduated project is a distributed transactional key-value database?"
+    answer: "TiKV"
+
+  - id: "etcd-store"
+    type: qa
+    prompt: "Which CNCF graduated key-value store holds Kubernetes cluster state?"
+    answer: "etcd"
+
+  - id: "velero"
+    type: qa
+    prompt: "Which open-source tool backs up and restores Kubernetes resources and persistent volumes, often for disaster recovery?"
+    answer: "Velero"

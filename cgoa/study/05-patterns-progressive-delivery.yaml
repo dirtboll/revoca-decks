@@ -63,3 +63,323 @@ cards:
     type: qa
     prompt: What signal must exist for automated canary analysis to be meaningful?
     answer: metrics
+
+  - id: pat-pd-coined
+    type: qa
+    prompt: Which RedMonk analyst popularized the term progressive delivery?
+    answer: James Governor
+
+  - id: pat-pd-blast-radius
+    type: fill_blank
+    prompt: Progressive delivery limits the blast _____ of a bad release.
+    answer: radius
+
+  - id: pat-pd-auto-rollback
+    type: fill_blank
+    prompt: When canary analysis fails, the controller automatically rolls _____ to the stable version.
+    answer: back
+
+  - id: pat-pd-shadowing
+    type: fill_blank
+    prompt: Traffic mirroring is also called traffic _____.
+    answer: shadowing
+
+  - id: pat-pd-dark-launch
+    type: qa
+    prompt: What two-word term describes deploying a feature to production while keeping it hidden from users?
+    answer: dark launch
+
+  - id: pat-pd-ring
+    type: fill_blank
+    prompt: A _____ deployment releases to progressively larger groups, such as internal staff first and then all users.
+    answer: ring
+
+  - id: pat-pd-openfeature
+    type: fill_blank
+    prompt: _____ is the CNCF project that defines a vendor-neutral API for feature flagging.
+    answer: OpenFeature
+
+  - id: pat-pd-canary-origin
+    type: fill_blank
+    prompt: The canary strategy is named after birds once used to detect toxic gas in coal _____.
+    answer: mines
+
+  - id: pat-pd-kayenta
+    type: qa
+    prompt: Which automated canary analysis service was created by Netflix and Google for Spinnaker?
+    answer: Kayenta
+
+  - id: pat-pd-deployment-analysis
+    type: qa
+    prompt: Does a plain Kubernetes Deployment run automated metric analysis during a rolling update? Answer Yes or No.
+    answer: "No"
+
+  - id: pat-pd-k8s-surge-default
+    type: fill_blank
+    prompt: The default maxSurge and maxUnavailable of a Kubernetes RollingUpdate Deployment are both _____.
+    answer: 25%
+
+  - id: pat-pd-httproute
+    type: qa
+    prompt: Which Gateway API route kind splits HTTP traffic between backends by weight?
+    answer: HTTPRoute
+
+  - id: pat-pd-istio-vs
+    type: qa
+    prompt: Which Istio resource sets the traffic weights between stable and canary destinations?
+    answer: VirtualService
+
+  - id: pat-ro-kind
+    type: qa
+    prompt: Which custom resource kind does Argo Rollouts provide as a drop-in replacement for a Deployment?
+    answer: Rollout
+
+  - id: pat-ro-api-group
+    type: fill_blank
+    prompt: Argo Rollouts custom resources belong to the API group _____.
+    answer: argoproj.io
+
+  - id: pat-ro-bluegreen-field
+    type: qa
+    prompt: Besides canary, which strategy does an Argo Rollout spec support? Give the field name.
+    answer: blueGreen
+
+  - id: pat-ro-setweight
+    type: fill_blank
+    prompt: The Argo Rollouts canary step _____ sets the percentage of traffic sent to the canary.
+    answer: setWeight
+
+  - id: pat-ro-pause-indefinite
+    type: fill_blank
+    prompt: An Argo Rollouts pause step with no _____ waits until it is manually promoted.
+    answer: duration
+
+  - id: pat-ro-analysistemplate
+    type: qa
+    prompt: Which namespaced Argo Rollouts resource defines reusable metrics for analysis?
+    answer: AnalysisTemplate
+
+  - id: pat-ro-clusteranalysistemplate
+    type: qa
+    prompt: Which Argo Rollouts resource is the cluster-scoped version of an AnalysisTemplate?
+    answer: ClusterAnalysisTemplate
+
+  - id: pat-ro-analysisrun
+    type: qa
+    prompt: Which Argo Rollouts resource is an instantiation of an AnalysisTemplate that records measurement results?
+    answer: AnalysisRun
+
+  - id: pat-ro-experiment
+    type: qa
+    prompt: Which Argo Rollouts resource runs one or more temporary ReplicaSets to compare versions?
+    answer: Experiment
+
+  - id: pat-ro-successcondition
+    type: fill_blank
+    prompt: In an Argo Rollouts metric, the expression that marks a measurement as passing is the _____ field.
+    answer: successCondition
+
+  - id: pat-ro-failurelimit
+    type: fill_blank
+    prompt: The Argo Rollouts metric field _____ sets how many failed measurements are tolerated before the analysis fails.
+    answer: failureLimit
+
+  - id: pat-ro-job-provider
+    type: qa
+    prompt: Which Argo Rollouts metric provider runs a Kubernetes Job and judges success by whether it completes?
+    answer: Job
+
+  - id: pat-ro-web-provider
+    type: qa
+    prompt: Which Argo Rollouts metric provider queries an arbitrary HTTP endpoint and evaluates its JSON response?
+    answer: Web
+
+  - id: pat-ro-active-svc
+    type: fill_blank
+    prompt: In an Argo Rollouts blue-green, the _____ service routes production traffic. Give the word before 'Service' in the field name.
+    answer: active
+
+  - id: pat-ro-preview-svc
+    type: fill_blank
+    prompt: In an Argo Rollouts blue-green, the _____ service exposes the new version before promotion. Give the word before 'Service' in the field name.
+    answer: preview
+
+  - id: pat-ro-scaledown-default
+    type: qa
+    prompt: What is the default scaleDownDelaySeconds for the old ReplicaSet after an Argo Rollouts blue-green switch? Answer with a number of seconds.
+    answer: "30"
+
+  - id: pat-ro-prepromotion
+    type: qa
+    prompt: Which Argo Rollouts blueGreen field runs analysis before traffic switches to the new version?
+    answer: prePromotionAnalysis
+
+  - id: pat-ro-postpromotion
+    type: qa
+    prompt: Which Argo Rollouts blueGreen field runs analysis after the switch but before the old version scales down?
+    answer: postPromotionAnalysis
+
+  - id: pat-ro-abort-cmd
+    type: qa
+    prompt: Which command aborts an Argo Rollout and shifts traffic back to the stable version? Give the full command without the rollout name.
+    answer: kubectl argo rollouts abort
+
+  - id: pat-ro-get-watch
+    type: qa
+    prompt: Which kubectl argo rollouts subcommand, combined with --watch, shows live progress? Give the two words after 'rollouts'.
+    answer: get rollout
+
+  - id: pat-ro-promote-full
+    type: fill_blank
+    prompt: Running kubectl argo rollouts promote with the _____ flag skips all remaining steps and analysis. Include the leading dashes.
+    answer: --full
+
+  - id: pat-ro-dashboard-port
+    type: qa
+    prompt: On which local port does kubectl argo rollouts dashboard serve its UI by default?
+    answer: "3100"
+
+  - id: pat-ro-hash-label
+    type: fill_blank
+    prompt: Argo Rollouts injects the _____ label into Service selectors so they target the correct ReplicaSet.
+    answer: rollouts-pod-template-hash
+
+  - id: pat-ro-degraded
+    type: qa
+    prompt: Which health status does an Argo Rollout report after it has been aborted?
+    answer: Degraded
+
+  - id: pat-ro-workloadref
+    type: qa
+    prompt: Which Rollout spec field references an existing Deployment's pod template instead of embedding one?
+    answer: workloadRef
+
+  - id: pat-ro-background
+    type: qa
+    prompt: In which mode does Argo Rollouts analysis run when it is defined at the canary strategy level rather than as a step? Answer with one word.
+    answer: background
+
+  - id: pat-ro-trafficrouting
+    type: fill_blank
+    prompt: Integration with Istio, NGINX or the AWS ALB is configured under the Argo Rollouts canary field _____.
+    answer: trafficRouting
+
+  - id: pat-ro-canaryservice
+    type: fill_blank
+    prompt: With traffic routing, an Argo Rollouts canary references a stableService and a _____.
+    answer: canaryService
+
+  - id: pat-ro-argocd-health
+    type: qa
+    prompt: Does Argo CD include a built-in health check for Argo Rollouts Rollout resources? Answer Yes or No.
+    answer: "Yes"
+
+  - id: pat-ro-gitops-revert
+    type: qa
+    prompt: After an aborted rollout, which git command restores Git to the stable version so desired and live state agree again? Give the full command without arguments.
+    answer: git revert
+
+  - id: pat-ro-header-route
+    type: fill_blank
+    prompt: The Argo Rollouts canary step _____ routes requests matching specific headers to the canary.
+    answer: setHeaderRoute
+
+  - id: pat-ro-mirror-route
+    type: qa
+    prompt: Which Argo Rollouts canary step mirrors a percentage of traffic to the canary?
+    answer: setMirrorRoute
+
+  - id: pat-fl-project
+    type: qa
+    prompt: Flagger is part of which CNCF GitOps project?
+    answer: Flux
+
+  - id: pat-fl-kind
+    type: qa
+    prompt: Which custom resource kind configures a Flagger progressive delivery?
+    answer: Canary
+
+  - id: pat-fl-primary-suffix
+    type: fill_blank
+    prompt: Flagger copies the target Deployment into a new Deployment whose name ends with the suffix _____. Include the leading dash.
+    answer: -primary
+
+  - id: pat-fl-stepweight
+    type: qa
+    prompt: Which Flagger analysis field sets the traffic percentage added to the canary each iteration?
+    answer: stepWeight
+
+  - id: pat-fl-maxweight
+    type: fill_blank
+    prompt: The Flagger analysis field _____ caps canary traffic before promotion.
+    answer: maxWeight
+
+  - id: pat-fl-interval
+    type: qa
+    prompt: Which Flagger analysis field sets how often checks run, for example 1m?
+    answer: interval
+
+  - id: pat-fl-iterations
+    type: qa
+    prompt: Which Flagger analysis field replaces weights in A/B and blue-green strategies by setting a number of checks?
+    answer: iterations
+
+  - id: pat-fl-match
+    type: qa
+    prompt: Which Flagger analysis field defines the header or cookie conditions for A/B testing?
+    answer: match
+
+  - id: pat-fl-success-metric
+    type: fill_blank
+    prompt: Flagger's built-in metric for the percentage of non-5xx responses is named request-_____.
+    answer: success-rate
+
+  - id: pat-fl-duration-metric
+    type: fill_blank
+    prompt: Flagger's built-in latency metric is named request-_____.
+    answer: duration
+
+  - id: pat-fl-metrictemplate
+    type: qa
+    prompt: Which Flagger custom resource defines a custom metric query against a provider such as Prometheus?
+    answer: MetricTemplate
+
+  - id: pat-fl-alertprovider
+    type: qa
+    prompt: Which Flagger custom resource configures where canary alerts, such as Slack messages, are sent?
+    answer: AlertProvider
+
+  - id: pat-fl-loadtester
+    type: qa
+    prompt: Which Flagger add-on generates traffic during analysis so that metrics exist? Give its hyphenated name.
+    answer: flagger-loadtester
+
+  - id: pat-fl-confirm-promotion
+    type: qa
+    prompt: Which Flagger webhook type holds promotion until an external system approves it?
+    answer: confirm-promotion
+
+  - id: pat-fl-pre-rollout
+    type: qa
+    prompt: Which Flagger webhook type runs before any traffic shifts to the canary, for example acceptance tests?
+    answer: pre-rollout
+
+  - id: pat-fl-config-trigger
+    type: fill_blank
+    prompt: Flagger starts a new analysis when the pod spec changes or when a referenced ConfigMap or _____ changes.
+    answer: Secret
+
+  - id: pat-fl-succeeded
+    type: qa
+    prompt: Which Flagger Canary status phase indicates a successful promotion?
+    answer: Succeeded
+
+  - id: pat-fl-failed
+    type: qa
+    prompt: Which Flagger Canary status phase is set after a rollback?
+    answer: Failed
+
+  - id: pat-fl-mirror
+    type: qa
+    prompt: Which Flagger analysis field enables traffic mirroring for an Istio blue-green rollout? Give the field name.
+    answer: mirror

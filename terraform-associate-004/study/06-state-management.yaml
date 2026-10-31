@@ -179,3 +179,775 @@ cards:
   type: qa
   prompt: Which legacy local-backend flag value disables backup files for plan and apply?
   answer: -backup=-
+- id: state-format-json
+  type: fill_blank
+  prompt: Terraform state files are stored in _____ format.
+  answer: JSON
+- id: state-format-version
+  type: qa
+  prompt: What value does the top-level version field hold in current Terraform state files? Answer with a number.
+  answer: '4'
+- id: state-serial
+  type: fill_blank
+  prompt: The state field _____ increases each time a new state snapshot is written.
+  answer: serial
+- id: state-lineage
+  type: fill_blank
+  prompt: The state field _____ is a unique ID assigned when a state is first created.
+  answer: lineage
+- id: state-tf-version-field
+  type: fill_blank
+  prompt: The state field _____ records which Terraform CLI version last wrote the state.
+  answer: terraform_version
+- id: state-outputs-key
+  type: fill_blank
+  prompt: Root module output values are stored in state under the top-level _____ key.
+  answer: outputs
+- id: state-resources-key
+  type: fill_blank
+  prompt: Resource instances are stored in state under the top-level _____ key.
+  answer: resources
+- id: state-mode-data
+  type: fill_blank
+  prompt: Each resource entry in state has a mode of either managed or _____.
+  answer: data
+- id: state-mode-managed
+  type: qa
+  prompt: Which state mode value marks resources declared with a resource block?
+  answer: managed
+- id: state-backup-file
+  type: qa
+  prompt: To which file does the local backend save the previous state snapshot before overwriting it?
+  answer: terraform.tfstate.backup
+- id: state-extension
+  type: fill_blank
+  prompt: Local state files use the file extension _____.
+  answer: .tfstate
+- id: state-plaintext
+  type: fill_blank
+  prompt: Terraform stores sensitive values in state unencrypted, in _____ text.
+  answer: plain
+- id: state-dependency-destroy
+  type: qa
+  prompt: After a resource is deleted from configuration, where does Terraform find the dependency data needed to destroy it in the right order?
+  answer: State
+- id: state-cache
+  type: fill_blank
+  prompt: For large infrastructures, state acts as a _____ of attribute values so Terraform need not query every object on each run.
+  answer: cache
+- id: state-manual-edit
+  type: fill_blank
+  prompt: HashiCorp recommends the terraform state subcommands instead of editing state _____.
+  answer: manually
+- id: state-compare
+  type: qa
+  prompt: During planning, Terraform compares the configuration against what to decide which changes to make?
+  answer: State
+- id: sensitive-output-state
+  type: fill_blank
+  prompt: sensitive = true redacts a value in plan and apply _____, but the value is still stored in state.
+  answer: output
+- id: ephemeral-not-persisted
+  type: fill_blank
+  prompt: Ephemeral values are never persisted to state or to saved _____ files.
+  answer: plan
+- id: write-only-not-stored
+  type: fill_blank
+  prompt: Write-only arguments accept values that Terraform never stores in _____.
+  answer: state
+- id: write-only-suffix
+  type: qa
+  prompt: Which name suffix do write-only arguments conventionally use?
+  answer: _wo
+- id: local-path-arg
+  type: qa
+  prompt: Which local backend argument sets a custom state file location?
+  answer: path
+- id: local-workspace-dir-arg
+  type: qa
+  prompt: Which local backend argument sets where non-default workspace states are stored?
+  answer: workspace_dir
+- id: local-workspace-dir-default
+  type: fill_blank
+  prompt: The local backend stores non-default workspace states under the _____ directory by default.
+  answer: terraform.tfstate.d
+- id: local-workspace-path
+  type: qa
+  prompt: With the local backend, what is the relative path of the state file for a workspace named dev?
+  answer: terraform.tfstate.d/dev/terraform.tfstate
+- id: local-ops
+  type: fill_blank
+  prompt: The local backend stores state on the local filesystem and performs operations _____.
+  answer: locally
+- id: local-state-location
+  type: fill_blank
+  prompt: With the local backend, terraform.tfstate is written to the root of the current _____ directory.
+  answer: working
+- id: local-legacy-state-flag
+  type: qa
+  prompt: Which legacy local-backend flag sets the path to read and save state?
+  answer: -state
+- id: local-legacy-state-out
+  type: qa
+  prompt: Which legacy local-backend flag writes updated state to a different path than it was read from?
+  answer: -state-out
+- id: local-legacy-backup
+  type: qa
+  prompt: Which legacy local-backend flag sets the path of the backup file?
+  answer: -backup
+- id: backend-nested
+  type: fill_blank
+  prompt: The backend block is nested inside the top-level _____ block.
+  answer: terraform
+- id: backend-count
+  type: qa
+  prompt: How many backend blocks can one configuration contain? Answer with a digit.
+  answer: '1'
+- id: backend-label
+  type: qa
+  prompt: In backend "s3" {}, what does the label s3 identify? Answer with two words.
+  answer: backend type
+- id: backend-no-named-values
+  type: fill_blank
+  prompt: Backend blocks cannot refer to named values such as input variables, locals, or _____ source attributes.
+  answer: data
+- id: backend-root-only
+  type: fill_blank
+  prompt: A backend is configured only in the _____ module.
+  answer: root
+- id: backend-cloud-exclusive
+  type: qa
+  prompt: Which block for connecting to HCP Terraform cannot be combined with a backend block in the same configuration?
+  answer: cloud
+- id: backend-config-cache-file
+  type: qa
+  prompt: Which file records the working directory's current backend configuration? Give the path relative to the working directory.
+  answer: .terraform/terraform.tfstate
+- id: backend-config-plan-file
+  type: fill_blank
+  prompt: Backend settings, including any credentials, are also captured in every saved _____ file.
+  answer: plan
+- id: backend-creds-env
+  type: fill_blank
+  prompt: To keep credentials out of the backend block, supply them through _____ variables or a credentials file.
+  answer: environment
+- id: backend-init-command
+  type: fill_blank
+  prompt: Terraform configures the backend when you run terraform _____.
+  answer: init
+- id: init-reconfigure
+  type: qa
+  prompt: Which init flag reconfigures the backend, ignoring any saved configuration and without migrating state?
+  answer: -reconfigure
+- id: init-force-copy
+  type: qa
+  prompt: Which init flag suppresses prompts and answers yes to copying state during backend migration?
+  answer: -force-copy
+- id: init-backend-false
+  type: qa
+  prompt: Which init flag and value skip backend initialization? Give the flag with its value.
+  answer: -backend=false
+- id: init-input-false
+  type: qa
+  prompt: Which init flag and value make init fail instead of prompting for missing backend values? Give the flag with its value.
+  answer: -input=false
+- id: tfbackend-ext
+  type: fill_blank
+  prompt: Files passed to -backend-config conventionally use the _____ extension.
+  answer: .tfbackend
+- id: backend-config-kv
+  type: qa
+  prompt: Besides a file path, what form can a -backend-config value take? Answer with the pattern.
+  answer: key=value
+- id: backend-config-last-wins
+  type: fill_blank
+  prompt: When -backend-config sets the same key more than once, the _____ occurrence takes precedence.
+  answer: last
+- id: partial-prompt
+  type: fill_blank
+  prompt: When required backend arguments are missing during interactive init, Terraform _____ for them.
+  answer: prompts
+- id: remove-backend-migrate
+  type: fill_blank
+  prompt: After deleting a backend block, run terraform init _____ to copy state back to the local backend.
+  answer: -migrate-state
+- id: migrate-copy-prompt
+  type: fill_blank
+  prompt: When migrating to a new backend, Terraform asks whether to _____ the existing state to it.
+  answer: copy
+- id: backend-gcs
+  type: qa
+  prompt: Which backend type stores state in a Google Cloud Storage bucket?
+  answer: gcs
+- id: backend-azurerm
+  type: qa
+  prompt: Which backend type stores state in Azure Blob Storage?
+  answer: azurerm
+- id: backend-kubernetes
+  type: qa
+  prompt: Which backend type stores state in a Kubernetes Secret?
+  answer: kubernetes
+- id: backend-pg
+  type: qa
+  prompt: Which backend type stores state in a PostgreSQL database?
+  answer: pg
+- id: backend-consul
+  type: qa
+  prompt: Which backend type stores state in a HashiCorp Consul key/value store?
+  answer: consul
+- id: backend-http
+  type: qa
+  prompt: Which backend type stores state through a generic REST client?
+  answer: http
+- id: backend-s3
+  type: qa
+  prompt: Which backend type stores state in an Amazon S3 bucket?
+  answer: s3
+- id: s3-key
+  type: fill_blank
+  prompt: The s3 backend argument _____ sets the object path of the state file inside the bucket.
+  answer: key
+- id: s3-region
+  type: fill_blank
+  prompt: The s3 backend requires the arguments bucket, key, and _____.
+  answer: region
+- id: s3-use-lockfile
+  type: qa
+  prompt: Which s3 backend argument enables S3-native state locking?
+  answer: use_lockfile
+- id: s3-dynamodb
+  type: qa
+  prompt: Which s3 backend argument names the DynamoDB table used by the older, deprecated locking method?
+  answer: dynamodb_table
+- id: s3-tflock
+  type: fill_blank
+  prompt: S3-native locking creates a lock object named after the state key plus the suffix _____.
+  answer: .tflock
+- id: s3-encrypt
+  type: qa
+  prompt: Which s3 backend argument enables server-side encryption of the state file?
+  answer: encrypt
+- id: s3-workspace-prefix
+  type: qa
+  prompt: Which s3 backend argument sets the key prefix for non-default workspace states?
+  answer: workspace_key_prefix
+- id: s3-workspace-prefix-default
+  type: fill_blank
+  prompt: The default value of the s3 backend's workspace_key_prefix is _____.
+  answer: 'env:'
+- id: s3-workspace-key
+  type: qa
+  prompt: With the s3 backend, key = "app.tfstate", and the default prefix, what key holds the dev workspace state?
+  answer: env:/dev/app.tfstate
+- id: gcs-prefix
+  type: qa
+  prompt: Which gcs backend argument sets the object path prefix for state files?
+  answer: prefix
+- id: gcs-default-object
+  type: qa
+  prompt: Under its prefix, which object does the gcs backend use for the default workspace state?
+  answer: default.tfstate
+- id: azurerm-container
+  type: qa
+  prompt: Which azurerm backend argument names the blob container?
+  answer: container_name
+- id: azurerm-account
+  type: qa
+  prompt: Which azurerm backend argument names the storage account?
+  answer: storage_account_name
+- id: k8s-secret-suffix
+  type: qa
+  prompt: Which kubernetes backend argument is required and is appended to the Secret name?
+  answer: secret_suffix
+- id: pg-conn-str
+  type: qa
+  prompt: Which pg backend argument holds the PostgreSQL connection string?
+  answer: conn_str
+- id: http-lock-address
+  type: qa
+  prompt: Which http backend argument sets the URL used to acquire a state lock?
+  answer: lock_address
+- id: k8s-lease
+  type: qa
+  prompt: Which Kubernetes resource kind does the kubernetes backend use for state locking?
+  answer: Lease
+- id: remote-backend-prefer-cloud
+  type: qa
+  prompt: Which block does HashiCorp recommend over the remote backend for HCP Terraform?
+  answer: cloud
+- id: cloud-organization
+  type: fill_blank
+  prompt: The cloud block's _____ argument names the HCP Terraform organization.
+  answer: organization
+- id: cloud-hostname-default
+  type: qa
+  prompt: Which hostname does the cloud block use when hostname is omitted?
+  answer: app.terraform.io
+- id: cloud-workspaces-block
+  type: fill_blank
+  prompt: The cloud block's nested _____ block selects HCP Terraform targets by name or tags.
+  answer: workspaces
+- id: cloud-org-env
+  type: qa
+  prompt: Which environment variable can supply the cloud block's organization?
+  answer: TF_CLOUD_ORGANIZATION
+- id: cloud-hostname-env
+  type: qa
+  prompt: Which environment variable can supply the cloud block's hostname?
+  answer: TF_CLOUD_HOSTNAME
+- id: remote-backend-prefix
+  type: fill_blank
+  prompt: In the remote backend, workspaces { _____ = "app-" } maps several HCP Terraform workspaces to CLI workspaces.
+  answer: prefix
+- id: cloud-migrate-init
+  type: qa
+  prompt: After adding a cloud block to a project that uses local state, which command offers to migrate that state to HCP Terraform?
+  answer: terraform init
+- id: lock-timeout-flag
+  type: qa
+  prompt: Which flag makes Terraform keep retrying to acquire a state lock for a set duration?
+  answer: -lock-timeout
+- id: lock-timeout-default
+  type: fill_blank
+  prompt: The default value of -lock-timeout is _____.
+  answer: 0s
+- id: lock-timeout-5m
+  type: qa
+  prompt: Which flag and value make Terraform wait up to five minutes for a state lock? Give the flag with its value.
+  answer: -lock-timeout=5m
+- id: force-unlock-force-flag
+  type: qa
+  prompt: Which force-unlock flag skips the confirmation prompt?
+  answer: -force
+- id: force-unlock-infra
+  type: fill_blank
+  prompt: terraform force-unlock removes a lock but does not modify your _____.
+  answer: infrastructure
+- id: lock-backend-support
+  type: fill_blank
+  prompt: State locking only works if the configured _____ supports it.
+  answer: backend
+- id: lock-write-ops
+  type: fill_blank
+  prompt: Terraform locks state automatically for every operation that could _____ state.
+  answer: write
+- id: lock-error-id-field
+  type: qa
+  prompt: Which field in a lock error message holds the value to pass to force-unlock? Answer with the field label.
+  answer: ID
+- id: lock-purpose-corruption
+  type: fill_blank
+  prompt: Without locking, two concurrent applies could _____ the state.
+  answer: corrupt
+- id: lock-false-scenario
+  type: qa
+  prompt: Which locking flag should you avoid in a shared team pipeline because it lets concurrent runs write state? Give the flag with its value.
+  answer: -lock=false
+- id: force-unlock-last-resort
+  type: fill_blank
+  prompt: force-unlock is meant for when automatic _____ has failed, such as after a crash.
+  answer: unlocking
+- id: workspace-show
+  type: qa
+  prompt: Which command prints the name of the current CLI workspace?
+  answer: terraform workspace show
+- id: workspace-delete
+  type: qa
+  prompt: Which command deletes a CLI workspace?
+  answer: terraform workspace delete
+- id: workspace-delete-force
+  type: qa
+  prompt: Which workspace delete flag allows deleting a workspace whose state still tracks resources?
+  answer: -force
+- id: workspace-delete-current
+  type: fill_blank
+  prompt: Before deleting the workspace you are currently in, you must _____ a different workspace.
+  answer: select
+- id: workspace-expr
+  type: qa
+  prompt: Which expression returns the current workspace name inside configuration?
+  answer: terraform.workspace
+- id: workspace-env-var
+  type: qa
+  prompt: Which environment variable selects the CLI workspace without running workspace select?
+  answer: TF_WORKSPACE
+- id: workspace-new-empty
+  type: fill_blank
+  prompt: A newly created CLI workspace starts with an _____ state.
+  answer: empty
+- id: workspace-new-state-flag
+  type: qa
+  prompt: Which terraform workspace new flag seeds the new workspace from an existing state file?
+  answer: -state
+- id: workspace-isolation
+  type: qa
+  prompt: Are CLI workspaces suitable when environments need separate credentials and access controls? Answer Yes or No.
+  answer: 'No'
+- id: workspace-shared-backend
+  type: fill_blank
+  prompt: All CLI workspaces in one working directory share the same _____ configuration.
+  answer: backend
+- id: workspace-or-create
+  type: qa
+  prompt: Which terraform workspace select flag creates the workspace if it does not exist?
+  answer: -or-create
+- id: workspace-initial-name
+  type: qa
+  prompt: What is the name of the workspace every initialized working directory starts in?
+  answer: default
+- id: workspace-old-name
+  type: qa
+  prompt: 'What did Terraform call CLI workspaces before they were renamed, as hinted by the s3 env: prefix?'
+  answer: environments
+- id: workspace-name-interp
+  type: fill_blank
+  prompt: Writing name = "web-${_____}" gives a resource a different name in each CLI workspace.
+  answer: terraform.workspace
+- id: out-of-band
+  type: fill_blank
+  prompt: Drift is caused by changes made _____ of Terraform, such as in a cloud console.
+  answer: outside
+- id: refresh-false
+  type: qa
+  prompt: Which plan flag and value skip reading remote objects before planning? Give the flag with its value.
+  answer: -refresh=false
+- id: refresh-false-risk
+  type: qa
+  prompt: What can Terraform fail to notice when you plan with -refresh=false? Answer with one word.
+  answer: Drift
+- id: refresh-approval
+  type: fill_blank
+  prompt: Unlike apply -refresh-only, the deprecated terraform refresh updates state without asking for _____.
+  answer: approval
+- id: refresh-bad-creds
+  type: fill_blank
+  prompt: With wrong credentials or region, a refresh may conclude that all remote objects were _____.
+  answer: deleted
+- id: refresh-only-deleted-object
+  type: fill_blank
+  prompt: When a refresh-only apply finds an object was deleted outside Terraform, it _____ the object from state.
+  answer: removes
+- id: apply-restores-config
+  type: fill_blank
+  prompt: A normal terraform apply after drift changes real infrastructure back to match the _____.
+  answer: configuration
+- id: detailed-exitcode
+  type: qa
+  prompt: Which plan flag returns exit code 2 when the plan contains changes?
+  answer: -detailed-exitcode
+- id: detailed-exitcode-zero
+  type: qa
+  prompt: With -detailed-exitcode, which exit code means the plan succeeded with no changes? Answer with a number.
+  answer: '0'
+- id: detailed-exitcode-two
+  type: qa
+  prompt: With -detailed-exitcode, which exit code means changes are present? Answer with a number.
+  answer: '2'
+- id: detailed-exitcode-one
+  type: qa
+  prompt: With -detailed-exitcode, which exit code means an error occurred? Answer with a number.
+  answer: '1'
+- id: ignore-changes-drift
+  type: qa
+  prompt: Which lifecycle argument tells Terraform to ignore drift on specific attributes?
+  answer: ignore_changes
+- id: refresh-only-auto-approve
+  type: qa
+  prompt: Which apply flag skips the approval prompt for a refresh-only run?
+  answer: -auto-approve
+- id: replace-flag
+  type: qa
+  prompt: Which plan and apply flag forces replacement of one resource instance?
+  answer: -replace
+- id: taint-deprecated
+  type: qa
+  prompt: Which deprecated command marked a resource for replacement before -replace existed?
+  answer: terraform taint
+- id: untaint
+  type: qa
+  prompt: Which command removes the tainted mark from a resource instance in state?
+  answer: terraform untaint
+- id: tainted-provisioner
+  type: fill_blank
+  prompt: If a creation-time provisioner fails, Terraform marks the resource instance as _____ in state.
+  answer: tainted
+- id: hcp-drift-detection
+  type: fill_blank
+  prompt: HCP Terraform health assessments include _____ detection, which compares real infrastructure with state.
+  answer: drift
+- id: drift-heading
+  type: fill_blank
+  prompt: Plans report drift under the heading "Objects have changed _____ of Terraform".
+  answer: outside
+- id: moved-to-arg
+  type: fill_blank
+  prompt: 'A moved block takes two arguments: from and _____.'
+  answer: to
+- id: moved-count-zero
+  type: qa
+  prompt: When you add count to an existing single resource, to which instance key does Terraform automatically move the old object? Answer with a number.
+  answer: '0'
+- id: moved-foreach-address
+  type: qa
+  prompt: Write the address of instance key "web" of aws_instance.app.
+  answer: aws_instance.app["web"]
+- id: moved-count-address
+  type: qa
+  prompt: Write the address of instance 0 of aws_instance.web, which uses count.
+  answer: aws_instance.web[0]
+- id: moved-state-mv
+  type: qa
+  prompt: Which CLI command is the imperative alternative to a moved block?
+  answer: terraform state mv
+- id: moved-replaces-mv
+  type: fill_blank
+  prompt: moved blocks offer a reviewable alternative to running terraform state _____.
+  answer: mv
+- id: moved-plan-review
+  type: fill_blank
+  prompt: Terraform shows moved-block address changes in the _____ before anything is applied.
+  answer: plan
+- id: moved-keep-history
+  type: qa
+  prompt: Should module authors keep old moved blocks so callers on older versions can still upgrade cleanly? Answer Yes or No.
+  answer: 'Yes'
+- id: moved-version
+  type: qa
+  prompt: Which Terraform version introduced the moved block? Answer as major.minor.
+  answer: '1.1'
+- id: rename-without-moved
+  type: fill_blank
+  prompt: Renaming a resource block without a moved block makes Terraform plan to destroy the old object and _____ a new one.
+  answer: create
+- id: refactoring-term
+  type: fill_blank
+  prompt: Changing resource addresses without changing the real infrastructure is called _____.
+  answer: refactoring
+- id: moved-module-rename
+  type: qa
+  prompt: Write the to address when renaming the module call module.old to new.
+  answer: module.new
+- id: removed-from-arg
+  type: qa
+  prompt: Which removed block argument gives the address that is no longer managed?
+  answer: from
+- id: removed-lifecycle-nest
+  type: fill_blank
+  prompt: The destroy setting of a removed block goes inside a nested _____ block.
+  answer: lifecycle
+- id: removed-no-resource-block
+  type: fill_blank
+  prompt: A removed block's from address must no longer have a matching _____ block in configuration.
+  answer: resource
+- id: removed-state-rm
+  type: qa
+  prompt: Which CLI command is the imperative counterpart of a removed block with destroy = false?
+  answer: terraform state rm
+- id: removed-version
+  type: qa
+  prompt: Which Terraform version introduced the removed block? Answer as major.minor.
+  answer: '1.7'
+- id: delete-block-no-removed
+  type: qa
+  prompt: If you delete a resource block without adding a removed block, what does Terraform plan to do to the object? Answer with one verb.
+  answer: destroy
+- id: removed-state-only
+  type: fill_blank
+  prompt: With destroy = false, a removed block removes the object from _____ only.
+  answer: state
+- id: remote-state-ref
+  type: qa
+  prompt: Write the reference to output vpc_id from a terraform_remote_state data source named network.
+  answer: data.terraform_remote_state.network.outputs.vpc_id
+- id: remote-state-config
+  type: qa
+  prompt: Which terraform_remote_state argument holds backend settings such as bucket and key?
+  answer: config
+- id: remote-state-workspace
+  type: qa
+  prompt: Which terraform_remote_state argument chooses which workspace's state to read?
+  answer: workspace
+- id: remote-state-defaults
+  type: qa
+  prompt: Which terraform_remote_state argument supplies fallback values for missing outputs?
+  answer: defaults
+- id: remote-state-root-reexport
+  type: fill_blank
+  prompt: To share a child module's value through terraform_remote_state, re-export it as a _____ module output.
+  answer: root
+- id: remote-state-provider
+  type: qa
+  prompt: Which built-in provider supplies the terraform_remote_state data source?
+  answer: terraform
+- id: tfe-outputs
+  type: qa
+  prompt: Which tfe provider data source is recommended for reading outputs from HCP Terraform workspaces?
+  answer: tfe_outputs
+- id: remote-state-sensitive
+  type: fill_blank
+  prompt: Because terraform_remote_state needs the whole snapshot, its users can read any _____ values stored there.
+  answer: sensitive
+- id: remote-state-outputs-attr
+  type: fill_blank
+  prompt: terraform_remote_state exposes root output values through its _____ attribute.
+  answer: outputs
+- id: state-dry-run
+  type: qa
+  prompt: Which flag previews terraform state mv or state rm without changing state?
+  answer: -dry-run
+- id: state-push-force
+  type: qa
+  prompt: Which terraform state push flag overrides the lineage and serial safety checks?
+  answer: -force
+- id: state-push-lineage
+  type: fill_blank
+  prompt: terraform state push refuses a state whose _____ differs from the destination's unless forced.
+  answer: lineage
+- id: state-push-serial
+  type: fill_blank
+  prompt: terraform state push refuses a state with a lower _____ than the destination's unless forced.
+  answer: serial
+- id: state-pull
+  type: qa
+  prompt: Which command downloads the current state from the configured backend so you can save it to a file?
+  answer: terraform state pull
+- id: import-adds-state
+  type: fill_blank
+  prompt: Importing an existing object adds it to _____ without creating it.
+  answer: state
+- id: state-subcommand-family
+  type: qa
+  prompt: Which command family includes list, show, mv, rm, pull, and push subcommands?
+  answer: terraform state
+- id: state-gitignore
+  type: qa
+  prompt: Should terraform.tfstate be committed to version control? Answer Yes or No.
+  answer: 'No'
+- id: state-secret-reason
+  type: fill_blank
+  prompt: State files should not be committed to Git partly because they can contain _____ such as passwords.
+  answer: secrets
+- id: remote-state-benefit-share
+  type: fill_blank
+  prompt: Remote state lets every team member work from the same, _____ copy of state.
+  answer: shared
+- id: remote-state-encryption
+  type: fill_blank
+  prompt: Many remote backends support encrypting state at _____.
+  answer: rest
+- id: state-snapshot-term
+  type: fill_blank
+  prompt: Each saved version of a state is called a state _____.
+  answer: snapshot
+- id: hcp-state-versions
+  type: qa
+  prompt: In HCP Terraform, what does each workspace keep a history of, one entry per saved state? Answer with two words.
+  answer: state versions
+- id: state-binding
+  type: fill_blank
+  prompt: State binds each resource instance address to one remote object _____ assigned by the provider.
+  answer: ID
+- id: state-provider-recorded
+  type: fill_blank
+  prompt: State records which _____ configuration manages each resource, so it can be destroyed after removal from config.
+  answer: provider
+- id: backend-change-error
+  type: qa
+  prompt: You edit the backend block and run plan without re-initializing. What must you run to clear the resulting error?
+  answer: terraform init
+- id: migrate-state-flag-purpose
+  type: fill_blank
+  prompt: terraform init -migrate-state attempts to _____ existing state into the newly configured backend.
+  answer: copy
+- id: reconfigure-vs-migrate
+  type: qa
+  prompt: Which init flag should you use when you want the new backend configuration but do NOT want existing state copied?
+  answer: -reconfigure
+- id: backend-config-file-syntax
+  type: fill_blank
+  prompt: A partial configuration file passed at init holds bare arguments and omits the enclosing _____ block.
+  answer: backend
+- id: backend-config-repeatable
+  type: qa
+  prompt: Can -backend-config be passed more than once to the same terraform init? Answer Yes or No.
+  answer: 'Yes'
+- id: backend-type-change
+  type: fill_blank
+  prompt: Changing from the local backend to s3 is an example of a backend _____.
+  answer: migration
+- id: unset-backend-local
+  type: qa
+  prompt: After removing the backend block and migrating, which backend does Terraform use?
+  answer: local
+- id: local-backend-team
+  type: fill_blank
+  prompt: The local backend is a poor fit for teams because state lives on one person's _____.
+  answer: machine
+- id: s3-lockfile-dynamodb-both
+  type: fill_blank
+  prompt: The s3 backend can enable both use_lockfile and dynamodb_table during a _____ from DynamoDB locking.
+  answer: migration
+- id: gcs-bucket-arg
+  type: qa
+  prompt: Which gcs backend argument names the storage bucket?
+  answer: bucket
+- id: consul-path
+  type: qa
+  prompt: Which consul backend argument sets the key path where state is stored?
+  answer: path
+- id: cloud-tags
+  type: qa
+  prompt: Inside the cloud block's workspaces block, which argument maps the configuration to multiple workspaces at once?
+  answer: tags
+- id: cloud-name
+  type: fill_blank
+  prompt: Inside the cloud block's workspaces block, the _____ argument selects exactly one workspace.
+  answer: name
+- id: refresh-default-plan
+  type: fill_blank
+  prompt: By default, plan and apply first _____ state by reading the current settings of remote objects.
+  answer: refresh
+- id: refresh-only-config-unchanged
+  type: fill_blank
+  prompt: A refresh-only plan proposes no changes to infrastructure, even if the _____ has changed.
+  answer: configuration
+- id: drift-accept-then-config
+  type: fill_blank
+  prompt: After accepting drift with a refresh-only apply, also update the _____ or the next plan will revert the change.
+  answer: configuration
+- id: drift-revert-apply
+  type: qa
+  prompt: Someone changed a tag by hand and you want to undo it. Which command restores the configured value?
+  answer: terraform apply
+- id: ci-drift-check
+  type: qa
+  prompt: Which full command produces a drift-only plan that exits 2 when drift exists? Give the command with both flags, refresh-only flag first.
+  answer: terraform plan -refresh-only -detailed-exitcode
+- id: moved-module-scope
+  type: fill_blank
+  prompt: A moved block in a module can only refer to resources in that module or its _____ modules.
+  answer: child
+- id: moved-whole-module
+  type: qa
+  prompt: Which block, with from = module.a and to = module.b, renames a module call while keeping its objects?
+  answer: moved
+- id: moved-remove-safe
+  type: fill_blank
+  prompt: Removing a moved block that callers still depend on is a _____ change for a shared module.
+  answer: breaking
+- id: removed-destroy-true-effect
+  type: fill_blank
+  prompt: A removed block that keeps the default lifecycle setting makes Terraform _____ the real object.
+  answer: destroy
+- id: removed-vs-moved
+  type: qa
+  prompt: Which refactoring block stops managing an object rather than changing its address?
+  answer: removed
+- id: import-block-version
+  type: qa
+  prompt: Which block, added in Terraform 1.5, brings existing objects into state during plan and apply?
+  answer: import
+- id: workspace-key-state-per
+  type: fill_blank
+  prompt: Each CLI workspace has its own _____ but shares the configuration.
+  answer: state

@@ -95,3 +95,467 @@ cards:
   type: qa
   prompt: Does terraform init -upgrade update the dependency lock file?
   answer: 'Yes'
+- id: core-and-plugins
+  type: fill_blank
+  prompt: 'Terraform''s architecture has two main parts: Terraform Core and Terraform _____.'
+  answer: plugins
+- id: core-rpc
+  type: qa
+  prompt: How does Terraform Core communicate with provider plugins? Answer with the three-letter acronym.
+  answer: RPC
+- id: provider-go
+  type: qa
+  prompt: In which programming language are Terraform providers typically written?
+  answer: Go
+- id: provider-binary-prefix
+  type: fill_blank
+  prompt: Provider plugin executables are named with the prefix _____.
+  answer: terraform-provider-
+- id: provider-auth-role
+  type: qa
+  prompt: 'Which component authenticates to an infrastructure platform''s API: Terraform Core or the provider?'
+  answer: Provider
+- id: core-graph-role
+  type: qa
+  prompt: 'Which component builds the resource graph and manages state: Terraform Core or the provider?'
+  answer: Terraform Core
+- id: provider-defines-resources
+  type: fill_blank
+  prompt: Each provider defines the resource _____ and data sources that map to a platform's services.
+  answer: types
+- id: provisioner-plugin
+  type: qa
+  prompt: Besides providers, which other kind of plugin runs scripts or commands on resources? Answer with the singular noun.
+  answer: provisioner
+- id: local-exec
+  type: qa
+  prompt: Which built-in provisioner runs a command on the machine running Terraform?
+  answer: local-exec
+- id: remote-exec
+  type: qa
+  prompt: Which built-in provisioner runs commands on the remote resource?
+  answer: remote-exec
+- id: separate-process
+  type: fill_blank
+  prompt: Terraform launches each provider plugin as a separate _____ during operations.
+  answer: process
+- id: source-format
+  type: fill_blank
+  prompt: A provider source address has the form [HOSTNAME/]NAMESPACE/_____.
+  answer: TYPE
+- id: source-namespace
+  type: qa
+  prompt: In the source address hashicorp/aws, what is the hashicorp part called?
+  answer: Namespace
+- id: source-type
+  type: qa
+  prompt: In the source address hashicorp/aws, which part is the provider type?
+  answer: aws
+- id: full-source
+  type: qa
+  prompt: What is the fully qualified source address equivalent to hashicorp/aws?
+  answer: registry.terraform.io/hashicorp/aws
+- id: implied-namespace
+  type: qa
+  prompt: If a configuration uses a provider without declaring it in required_providers, which namespace does Terraform assume?
+  answer: hashicorp
+- id: local-name
+  type: fill_blank
+  prompt: The key used for a provider inside required_providers is the provider's _____ name.
+  answer: local
+- id: same-type-conflict
+  type: fill_blank
+  prompt: Two providers with the same type in different namespaces must be given distinct _____ names.
+  answer: local
+- id: google-prefix
+  type: qa
+  prompt: By default, which provider manages a resource of type google_compute_instance? Give the local name.
+  answer: google
+- id: azurerm-name
+  type: qa
+  prompt: What is the local name of HashiCorp's Azure Resource Manager provider?
+  answer: azurerm
+- id: azurerm-features
+  type: qa
+  prompt: Which nested block, even if empty, must the azurerm provider block contain?
+  answer: features
+- id: private-registry-host
+  type: fill_blank
+  prompt: A provider from a private registry includes its registry _____ as the first part of the source address.
+  answer: hostname
+- id: source-argument
+  type: qa
+  prompt: Which argument inside a required_providers entry gives the provider's registry address?
+  answer: source
+- id: version-argument
+  type: qa
+  prompt: Which argument inside a required_providers entry sets the allowed provider versions?
+  answer: version
+- id: builtin-provider-name
+  type: fill_blank
+  prompt: The data source that reads another configuration's outputs comes from the built-in provider whose local name is _____.
+  answer: terraform
+- id: builtin-source
+  type: qa
+  prompt: What is the source address of the built-in terraform provider?
+  answer: terraform.io/builtin/terraform
+- id: terraform-data
+  type: qa
+  prompt: Which built-in resource type, added in Terraform 1.4, replaces most uses of null_resource?
+  answer: terraform_data
+- id: null-resource-provider
+  type: qa
+  prompt: Which provider supplies null_resource? Give the local name.
+  answer: 'null'
+- id: random-provider
+  type: qa
+  prompt: Which provider supplies random_password and random_pet? Give the local name.
+  answer: random
+- id: local-file
+  type: qa
+  prompt: Which resource type from the local provider writes a file to disk?
+  answer: local_file
+- id: tls-private-key
+  type: qa
+  prompt: Which tls provider resource generates a private key?
+  answer: tls_private_key
+- id: remote-state-ds
+  type: qa
+  prompt: Which data source reads root module outputs from another configuration's state?
+  answer: terraform_remote_state
+- id: remote-state-outputs
+  type: fill_blank
+  prompt: terraform_remote_state exposes only another state's root module _____.
+  answer: outputs
+- id: tier-official
+  type: fill_blank
+  prompt: Registry providers owned and maintained by HashiCorp carry the _____ tier badge.
+  answer: Official
+- id: tier-partner
+  type: qa
+  prompt: Which registry tier covers providers written and maintained by third-party technology companies for their own APIs?
+  answer: Partner
+- id: tier-community
+  type: qa
+  prompt: Which registry tier covers providers published by individual contributors or groups?
+  answer: Community
+- id: tier-archived
+  type: qa
+  prompt: Which registry tier marks providers that are no longer maintained?
+  answer: Archived
+- id: tilde-two-part
+  type: qa
+  prompt: ~> 5.31 allows versions up to but not including which version? Answer in X.Y.Z form.
+  answer: 6.0.0
+- id: tilde-three-part
+  type: qa
+  prompt: ~> 5.31.0 allows versions up to but not including which version? Answer in X.Y.Z form.
+  answer: 5.32.0
+- id: tilde-lower-bound
+  type: qa
+  prompt: What is the lowest version allowed by ~> 2.4.1? Answer in X.Y.Z form.
+  answer: 2.4.1
+- id: not-equal
+  type: fill_blank
+  prompt: The _____ operator excludes one specific version.
+  answer: '!='
+- id: comma-and
+  type: qa
+  prompt: In the constraint ">= 1.2.0, < 2.0.0", what does the comma mean? Answer with one logical operator.
+  answer: AND
+- id: prerelease-exact
+  type: fill_blank
+  prompt: A pre-release provider version can be selected only by an _____ version constraint.
+  answer: exact
+- id: reusable-minimum
+  type: qa
+  prompt: Which operator should a reusable child module use to declare the minimum provider version it supports?
+  answer: '>='
+- id: no-operator
+  type: qa
+  prompt: Which operator is implied when a version constraint has no operator, such as "5.0.0"?
+  answer: '='
+- id: terraform-block-constants
+  type: qa
+  prompt: Can arguments in the terraform block reference input variables? Answer Yes or No.
+  answer: 'No'
+- id: required-version-fail
+  type: fill_blank
+  prompt: If the running CLI does not satisfy required_version, Terraform stops with an _____.
+  answer: error
+- id: provider-version-deprecated
+  type: fill_blank
+  prompt: The version argument inside a provider block is _____; use required_providers instead.
+  answer: deprecated
+- id: required-providers-parent
+  type: qa
+  prompt: Inside which top-level block is required_providers nested?
+  answer: terraform
+- id: constraint-gt
+  type: qa
+  prompt: Which operator allows any version strictly newer than the one given?
+  answer: '>'
+- id: lock-providers-only
+  type: fill_blank
+  prompt: The dependency lock file currently tracks only _____ dependencies, not modules.
+  answer: provider
+- id: lock-created-by
+  type: fill_blank
+  prompt: The dependency lock file is created and updated by terraform _____.
+  answer: init
+- id: lock-location
+  type: qa
+  prompt: Is .terraform.lock.hcl written in the working directory or inside the .terraform directory?
+  answer: Working directory
+- id: lock-reuse
+  type: qa
+  prompt: A newer provider version matching the constraints is released. Will a plain terraform init install it when the lock file already has an entry? Answer Yes or No.
+  answer: 'No'
+- id: lock-zh-hash
+  type: fill_blank
+  prompt: 'Lock file hashes beginning with zh: are hashes of the provider''s _____ archive.'
+  answer: zip
+- id: lock-h1-hash
+  type: qa
+  prompt: Which lock file hash prefix is the newer scheme based on the unpacked package contents?
+  answer: 'h1:'
+- id: lock-provider-block
+  type: fill_blank
+  prompt: Each entry in .terraform.lock.hcl is a _____ block labeled with a source address.
+  answer: provider
+- id: lock-hashes-arg
+  type: qa
+  prompt: Which argument in a lock file entry lists the provider's checksums?
+  answer: hashes
+- id: lock-version-arg
+  type: qa
+  prompt: Which argument in a lock file entry records the selected provider version?
+  answer: version
+- id: lockfile-readonly
+  type: qa
+  prompt: Which init option makes Terraform verify the lock file but never update it? Give the full option including its value.
+  answer: -lockfile=readonly
+- id: providers-lock-platform
+  type: fill_blank
+  prompt: terraform providers lock uses the _____ option to add checksums for another OS and architecture.
+  answer: -platform
+- id: platform-linux
+  type: qa
+  prompt: Which platform string identifies 64-bit x86 Linux for provider packages?
+  answer: linux_amd64
+- id: platform-mac-arm
+  type: qa
+  prompt: Which platform string identifies Apple silicon macOS for provider packages?
+  answer: darwin_arm64
+- id: checksum-mismatch
+  type: qa
+  prompt: A downloaded provider does not match the checksums in the lock file. Does terraform init warn and continue or fail?
+  answer: Fail
+- id: lock-conflict-upgrade
+  type: qa
+  prompt: The lock file selects 4.67.0, but the configuration now requires ~> 5.0. Which init option resolves it? Include the leading dash.
+  answer: -upgrade
+- id: lock-format
+  type: qa
+  prompt: In what language is the dependency lock file written? Answer with the acronym.
+  answer: HCL
+- id: dot-terraform-commit
+  type: qa
+  prompt: Should the .terraform directory be committed to version control? Answer Yes or No.
+  answer: 'No'
+- id: providers-subdir
+  type: fill_blank
+  prompt: Within .terraform, installed provider plugins are stored under the _____ subdirectory.
+  answer: providers
+- id: modules-subdir
+  type: fill_blank
+  prompt: Within .terraform, downloaded child module source code is stored under the _____ subdirectory.
+  answer: modules
+- id: plugin-cache-env
+  type: qa
+  prompt: Which environment variable sets a shared provider plugin cache directory?
+  answer: TF_PLUGIN_CACHE_DIR
+- id: plugin-cache-setting
+  type: qa
+  prompt: Which CLI configuration setting enables a shared provider plugin cache?
+  answer: plugin_cache_dir
+- id: cli-config-unix
+  type: qa
+  prompt: What is the CLI configuration file name on Linux and macOS?
+  answer: .terraformrc
+- id: cli-config-windows
+  type: qa
+  prompt: What is the CLI configuration file name on Windows?
+  answer: terraform.rc
+- id: cli-config-env
+  type: qa
+  prompt: Which environment variable points Terraform at a custom CLI configuration file?
+  answer: TF_CLI_CONFIG_FILE
+- id: provider-installation
+  type: qa
+  prompt: Which CLI configuration block customizes where and how providers are installed?
+  answer: provider_installation
+- id: mirror-command
+  type: qa
+  prompt: Which command downloads providers into a directory for use as a local mirror?
+  answer: terraform providers mirror
+- id: filesystem-mirror
+  type: fill_blank
+  prompt: The provider installation method that reads providers from a local directory is _____.
+  answer: filesystem_mirror
+- id: network-mirror
+  type: fill_blank
+  prompt: The provider installation method that fetches providers from an HTTPS mirror service is _____.
+  answer: network_mirror
+- id: direct-method
+  type: qa
+  prompt: Which provider installation method downloads providers from their origin registry?
+  answer: direct
+- id: plugin-dir
+  type: fill_blank
+  prompt: terraform init _____ forces Terraform to use only providers found in a given directory.
+  answer: -plugin-dir
+- id: dev-overrides
+  type: qa
+  prompt: Which CLI configuration setting lets provider developers use a local build instead of an installed release?
+  answer: dev_overrides
+- id: init-installs
+  type: qa
+  prompt: Which command must run before plan to install the providers a configuration requires?
+  answer: terraform init
+- id: data-dir-env
+  type: qa
+  prompt: Which environment variable changes where Terraform keeps the per-working-directory data normally stored in .terraform?
+  answer: TF_DATA_DIR
+- id: providers-command
+  type: qa
+  prompt: Which command shows the providers required by the configuration and the state?
+  answer: terraform providers
+- id: providers-schema
+  type: qa
+  prompt: Which command prints provider schemas as JSON? Give the full command with options.
+  answer: terraform providers schema -json
+- id: version-command
+  type: qa
+  prompt: Which command prints the Terraform CLI version and the selected provider versions?
+  answer: terraform version
+- id: provider-block-region
+  type: fill_blank
+  prompt: Platform settings such as region and credentials are set in a _____ block.
+  answer: provider
+- id: default-configuration
+  type: qa
+  prompt: What is a provider block without an alias called? Answer with the two-word term.
+  answer: Default configuration
+- id: module-providers-arg
+  type: fill_blank
+  prompt: A module block passes provider configurations to a child module through the _____ argument.
+  answer: providers
+- id: configuration-aliases
+  type: qa
+  prompt: Which required_providers argument lets a child module declare that it expects aliased provider configurations?
+  answer: configuration_aliases
+- id: provider-root-module
+  type: qa
+  prompt: In which module should provider configuration blocks normally be defined? Answer with two words.
+  answer: Root module
+- id: provider-known-values
+  type: fill_blank
+  prompt: Provider configuration arguments can only reference values that are known before _____.
+  answer: apply
+- id: provider-creds-env
+  type: qa
+  prompt: Where should provider credentials come from instead of hard-coded provider arguments? Answer with the two-word term.
+  answer: Environment variables
+- id: aws-access-key-env
+  type: qa
+  prompt: Which environment variable supplies an AWS access key ID to the aws provider?
+  answer: AWS_ACCESS_KEY_ID
+- id: data-provider-meta
+  type: fill_blank
+  prompt: Data blocks select an aliased configuration with the _____ meta-argument.
+  answer: provider
+- id: required-providers-count
+  type: qa
+  prompt: A configuration uses AWS, Cloudflare, and random. How many entries belong in required_providers?
+  answer: '3'
+- id: alias-two-regions
+  type: qa
+  prompt: A configuration deploys to us-east-1 and eu-west-1. What is the minimum number of aws provider blocks?
+  answer: '2'
+- id: state-backup
+  type: fill_blank
+  prompt: When local state is overwritten, Terraform keeps the previous version in _____.
+  answer: terraform.tfstate.backup
+- id: state-format
+  type: qa
+  prompt: In what data format is Terraform state stored?
+  answer: JSON
+- id: state-command-group
+  type: qa
+  prompt: Which command group should be used instead of hand-editing state? Give the command and subcommand group.
+  answer: terraform state
+- id: state-syncing
+  type: fill_blank
+  prompt: State's _____ purpose lets team members share the latest state through a remote backend.
+  answer: syncing
+- id: state-lineage
+  type: qa
+  prompt: Which state field holds a unique ID assigned when the state was first created?
+  answer: lineage
+- id: state-serial
+  type: qa
+  prompt: Which state field increases every time a new state snapshot is written?
+  answer: serial
+- id: state-mode-data
+  type: qa
+  prompt: In state JSON, which mode value identifies an object read by a data block?
+  answer: data
+- id: state-mode-managed
+  type: qa
+  prompt: In state JSON, which mode value identifies an object created by a resource block?
+  answer: managed
+- id: output-from-state
+  type: fill_blank
+  prompt: terraform output reads root module output values from the _____.
+  answer: state
+- id: lost-state
+  type: qa
+  prompt: The state file is lost but the real resources still exist. What will the next apply try to do with them? Answer with one verb.
+  answer: Create
+- id: removed-from-config
+  type: qa
+  prompt: A resource block is deleted from configuration but its object remains in state. What action does the next plan propose?
+  answer: Destroy
+- id: tags-not-mapping
+  type: fill_blank
+  prompt: Terraform maps configuration to real objects using state rather than cloud resource _____.
+  answer: tags
+- id: ephemeral-not-stored
+  type: fill_blank
+  prompt: _____ values are never persisted to the plan file or the state.
+  answer: Ephemeral
+- id: write-only-not-stored
+  type: fill_blank
+  prompt: Write-only arguments accept values that Terraform never stores in the plan or _____.
+  answer: state
+- id: state-secure-storage
+  type: qa
+  prompt: 'To protect secrets in state, where should state be stored: on a laptop or in a secured remote backend?'
+  answer: Secured remote backend
+- id: terraform-show
+  type: qa
+  prompt: Which command prints the current state or a saved plan in human-readable form?
+  answer: terraform show
+- id: show-json
+  type: qa
+  prompt: Which option makes terraform show produce machine-readable output? Include the leading dash.
+  answer: -json
+- id: state-refresh-default
+  type: fill_blank
+  prompt: Before planning, Terraform _____ state by default to read the latest attributes of remote objects.
+  answer: refreshes
+- id: state-provider-record
+  type: fill_blank
+  prompt: Each resource in state records which provider _____ manages it so Terraform can destroy it even after config removal.
+  answer: configuration

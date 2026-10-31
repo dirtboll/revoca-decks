@@ -28,7 +28,7 @@ cards:
   answer: Registry modules
 - id: mc-git-ref
   type: multiple_choice
-  prompt: How do you pin a Git module to a tag?
+  prompt: How do you pin a Git module source to a tag?
   options:
   - version = <tag>
   - tag = <tag>
@@ -100,7 +100,7 @@ cards:
   answer: providers
 - id: mc-module-version-guidance
   type: multiple_choice
-  prompt: What constraint should a reusable module use?
+  prompt: What kind of provider version constraint should a reusable module declare?
   options:
   - Exact pin
   - No constraint
@@ -109,7 +109,7 @@ cards:
   answer: Minimum version
 - id: mc-terraform-get
   type: multiple_choice
-  prompt: Which command fetches modules only?
+  prompt: Which command downloads modules only, without providers or backend setup?
   options:
   - terraform get
   - terraform init
@@ -118,7 +118,7 @@ cards:
   answer: terraform get
 - id: mc-module-composition
   type: multiple_choice
-  prompt: What is module composition?
+  prompt: What does module composition mean?
   options:
   - Merge into one file
   - Outputs into inputs
@@ -134,3 +134,570 @@ cards:
   - ../modules/network
   - https://example.com/network.zip
   answer: ../modules/network
+- id: mc-src-registry-format
+  type: multiple_choice
+  prompt: Which is a valid public Terraform Registry module source?
+  options:
+  - registry/vpc
+  - vpc@aws
+  - aws:vpc
+  - terraform-aws-modules/vpc/aws
+  answer: terraform-aws-modules/vpc/aws
+- id: mc-src-private-registry
+  type: multiple_choice
+  prompt: Which source references a module in an HCP Terraform private registry?
+  options:
+  - app.terraform.io/acme/vpc/aws
+  - acme/vpc/aws/private
+  - private::acme/vpc
+  - registry.terraform.io/private/vpc
+  answer: app.terraform.io/acme/vpc/aws
+- id: mc-src-subdir
+  type: multiple_choice
+  prompt: How do you reference the consul-cluster submodule of hashicorp/consul/aws?
+  options:
+  - hashicorp/consul/aws/modules/consul-cluster
+  - hashicorp/consul/aws//modules/consul-cluster
+  - hashicorp/consul/aws?dir=consul-cluster
+  - hashicorp/consul/aws#consul-cluster
+  answer: hashicorp/consul/aws//modules/consul-cluster
+- id: mc-src-git-ssh
+  type: multiple_choice
+  prompt: Which source clones a private Git repository over SSH?
+  options:
+  - ssh::example.com/net.git
+  - https::example.com/net.git
+  - git::ssh://git@example.com/net.git
+  - git+ssh/example.com/net.git
+  answer: git::ssh://git@example.com/net.git
+- id: mc-src-s3
+  type: multiple_choice
+  prompt: Module archives are stored in an S3 bucket. Which source prefix is used?
+  options:
+  - 'aws::'
+  - 'bucket::'
+  - 'http::'
+  - 's3::'
+  answer: 's3::'
+- id: mc-src-github-default
+  type: multiple_choice
+  prompt: How does Terraform clone the source github.com/acme/network by default?
+  options:
+  - Over HTTPS
+  - Over SSH
+  - Over FTP
+  - Via the registry API
+  answer: Over HTTPS
+- id: mc-src-depth
+  type: multiple_choice
+  prompt: A large module repository makes init slow. Which Git query parameter helps?
+  options:
+  - ?ref=main
+  - ?depth=1
+  - ?shallow=true
+  - ?archive=zip
+  answer: ?depth=1
+- id: mc-src-commit-pin
+  type: multiple_choice
+  prompt: Which Git ref gives the most immutable module pin?
+  options:
+  - A branch name
+  - The default branch
+  - A commit SHA
+  - No ref
+  answer: A commit SHA
+- id: mc-src-variable
+  type: multiple_choice
+  prompt: A developer sets source = var.module_source. What happens?
+  options:
+  - Works with a default
+  - Works with -var
+  - Resolved at apply
+  - Init fails
+  answer: Init fails
+- id: mc-local-install
+  type: multiple_choice
+  prompt: How does terraform init handle a local path module?
+  options:
+  - Uses it in place
+  - Copies it to .terraform/modules
+  - Uploads it to a registry
+  - Zips and caches it
+  answer: Uses it in place
+- id: mc-modules-dir
+  type: multiple_choice
+  prompt: Where does init download remote modules?
+  options:
+  - ~/.terraform.d/modules
+  - .terraform/modules
+  - modules/
+  - .terraform.lock.hcl
+  answer: .terraform/modules
+- id: mc-lockfile-modules
+  type: multiple_choice
+  prompt: What does the dependency lock file track?
+  options:
+  - Modules only
+  - Providers and modules
+  - Providers only
+  - State versions
+  answer: Providers only
+- id: mc-ver-tilde-minor
+  type: multiple_choice
+  prompt: Which version satisfies version = "~> 3.1"?
+  options:
+  - 4.0.0
+  - 3.0.0
+  - 2.9.0
+  - 3.9.0
+  answer: 3.9.0
+- id: mc-ver-tilde-patch
+  type: multiple_choice
+  prompt: Which version satisfies version = "~> 3.1.0"?
+  options:
+  - 3.1.7
+  - 3.2.0
+  - 4.0.0
+  - 3.0.9
+  answer: 3.1.7
+- id: mc-ver-range
+  type: multiple_choice
+  prompt: You need any 2.x release at or above 2.3. Which constraint fits?
+  options:
+  - ~> 2.3.0
+  - '>= 2.3, < 3.0'
+  - = 2.3
+  - '> 2.3, <= 3.0'
+  answer: '>= 2.3, < 3.0'
+- id: mc-ver-omitted
+  type: multiple_choice
+  prompt: A registry module block has no version argument. What does init install?
+  options:
+  - The oldest version
+  - Nothing; it errors
+  - The latest version
+  - Version 1.0.0
+  answer: The latest version
+- id: mc-ver-git-error
+  type: multiple_choice
+  prompt: You add version = "1.2.0" to a module sourced from git::https. What happens?
+  options:
+  - Tag 1.2.0 is checked out
+  - It is silently ignored
+  - The newest tag is used
+  - Init reports an error
+  answer: Init reports an error
+- id: mc-ver-upgrade
+  type: multiple_choice
+  prompt: Newer module versions allowed by your constraint exist. Which command fetches them?
+  options:
+  - terraform init -upgrade
+  - terraform init
+  - terraform apply -upgrade
+  - terraform validate
+  answer: terraform init -upgrade
+- id: mc-get-update
+  type: multiple_choice
+  prompt: Which command updates modules without touching providers or the backend?
+  options:
+  - terraform init -upgrade
+  - terraform get -update
+  - terraform providers lock
+  - terraform refresh
+  answer: terraform get -update
+- id: mc-ver-prerelease
+  type: multiple_choice
+  prompt: How can you select the prerelease 2.0.0-beta1 of a module?
+  options:
+  - ~> 2.0
+  - '>= 2.0'
+  - Exact version constraint
+  - ?ref=beta
+  answer: Exact version constraint
+- id: mc-ver-reusable-terraform
+  type: multiple_choice
+  prompt: Which required_version constraint suits a reusable shared module?
+  options:
+  - = 1.12.0
+  - < 2.0
+  - ~> 1.12.0
+  - '>= 1.5'
+  answer: '>= 1.5'
+- id: mc-scope-root-var
+  type: multiple_choice
+  prompt: A child module needs the root's var.env value. How does it get it?
+  options:
+  - Pass it as a module argument
+  - Reference var.env directly
+  - Declare a global variable
+  - Read terraform.tfvars
+  answer: Pass it as a module argument
+- id: mc-scope-child-resource
+  type: multiple_choice
+  prompt: The root needs a subnet ID created inside the child module network. What should the child do?
+  options:
+  - Declare a local
+  - Expose an output
+  - Use terraform_remote_state
+  - Mark it sensitive
+  answer: Expose an output
+- id: mc-scope-required
+  type: multiple_choice
+  prompt: A child variable has no default and the module block omits it. What happens?
+  options:
+  - Prompted at plan
+  - null is used
+  - 'Error: missing argument'
+  - An empty string is used
+  answer: 'Error: missing argument'
+- id: mc-scope-tfvars
+  type: multiple_choice
+  prompt: terraform.tfvars sets instance_type, which is declared only in a child module. What is the effect?
+  options:
+  - Overrides the child default
+  - Sets it in all modules
+  - Becomes a global value
+  - Not passed to the child
+  answer: Not passed to the child
+- id: mc-output-display
+  type: multiple_choice
+  prompt: After apply, a child module's outputs do not appear on the CLI. Why?
+  options:
+  - Only root outputs show
+  - Child outputs are sensitive
+  - It needs -json
+  - It needs a refresh
+  answer: Only root outputs show
+- id: mc-ref-count
+  type: multiple_choice
+  prompt: Module web uses count = 2. How do you reference id of the second instance?
+  options:
+  - module.web[2].id
+  - module.web[1].id
+  - module.web.1.id
+  - module.web.id[1]
+  answer: module.web[1].id
+- id: mc-ref-foreach
+  type: multiple_choice
+  prompt: Module app uses for_each over dev and prod. How do you reference prod's url output?
+  options:
+  - module.app.prod.url
+  - module.app[1].url
+  - module.app["prod"].url
+  - module.app.url["prod"]
+  answer: module.app["prod"].url
+- id: mc-ref-splat
+  type: multiple_choice
+  prompt: Module web uses count. Which expression lists every instance's id?
+  options:
+  - module.web.id
+  - module.web[].id
+  - module.web.ids
+  - module.web[*].id
+  answer: module.web[*].id
+- id: mc-sensitive-root
+  type: multiple_choice
+  prompt: A root output references a sensitive child output without sensitive = true. What happens?
+  options:
+  - Terraform errors
+  - A warning only
+  - Value is redacted
+  - Value is dropped
+  answer: Terraform errors
+- id: mc-ephemeral-output
+  type: multiple_choice
+  prompt: Where may an output declare ephemeral = true?
+  options:
+  - Root module only
+  - Child modules only
+  - Any module
+  - Nowhere
+  answer: Child modules only
+- id: mc-validation-child
+  type: multiple_choice
+  prompt: A child module must reject invalid instance sizes at the input itself. What do you add?
+  options:
+  - A check block
+  - ignore_changes
+  - A validation block
+  - A moved block
+  answer: A validation block
+- id: mc-output-precondition
+  type: multiple_choice
+  prompt: Which custom condition block is allowed inside an output block?
+  options:
+  - postcondition
+  - validation
+  - check
+  - precondition
+  answer: precondition
+- id: mc-meta-not
+  type: multiple_choice
+  prompt: Which is NOT a valid meta-argument in a module block?
+  options:
+  - lifecycle
+  - count
+  - for_each
+  - depends_on
+  answer: lifecycle
+- id: mc-count-and-foreach
+  type: multiple_choice
+  prompt: A module block sets both count and for_each. What happens?
+  options:
+  - for_each wins
+  - Terraform errors
+  - count wins
+  - Instances multiply
+  answer: Terraform errors
+- id: mc-module-depends-on
+  type: multiple_choice
+  prompt: Module app must wait for an IAM role it never references. What do you add to the module block?
+  options:
+  - providers
+  - count
+  - depends_on
+  - source
+  answer: depends_on
+- id: mc-provider-inherit
+  type: multiple_choice
+  prompt: The root has one default aws provider. A child uses aws resources with no providers argument. What happens?
+  options:
+  - Init errors
+  - Child needs its own
+  - Resources are skipped
+  - Child inherits it
+  answer: Child inherits it
+- id: mc-provider-alias-pass
+  type: multiple_choice
+  prompt: How do you pass aws.west to a child as its default aws provider?
+  options:
+  - providers = { aws = aws.west }
+  - provider = aws.west
+  - alias = "west"
+  - aws_provider = west
+  answer: providers = { aws = aws.west }
+- id: mc-configuration-aliases
+  type: multiple_choice
+  prompt: A child module expects two aliased aws configurations from its caller. What declares them?
+  options:
+  - alias
+  - configuration_aliases
+  - providers
+  - required_aliases
+  answer: configuration_aliases
+- id: mc-legacy-module
+  type: multiple_choice
+  prompt: A module contains its own provider block and the caller adds for_each. What happens?
+  options:
+  - It works normally
+  - One provider per instance
+  - Terraform errors
+  - Only a warning
+  answer: Terraform errors
+- id: mc-provider-placement
+  type: multiple_choice
+  prompt: Where should provider configuration blocks be defined?
+  options:
+  - In every child
+  - In registry modules
+  - In .terraform
+  - In the root module
+  answer: In the root module
+- id: mc-rename-module
+  type: multiple_choice
+  prompt: You rename module "app" to "web" and must not recreate resources. What do you add?
+  options:
+  - A moved block
+  - A removed block
+  - An import block
+  - -replace
+  answer: A moved block
+- id: mc-move-into-module
+  type: multiple_choice
+  prompt: You refactor aws_instance.web into module.compute without recreating it. What do you add?
+  options:
+  - depends_on
+  - A moved block
+  - -target
+  - A removed block
+  answer: A moved block
+- id: mc-removed-module
+  type: multiple_choice
+  prompt: Stop managing module legacy but keep its real resources. What do you use?
+  options:
+  - Delete the module block
+  - terraform destroy -target
+  - removed with destroy = false
+  - A moved block
+  answer: removed with destroy = false
+- id: mc-address-in-module
+  type: multiple_choice
+  prompt: What is the address of aws_vpc.main inside module network?
+  options:
+  - network.aws_vpc.main
+  - aws_vpc.network.main
+  - module.aws_vpc.network.main
+  - module.network.aws_vpc.main
+  answer: module.network.aws_vpc.main
+- id: mc-target-module-db
+  type: multiple_choice
+  prompt: You want to plan only the resources in module db. Which flag?
+  options:
+  - -target=module.db
+  - -target=db
+  - -module=db
+  - -replace=module.db
+  answer: -target=module.db
+- id: mc-registry-repo-name
+  type: multiple_choice
+  prompt: Which GitHub repository name can be published to the public registry?
+  options:
+  - network-terraform-google
+  - terraform-google-network
+  - tf-google-network
+  - google-network-module
+  answer: terraform-google-network
+- id: mc-registry-releases
+  type: multiple_choice
+  prompt: How does the public registry detect new module versions?
+  options:
+  - Commit messages
+  - Branch names
+  - Semantic version tags
+  - Pull requests
+  answer: Semantic version tags
+- id: mc-standard-structure-not
+  type: multiple_choice
+  prompt: Which file is NOT part of the standard module structure?
+  options:
+  - main.tf
+  - variables.tf
+  - outputs.tf
+  - terraform.tfstate
+  answer: terraform.tfstate
+- id: mc-examples-dir
+  type: multiple_choice
+  prompt: Where do usage examples go in the standard module structure?
+  options:
+  - examples/
+  - modules/
+  - docs/
+  - samples/
+  answer: examples/
+- id: mc-nested-dir
+  type: multiple_choice
+  prompt: Where do nested submodules go in the standard module structure?
+  options:
+  - examples/
+  - modules/
+  - submodules/
+  - lib/
+  answer: modules/
+- id: mc-flat-tree
+  type: multiple_choice
+  prompt: Which module tree shape does HashiCorp recommend?
+  options:
+  - Deeply nested
+  - Circular
+  - Flat
+  - Single file
+  answer: Flat
+- id: mc-thin-wrapper
+  type: multiple_choice
+  prompt: Which kind of module do the docs discourage?
+  options:
+  - VPC with subnets
+  - Data-only lookup
+  - Composed network
+  - Thin single-resource wrapper
+  answer: Thin single-resource wrapper
+- id: mc-dependency-inversion
+  type: multiple_choice
+  prompt: A module takes vpc_id as an input instead of creating its own VPC. What is this pattern?
+  options:
+  - Dependency inversion
+  - Module nesting
+  - Lazy loading
+  - Provider aliasing
+  answer: Dependency inversion
+- id: mc-data-only
+  type: multiple_choice
+  prompt: A module only looks up existing subnets with data sources. What is it called?
+  options:
+  - Root module
+  - Data-only module
+  - Legacy module
+  - Nested module
+  answer: Data-only module
+- id: mc-private-registry-auth
+  type: multiple_choice
+  prompt: init fails with an authorization error from an HCP Terraform private registry. What do you run?
+  options:
+  - terraform init -upgrade
+  - terraform get
+  - terraform login
+  - terraform providers
+  answer: terraform login
+- id: mc-no-code
+  type: multiple_choice
+  prompt: A platform team wants users to deploy a module without writing HCL. Which HCP Terraform feature?
+  options:
+  - Run triggers
+  - Sentinel policies
+  - Variable sets
+  - No-code provisioning
+  answer: No-code provisioning
+- id: mc-new-module-init
+  type: multiple_choice
+  prompt: You add a new module block and plan fails with 'Module not installed'. What fixes it?
+  options:
+  - terraform init
+  - terraform fmt
+  - terraform validate
+  - terraform refresh
+  answer: terraform init
+- id: mc-module-benefit
+  type: multiple_choice
+  prompt: What is a primary benefit of modules?
+  options:
+  - Faster provider downloads
+  - Reusable configuration
+  - Encrypted state
+  - Skipping plans
+  answer: Reusable configuration
+- id: mc-root-module
+  type: multiple_choice
+  prompt: Which is the root module?
+  options:
+  - The first child module
+  - Any registry module
+  - The working directory config
+  - The .terraform/modules content
+  answer: The working directory config
+- id: mc-path-module
+  type: multiple_choice
+  prompt: A child module reads a template file stored in its own directory. Which path expression?
+  options:
+  - path.root
+  - path.cwd
+  - var.path
+  - path.module
+  answer: path.module
+- id: mc-module-tests
+  type: multiple_choice
+  prompt: A module author wants automated tests in .tftest.hcl files. Which command runs them?
+  options:
+  - terraform test
+  - terraform validate
+  - terraform check
+  - terraform verify
+  answer: terraform test
+- id: mc-get-scope
+  type: multiple_choice
+  prompt: What does terraform get download?
+  options:
+  - Providers only
+  - Modules only
+  - Modules and providers
+  - State snapshots
+  answer: Modules only

@@ -138,3 +138,643 @@ cards:
       - "Alert grouping"
       - "Alert silencing"
     answer: "Alert fatigue"
+
+  - id: "x-counter-type"
+    type: multiple_choice
+    prompt: "Total HTTP requests served since the process started fits which Prometheus metric type?"
+    options:
+      - "Gauge"
+      - "Summary"
+      - "Counter"
+      - "Histogram"
+    answer: "Counter"
+
+  - id: "x-gauge-type"
+    type: multiple_choice
+    prompt: "A queue depth that rises and falls fits which Prometheus metric type?"
+    options:
+      - "Summary"
+      - "Counter"
+      - "Histogram"
+      - "Gauge"
+    answer: "Gauge"
+
+  - id: "x-histogram-type"
+    type: multiple_choice
+    prompt: "You need latency percentiles that can be aggregated across many replicas. Which metric type?"
+    options:
+      - "Gauge"
+      - "Summary"
+      - "Counter"
+      - "Histogram"
+    answer: "Histogram"
+
+  - id: "x-rate-counter"
+    type: multiple_choice
+    prompt: "Which PromQL function should wrap a counter to get per-second throughput?"
+    options:
+      - "delta"
+      - "sum"
+      - "rate"
+      - "abs"
+    answer: "rate"
+
+  - id: "x-histogram-quantile"
+    type: multiple_choice
+    prompt: "Which PromQL function computes p95 latency from histogram buckets?"
+    options:
+      - "histogram_quantile"
+      - "avg"
+      - "topk"
+      - "quantile_over_time"
+    answer: "histogram_quantile"
+
+  - id: "x-up-metric"
+    type: multiple_choice
+    prompt: "Which PromQL query finds scrape targets that are down?"
+    options:
+      - "scrape_ok == 0"
+      - "up == 0"
+      - "target_up < 1"
+      - "down == 1"
+    answer: "up == 0"
+
+  - id: "x-pushgateway"
+    type: multiple_choice
+    prompt: "A nightly batch Job finishes before Prometheus can scrape it. What should it push metrics to?"
+    options:
+      - "Alertmanager"
+      - "Pushgateway"
+      - "kube-state-metrics"
+      - "node-exporter"
+    answer: "Pushgateway"
+
+  - id: "x-servicemonitor"
+    type: multiple_choice
+    prompt: "With the Prometheus Operator, how do you tell Prometheus to scrape a new app's Service?"
+    options:
+      - "PrometheusRule"
+      - "AlertmanagerConfig"
+      - "ServiceMonitor"
+      - "PodDisruptionBudget"
+    answer: "ServiceMonitor"
+
+  - id: "x-prometheusrule"
+    type: multiple_choice
+    prompt: "With the Prometheus Operator, where do you define alerting rules?"
+    options:
+      - "ConfigMap annotation"
+      - "PodMonitor"
+      - "ServiceMonitor"
+      - "PrometheusRule"
+    answer: "PrometheusRule"
+
+  - id: "x-inhibition"
+    type: multiple_choice
+    prompt: "Per-Pod alerts should be suppressed while a cluster-down alert is firing. Which Alertmanager feature?"
+    options:
+      - "Inhibition"
+      - "Grouping"
+      - "Silence"
+      - "Deduplication"
+    answer: "Inhibition"
+
+  - id: "x-silence"
+    type: multiple_choice
+    prompt: "Which Alertmanager feature mutes alerts during a planned maintenance window?"
+    options:
+      - "Routing"
+      - "Throttling"
+      - "Silence"
+      - "Inhibition"
+    answer: "Silence"
+
+  - id: "x-grouping"
+    type: multiple_choice
+    prompt: "Fifty Pods fail at once and on-call should get one notification. Which Alertmanager feature?"
+    options:
+      - "Silencing"
+      - "Sampling"
+      - "Inhibition"
+      - "Grouping"
+    answer: "Grouping"
+
+  - id: "x-alert-for"
+    type: multiple_choice
+    prompt: "An alert should fire only if the condition holds for 10 minutes. What do you add to the rule?"
+    options:
+      - "for: 10m"
+      - "timeout: 10m"
+      - "interval: 10m"
+      - "scrape_interval: 10m"
+    answer: "for: 10m"
+
+  - id: "x-pending-state"
+    type: multiple_choice
+    prompt: "An alert's condition is true but its for duration has not elapsed. What is its state?"
+    options:
+      - "Firing"
+      - "Pending"
+      - "Resolved"
+      - "Inactive"
+    answer: "Pending"
+
+  - id: "x-cardinality"
+    type: multiple_choice
+    prompt: "Prometheus memory use explodes after a request_id label is added. What is the cause?"
+    options:
+      - "Long retention"
+      - "High cardinality"
+      - "Pull model"
+      - "Scrape timeout"
+    answer: "High cardinality"
+
+  - id: "x-remote-write"
+    type: multiple_choice
+    prompt: "Metrics must be kept for years, far beyond local retention. What should Prometheus use?"
+    options:
+      - "federation"
+      - "recording rules"
+      - "remote_write"
+      - "Pushgateway"
+    answer: "remote_write"
+
+  - id: "x-thanos"
+    type: multiple_choice
+    prompt: "Which CNCF project gives a global query view across many Prometheus servers?"
+    options:
+      - "Thanos"
+      - "Fluentd"
+      - "Linkerd"
+      - "Jaeger"
+    answer: "Thanos"
+
+  - id: "x-retention-default"
+    type: multiple_choice
+    prompt: "What is Prometheus's default local retention time?"
+    options:
+      - "7d"
+      - "30d"
+      - "90d"
+      - "15d"
+    answer: "15d"
+
+  - id: "x-scrape-default"
+    type: multiple_choice
+    prompt: "What is Prometheus's default global scrape_interval?"
+    options:
+      - "5m"
+      - "30s"
+      - "15s"
+      - "1m"
+    answer: "1m"
+
+  - id: "x-recording-rule"
+    type: multiple_choice
+    prompt: "A dashboard query is too slow to run on every refresh. What should you create?"
+    options:
+      - "Recording rule"
+      - "Alerting rule"
+      - "Silence"
+      - "Exporter"
+    answer: "Recording rule"
+
+  - id: "x-loki"
+    type: multiple_choice
+    prompt: "Which log system keeps costs down by indexing only labels, not full log text?"
+    options:
+      - "Jaeger"
+      - "Cortex"
+      - "Loki"
+      - "Thanos"
+    answer: "Loki"
+
+  - id: "x-logql"
+    type: multiple_choice
+    prompt: "Which query language does Loki use?"
+    options:
+      - "PromQL"
+      - "LogQL"
+      - "TraceQL"
+      - "SQL"
+    answer: "LogQL"
+
+  - id: "x-grafana-datasource"
+    type: multiple_choice
+    prompt: "In Grafana, what connects a dashboard panel to Prometheus or Loki?"
+    options:
+      - "Pipeline"
+      - "Exporter"
+      - "Receiver"
+      - "Data source"
+    answer: "Data source"
+
+  - id: "x-node-logging-agent"
+    type: multiple_choice
+    prompt: "Which is the most common way to ship every container's logs off each node?"
+    options:
+      - "DaemonSet agent"
+      - "kubectl logs cron"
+      - "App pushes directly"
+      - "Sidecar per Pod"
+    answer: "DaemonSet agent"
+
+  - id: "x-sidecar-logging"
+    type: multiple_choice
+    prompt: "An app writes logs only to a file in a volume. How do you make them visible to kubectl logs?"
+    options:
+      - "hostPath mount"
+      - "Streaming sidecar container"
+      - "Init container"
+      - "Higher log level"
+    answer: "Streaming sidecar container"
+
+  - id: "x-stdout"
+    type: multiple_choice
+    prompt: "Where should containerized applications write their logs?"
+    options:
+      - "/var/log/app.log"
+      - "etcd"
+      - "stdout and stderr"
+      - "A ConfigMap"
+    answer: "stdout and stderr"
+
+  - id: "x-log-rotation"
+    type: multiple_choice
+    prompt: "Which component rotates container log files on a node?"
+    options:
+      - "kubelet"
+      - "kube-scheduler"
+      - "etcd"
+      - "kube-proxy"
+    answer: "kubelet"
+
+  - id: "x-logs-after-delete"
+    type: multiple_choice
+    prompt: "A Pod is deleted. What happens to its container logs on the node?"
+    options:
+      - "They move to etcd"
+      - "They go to the API server"
+      - "They are kept forever"
+      - "They are removed"
+    answer: "They are removed"
+
+  - id: "x-fluent-bit"
+    type: multiple_choice
+    prompt: "Which lightweight log processor suits per-node and edge log collection?"
+    options:
+      - "Fluentd"
+      - "Loki"
+      - "Fluent Bit"
+      - "Grafana"
+    answer: "Fluent Bit"
+
+  - id: "x-audit-level"
+    type: multiple_choice
+    prompt: "You must record who accessed Secrets without logging Secret contents. Which audit level?"
+    options:
+      - "RequestResponse"
+      - "Metadata"
+      - "None"
+      - "Request"
+    answer: "Metadata"
+
+  - id: "x-span"
+    type: multiple_choice
+    prompt: "In tracing, what is a unit of work with a name, start time, and duration?"
+    options:
+      - "Span"
+      - "Log line"
+      - "Metric"
+      - "Event"
+    answer: "Span"
+
+  - id: "x-traceparent"
+    type: multiple_choice
+    prompt: "Which HTTP header propagates W3C Trace Context?"
+    options:
+      - "x-forwarded-for"
+      - "authorization"
+      - "traceparent"
+      - "x-request-id"
+    answer: "traceparent"
+
+  - id: "x-tail-sampling"
+    type: multiple_choice
+    prompt: "Keep every error and slow trace but drop most fast successful ones. Which approach?"
+    options:
+      - "No sampling"
+      - "Tail-based sampling"
+      - "Head-based sampling"
+      - "Probabilistic sampling"
+    answer: "Tail-based sampling"
+
+  - id: "x-head-sampling"
+    type: multiple_choice
+    prompt: "Which sampling approach decides at the start of a trace and is the cheapest to run?"
+    options:
+      - "Tail-based sampling"
+      - "Error sampling"
+      - "Adaptive sampling"
+      - "Head-based sampling"
+    answer: "Head-based sampling"
+
+  - id: "x-trace-use-case"
+    type: multiple_choice
+    prompt: "Checkout is slow and spans 12 microservices. Which signal shows where the time goes?"
+    options:
+      - "Logs"
+      - "Metrics"
+      - "Events"
+      - "Traces"
+    answer: "Traces"
+
+  - id: "x-metrics-use-case"
+    type: multiple_choice
+    prompt: "Which signal is best for cheap, long-term trend dashboards and alerting?"
+    options:
+      - "Metrics"
+      - "Logs"
+      - "Profiles"
+      - "Traces"
+    answer: "Metrics"
+
+  - id: "x-otlp-grpc"
+    type: multiple_choice
+    prompt: "On which port does the Collector's OTLP gRPC receiver listen by default?"
+    options:
+      - "4318"
+      - "16686"
+      - "4317"
+      - "9090"
+    answer: "4317"
+
+  - id: "x-otlp-http"
+    type: multiple_choice
+    prompt: "On which port does the Collector's OTLP HTTP receiver listen by default?"
+    options:
+      - "16686"
+      - "4318"
+      - "4317"
+      - "9093"
+    answer: "4318"
+
+  - id: "x-otel-origin"
+    type: multiple_choice
+    prompt: "OpenTelemetry was formed by merging which two projects?"
+    options:
+      - "Jaeger and Zipkin"
+      - "Prometheus and Graphite"
+      - "OpenTracing and OpenCensus"
+      - "Fluentd and Loki"
+    answer: "OpenTracing and OpenCensus"
+
+  - id: "x-otel-gateway"
+    type: multiple_choice
+    prompt: "Many agent Collectors should send to one place that holds credentials and does tail sampling. What do you deploy?"
+    options:
+      - "Gateway Collector"
+      - "Alertmanager"
+      - "Sidecar Collector"
+      - "Pushgateway"
+    answer: "Gateway Collector"
+
+  - id: "x-otel-connectors"
+    type: multiple_choice
+    prompt: "Which Collector component can turn spans from a traces pipeline into metrics for a metrics pipeline?"
+    options:
+      - "Exporter"
+      - "Connector"
+      - "Receiver"
+      - "Extension"
+    answer: "Connector"
+
+  - id: "x-otel-extension"
+    type: multiple_choice
+    prompt: "The Collector's health_check component is which type?"
+    options:
+      - "Receiver"
+      - "Processor"
+      - "Connector"
+      - "Extension"
+    answer: "Extension"
+
+  - id: "x-otel-vendor-neutral"
+    type: multiple_choice
+    prompt: "What is the main benefit of instrumenting with OpenTelemetry?"
+    options:
+      - "Built-in long-term storage"
+      - "Vendor-neutral telemetry"
+      - "Bundled dashboards"
+      - "Replaces kubectl logs"
+    answer: "Vendor-neutral telemetry"
+
+  - id: "x-zero-code"
+    type: multiple_choice
+    prompt: "You must instrument a Java service without changing its code. Which approach?"
+    options:
+      - "Zero-code instrumentation"
+      - "Log sampling"
+      - "Manual instrumentation"
+      - "Recording rules"
+    answer: "Zero-code instrumentation"
+
+  - id: "x-semconv"
+    type: multiple_choice
+    prompt: "Attribute names like http.request.method must be consistent across languages. What defines them?"
+    options:
+      - "Exemplars"
+      - "Span links"
+      - "Baggage"
+      - "Semantic conventions"
+    answer: "Semantic conventions"
+
+  - id: "x-baggage"
+    type: multiple_choice
+    prompt: "A tenant ID must travel across services alongside trace context. Which OpenTelemetry feature?"
+    options:
+      - "Span events"
+      - "Exemplars"
+      - "Baggage"
+      - "Span links"
+    answer: "Baggage"
+
+  - id: "x-metrics-server-hpa"
+    type: multiple_choice
+    prompt: "An HPA scales on CPU utilization. Which component must be running?"
+    options:
+      - "kube-state-metrics"
+      - "Pushgateway"
+      - "node-exporter"
+      - "metrics-server"
+    answer: "metrics-server"
+
+  - id: "x-custom-metrics"
+    type: multiple_choice
+    prompt: "An HPA must scale on requests per second from Prometheus. Which API serves that metric?"
+    options:
+      - "apps/v1"
+      - "custom.metrics.k8s.io"
+      - "events.k8s.io"
+      - "metrics.k8s.io"
+    answer: "custom.metrics.k8s.io"
+
+  - id: "x-external-metrics"
+    type: multiple_choice
+    prompt: "An HPA must scale on a cloud queue's length outside the cluster. Which API serves that metric?"
+    options:
+      - "external.metrics.k8s.io"
+      - "metrics.k8s.io"
+      - "custom.metrics.k8s.io"
+      - "events.k8s.io"
+    answer: "external.metrics.k8s.io"
+
+  - id: "x-cadvisor"
+    type: multiple_choice
+    prompt: "Which component embedded in the kubelet provides container CPU and memory usage?"
+    options:
+      - "CoreDNS"
+      - "kube-proxy"
+      - "cAdvisor"
+      - "containerd-shim"
+    answer: "cAdvisor"
+
+  - id: "x-ksm-replicas"
+    type: multiple_choice
+    prompt: "Alert when a Deployment has fewer available replicas than desired. Which source exposes this?"
+    options:
+      - "kube-state-metrics"
+      - "metrics-server"
+      - "cAdvisor"
+      - "node-exporter"
+    answer: "kube-state-metrics"
+
+  - id: "x-node-exporter"
+    type: multiple_choice
+    prompt: "You need disk usage for each node's filesystems in Prometheus. Which exporter?"
+    options:
+      - "blackbox exporter"
+      - "metrics-server"
+      - "kube-state-metrics"
+      - "node-exporter"
+    answer: "node-exporter"
+
+  - id: "x-blackbox"
+    type: multiple_choice
+    prompt: "Check from the outside whether a public HTTPS endpoint responds. Which exporter?"
+    options:
+      - "Node exporter"
+      - "kube-state-metrics"
+      - "Blackbox exporter"
+      - "cAdvisor"
+    answer: "Blackbox exporter"
+
+  - id: "x-golden-signals"
+    type: multiple_choice
+    prompt: "Which is NOT one of the four golden signals?"
+    options:
+      - "Traffic"
+      - "Utilization"
+      - "Saturation"
+      - "Latency"
+    answer: "Utilization"
+
+  - id: "x-red-method"
+    type: multiple_choice
+    prompt: "Which method monitors request rate, errors, and duration of a microservice?"
+    options:
+      - "RED"
+      - "MTTR"
+      - "USE"
+      - "SLA"
+    answer: "RED"
+
+  - id: "x-sli-example"
+    type: multiple_choice
+    prompt: "The proportion of requests served in under 300 ms is an example of what?"
+    options:
+      - "Error budget"
+      - "SLI"
+      - "SLO"
+      - "SLA"
+    answer: "SLI"
+
+  - id: "x-slo-example"
+    type: multiple_choice
+    prompt: "A target of 99.9% successful requests over 30 days is an example of what?"
+    options:
+      - "SLA"
+      - "MTTR"
+      - "SLO"
+      - "SLI"
+    answer: "SLO"
+
+  - id: "x-error-budget-math"
+    type: multiple_choice
+    prompt: "A 99.9% availability SLO over 30 days allows roughly how much downtime?"
+    options:
+      - "43 seconds"
+      - "7.2 hours"
+      - "4.3 minutes"
+      - "43 minutes"
+    answer: "43 minutes"
+
+  - id: "x-burn-rate"
+    type: multiple_choice
+    prompt: "The error budget is being consumed 10x faster than sustainable. What is this measure called?"
+    options:
+      - "Error rate"
+      - "Throughput"
+      - "Burn rate"
+      - "Saturation"
+    answer: "Burn rate"
+
+  - id: "x-p99"
+    type: multiple_choice
+    prompt: "Why track p99 latency instead of only the average?"
+    options:
+      - "It reveals tail latency"
+      - "It hides outliers"
+      - "It is cheaper to store"
+      - "It needs no histogram"
+    answer: "It reveals tail latency"
+
+  - id: "x-hubble"
+    type: multiple_choice
+    prompt: "Which tool shows network flows between workloads in a Cilium cluster?"
+    options:
+      - "Flannel"
+      - "Hubble"
+      - "Falco"
+      - "Jaeger"
+    answer: "Hubble"
+
+  - id: "x-mesh-observability"
+    type: multiple_choice
+    prompt: "You want golden metrics for every service without changing application code. What provides them?"
+    options:
+      - "Recording rules"
+      - "Pushgateway"
+      - "kubectl top"
+      - "Service mesh"
+    answer: "Service mesh"
+
+  - id: "x-pull-benefit"
+    type: multiple_choice
+    prompt: "Which is an advantage of Prometheus's pull model?"
+    options:
+      - "Down targets show as up == 0"
+      - "Needs no network access"
+      - "Needs no service discovery"
+      - "Suits very short-lived jobs"
+    answer: "Down targets show as up == 0"
+
+  - id: "x-prometheus-maturity"
+    type: multiple_choice
+    prompt: "What is Prometheus's CNCF maturity level?"
+    options:
+      - "Archived"
+      - "Sandbox"
+      - "Graduated"
+      - "Incubating"
+    answer: "Graduated"

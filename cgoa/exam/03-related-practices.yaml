@@ -188,3 +188,793 @@ cards:
       - Replace state stores
       - Not automatically GitOps
     answer: Not automatically GitOps
+
+  - id: ex-cac-acronym
+    type: multiple_choice
+    prompt: What does CaC stand for?
+    options:
+      - Configuration as Code
+      - Containers as Code
+      - Compliance as Code
+      - Clusters as Code
+    answer: Configuration as Code
+
+  - id: ex-iac-declarative
+    type: multiple_choice
+    prompt: A Terraform file describes three VMs and the tool works out the steps. Which style is this?
+    options:
+      - Imperative
+      - Procedural
+      - Declarative
+      - Event-driven
+    answer: Declarative
+
+  - id: ex-iac-imperative
+    type: multiple_choice
+    prompt: A shell script runs ordered cloud CLI commands to build a network. Which IaC style is this?
+    options:
+      - Reconciled
+      - Declarative
+      - Immutable
+      - Imperative
+    answer: Imperative
+
+  - id: ex-idempotent
+    type: multiple_choice
+    prompt: Applying the same IaC twice changes nothing the second time. Which property is this?
+    options:
+      - Idempotence
+      - Immutability
+      - Elasticity
+      - Atomicity
+    answer: Idempotence
+
+  - id: ex-terraform-plan
+    type: multiple_choice
+    prompt: Which command shows what Terraform would change without changing anything?
+    options:
+      - terraform import
+      - terraform plan
+      - terraform init
+      - terraform apply
+    answer: terraform plan
+
+  - id: ex-terraform-state
+    type: multiple_choice
+    prompt: What does Terraform use to map configuration to real resources?
+    options:
+      - The variables file
+      - The lock file
+      - The provider cache
+      - The state file
+    answer: The state file
+
+  - id: ex-pulumi
+    type: multiple_choice
+    prompt: Which IaC tool defines infrastructure in general-purpose languages like Python and Go?
+    options:
+      - Pulumi
+      - CloudFormation
+      - Ansible
+      - Puppet
+    answer: Pulumi
+
+  - id: ex-cloudformation
+    type: multiple_choice
+    prompt: Which IaC service is native to AWS?
+    options:
+      - Pulumi
+      - Crossplane
+      - CloudFormation
+      - OpenTofu
+    answer: CloudFormation
+
+  - id: ex-opentofu
+    type: multiple_choice
+    prompt: What is OpenTofu?
+    options:
+      - A Helm plugin
+      - An open-source Terraform fork
+      - A policy engine
+      - A Flux controller
+    answer: An open-source Terraform fork
+
+  - id: ex-crossplane-gitops
+    type: multiple_choice
+    prompt: A team wants Argo CD to provision cloud databases from Git as Kubernetes resources. Which project fits?
+    options:
+      - Trivy
+      - Flagger
+      - Crossplane
+      - Kyverno
+    answer: Crossplane
+
+  - id: ex-crossplane-reconcile
+    type: multiple_choice
+    prompt: Why does Crossplane pair naturally with GitOps?
+    options:
+      - It replaces Git
+      - It reconciles continuously
+      - It runs only in CI
+      - It is imperative
+    answer: It reconciles continuously
+
+  - id: ex-cluster-api
+    type: multiple_choice
+    prompt: Which project manages Kubernetes cluster lifecycles with custom resources?
+    options:
+      - Kustomize
+      - Tekton
+      - Gatekeeper
+      - Cluster API
+    answer: Cluster API
+
+  - id: ex-immutable-infra
+    type: multiple_choice
+    prompt: Instead of patching servers, a team rebuilds them from a golden image. Which approach is this?
+    options:
+      - Immutable infrastructure
+      - Mutable infrastructure
+      - Configuration drift
+      - Snowflake servers
+    answer: Immutable infrastructure
+
+  - id: ex-pets-cattle
+    type: multiple_choice
+    prompt: In the pets versus cattle analogy, what are cattle?
+    options:
+      - Replaceable servers
+      - Bare-metal servers
+      - Backup servers
+      - Hand-tuned servers
+    answer: Replaceable servers
+
+  - id: ex-snowflake
+    type: multiple_choice
+    prompt: A hand-configured server that nobody can reproduce is called what?
+    options:
+      - A golden image
+      - A snowflake server
+      - A canary
+      - A bastion host
+    answer: A snowflake server
+
+  - id: ex-config-drift
+    type: multiple_choice
+    prompt: Manual hotfixes make servers diverge from their documented configuration. What is this?
+    options:
+      - Configuration as Code
+      - Immutable infrastructure
+      - Idempotence
+      - Configuration drift
+    answer: Configuration drift
+
+  - id: ex-ansible-agentless
+    type: multiple_choice
+    prompt: Which tool configures hosts over SSH without an agent?
+    options:
+      - Puppet
+      - Chef
+      - Ansible
+      - Flux
+    answer: Ansible
+
+  - id: ex-ansible-push
+    type: multiple_choice
+    prompt: How does Ansible apply configuration by default?
+    options:
+      - Waits for webhooks
+      - Pushes from a control node
+      - Pulls via a node agent
+      - Reconciles continuously
+    answer: Pushes from a control node
+
+  - id: ex-puppet-pull
+    type: multiple_choice
+    prompt: Which classic configuration tool uses node agents that pull from a server?
+    options:
+      - Terraform
+      - Ansible
+      - Puppet
+      - Kustomize
+    answer: Puppet
+
+  - id: ex-cac-not-gitops
+    type: multiple_choice
+    prompt: Ansible playbooks are stored in Git but run by hand. What is missing for GitOps?
+    options:
+      - YAML files
+      - Version control
+      - Code review
+      - Automated pull and reconciliation
+    answer: Automated pull and reconciliation
+
+  - id: ex-iac-review
+    type: multiple_choice
+    prompt: What does keeping IaC in Git add over clicking in a cloud console?
+    options:
+      - Review and history
+      - Lower cloud cost
+      - Faster CPUs
+      - Automatic encryption
+    answer: Review and history
+
+  - id: ex-iac-gitops-principle
+    type: multiple_choice
+    prompt: Which GitOps principle does a manually run terraform apply violate?
+    options:
+      - Versioned and Immutable
+      - Desired State
+      - Pulled Automatically
+      - Declarative
+    answer: Pulled Automatically
+
+  - id: ex-terraform-drift
+    type: multiple_choice
+    prompt: Someone edits a cloud resource in the console. When does plain Terraform notice?
+    options:
+      - Immediately
+      - On the next plan
+      - Never
+      - On the next commit
+    answer: On the next plan
+
+  - id: ex-devops-coined
+    type: multiple_choice
+    prompt: Who coined the term DevOps?
+    options:
+      - Patrick Debois
+      - Kelsey Hightower
+      - Gene Kim
+      - Martin Fowler
+    answer: Patrick Debois
+
+  - id: ex-calms-m
+    type: multiple_choice
+    prompt: In the CALMS framework, what does the M stand for?
+    options:
+      - Management
+      - Mesh
+      - Monitoring
+      - Measurement
+    answer: Measurement
+
+  - id: ex-calms-not
+    type: multiple_choice
+    prompt: Which is NOT a CALMS pillar?
+    options:
+      - Culture
+      - Sharing
+      - Security
+      - Lean
+    answer: Security
+
+  - id: ex-three-ways-flow
+    type: multiple_choice
+    prompt: Which of the Three Ways focuses on fast flow from development to operations?
+    options:
+      - The First Way
+      - The Third Way
+      - The Fourth Way
+      - The Second Way
+    answer: The First Way
+
+  - id: ex-three-ways-feedback
+    type: multiple_choice
+    prompt: Fast alerting from production back to developers reflects which of the Three Ways?
+    options:
+      - Flow
+      - Continual learning
+      - Compliance
+      - Feedback
+    answer: Feedback
+
+  - id: ex-dora-cfr
+    type: multiple_choice
+    prompt: Which DORA metric tracks the share of deployments that cause failures?
+    options:
+      - Lead time for changes
+      - Change failure rate
+      - Deployment frequency
+      - Error budget
+    answer: Change failure rate
+
+  - id: ex-dora-lead
+    type: multiple_choice
+    prompt: Time from commit to running in production is which DORA metric?
+    options:
+      - Lead time for changes
+      - Cycle budget
+      - Deployment frequency
+      - Change failure rate
+    answer: Lead time for changes
+
+  - id: ex-dora-freq
+    type: multiple_choice
+    prompt: A team ships to production 20 times a day. Which DORA metric reflects this?
+    options:
+      - Change failure rate
+      - Deployment frequency
+      - Error budget
+      - Lead time for changes
+    answer: Deployment frequency
+
+  - id: ex-dora-not
+    type: multiple_choice
+    prompt: Which is NOT one of the four DORA keys?
+    options:
+      - Deployment frequency
+      - Lead time for changes
+      - Code coverage
+      - Change failure rate
+    answer: Code coverage
+
+  - id: ex-sre-origin
+    type: multiple_choice
+    prompt: Which company originated Site Reliability Engineering?
+    options:
+      - Amazon
+      - Etsy
+      - Netflix
+      - Google
+    answer: Google
+
+  - id: ex-error-budget
+    type: multiple_choice
+    prompt: A 99.95% availability SLO allows what error budget?
+    options:
+      - 0.5%
+      - 99.95%
+      - 0.05%
+      - 5%
+    answer: 0.05%
+
+  - id: ex-sla-contract
+    type: multiple_choice
+    prompt: Which is an agreement with customers that carries penalties?
+    options:
+      - SLA
+      - SLO
+      - MTTR
+      - SLI
+    answer: SLA
+
+  - id: ex-sli
+    type: multiple_choice
+    prompt: Measured p99 request latency is an example of what?
+    options:
+      - SLA
+      - SLO
+      - Error budget
+      - SLI
+    answer: SLI
+
+  - id: ex-toil
+    type: multiple_choice
+    prompt: Manually restarting the same pods every night is an example of what?
+    options:
+      - Error budget
+      - Toil
+      - Shift left
+      - Chaos engineering
+    answer: Toil
+
+  - id: ex-blameless
+    type: multiple_choice
+    prompt: What style of postmortem do DevOps and SRE recommend?
+    options:
+      - Anonymous
+      - Punitive
+      - Optional
+      - Blameless
+    answer: Blameless
+
+  - id: ex-silos
+    type: multiple_choice
+    prompt: Which problem was DevOps created to address?
+    options:
+      - Slow CPUs
+      - Dev and Ops silos
+      - Costly licenses
+      - Missing YAML
+    answer: Dev and Ops silos
+
+  - id: ex-platform-eng
+    type: multiple_choice
+    prompt: A team builds self-service golden paths for developers. Which discipline is this?
+    options:
+      - Site reliability engineering
+      - Chaos engineering
+      - Platform engineering
+      - Release management
+    answer: Platform engineering
+
+  - id: ex-shift-left
+    type: multiple_choice
+    prompt: Running security scans on every pull request instead of just before release is called what?
+    options:
+      - Shifting left
+      - Shifting right
+      - Canarying
+      - Dark launching
+    answer: Shifting left
+
+  - id: ex-sast
+    type: multiple_choice
+    prompt: Which test analyzes source code without running it?
+    options:
+      - SAST
+      - Chaos testing
+      - DAST
+      - Load testing
+    answer: SAST
+
+  - id: ex-dast
+    type: multiple_choice
+    prompt: Which test probes a running application for vulnerabilities?
+    options:
+      - SAST
+      - DAST
+      - SCA
+      - Linting
+    answer: DAST
+
+  - id: ex-sca
+    type: multiple_choice
+    prompt: Which practice finds vulnerable open-source dependencies?
+    options:
+      - Dynamic testing
+      - Load testing
+      - Unit testing
+      - Software composition analysis
+    answer: Software composition analysis
+
+  - id: ex-sbom
+    type: multiple_choice
+    prompt: What lists every component inside a software artifact?
+    options:
+      - An SLA
+      - A changelog
+      - An SBOM
+      - A CODEOWNERS file
+    answer: An SBOM
+
+  - id: ex-sbom-format
+    type: multiple_choice
+    prompt: Which of these is an SBOM format?
+    options:
+      - CycloneDX
+      - HCL
+      - Rego
+      - Jsonnet
+    answer: CycloneDX
+
+  - id: ex-cosign
+    type: multiple_choice
+    prompt: Which tool signs container images?
+    options:
+      - trivy
+      - kustomize
+      - kubeseal
+      - cosign
+    answer: cosign
+
+  - id: ex-slsa
+    type: multiple_choice
+    prompt: What does SLSA address?
+    options:
+      - Service uptime
+      - Cost allocation
+      - Supply chain integrity
+      - Log retention
+    answer: Supply chain integrity
+
+  - id: ex-opa-rego
+    type: multiple_choice
+    prompt: Open Policy Agent policies are written in which language?
+    options:
+      - HCL
+      - Rego
+      - Starlark
+      - CUE
+    answer: Rego
+
+  - id: ex-gatekeeper
+    type: multiple_choice
+    prompt: Which tool enforces OPA policies at Kubernetes admission?
+    options:
+      - Notary
+      - Gatekeeper
+      - Flagger
+      - kubeseal
+    answer: Gatekeeper
+
+  - id: ex-kyverno
+    type: multiple_choice
+    prompt: A team wants Kubernetes admission policies as YAML without learning Rego. Which tool fits?
+    options:
+      - Gatekeeper
+      - Checkov
+      - Kyverno
+      - Sentinel
+    answer: Kyverno
+
+  - id: ex-policy-as-code
+    type: multiple_choice
+    prompt: Rules that block privileged pods, versioned in Git and enforced automatically, are an example of what?
+    options:
+      - Toil
+      - Infrastructure as code
+      - Feature flags
+      - Policy as code
+    answer: Policy as code
+
+  - id: ex-secret-scanning
+    type: multiple_choice
+    prompt: A developer commits an API key to a repository. Which control should catch it?
+    options:
+      - Secret scanning
+      - Canary analysis
+      - DAST
+      - Load testing
+    answer: Secret scanning
+
+  - id: ex-gpg-argocd
+    type: multiple_choice
+    prompt: Where does Argo CD configure the keys required to sign commits?
+    options:
+      - argocd-rbac-cm
+      - Application syncPolicy
+      - AppProject signatureKeys
+      - Rollout spec
+    answer: AppProject signatureKeys
+
+  - id: ex-flux-verify
+    type: multiple_choice
+    prompt: How does Flux enforce signed Git commits?
+    options:
+      - HelmRelease values
+      - Kustomization spec.prune
+      - Receiver secretRef
+      - GitRepository spec.verify
+    answer: GitRepository spec.verify
+
+  - id: ex-codeowners
+    type: multiple_choice
+    prompt: Which file enforces required reviewers per path on GitHub?
+    options:
+      - kustomization.yaml
+      - CODEOWNERS
+      - Chart.yaml
+      - .gitignore
+    answer: CODEOWNERS
+
+  - id: ex-least-privilege
+    type: multiple_choice
+    prompt: How should a GitOps agent's RBAC be scoped?
+    options:
+      - Least privilege
+      - Shared CI token
+      - Anonymous access
+      - Cluster-admin always
+    answer: Least privilege
+
+  - id: ex-separation-duties
+    type: multiple_choice
+    prompt: Requiring a different approver to merge into the prod config repo enforces what?
+    options:
+      - Continuous deployment
+      - Idempotence
+      - Separation of duties
+      - Trunk-based development
+    answer: Separation of duties
+
+  - id: ex-audit-trail
+    type: multiple_choice
+    prompt: An auditor asks who changed production last Tuesday. Where is the answer in GitOps?
+    options:
+      - Node syslog
+      - Git history
+      - CI cache
+      - kubectl logs
+    answer: Git history
+
+  - id: ex-scan-stage
+    type: multiple_choice
+    prompt: Where should image vulnerability scanning run before a new tag reaches the config repo?
+    options:
+      - In the state store
+      - In the reconciler
+      - In the browser
+      - In the CI pipeline
+    answer: In the CI pipeline
+
+  - id: ex-trivy
+    type: multiple_choice
+    prompt: Which scanner finds CVEs in images and misconfigurations in IaC?
+    options:
+      - Trivy
+      - Dex
+      - Kustomize
+      - Flagger
+    answer: Trivy
+
+  - id: ex-trunk-based
+    type: multiple_choice
+    prompt: Developers merge small changes to main several times a day. Which approach is this?
+    options:
+      - Trunk-based development
+      - Release branching
+      - Forking workflow
+      - Gitflow
+    answer: Trunk-based development
+
+  - id: ex-build-once
+    type: multiple_choice
+    prompt: Which CI principle promotes one image through every environment?
+    options:
+      - Branch per environment
+      - Rebuild per environment
+      - Build once, deploy many
+      - Deploy on Fridays
+    answer: Build once, deploy many
+
+  - id: ex-latest-tag
+    type: multiple_choice
+    prompt: Why should CI avoid writing the latest tag into manifests?
+    options:
+      - It breaks YAML
+      - It is too long
+      - Registries reject it
+      - It is mutable
+    answer: It is mutable
+
+  - id: ex-digest
+    type: multiple_choice
+    prompt: What pins a container image immutably?
+    options:
+      - Its repository name
+      - Its digest
+      - The latest tag
+      - The branch name
+    answer: Its digest
+
+  - id: ex-ci-commit
+    type: multiple_choice
+    prompt: CI has pushed image v1.4.2. What should it do next in GitOps?
+    options:
+      - Run kubectl apply
+      - Edit the cluster live
+      - Restart the agent
+      - Commit the new tag to Git
+    answer: Commit the new tag to Git
+
+  - id: ex-flux-image-auto
+    type: multiple_choice
+    prompt: Which Flux controller writes new image tags back to Git?
+    options:
+      - image-reflector-controller
+      - image-automation-controller
+      - helm-controller
+      - source-controller
+    answer: image-automation-controller
+
+  - id: ex-flux-image-reflector
+    type: multiple_choice
+    prompt: Which Flux controller scans registries for new image tags?
+    options:
+      - image-automation-controller
+      - notification-controller
+      - image-reflector-controller
+      - kustomize-controller
+    answer: image-reflector-controller
+
+  - id: ex-argocd-image-updater
+    type: multiple_choice
+    prompt: Which tool updates the images of Argo CD Applications automatically?
+    options:
+      - Argo CD Image Updater
+      - Argo Rollouts
+      - Argo Workflows
+      - Argo Events
+    answer: Argo CD Image Updater
+
+  - id: ex-tekton
+    type: multiple_choice
+    prompt: Which framework runs CI pipelines as Kubernetes custom resources?
+    options:
+      - Crossplane
+      - Tekton
+      - Kyverno
+      - Flux
+    answer: Tekton
+
+  - id: ex-cdf
+    type: multiple_choice
+    prompt: Which foundation hosts Jenkins and Tekton?
+    options:
+      - CNCF
+      - Apache Foundation
+      - OpenSSF
+      - CD Foundation
+    answer: CD Foundation
+
+  - id: ex-gh-workflows
+    type: multiple_choice
+    prompt: Where do GitHub Actions workflow files live?
+    options:
+      - .github/workflows
+      - .workflows
+      - .ci/workflows
+      - .github/actions
+    answer: .github/workflows
+
+  - id: ex-ci-feedback
+    type: multiple_choice
+    prompt: What is the main benefit of integrating changes frequently?
+    options:
+      - Fewer tests
+      - Larger releases
+      - Early conflict detection
+      - No code review
+    answer: Early conflict detection
+
+  - id: ex-ci-boundary
+    type: multiple_choice
+    prompt: Where does CI's responsibility end in a GitOps flow?
+    options:
+      - At canary analysis
+      - At the config repo commit
+      - At pod health
+      - At the cluster apply
+    answer: At the config repo commit
+
+  - id: ex-cd-releasable
+    type: multiple_choice
+    prompt: Continuous delivery keeps software in which state?
+    options:
+      - Always releasable
+      - Always frozen
+      - Always branched
+      - Always in production
+    answer: Always releasable
+
+  - id: ex-cd-no-gate
+    type: multiple_choice
+    prompt: Every merged change reaches production with no human gate. Which practice is this?
+    options:
+      - Continuous integration
+      - Continuous delivery
+      - Continuous deployment
+      - Release train
+    answer: Continuous deployment
+
+  - id: ex-cd-manual-gate
+    type: multiple_choice
+    prompt: A release passes every stage, but production waits for a product manager. Which practice is this?
+    options:
+      - Continuous integration
+      - Continuous deployment
+      - Trunk-based development
+      - Continuous delivery
+    answer: Continuous delivery
+
+  - id: ex-gitops-cd-pull
+    type: multiple_choice
+    prompt: How does GitOps change the mechanics of continuous deployment?
+    options:
+      - Agents pull from Git
+      - Builds run in-cluster
+      - CI pushes to clusters
+      - Humans run kubectl
+    answer: Agents pull from Git
+
+  - id: ex-gitops-promote
+    type: multiple_choice
+    prompt: In GitOps, how is a release promoted to production?
+    options:
+      - An SSH session
+      - A commit to prod config
+      - A CI kubectl apply
+      - A ticket comment
+    answer: A commit to prod config

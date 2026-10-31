@@ -113,3 +113,693 @@ cards:
     type: qa
     prompt: "Which scanner finds vulnerabilities in container images and filesystems?"
     answer: "Trivy"
+
+  - id: "four-cs-outermost"
+    type: qa
+    prompt: "Which layer is the outermost of the 4Cs of cloud native security?"
+    answer: "cloud"
+
+  - id: "defense-in-depth"
+    type: fill_blank
+    prompt: "Layering several independent security controls is called defense in _____."
+    answer: "depth"
+
+  - id: "zero-trust"
+    type: qa
+    prompt: "Which security model assumes no implicit trust based on network location? Answer with two words."
+    answer: "zero trust"
+
+  - id: "shift-left"
+    type: fill_blank
+    prompt: "Moving security checks earlier into development and CI is called shifting _____."
+    answer: "left"
+
+  - id: "api-flow-first"
+    type: qa
+    prompt: "Which stage does the API server run first on every request: authentication, authorization, or admission?"
+    answer: "authentication"
+
+  - id: "api-flow-second"
+    type: fill_blank
+    prompt: "After authentication, the API server performs _____ to decide whether the request is permitted."
+    answer: "authorization"
+
+  - id: "api-flow-third"
+    type: qa
+    prompt: "Which stage runs after authorization and before the object is persisted to etcd?"
+    answer: "admission"
+
+  - id: "mutating-before-validating"
+    type: qa
+    prompt: "Which admission phase runs first: mutating or validating?"
+    answer: "mutating"
+
+  - id: "no-user-object"
+    type: qa
+    prompt: "Does Kubernetes have a User API object for normal users? Answer Yes or No."
+    answer: "No"
+
+  - id: "authn-x509"
+    type: fill_blank
+    prompt: "A common way for humans to authenticate to the API server is an X.509 client _____."
+    answer: "certificate"
+
+  - id: "authn-oidc"
+    type: qa
+    prompt: "Which identity protocol lets the API server trust tokens from an external identity provider? Give the acronym."
+    answer: "OIDC"
+
+  - id: "kubeconfig-default-path"
+    type: qa
+    prompt: "What is the default path of the kubeconfig file? Use ~ for the home directory."
+    answer: "~/.kube/config"
+
+  - id: "anonymous-user"
+    type: fill_blank
+    prompt: "An unauthenticated request is treated as the user _____ when anonymous auth is enabled."
+    answer: "system:anonymous"
+
+  - id: "system-masters-group"
+    type: qa
+    prompt: "Members of which group bypass RBAC checks entirely?"
+    answer: "system:masters"
+
+  - id: "authenticated-group"
+    type: fill_blank
+    prompt: "Every authenticated user is placed in the group _____."
+    answer: "system:authenticated"
+
+  - id: "sa-purpose"
+    type: fill_blank
+    prompt: "A _____ provides an identity for processes running in a Pod."
+    answer: "ServiceAccount"
+
+  - id: "sa-default-name"
+    type: qa
+    prompt: "What is the name of the ServiceAccount every namespace gets automatically?"
+    answer: "default"
+
+  - id: "sa-username-format"
+    type: qa
+    prompt: "What is the username of ServiceAccount builder in namespace ci?"
+    answer: "system:serviceaccount:ci:builder"
+
+  - id: "sa-scope"
+    type: qa
+    prompt: "Is a ServiceAccount namespaced or cluster-scoped?"
+    answer: "namespaced"
+
+  - id: "sa-pod-field"
+    type: qa
+    prompt: "Which Pod spec field selects the ServiceAccount the Pod runs as?"
+    answer: "serviceAccountName"
+
+  - id: "sa-token-path"
+    type: qa
+    prompt: "Under which directory is the ServiceAccount token mounted in a container?"
+    answer: "/var/run/secrets/kubernetes.io/serviceaccount"
+
+  - id: "sa-create-token"
+    type: qa
+    prompt: "Which kubectl subcommand requests a short-lived token for a ServiceAccount?"
+    answer: "kubectl create token"
+
+  - id: "sa-tokenrequest"
+    type: fill_blank
+    prompt: "Bound ServiceAccount tokens are issued through the _____ API."
+    answer: "TokenRequest"
+
+  - id: "sa-token-format"
+    type: qa
+    prompt: "In what token format are ServiceAccount tokens issued? Give the acronym."
+    answer: "JWT"
+
+  - id: "sa-projected-volume"
+    type: fill_blank
+    prompt: "Kubelet mounts bound ServiceAccount tokens into Pods using a _____ volume."
+    answer: "projected"
+
+  - id: "authz-node-mode"
+    type: qa
+    prompt: "Which authorization mode grants kubelets access based on the Pods scheduled to their node?"
+    answer: "Node"
+
+  - id: "authz-abac"
+    type: qa
+    prompt: "Which older authorization mode uses policy files of attribute rules? Give the acronym."
+    answer: "ABAC"
+
+  - id: "authz-webhook-mode"
+    type: fill_blank
+    prompt: "The _____ authorization mode asks an external HTTP service to allow or deny a request."
+    answer: "Webhook"
+
+  - id: "rbac-expansion"
+    type: qa
+    prompt: "What does RBAC stand for?"
+    answer: "Role-Based Access Control"
+
+  - id: "rbac-api-group"
+    type: fill_blank
+    prompt: "RBAC objects belong to the API group _____."
+    answer: "rbac.authorization.k8s.io"
+
+  - id: "role-scope"
+    type: qa
+    prompt: "Which RBAC object grants permissions within a single namespace?"
+    answer: "Role"
+
+  - id: "clusterrole-scope"
+    type: qa
+    prompt: "Which RBAC object defines permissions that can apply cluster-wide or to cluster-scoped resources?"
+    answer: "ClusterRole"
+
+  - id: "rolebinding-purpose"
+    type: fill_blank
+    prompt: "A _____ grants a Role's permissions to subjects within one namespace."
+    answer: "RoleBinding"
+
+  - id: "crb-purpose"
+    type: qa
+    prompt: "Which RBAC object grants a ClusterRole to subjects across all namespaces?"
+    answer: "ClusterRoleBinding"
+
+  - id: "rolebinding-to-clusterrole"
+    type: qa
+    prompt: "Can a RoleBinding reference a ClusterRole to grant its permissions in one namespace? Answer Yes or No."
+    answer: "Yes"
+
+  - id: "rbac-additive"
+    type: fill_blank
+    prompt: "RBAC rules are purely _____; there are no deny rules."
+    answer: "additive"
+
+  - id: "rbac-subject-kinds"
+    type: qa
+    prompt: "Besides User and Group, which subject kind can a RoleBinding name?"
+    answer: "ServiceAccount"
+
+  - id: "roleref-immutable"
+    type: fill_blank
+    prompt: "After a binding is created, its _____ field cannot be changed."
+    answer: "roleRef"
+
+  - id: "rbac-verbs-read"
+    type: qa
+    prompt: "Besides get and list, which read verb lets a client stream changes?"
+    answer: "watch"
+
+  - id: "rbac-resourcenames"
+    type: qa
+    prompt: "Which RBAC rule field restricts a permission to specific named objects?"
+    answer: "resourceNames"
+
+  - id: "rbac-subresource-logs"
+    type: fill_blank
+    prompt: "To let a user read container logs, grant get on the subresource _____."
+    answer: "pods/log"
+
+  - id: "rbac-exec-subresource"
+    type: qa
+    prompt: "Which Pod subresource must be allowed for kubectl exec?"
+    answer: "pods/exec"
+
+  - id: "clusterrole-cluster-admin"
+    type: qa
+    prompt: "Which default ClusterRole grants full control over every resource?"
+    answer: "cluster-admin"
+
+  - id: "clusterrole-view"
+    type: fill_blank
+    prompt: "The default ClusterRole _____ allows read-only access to most namespaced objects but not Secrets."
+    answer: "view"
+
+  - id: "clusterrole-edit"
+    type: qa
+    prompt: "Which default ClusterRole allows read/write on most namespaced objects but not Roles or RoleBindings?"
+    answer: "edit"
+
+  - id: "clusterrole-admin"
+    type: qa
+    prompt: "Which default ClusterRole, used with a RoleBinding, gives namespace-level admin including Roles and RoleBindings?"
+    answer: "admin"
+
+  - id: "rbac-aggregation"
+    type: fill_blank
+    prompt: "A ClusterRole with an _____ combines rules from other ClusterRoles selected by label."
+    answer: "aggregationRule"
+
+  - id: "rbac-escalate-verb"
+    type: qa
+    prompt: "Which special RBAC verb lets a user create or update Roles with permissions they do not hold?"
+    answer: "escalate"
+
+  - id: "rbac-bind-verb"
+    type: qa
+    prompt: "Which special RBAC verb lets a user create bindings to a role whose permissions they lack?"
+    answer: "bind"
+
+  - id: "rbac-impersonate-verb"
+    type: fill_blank
+    prompt: "The RBAC verb _____ allows acting as another user, group, or ServiceAccount."
+    answer: "impersonate"
+
+  - id: "can-i-cmd"
+    type: qa
+    prompt: "Which kubectl command checks whether you may perform an action, such as create pods?"
+    answer: "kubectl auth can-i"
+
+  - id: "can-i-as-flag"
+    type: qa
+    prompt: "Which kubectl flag runs a request as another user, for example with auth can-i? Give the flag including the leading dashes."
+    answer: "--as"
+
+  - id: "can-i-list-flag"
+    type: fill_blank
+    prompt: "kubectl auth can-i _____ shows every action you may perform in the namespace."
+    answer: "--list"
+
+  - id: "nodes-need-clusterrole"
+    type: qa
+    prompt: "Can a namespaced Role grant access to Nodes? Answer Yes or No."
+    answer: "No"
+
+  - id: "secret-base64"
+    type: fill_blank
+    prompt: "Values in a Secret's data field are _____-encoded, not encrypted."
+    answer: "base64"
+
+  - id: "secret-stringdata"
+    type: qa
+    prompt: "Which Secret field accepts plain-text values that the API server encodes for you?"
+    answer: "stringData"
+
+  - id: "secret-default-type"
+    type: fill_blank
+    prompt: "A Secret created without a type has type _____."
+    answer: "Opaque"
+
+  - id: "secret-tls-type"
+    type: qa
+    prompt: "Which Secret type holds a TLS certificate and private key?"
+    answer: "kubernetes.io/tls"
+
+  - id: "secret-docker-type"
+    type: qa
+    prompt: "Which Secret type stores registry credentials for pulling images?"
+    answer: "kubernetes.io/dockerconfigjson"
+
+  - id: "secret-size-limit"
+    type: fill_blank
+    prompt: "An individual Secret is limited to _____ of data. Answer with the size and unit, like 4 KiB."
+    answer: "1 MiB"
+
+  - id: "secret-immutable"
+    type: qa
+    prompt: "Which Secret field set to true prevents its data from being changed?"
+    answer: "immutable"
+
+  - id: "secret-volume-tmpfs"
+    type: fill_blank
+    prompt: "Secrets mounted as volumes are stored by the kubelet in _____, so they are not written to node disk."
+    answer: "tmpfs"
+
+  - id: "image-pull-secrets"
+    type: qa
+    prompt: "Which Pod field references Secrets used to pull images from a private registry?"
+    answer: "imagePullSecrets"
+
+  - id: "encryption-config-kind"
+    type: qa
+    prompt: "Which configuration kind tells the API server how to encrypt resources at rest?"
+    answer: "EncryptionConfiguration"
+
+  - id: "encryption-config-flag"
+    type: qa
+    prompt: "Which kube-apiserver flag points to the encryption at rest config file? Give the flag including the leading dashes."
+    answer: "--encryption-provider-config"
+
+  - id: "encryption-identity"
+    type: fill_blank
+    prompt: "The encryption provider _____ stores data unencrypted."
+    answer: "identity"
+
+  - id: "encryption-kms"
+    type: qa
+    prompt: "Which encryption at rest provider keeps the key encryption key in an external key management service? Give the provider name."
+    answer: "kms"
+
+  - id: "sealed-secrets"
+    type: qa
+    prompt: "Which Bitnami project lets you commit encrypted Secrets to Git that only the cluster controller can decrypt?"
+    answer: "Sealed Secrets"
+
+  - id: "external-secrets"
+    type: fill_blank
+    prompt: "The External _____ Operator syncs sensitive values from providers like HashiCorp Vault into native Kubernetes objects."
+    answer: "Secrets"
+
+  - id: "vault-tool"
+    type: qa
+    prompt: "Which HashiCorp tool is a common external secrets manager for Kubernetes?"
+    answer: "Vault"
+
+  - id: "secret-env-risk"
+    type: qa
+    prompt: "Which Secret consumption method is riskier because values can leak into logs or child processes: environment variables or volume mounts?"
+    answer: "environment variables"
+
+  - id: "pss-privileged"
+    type: fill_blank
+    prompt: "The Pod Security Standards level with no restrictions is _____."
+    answer: "Privileged"
+
+  - id: "psa-modes-audit"
+    type: qa
+    prompt: "Which Pod Security Admission mode records violations in the audit log without rejecting Pods?"
+    answer: "audit"
+
+  - id: "psa-modes-warn"
+    type: fill_blank
+    prompt: "The Pod Security Admission mode _____ returns a user-facing warning but still admits the Pod."
+    answer: "warn"
+
+  - id: "psa-version-label"
+    type: qa
+    prompt: "Which namespace label pins the Pod Security Standards version used by enforce mode?"
+    answer: "pod-security.kubernetes.io/enforce-version"
+
+  - id: "psa-builtin"
+    type: qa
+    prompt: "What is the name of the built-in admission controller that implements Pod Security Standards?"
+    answer: "PodSecurity"
+
+  - id: "psp-removed"
+    type: fill_blank
+    prompt: "Pod Security Admission replaced the removed _____ API."
+    answer: "PodSecurityPolicy"
+
+  - id: "psa-applies-to"
+    type: qa
+    prompt: "Is Pod Security Admission configured per namespace or per Deployment?"
+    answer: "per namespace"
+
+  - id: "runasuser-field"
+    type: qa
+    prompt: "Which securityContext field sets the numeric UID the container process runs as?"
+    answer: "runAsUser"
+
+  - id: "fsgroup-field"
+    type: fill_blank
+    prompt: "The Pod securityContext field _____ sets the group that owns mounted volumes."
+    answer: "fsGroup"
+
+  - id: "allow-priv-esc"
+    type: qa
+    prompt: "Which securityContext field, when false, stops a process from gaining more privileges than its parent?"
+    answer: "allowPrivilegeEscalation"
+
+  - id: "privileged-field"
+    type: fill_blank
+    prompt: "Setting securityContext _____: true gives a container nearly all host capabilities and devices."
+    answer: "privileged"
+
+  - id: "caps-drop-all"
+    type: qa
+    prompt: "In capabilities.drop, which value removes every Linux capability?"
+    answer: "ALL"
+
+  - id: "net-bind-service"
+    type: fill_blank
+    prompt: "The capability _____ lets a non-root process bind ports below 1024."
+    answer: "NET_BIND_SERVICE"
+
+  - id: "sys-admin-risk"
+    type: qa
+    prompt: "Which broad Linux capability is often called the new root and should almost never be added?"
+    answer: "SYS_ADMIN"
+
+  - id: "seccomp-runtimedefault"
+    type: fill_blank
+    prompt: "The seccompProfile type _____ applies the container runtime's default syscall filter."
+    answer: "RuntimeDefault"
+
+  - id: "seccomp-unconfined"
+    type: qa
+    prompt: "Which seccompProfile type disables syscall filtering?"
+    answer: "Unconfined"
+
+  - id: "seccomp-localhost"
+    type: qa
+    prompt: "Which seccompProfile type loads a custom profile file from the node?"
+    answer: "Localhost"
+
+  - id: "apparmor-lsm"
+    type: fill_blank
+    prompt: "_____ is a Linux security module that confines programs with per-program profiles, common on Ubuntu."
+    answer: "AppArmor"
+
+  - id: "selinux-lsm"
+    type: qa
+    prompt: "Which label-based Linux security module, common on RHEL, can be set with seLinuxOptions?"
+    answer: "SELinux"
+
+  - id: "container-overrides-pod"
+    type: qa
+    prompt: "If both Pod and container securityContext set runAsUser, which one wins? Answer Pod or container."
+    answer: "container"
+
+  - id: "restricted-requires"
+    type: fill_blank
+    prompt: "The Restricted level requires allowPrivilegeEscalation to be set to _____."
+    answer: "false"
+
+  - id: "restricted-caps"
+    type: qa
+    prompt: "Under the Restricted level, which single capability may be added back after dropping ALL?"
+    answer: "NET_BIND_SERVICE"
+
+  - id: "host-namespaces-risk"
+    type: qa
+    prompt: "Which Pod field shares the host's process ID namespace and is disallowed by Baseline?"
+    answer: "hostPID"
+
+  - id: "hostpath-risk"
+    type: fill_blank
+    prompt: "A _____ volume mounts a directory from the node and is a common container escape risk."
+    answer: "hostPath"
+
+  - id: "user-namespaces"
+    type: qa
+    prompt: "Which Pod field set to false runs the Pod in a separate user namespace?"
+    answer: "hostUsers"
+
+  - id: "enable-admission-flag"
+    type: qa
+    prompt: "Which kube-apiserver flag turns on extra admission plugins? Give the flag including the leading dashes."
+    answer: "--enable-admission-plugins"
+
+  - id: "mutating-webhook-kind"
+    type: fill_blank
+    prompt: "A _____ registers an external webhook that can modify objects during admission."
+    answer: "MutatingWebhookConfiguration"
+
+  - id: "validating-webhook-kind"
+    type: qa
+    prompt: "Which resource kind registers a webhook that can only accept or reject objects?"
+    answer: "ValidatingWebhookConfiguration"
+
+  - id: "vap-cel"
+    type: qa
+    prompt: "Which built-in resource validates objects with CEL expressions without running a webhook?"
+    answer: "ValidatingAdmissionPolicy"
+
+  - id: "cel-expansion"
+    type: fill_blank
+    prompt: "ValidatingAdmissionPolicy rules are written in the Common Expression _____."
+    answer: "Language"
+
+  - id: "webhook-failurepolicy"
+    type: qa
+    prompt: "Which webhook setting decides whether requests are rejected or allowed when the webhook is unreachable?"
+    answer: "failurePolicy"
+
+  - id: "noderestriction"
+    type: fill_blank
+    prompt: "The _____ admission plugin limits which Node and Pod objects a kubelet may modify."
+    answer: "NodeRestriction"
+
+  - id: "alwayspullimages"
+    type: qa
+    prompt: "Which admission plugin forces every new Pod to pull its image, protecting private images on shared nodes?"
+    answer: "AlwaysPullImages"
+
+  - id: "limitranger"
+    type: qa
+    prompt: "Which admission plugin applies default resource requests and limits in a namespace?"
+    answer: "LimitRanger"
+
+  - id: "opa-rego"
+    type: fill_blank
+    prompt: "Open Policy Agent policies are written in the _____ language."
+    answer: "Rego"
+
+  - id: "opa-expansion"
+    type: qa
+    prompt: "What does OPA stand for?"
+    answer: "Open Policy Agent"
+
+  - id: "gatekeeper-template"
+    type: qa
+    prompt: "Which Gatekeeper resource kind defines reusable Rego policy logic?"
+    answer: "ConstraintTemplate"
+
+  - id: "kyverno-clusterpolicy"
+    type: fill_blank
+    prompt: "A cluster-wide Kyverno policy is the resource kind _____."
+    answer: "ClusterPolicy"
+
+  - id: "kyverno-generate"
+    type: qa
+    prompt: "Besides validate and mutate, which Kyverno rule type creates new resources, such as a default NetworkPolicy per namespace?"
+    answer: "generate"
+
+  - id: "sbom-expansion"
+    type: qa
+    prompt: "What does SBOM stand for?"
+    answer: "Software Bill of Materials"
+
+  - id: "sbom-spdx"
+    type: fill_blank
+    prompt: "Two common SBOM formats are CycloneDX and _____."
+    answer: "SPDX"
+
+  - id: "sigstore-rekor"
+    type: qa
+    prompt: "Which Sigstore component is the transparency log for signatures?"
+    answer: "Rekor"
+
+  - id: "sigstore-fulcio"
+    type: fill_blank
+    prompt: "In Sigstore, _____ is the certificate authority that issues short-lived signing certificates."
+    answer: "Fulcio"
+
+  - id: "slsa-framework"
+    type: qa
+    prompt: "Which framework defines levels of software supply chain integrity, pronounced salsa?"
+    answer: "SLSA"
+
+  - id: "image-digest-pin"
+    type: fill_blank
+    prompt: "Referencing an image by its sha256 _____ instead of a tag guarantees the exact content pulled."
+    answer: "digest"
+
+  - id: "distroless-images"
+    type: qa
+    prompt: "Which kind of minimal base image contains only the app and its runtime dependencies, with no shell or package manager?"
+    answer: "distroless"
+
+  - id: "harbor-registry"
+    type: qa
+    prompt: "Which CNCF graduated container registry adds scanning, signing, and RBAC?"
+    answer: "Harbor"
+
+  - id: "latest-tag-risk"
+    type: fill_blank
+    prompt: "Avoid the _____ image tag because it is mutable and makes deployments unpredictable."
+    answer: "latest"
+
+  - id: "runtimeclass-kind"
+    type: qa
+    prompt: "Which resource kind lets a Pod choose a different container runtime handler, such as gVisor?"
+    answer: "RuntimeClass"
+
+  - id: "gvisor-sandbox"
+    type: fill_blank
+    prompt: "_____ is a sandbox that intercepts syscalls with a user-space kernel."
+    answer: "gVisor"
+
+  - id: "kata-containers"
+    type: qa
+    prompt: "Which project runs each Pod inside a lightweight virtual machine for stronger isolation?"
+    answer: "Kata Containers"
+
+  - id: "falco-maturity"
+    type: fill_blank
+    prompt: "Falco is a CNCF _____ project."
+    answer: "graduated"
+
+  - id: "audit-levels-metadata"
+    type: qa
+    prompt: "Which audit level logs request metadata but not request or response bodies?"
+    answer: "Metadata"
+
+  - id: "audit-levels-full"
+    type: fill_blank
+    prompt: "The most detailed audit level is _____."
+    answer: "RequestResponse"
+
+  - id: "audit-level-none"
+    type: qa
+    prompt: "Which audit level logs nothing for matching requests?"
+    answer: "None"
+
+  - id: "audit-policy-flag"
+    type: qa
+    prompt: "Which kube-apiserver flag points to the audit policy file? Give the flag including the leading dashes."
+    answer: "--audit-policy-file"
+
+  - id: "cis-benchmark"
+    type: qa
+    prompt: "Which organization publishes the Kubernetes security benchmark checked by kube-bench? Give the acronym."
+    answer: "CIS"
+
+  - id: "kube-bench"
+    type: fill_blank
+    prompt: "The tool _____ checks a cluster against the CIS Kubernetes Benchmark."
+    answer: "kube-bench"
+
+  - id: "kubescape"
+    type: qa
+    prompt: "Which CNCF project scans clusters and manifests for misconfigurations against frameworks like NSA and MITRE?"
+    answer: "Kubescape"
+
+  - id: "spiffe-expansion"
+    type: qa
+    prompt: "Which CNCF standard defines workload identities as URIs like spiffe://domain/path? Give the acronym."
+    answer: "SPIFFE"
+
+  - id: "spire-impl"
+    type: fill_blank
+    prompt: "_____ is the reference implementation of SPIFFE."
+    answer: "SPIRE"
+
+  - id: "svid"
+    type: qa
+    prompt: "In SPIFFE, what is the identity document a workload receives called? Give the acronym."
+    answer: "SVID"
+
+  - id: "csr-kind"
+    type: qa
+    prompt: "Which Kubernetes resource kind asks the cluster to sign a client certificate?"
+    answer: "CertificateSigningRequest"
+
+  - id: "csr-approve"
+    type: fill_blank
+    prompt: "Sign off on a pending certificate request with kubectl certificate _____ <name>."
+    answer: "approve"
+
+  - id: "cert-manager-issuer"
+    type: qa
+    prompt: "Which cert-manager resource kind can issue certificates in any namespace?"
+    answer: "ClusterIssuer"
+
+  - id: "cert-manager-acme"
+    type: fill_blank
+    prompt: "cert-manager gets free certificates from Let's Encrypt using the _____ protocol."
+    answer: "ACME"
+
+  - id: "etcd-protect"
+    type: qa
+    prompt: "Which control plane data store must be protected with TLS and restricted access because it holds all Secrets?"
+    answer: "etcd"

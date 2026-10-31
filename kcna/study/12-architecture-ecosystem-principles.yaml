@@ -58,3 +58,338 @@ cards:
     type: qa
     prompt: "Which lightweight Kubernetes distribution targets edge and constrained environments?"
     answer: "K3s"
+
+  - id: "def-service-meshes"
+    type: fill_blank
+    prompt: "The CNCF cloud native definition lists containers, service _____, microservices, immutable infrastructure, and declarative APIs as examples of the approach."
+    answer: "meshes"
+
+  - id: "def-immutable"
+    type: fill_blank
+    prompt: "The CNCF cloud native definition lists containers, service meshes, microservices, _____ infrastructure, and declarative APIs as examples of the approach."
+    answer: "immutable"
+
+  - id: "def-declarative"
+    type: fill_blank
+    prompt: "The CNCF cloud native definition lists containers, service meshes, microservices, immutable infrastructure, and _____ APIs as examples of the approach."
+    answer: "declarative"
+
+  - id: "def-toil"
+    type: fill_blank
+    prompt: "Combined with robust automation, cloud native techniques let engineers make high-impact changes frequently and predictably with minimal _____."
+    answer: "toil"
+
+  - id: "def-loosely"
+    type: fill_blank
+    prompt: "Cloud native systems are characterized by _____ coupled components that interoperate."
+    answer: "loosely"
+
+  - id: "immutable-infrastructure"
+    type: qa
+    prompt: "Which principle replaces servers or containers with new instances instead of modifying them in place? Answer with two words."
+    answer: "immutable infrastructure"
+
+  - id: "pets-vs-cattle"
+    type: fill_blank
+    prompt: "In the pets versus _____ analogy, cloud native servers are interchangeable and replaced rather than repaired."
+    answer: "cattle"
+
+  - id: "microservices"
+    type: fill_blank
+    prompt: "An architecture of small, independently deployable services is called _____."
+    answer: "microservices"
+
+  - id: "monolith"
+    type: qa
+    prompt: "What is an application built and deployed as a single unit called?"
+    answer: "monolith"
+
+  - id: "horizontal-scaling"
+    type: fill_blank
+    prompt: "Adding more instances of a service to handle load is _____ scaling."
+    answer: "horizontal"
+
+  - id: "vertical-scaling"
+    type: qa
+    prompt: "What two-word term describes giving an existing instance more CPU or memory?"
+    answer: "vertical scaling"
+
+  - id: "declarative-approach"
+    type: qa
+    prompt: "Which approach describes the desired end state rather than step-by-step commands: declarative or imperative?"
+    answer: "declarative"
+
+  - id: "desired-state"
+    type: fill_blank
+    prompt: "Kubernetes controllers continuously drive actual state toward the _____ state."
+    answer: "desired"
+
+  - id: "self-healing"
+    type: qa
+    prompt: "Which hyphenated term describes a system that automatically restarts or replaces failed components?"
+    answer: "self-healing"
+
+  - id: "stateless-services"
+    type: fill_blank
+    prompt: "Cloud native services are preferably _____, keeping persistent data in external backing services."
+    answer: "stateless"
+
+  - id: "circuit-breaker"
+    type: fill_blank
+    prompt: "A circuit _____ stops calls to a failing dependency for a time to prevent cascading failures."
+    answer: "breaker"
+
+  - id: "service-mesh"
+    type: qa
+    prompt: "Which infrastructure layer handles service-to-service traffic, mTLS, and retries through proxies? Answer with two words."
+    answer: "service mesh"
+
+  - id: "sidecar-proxy"
+    type: fill_blank
+    prompt: "A service mesh traditionally injects a _____ proxy container into each Pod."
+    answer: "sidecar"
+
+  - id: "istio-ambient"
+    type: qa
+    prompt: "What is Istio's sidecar-less data plane mode called? Answer with one word."
+    answer: "ambient"
+
+  - id: "envoy"
+    type: qa
+    prompt: "Which CNCF graduated proxy is used as Istio's data plane?"
+    answer: "Envoy"
+
+  - id: "linkerd"
+    type: qa
+    prompt: "Which CNCF graduated service mesh uses its own lightweight Rust micro-proxy?"
+    answer: "Linkerd"
+
+  - id: "serverless"
+    type: qa
+    prompt: "Which cloud model lets developers run code without managing servers, typically billed per execution?"
+    answer: "serverless"
+
+  - id: "faas"
+    type: qa
+    prompt: "What does FaaS stand for?"
+    answer: "function as a service"
+
+  - id: "scale-to-zero"
+    type: fill_blank
+    prompt: "Serverless platforms can scale idle workloads down to _____ replicas. Answer with a word."
+    answer: "zero"
+
+  - id: "cold-start"
+    type: fill_blank
+    prompt: "The extra latency when a serverless function starts from zero instances is called a _____ start."
+    answer: "cold"
+
+  - id: "cloudevents"
+    type: qa
+    prompt: "Which CNCF specification describes event data in a common, vendor-neutral format?"
+    answer: "CloudEvents"
+
+  - id: "cloudevents-maturity"
+    type: qa
+    prompt: "What is the CNCF maturity level of CloudEvents?"
+    answer: "Graduated"
+
+  - id: "event-driven"
+    type: qa
+    prompt: "Which hyphenated term describes an architecture that processes work in response to events such as messages or uploads?"
+    answer: "event-driven"
+
+  - id: "hpa"
+    type: qa
+    prompt: "Which Kubernetes autoscaler changes the number of Pod replicas based on observed metrics? Answer with the resource kind."
+    answer: "HorizontalPodAutoscaler"
+
+  - id: "vpa"
+    type: qa
+    prompt: "Which autoscaler adjusts Pod CPU and memory requests? Answer with the acronym."
+    answer: "VPA"
+
+  - id: "cluster-autoscaler"
+    type: qa
+    prompt: "Which component adds nodes when Pods cannot be scheduled and removes underused nodes? Answer with two words."
+    answer: "Cluster Autoscaler"
+
+  - id: "karpenter"
+    type: qa
+    prompt: "Which open source node autoscaler, originally built by AWS, provisions right-sized nodes directly for pending Pods?"
+    answer: "Karpenter"
+
+  - id: "hpa-metrics-server"
+    type: fill_blank
+    prompt: "The HPA reads Pod CPU and memory usage from the resource metrics API, usually served by _____."
+    answer: "metrics-server"
+
+  - id: "hpa-api-version"
+    type: qa
+    prompt: "Which API group and version provides the HPA with support for multiple and custom metrics? Answer like group/version."
+    answer: "autoscaling/v2"
+
+  - id: "oci-acronym"
+    type: qa
+    prompt: "What does OCI stand for in the container ecosystem?"
+    answer: "Open Container Initiative"
+
+  - id: "oci-distribution"
+    type: fill_blank
+    prompt: "The OCI _____ specification standardizes how registries push and pull content."
+    answer: "distribution"
+
+  - id: "runc"
+    type: fill_blank
+    prompt: "_____ is the OCI reference implementation of a low-level container runtime."
+    answer: "runc"
+
+  - id: "cri-acronym"
+    type: fill_blank
+    prompt: "CRI stands for Container _____ Interface."
+    answer: "Runtime"
+
+  - id: "cni-acronym"
+    type: qa
+    prompt: "What does CNI stand for?"
+    answer: "Container Network Interface"
+
+  - id: "csi-acronym"
+    type: qa
+    prompt: "What does CSI stand for?"
+    answer: "Container Storage Interface"
+
+  - id: "vendor-lock-in"
+    type: fill_blank
+    prompt: "Open standards such as OCI, CNI, and CSI reduce vendor _____."
+    answer: "lock-in"
+
+  - id: "gateway-api"
+    type: qa
+    prompt: "Which SIG Network API is the role-oriented successor to Ingress, with resources such as Gateway and HTTPRoute?"
+    answer: "Gateway API"
+
+  - id: "cncf-parent"
+    type: qa
+    prompt: "Which foundation is the CNCF part of?"
+    answer: "Linux Foundation"
+
+  - id: "cncf-founded"
+    type: qa
+    prompt: "In what year was the CNCF founded?"
+    answer: "2015"
+
+  - id: "cncf-seed-project"
+    type: fill_blank
+    prompt: "_____ was the seed project that Google contributed when the CNCF was founded."
+    answer: "Kubernetes"
+
+  - id: "first-graduated"
+    type: qa
+    prompt: "Which project was the first to graduate from the CNCF?"
+    answer: "Kubernetes"
+
+  - id: "second-graduated"
+    type: qa
+    prompt: "Which monitoring project was the second project to graduate from the CNCF?"
+    answer: "Prometheus"
+
+  - id: "cncf-landscape"
+    type: qa
+    prompt: "Which interactive CNCF site maps cloud native projects and products by category? Answer with two words."
+    answer: "CNCF Landscape"
+
+  - id: "graduation-audit"
+    type: fill_blank
+    prompt: "To graduate, a CNCF project must complete an independent third-party _____ audit."
+    answer: "security"
+
+  - id: "toc-votes"
+    type: qa
+    prompt: "Which CNCF body votes to accept projects and move them between maturity levels? Answer with the acronym."
+    answer: "TOC"
+
+  - id: "etcd"
+    type: qa
+    prompt: "Which CNCF graduated distributed key-value store holds all Kubernetes cluster state?"
+    answer: "etcd"
+
+  - id: "containerd"
+    type: qa
+    prompt: "Which CNCF graduated container runtime was originally extracted from Docker?"
+    answer: "containerd"
+
+  - id: "cri-o"
+    type: qa
+    prompt: "Which CNCF graduated container runtime was built specifically to implement the Kubernetes CRI?"
+    answer: "CRI-O"
+
+  - id: "coredns"
+    type: qa
+    prompt: "Which CNCF graduated project is the default cluster DNS server in Kubernetes?"
+    answer: "CoreDNS"
+
+  - id: "opa-rego"
+    type: fill_blank
+    prompt: "Open Policy Agent policies are written in the _____ language."
+    answer: "Rego"
+
+  - id: "falco"
+    type: qa
+    prompt: "Which CNCF graduated project detects runtime threats by watching kernel events and syscalls?"
+    answer: "Falco"
+
+  - id: "cilium"
+    type: qa
+    prompt: "Which CNCF graduated CNI plugin is built on eBPF?"
+    answer: "Cilium"
+
+  - id: "rook"
+    type: qa
+    prompt: "Which CNCF graduated project orchestrates Ceph storage on Kubernetes?"
+    answer: "Rook"
+
+  - id: "vitess"
+    type: qa
+    prompt: "Which CNCF graduated project horizontally scales MySQL?"
+    answer: "Vitess"
+
+  - id: "kubevirt"
+    type: qa
+    prompt: "Which CNCF project runs virtual machines alongside containers on Kubernetes?"
+    answer: "KubeVirt"
+
+  - id: "kubeedge"
+    type: qa
+    prompt: "Which CNCF project extends Kubernetes to edge nodes that may lose connectivity?"
+    answer: "KubeEdge"
+
+  - id: "spiffe"
+    type: fill_blank
+    prompt: "SPIFFE stands for Secure Production Identity Framework for _____."
+    answer: "Everyone"
+
+  - id: "cert-manager"
+    type: qa
+    prompt: "Which CNCF project automates issuing and renewing TLS certificates in Kubernetes?"
+    answer: "cert-manager"
+
+  - id: "dapr"
+    type: qa
+    prompt: "Which CNCF project offers building-block APIs such as state, pub/sub, and service invocation through a sidecar?"
+    answer: "Dapr"
+
+  - id: "finops"
+    type: qa
+    prompt: "What practice brings financial accountability to variable cloud spending across engineering and finance?"
+    answer: "FinOps"
+
+  - id: "opencost"
+    type: qa
+    prompt: "Which CNCF project measures and allocates Kubernetes costs?"
+    answer: "OpenCost"
+
+  - id: "kind"
+    type: qa
+    prompt: "Which tool runs local Kubernetes clusters using Docker containers as nodes? Give its short name."
+    answer: "kind"

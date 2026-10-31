@@ -183,3 +183,938 @@ cards:
     type: qa
     prompt: "What switches traffic in a blue-green deployment?"
     answer: "cutover"
+
+  - id: "cd-two-meanings"
+    type: fill_blank
+    prompt: "In CI/CD, the letters CD can mean continuous delivery or continuous _____."
+    answer: "deployment"
+
+  - id: "ci-automated-tests"
+    type: fill_blank
+    prompt: "In continuous integration, every merge triggers an automated build and automated _____. Give the plural noun."
+    answer: "tests"
+
+  - id: "pipeline-term"
+    type: qa
+    prompt: "What is the automated sequence of build, test, and deploy stages in CI/CD called?"
+    answer: "pipeline"
+
+  - id: "container-registry"
+    type: qa
+    prompt: "What kind of server stores and distributes container images? Answer with two words."
+    answer: "container registry"
+
+  - id: "build-once"
+    type: fill_blank
+    prompt: "A core delivery principle is to build an artifact _____ and deploy that same artifact to every environment."
+    answer: "once"
+
+  - id: "shift-left"
+    type: qa
+    prompt: "What two-word term describes moving testing and security checks earlier in the delivery pipeline?"
+    answer: "shift left"
+
+  - id: "devsecops"
+    type: qa
+    prompt: "What term describes integrating security practices throughout the DevOps lifecycle?"
+    answer: "DevSecOps"
+
+  - id: "trunk-based-dev"
+    type: qa
+    prompt: "Which branching model has developers integrate small changes into one main branch at least daily?"
+    answer: "trunk-based development"
+
+  - id: "pipeline-as-code"
+    type: fill_blank
+    prompt: "Defining CI/CD pipelines in version-controlled files is called pipeline as _____."
+    answer: "code"
+
+  - id: "iac-acronym"
+    type: qa
+    prompt: "What does IaC stand for?"
+    answer: "infrastructure as code"
+
+  - id: "tekton"
+    type: qa
+    prompt: "Which Kubernetes-native framework defines CI/CD pipelines with Task and Pipeline custom resources?"
+    answer: "Tekton"
+
+  - id: "tekton-taskrun"
+    type: fill_blank
+    prompt: "In Tekton, one execution of a Task is recorded as a _____."
+    answer: "TaskRun"
+
+  - id: "tekton-pipelinerun"
+    type: qa
+    prompt: "Which Tekton resource represents one execution of a Pipeline?"
+    answer: "PipelineRun"
+
+  - id: "jenkinsfile"
+    type: qa
+    prompt: "Which file defines a Jenkins pipeline as code? Give the file name."
+    answer: "Jenkinsfile"
+
+  - id: "github-actions-dir"
+    type: qa
+    prompt: "In which repository directory are GitHub Actions workflow files stored? Give the path."
+    answer: ".github/workflows"
+
+  - id: "cdf-foundation"
+    type: qa
+    prompt: "Jenkins, Tekton, and Spinnaker are hosted by which Linux Foundation sub-foundation? Give its short name, CD plus one word."
+    answer: "CD Foundation"
+
+  - id: "dora-deploy-frequency"
+    type: qa
+    prompt: "Which DORA metric measures how often an organization successfully releases to production?"
+    answer: "deployment frequency"
+
+  - id: "dora-change-failure-rate"
+    type: qa
+    prompt: "Which DORA metric measures the percentage of deployments that cause a failure in production?"
+    answer: "change failure rate"
+
+  - id: "dora-lead-time"
+    type: fill_blank
+    prompt: "The DORA metric that measures time from code commit to running in production is lead time for _____."
+    answer: "changes"
+
+  - id: "rollback-term"
+    type: qa
+    prompt: "What is returning a system to a previous known-good version called?"
+    answer: "rollback"
+
+  - id: "roll-forward"
+    type: qa
+    prompt: "What two-word term describes fixing a bad release by deploying a new fixed version instead of reverting?"
+    answer: "roll forward"
+
+  - id: "opengitops-count"
+    type: qa
+    prompt: "How many principles does OpenGitOps v1.0.0 define? Answer with a number."
+    answer: "4"
+
+  - id: "opengitops-declarative"
+    type: fill_blank
+    prompt: "OpenGitOps principle 1: a system managed by GitOps must have its desired state expressed _____."
+    answer: "declaratively"
+
+  - id: "opengitops-versioned"
+    type: fill_blank
+    prompt: "OpenGitOps principle 2, which requires a complete version history of desired state, is named Versioned and _____."
+    answer: "Immutable"
+
+  - id: "opengitops-pulled"
+    type: fill_blank
+    prompt: "OpenGitOps principle 3: software agents automatically _____ the desired state declarations from the source."
+    answer: "pull"
+
+  - id: "opengitops-reconciled"
+    type: fill_blank
+    prompt: "OpenGitOps principle 4: software agents _____ observe actual system state and attempt to apply the desired state."
+    answer: "continuously"
+
+  - id: "opengitops-project"
+    type: qa
+    prompt: "Which CNCF-hosted project, started by the GitOps Working Group, publishes vendor-neutral GitOps principles?"
+    answer: "OpenGitOps"
+
+  - id: "reconciliation"
+    type: qa
+    prompt: "What is the continuous process of comparing actual state with desired state and correcting differences called?"
+    answer: "reconciliation"
+
+  - id: "state-store"
+    type: qa
+    prompt: "In OpenGitOps terminology, what is the system that stores immutable versions of desired state declarations? Answer with two words."
+    answer: "state store"
+
+  - id: "push-model-credentials"
+    type: qa
+    prompt: "In push-based deployment, which system typically holds cluster credentials? Answer CI server or in-cluster agent."
+    answer: "CI server"
+
+  - id: "gitops-git-revert"
+    type: qa
+    prompt: "In GitOps, which git command creates a new commit that undoes a bad change and so triggers a rollback?"
+    answer: "git revert"
+
+  - id: "gitops-webhook-still-pull"
+    type: qa
+    prompt: "A Git webhook only tells a GitOps agent to fetch now; the agent still fetches from the state store. Is this still a pull-based model? Answer Yes or No."
+    answer: "Yes"
+
+  - id: "argocd-selfheal"
+    type: qa
+    prompt: "Which Argo CD automated sync field reverts live changes made outside Git? Give the field name."
+    answer: "selfHeal"
+
+  - id: "argocd-synced"
+    type: fill_blank
+    prompt: "Argo CD shows an Application's sync status as _____ when live state matches Git."
+    answer: "Synced"
+
+  - id: "argocd-outofsync"
+    type: fill_blank
+    prompt: "Argo CD shows the sync status _____ when live state differs from Git."
+    answer: "OutOfSync"
+
+  - id: "argocd-healthy"
+    type: qa
+    prompt: "Which Argo CD health status means all resources are working as expected?"
+    answer: "Healthy"
+
+  - id: "argocd-degraded"
+    type: qa
+    prompt: "Which Argo CD health status means a resource has failed, for example a Deployment that exceeded its progress deadline?"
+    answer: "Degraded"
+
+  - id: "argocd-progressing"
+    type: qa
+    prompt: "Which Argo CD health status means a resource is not yet healthy but is still being updated?"
+    answer: "Progressing"
+
+  - id: "argocd-appproject"
+    type: qa
+    prompt: "Which Argo CD custom resource groups Applications and restricts their allowed source repos and destinations?"
+    answer: "AppProject"
+
+  - id: "argocd-default-project"
+    type: fill_blank
+    prompt: "Every Argo CD installation has a built-in AppProject named _____."
+    answer: "default"
+
+  - id: "argocd-app-of-apps"
+    type: qa
+    prompt: "What Argo CD pattern uses one parent Application to deploy other Application manifests? Answer with three words."
+    answer: "app of apps"
+
+  - id: "argocd-cli-sync"
+    type: qa
+    prompt: "Which argocd CLI command syncs an Application named web? Give the full command."
+    answer: "argocd app sync web"
+
+  - id: "argocd-cli-diff"
+    type: qa
+    prompt: "Which argocd CLI subcommand compares an app's live state with its target state? Give the command without arguments."
+    answer: "argocd app diff"
+
+  - id: "argocd-sync-wave"
+    type: fill_blank
+    prompt: "Argo CD orders resources within a sync using the argocd.argoproj.io/sync-_____ annotation."
+    answer: "wave"
+
+  - id: "argocd-presync"
+    type: qa
+    prompt: "Which Argo CD resource hook runs before the application manifests are applied?"
+    answer: "PreSync"
+
+  - id: "argocd-postsync"
+    type: qa
+    prompt: "Which Argo CD resource hook runs after the sync completes and all resources are healthy?"
+    answer: "PostSync"
+
+  - id: "argocd-syncfail"
+    type: qa
+    prompt: "Which Argo CD resource hook runs when a sync operation fails?"
+    answer: "SyncFail"
+
+  - id: "argocd-namespace"
+    type: qa
+    prompt: "Into which namespace is Argo CD conventionally installed?"
+    answer: "argocd"
+
+  - id: "argo-workflows"
+    type: qa
+    prompt: "Which Argo project runs container-native workflows as steps or DAGs on Kubernetes?"
+    answer: "Argo Workflows"
+
+  - id: "argo-events"
+    type: qa
+    prompt: "Which Argo project triggers Kubernetes objects or workflows from event sources such as webhooks?"
+    answer: "Argo Events"
+
+  - id: "argo-maturity"
+    type: qa
+    prompt: "What is the Argo project's CNCF maturity level?"
+    answer: "Graduated"
+
+  - id: "flux-maturity"
+    type: fill_blank
+    prompt: "Flux is a CNCF _____ project."
+    answer: "Graduated"
+
+  - id: "flux-source-controller"
+    type: qa
+    prompt: "Which Flux controller fetches artifacts from Git, Helm, OCI, and bucket sources?"
+    answer: "source-controller"
+
+  - id: "flux-kustomize-controller"
+    type: qa
+    prompt: "Which Flux controller applies Flux Kustomization objects to the cluster?"
+    answer: "kustomize-controller"
+
+  - id: "flux-helm-controller"
+    type: qa
+    prompt: "Which Flux controller reconciles HelmRelease objects?"
+    answer: "helm-controller"
+
+  - id: "flux-notification-controller"
+    type: qa
+    prompt: "Which Flux controller handles inbound webhooks and outbound alerts to chat systems?"
+    answer: "notification-controller"
+
+  - id: "flux-image-automation"
+    type: fill_blank
+    prompt: "The Flux image-_____-controller commits updated image tags back to Git."
+    answer: "automation"
+
+  - id: "flux-image-reflector"
+    type: qa
+    prompt: "Which Flux controller scans container registries for new image tags?"
+    answer: "image-reflector-controller"
+
+  - id: "flux-gitrepository"
+    type: fill_blank
+    prompt: "In Flux, a _____ object defines a Git source and how often to poll it."
+    answer: "GitRepository"
+
+  - id: "flux-ocirepository"
+    type: fill_blank
+    prompt: "The Flux source kind _____ pulls manifests stored as OCI artifacts in a container registry."
+    answer: "OCIRepository"
+
+  - id: "flux-helmrepository"
+    type: qa
+    prompt: "Which Flux source kind points at a Helm chart repository?"
+    answer: "HelmRepository"
+
+  - id: "flux-bucket"
+    type: qa
+    prompt: "Which Flux source kind fetches artifacts from S3-compatible object storage?"
+    answer: "Bucket"
+
+  - id: "flux-bootstrap"
+    type: qa
+    prompt: "Which flux CLI command installs Flux and commits its own manifests to a Git repository? Give two words."
+    answer: "flux bootstrap"
+
+  - id: "flux-reconcile"
+    type: qa
+    prompt: "Which flux CLI command forces an immediate reconciliation instead of waiting for the interval? Give two words."
+    answer: "flux reconcile"
+
+  - id: "flux-suspend"
+    type: qa
+    prompt: "Which flux CLI command pauses reconciliation of a resource? Give two words."
+    answer: "flux suspend"
+
+  - id: "flux-gitops-toolkit"
+    type: fill_blank
+    prompt: "Flux v2 is built from a set of composable controllers called the GitOps _____."
+    answer: "Toolkit"
+
+  - id: "flux-interval"
+    type: fill_blank
+    prompt: "Flux source and Kustomization objects reconcile on a schedule set by their spec._____ field."
+    answer: "interval"
+
+  - id: "flagger"
+    type: qa
+    prompt: "Which Flux-family operator automates canary, A/B, and blue-green releases using service mesh or ingress metrics?"
+    answer: "Flagger"
+
+  - id: "helm-maturity"
+    type: qa
+    prompt: "What is Helm's CNCF maturity level?"
+    answer: "Graduated"
+
+  - id: "helm-chart-term"
+    type: fill_blank
+    prompt: "A Helm package of templated Kubernetes manifests is called a _____."
+    answer: "chart"
+
+  - id: "helm-release-term"
+    type: fill_blank
+    prompt: "Helm calls one installed instance of a chart in a cluster a _____."
+    answer: "release"
+
+  - id: "helm-revision-term"
+    type: fill_blank
+    prompt: "Each helm upgrade or rollback of a release creates a new release _____ number."
+    answer: "revision"
+
+  - id: "helm-chart-yaml"
+    type: qa
+    prompt: "Which chart file holds the chart's name, version, and apiVersion metadata? Give the file name."
+    answer: "Chart.yaml"
+
+  - id: "helm-values-yaml"
+    type: qa
+    prompt: "Which chart file holds default configuration values? Give the file name."
+    answer: "values.yaml"
+
+  - id: "helm-templates-dir"
+    type: fill_blank
+    prompt: "Helm chart template files live in the _____/ directory of the chart."
+    answer: "templates"
+
+  - id: "helm-charts-dir"
+    type: qa
+    prompt: "Which chart subdirectory holds dependency charts? Give the directory name."
+    answer: "charts"
+
+  - id: "helm-notes"
+    type: qa
+    prompt: "Which template file's rendered output is printed as usage notes after helm install? Give the file name."
+    answer: "NOTES.txt"
+
+  - id: "helm-helpers"
+    type: fill_blank
+    prompt: "Reusable named templates in a chart conventionally live in templates/_____."
+    answer: "_helpers.tpl"
+
+  - id: "helm-template-language"
+    type: qa
+    prompt: "Helm templates are based on the template engine of which programming language?"
+    answer: "Go"
+
+  - id: "helm-values-object"
+    type: fill_blank
+    prompt: "In a Helm template, user-supplied configuration is read through the built-in ._____ object."
+    answer: "Values"
+
+  - id: "helm-release-object"
+    type: fill_blank
+    prompt: "In a Helm template, {{ ._____.Name }} returns the name of the installed chart instance."
+    answer: "Release"
+
+  - id: "helm-appversion"
+    type: qa
+    prompt: "Which Chart.yaml field records the version of the application the chart deploys?"
+    answer: "appVersion"
+
+  - id: "helm-apiversion-v2"
+    type: fill_blank
+    prompt: "Charts that require Helm 3 declare apiVersion _____ in Chart.yaml."
+    answer: "v2"
+
+  - id: "helm-tiller"
+    type: fill_blank
+    prompt: "Helm 3 removed the in-cluster server component called _____."
+    answer: "Tiller"
+
+  - id: "helm-release-storage"
+    type: qa
+    prompt: "By default, which resource kind does Helm 3 use to store release records in the cluster? Answer with the resource kind."
+    answer: "Secret"
+
+  - id: "helm-install-cmd"
+    type: qa
+    prompt: "Which helm command installs a chart as a new release? Give two words."
+    answer: "helm install"
+
+  - id: "helm-upgrade-cmd"
+    type: qa
+    prompt: "Which helm command applies a new chart version or new values to an existing release? Give two words."
+    answer: "helm upgrade"
+
+  - id: "helm-upgrade-install"
+    type: fill_blank
+    prompt: "helm upgrade _____ installs the release if it does not exist yet. Give the flag including the leading dashes."
+    answer: "--install"
+
+  - id: "helm-rollback-cmd"
+    type: qa
+    prompt: "Which helm command returns a release to an earlier revision? Give two words."
+    answer: "helm rollback"
+
+  - id: "helm-uninstall-cmd"
+    type: qa
+    prompt: "Which helm command removes a release from the cluster? Give two words."
+    answer: "helm uninstall"
+
+  - id: "helm-template-cmd"
+    type: qa
+    prompt: "Which helm command renders chart templates locally without installing anything? Give two words."
+    answer: "helm template"
+
+  - id: "helm-lint-cmd"
+    type: qa
+    prompt: "Which helm command checks a chart for possible issues? Give two words."
+    answer: "helm lint"
+
+  - id: "helm-package-cmd"
+    type: qa
+    prompt: "Which helm command bundles a chart directory into a versioned .tgz archive? Give two words."
+    answer: "helm package"
+
+  - id: "helm-repo-add"
+    type: qa
+    prompt: "Which helm command registers a chart repository under a local name? Give three words."
+    answer: "helm repo add"
+
+  - id: "helm-history-cmd"
+    type: qa
+    prompt: "Which helm command lists the revisions of a release? Give two words."
+    answer: "helm history"
+
+  - id: "helm-list-cmd"
+    type: qa
+    prompt: "Which helm command lists installed releases? Give two words."
+    answer: "helm list"
+
+  - id: "helm-show-values"
+    type: qa
+    prompt: "Which helm command prints a chart's default values? Give three words."
+    answer: "helm show values"
+
+  - id: "helm-dependency-update"
+    type: qa
+    prompt: "Which helm command downloads the dependencies declared in Chart.yaml into charts/? Give three words."
+    answer: "helm dependency update"
+
+  - id: "helm-set-flag"
+    type: fill_blank
+    prompt: "To override a single chart value on the command line, pass the _____ flag. Include the leading dashes."
+    answer: "--set"
+
+  - id: "helm-values-flag"
+    type: qa
+    prompt: "Which long-form helm flag supplies a values file? Include the leading dashes."
+    answer: "--values"
+
+  - id: "helm-dry-run"
+    type: qa
+    prompt: "Which helm install flag simulates an install without changing the cluster? Include the leading dashes."
+    answer: "--dry-run"
+
+  - id: "helm-create-namespace"
+    type: qa
+    prompt: "Which helm install flag creates the target namespace if it does not exist? Include the leading dashes."
+    answer: "--create-namespace"
+
+  - id: "helm-oci"
+    type: fill_blank
+    prompt: "Besides classic chart repositories, Helm 3 can push and pull charts from _____ registries. Give the acronym."
+    answer: "OCI"
+
+  - id: "helm-pre-install-hook"
+    type: fill_blank
+    prompt: "A Helm hook annotated with the value _____ runs after templates render but before any resources are created on install."
+    answer: "pre-install"
+
+  - id: "artifact-hub"
+    type: qa
+    prompt: "Which CNCF web application is used to find and publish Helm charts and other cloud native packages?"
+    answer: "Artifact Hub"
+
+  - id: "kustomization-file"
+    type: qa
+    prompt: "Which file must exist in a Kustomize directory? Give the file name."
+    answer: "kustomization.yaml"
+
+  - id: "kubectl-apply-k"
+    type: fill_blank
+    prompt: "kubectl apply _____ applies a Kustomize directory. Give the short flag including the leading dash."
+    answer: "-k"
+
+  - id: "kubectl-kustomize"
+    type: qa
+    prompt: "Which kubectl subcommand renders a Kustomize directory to stdout without applying it? Give two words."
+    answer: "kubectl kustomize"
+
+  - id: "kustomize-builtin-version"
+    type: qa
+    prompt: "Since which kubectl minor version has Kustomize been built into kubectl? Answer like 1.xx."
+    answer: "1.14"
+
+  - id: "kustomize-base"
+    type: fill_blank
+    prompt: "In Kustomize, the shared set of resources that environment overlays build on is called the _____."
+    answer: "base"
+
+  - id: "kustomize-no-templates"
+    type: qa
+    prompt: "Does Kustomize use templates with placeholders? Answer Yes or No."
+    answer: "No"
+
+  - id: "kustomize-nameprefix"
+    type: fill_blank
+    prompt: "The kustomization field _____ adds a string in front of every resource name."
+    answer: "namePrefix"
+
+  - id: "kustomize-namesuffix"
+    type: fill_blank
+    prompt: "The kustomization field _____ appends a string to every resource name."
+    answer: "nameSuffix"
+
+  - id: "kustomize-configmapgenerator"
+    type: qa
+    prompt: "Which kustomization field creates ConfigMaps from files or literals?"
+    answer: "configMapGenerator"
+
+  - id: "kustomize-secretgenerator"
+    type: qa
+    prompt: "Which kustomization field creates Secrets from files or literals?"
+    answer: "secretGenerator"
+
+  - id: "kustomize-hash-suffix"
+    type: fill_blank
+    prompt: "Kustomize generators append a content _____ suffix to generated names so that data changes trigger a rollout."
+    answer: "hash"
+
+  - id: "kustomize-images"
+    type: qa
+    prompt: "Which kustomization field overrides image names and tags without editing the manifests?"
+    answer: "images"
+
+  - id: "kustomize-patches"
+    type: qa
+    prompt: "Which kustomization field lists strategic merge or JSON 6902 patches to apply?"
+    answer: "patches"
+
+  - id: "kustomize-resources"
+    type: fill_blank
+    prompt: "The kustomization _____ field lists the manifest files and directories to include in the build."
+    answer: "resources"
+
+  - id: "maxsurge-default"
+    type: fill_blank
+    prompt: "The default maxSurge for a Deployment rolling update is _____. Answer as a percentage."
+    answer: "25%"
+
+  - id: "maxunavailable-default"
+    type: qa
+    prompt: "What is the default maxUnavailable for a Deployment rolling update? Answer as a percentage."
+    answer: "25%"
+
+  - id: "maxsurge-zero-requires"
+    type: qa
+    prompt: "If maxSurge is 0, which other rolling update field must be greater than 0?"
+    answer: "maxUnavailable"
+
+  - id: "rollout-status"
+    type: qa
+    prompt: "Which kubectl command watches a Deployment rollout until it completes? Give the command without arguments."
+    answer: "kubectl rollout status"
+
+  - id: "rollout-history"
+    type: qa
+    prompt: "Which kubectl command lists a Deployment's rollout revisions? Give the command without arguments."
+    answer: "kubectl rollout history"
+
+  - id: "rollout-to-revision"
+    type: fill_blank
+    prompt: "kubectl rollout undo deployment/web _____=2 rolls back to revision 2. Give the flag including the leading dashes."
+    answer: "--to-revision"
+
+  - id: "rollout-pause"
+    type: qa
+    prompt: "Which kubectl command stops a Deployment from rolling out while you make several changes? Give the command without arguments."
+    answer: "kubectl rollout pause"
+
+  - id: "rollout-resume"
+    type: qa
+    prompt: "Which kubectl command lets a paused Deployment roll out again? Give the command without arguments."
+    answer: "kubectl rollout resume"
+
+  - id: "rollout-restart"
+    type: qa
+    prompt: "Which kubectl command replaces all Pods of a Deployment by triggering a new rollout without changing the image? Give the command without arguments."
+    answer: "kubectl rollout restart"
+
+  - id: "kubectl-set-image"
+    type: qa
+    prompt: "Which kubectl command updates a container image in a Deployment imperatively? Give three words."
+    answer: "kubectl set image"
+
+  - id: "kubectl-scale"
+    type: qa
+    prompt: "Which kubectl command changes a Deployment's replica count imperatively? Give two words."
+    answer: "kubectl scale"
+
+  - id: "revision-trigger"
+    type: fill_blank
+    prompt: "A Deployment creates a new rollout revision only when its Pod _____ changes."
+    answer: "template"
+
+  - id: "scale-no-revision"
+    type: qa
+    prompt: "Does scaling a Deployment's replicas create a new rollout revision? Answer Yes or No."
+    answer: "No"
+
+  - id: "pod-template-hash"
+    type: fill_blank
+    prompt: "The Deployment controller adds the _____ label to ReplicaSets and Pods to tell revisions apart."
+    answer: "pod-template-hash"
+
+  - id: "change-cause"
+    type: fill_blank
+    prompt: "The kubernetes.io/_____ annotation records the reason shown for a revision in rollout history."
+    answer: "change-cause"
+
+  - id: "progress-deadline-field"
+    type: fill_blank
+    prompt: "The Deployment field that sets how long a rollout may make no progress before it is reported as failed is _____."
+    answer: "progressDeadlineSeconds"
+
+  - id: "progress-deadline-default"
+    type: qa
+    prompt: "What is the default value of progressDeadlineSeconds? Answer with a number."
+    answer: "600"
+
+  - id: "progress-deadline-reason"
+    type: qa
+    prompt: "Which condition reason does a Deployment report when its rollout exceeds the progress deadline?"
+    answer: "ProgressDeadlineExceeded"
+
+  - id: "revision-history-default"
+    type: qa
+    prompt: "What is the default revisionHistoryLimit for a Deployment? Answer with a number."
+    answer: "10"
+
+  - id: "min-ready-seconds"
+    type: fill_blank
+    prompt: "The Deployment field _____ sets how long a new Pod must be ready without crashing before it counts as available."
+    answer: "minReadySeconds"
+
+  - id: "readiness-gates-rollout"
+    type: qa
+    prompt: "Which probe type decides when a new Pod can receive traffic and so paces a rolling update? Answer with two words."
+    answer: "readiness probe"
+
+  - id: "deployment-manages-rs"
+    type: fill_blank
+    prompt: "A Deployment creates a _____ to run each version of its Pods. Answer with the resource kind."
+    answer: "ReplicaSet"
+
+  - id: "statefulset-ondelete"
+    type: qa
+    prompt: "Which StatefulSet update strategy replaces Pods only when you delete them manually?"
+    answer: "OnDelete"
+
+  - id: "statefulset-partition"
+    type: fill_blank
+    prompt: "In a StatefulSet rolling update, setting _____ means only Pods with an ordinal greater than or equal to that value are updated."
+    answer: "partition"
+
+  - id: "daemonset-default-strategy"
+    type: qa
+    prompt: "What is the default update strategy for a DaemonSet?"
+    answer: "RollingUpdate"
+
+  - id: "kubectl-apply"
+    type: qa
+    prompt: "Which kubectl command applies manifests declaratively and records the configuration for later updates? Give two words."
+    answer: "kubectl apply"
+
+  - id: "kubectl-diff"
+    type: qa
+    prompt: "Which kubectl command shows how a manifest differs from the live object before applying it? Give two words."
+    answer: "kubectl diff"
+
+  - id: "server-side-apply"
+    type: fill_blank
+    prompt: "kubectl apply _____ performs the merge on the API server and tracks field ownership. Give the flag including the leading dashes."
+    answer: "--server-side"
+
+  - id: "recreate-use-case"
+    type: qa
+    prompt: "Which Deployment strategy suits an app that cannot run two versions at the same time?"
+    answer: "Recreate"
+
+  - id: "bluegreen-capacity"
+    type: qa
+    prompt: "Which release pattern temporarily needs about double the normal capacity because two full environments run at once?"
+    answer: "blue-green"
+
+  - id: "bluegreen-service-selector"
+    type: fill_blank
+    prompt: "In plain Kubernetes, a blue-green switch can be done by changing a Service's _____ to match the new Pods' labels."
+    answer: "selector"
+
+  - id: "ab-testing"
+    type: qa
+    prompt: "Which release technique routes users by attributes such as headers or cookies to compare two versions on business metrics?"
+    answer: "A/B testing"
+
+  - id: "traffic-mirroring"
+    type: fill_blank
+    prompt: "Traffic _____ copies live requests to a new version and discards its responses."
+    answer: "mirroring"
+
+  - id: "dark-launch"
+    type: fill_blank
+    prompt: "Deploying a feature to production while keeping it hidden from users is called a dark _____."
+    answer: "launch"
+
+  - id: "blast-radius"
+    type: fill_blank
+    prompt: "Canary releases limit the blast _____ of a bad version."
+    answer: "radius"
+
+  - id: "argo-rollouts-rollout-kind"
+    type: qa
+    prompt: "Which custom resource kind does Argo Rollouts use in place of a Deployment?"
+    answer: "Rollout"
+
+  - id: "argo-rollouts-analysistemplate"
+    type: qa
+    prompt: "Which Argo Rollouts resource defines the metric queries used to judge a canary?"
+    answer: "AnalysisTemplate"
+
+  - id: "argo-rollouts-analysisrun"
+    type: fill_blank
+    prompt: "Each execution of an Argo Rollouts analysis is recorded as an _____."
+    answer: "AnalysisRun"
+
+  - id: "gateway-api-weight"
+    type: fill_blank
+    prompt: "Gateway API HTTPRoute backendRefs use a _____ field to split traffic between Services."
+    answer: "weight"
+
+  - id: "service-mesh-split"
+    type: qa
+    prompt: "Which infrastructure layer can shift a percentage of traffic between versions using proxies, without app code changes? Answer with two words."
+    answer: "service mesh"
+
+  - id: "openfeature"
+    type: qa
+    prompt: "Which CNCF project defines a vendor-neutral API standard for feature flagging?"
+    answer: "OpenFeature"
+
+  - id: "twelve-factor-config"
+    type: fill_blank
+    prompt: "The Twelve-Factor App stores config in the _____."
+    answer: "environment"
+
+  - id: "twelve-factor-logs"
+    type: fill_blank
+    prompt: "The Twelve-Factor App treats logs as event _____."
+    answer: "streams"
+
+  - id: "twelve-factor-processes"
+    type: fill_blank
+    prompt: "The Twelve-Factor App runs the app as one or more _____ processes that share nothing."
+    answer: "stateless"
+
+  - id: "twelve-factor-parity"
+    type: qa
+    prompt: "Which Twelve-Factor principle keeps development, staging, and production as similar as possible?"
+    answer: "dev/prod parity"
+
+  - id: "configmap-size-limit"
+    type: qa
+    prompt: "What is the maximum size of the data in a single ConfigMap?"
+    answer: "1 MiB"
+
+  - id: "secret-base64"
+    type: fill_blank
+    prompt: "Secret values under the data field are _____-encoded, not encrypted."
+    answer: "base64"
+
+  - id: "configmap-immutable"
+    type: qa
+    prompt: "Which ConfigMap and Secret field prevents changes to the data after creation?"
+    answer: "immutable"
+
+  - id: "envfrom"
+    type: qa
+    prompt: "Which container field imports every key of a ConfigMap as environment variables?"
+    answer: "envFrom"
+
+  - id: "env-not-refreshed"
+    type: qa
+    prompt: "When a ConfigMap changes, are environment variables in already-running containers updated? Answer Yes or No."
+    answer: "No"
+
+  - id: "external-secrets"
+    type: qa
+    prompt: "Which operator syncs secrets from external stores such as Vault into Kubernetes Secrets?"
+    answer: "External Secrets Operator"
+
+  - id: "sealed-secrets"
+    type: qa
+    prompt: "Which tool encrypts Secrets into a custom resource that can be committed safely to Git and is decrypted only in-cluster?"
+    answer: "Sealed Secrets"
+
+  - id: "cosign"
+    type: qa
+    prompt: "Which Sigstore tool signs and verifies container images?"
+    answer: "cosign"
+
+  - id: "sbom"
+    type: qa
+    prompt: "What does SBOM stand for?"
+    answer: "software bill of materials"
+
+  - id: "trivy"
+    type: qa
+    prompt: "Which open source scanner from Aqua Security checks images for known CVEs and misconfigurations?"
+    answer: "Trivy"
+
+  - id: "slsa"
+    type: qa
+    prompt: "Which supply-chain framework, pronounced salsa, defines levels for build provenance and integrity? Give the acronym."
+    answer: "SLSA"
+
+  - id: "semver-patch"
+    type: fill_blank
+    prompt: "Semantic versioning uses the format MAJOR.MINOR._____."
+    answer: "PATCH"
+
+  - id: "latest-tag"
+    type: qa
+    prompt: "Which image tag should be avoided in production because it is mutable and unpredictable?"
+    answer: "latest"
+
+  - id: "digest-prefix"
+    type: fill_blank
+    prompt: "An image digest reference looks like nginx@_____:<hash>. Give the algorithm name."
+    answer: "sha256"
+
+  - id: "operator-pattern"
+    type: qa
+    prompt: "Which pattern encodes operational knowledge in a custom controller that manages a custom resource? Answer with two words."
+    answer: "operator pattern"
+
+  - id: "backstage"
+    type: qa
+    prompt: "Which CNCF project is a framework for building internal developer portals with a software catalog?"
+    answer: "Backstage"
+
+  - id: "golden-path"
+    type: qa
+    prompt: "Which platform engineering term names an opinionated, supported, self-service route to build and deploy software? Answer with two words."
+    answer: "golden path"
+
+  - id: "crossplane"
+    type: qa
+    prompt: "Which CNCF project provisions cloud infrastructure through Kubernetes custom resources and compositions?"
+    answer: "Crossplane"
+
+  - id: "knative-serving"
+    type: fill_blank
+    prompt: "Knative _____ runs request-driven containers that can scale to zero."
+    answer: "Serving"
+
+  - id: "knative-eventing"
+    type: qa
+    prompt: "Which Knative component routes CloudEvents between producers and consumers? Answer with one word."
+    answer: "Eventing"
+
+  - id: "keda-scaledobject"
+    type: qa
+    prompt: "Which KEDA custom resource connects a Deployment to an event-source trigger?"
+    answer: "ScaledObject"
+
+  - id: "keda-scaledjob"
+    type: qa
+    prompt: "Which KEDA custom resource runs event-driven work as Kubernetes Jobs?"
+    answer: "ScaledJob"
+
+  - id: "keda-zero"
+    type: qa
+    prompt: "Unlike the HPA on its own, KEDA can scale a Deployment down to how many replicas? Answer with a number."
+    answer: "0"

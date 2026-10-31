@@ -68,3 +68,478 @@ cards:
     type: qa
     prompt: Which Flux Kustomization field gates reconciliation on another Kustomization being healthy?
     answer: dependsOn
+
+  - id: pat-k8s-default-strategy
+    type: qa
+    prompt: What is the default strategy type of a Kubernetes Deployment? Give the exact field value.
+    answer: RollingUpdate
+
+  - id: pat-k8s-recreate-value
+    type: fill_blank
+    prompt: Setting a Deployment's spec.strategy.type to _____ kills all existing pods before new ones are created.
+    answer: Recreate
+
+  - id: pat-recreate-downside
+    type: fill_blank
+    prompt: The main drawback of the Recreate strategy is a period of _____.
+    answer: downtime
+
+  - id: pat-maxsurge
+    type: qa
+    prompt: Which RollingUpdate field limits how many pods can be created above the desired replica count during an update?
+    answer: maxSurge
+
+  - id: pat-maxunavailable
+    type: qa
+    prompt: Which RollingUpdate field limits how many pods can be unavailable during an update?
+    answer: maxUnavailable
+
+  - id: pat-surge-default
+    type: fill_blank
+    prompt: The default value of both maxSurge and maxUnavailable for a Deployment is _____.
+    answer: 25%
+
+  - id: pat-surge-both-zero
+    type: qa
+    prompt: Can maxSurge and maxUnavailable both be set to 0? Answer Yes or No.
+    answer: "No"
+
+  - id: pat-rollout-status
+    type: qa
+    prompt: Which kubectl rollout subcommand watches a Deployment until its rollout completes? Give the subcommand only.
+    answer: status
+
+  - id: pat-rollout-undo
+    type: qa
+    prompt: Which kubectl rollout subcommand reverts a Deployment to its previous revision? Give the subcommand only.
+    answer: undo
+
+  - id: pat-rollout-history
+    type: qa
+    prompt: Which kubectl rollout subcommand lists a Deployment's revisions? Give the subcommand only.
+    answer: history
+
+  - id: pat-rollout-pause
+    type: qa
+    prompt: Which kubectl rollout subcommand halts a Deployment rollout so several changes can be batched? Give the subcommand only.
+    answer: pause
+
+  - id: pat-rollout-restart
+    type: qa
+    prompt: Which kubectl rollout subcommand triggers a rolling restart of pods without a spec change? Give the subcommand only.
+    answer: restart
+
+  - id: pat-revision-history-limit
+    type: qa
+    prompt: Which Deployment field sets how many old ReplicaSets are kept for rollback?
+    answer: revisionHistoryLimit
+
+  - id: pat-revision-history-default
+    type: fill_blank
+    prompt: A Deployment keeps _____ old ReplicaSets by default.
+    answer: "10"
+
+  - id: pat-progress-deadline
+    type: qa
+    prompt: Which Deployment field sets how long a rollout may make no progress before it is reported as failed?
+    answer: progressDeadlineSeconds
+
+  - id: pat-progress-deadline-default
+    type: fill_blank
+    prompt: The default progressDeadlineSeconds of a Deployment is _____ seconds.
+    answer: "600"
+
+  - id: pat-minready
+    type: qa
+    prompt: Which Deployment field sets how long a new pod must be ready without crashing before it counts as available?
+    answer: minReadySeconds
+
+  - id: pat-readiness
+    type: qa
+    prompt: Which probe type decides when a new pod may receive Service traffic during a rolling update? Answer with one word.
+    answer: readiness
+
+  - id: pat-replicaset
+    type: qa
+    prompt: Which resource kind does a Deployment create for each new pod template revision?
+    answer: ReplicaSet
+
+  - id: pat-template-hash
+    type: qa
+    prompt: Which label does a Deployment controller add to pods to tie them to their ReplicaSet?
+    answer: pod-template-hash
+
+  - id: pat-sts-ondelete
+    type: qa
+    prompt: Which StatefulSet updateStrategy type updates pods only when they are manually deleted?
+    answer: OnDelete
+
+  - id: pat-sts-partition
+    type: qa
+    prompt: Which StatefulSet rolling update field stages an update so only pods with an ordinal at or above it are updated?
+    answer: partition
+
+  - id: pat-ds-default
+    type: fill_blank
+    prompt: A DaemonSet's default updateStrategy type is _____.
+    answer: RollingUpdate
+
+  - id: pat-pdb
+    type: qa
+    prompt: Which Kubernetes resource kind limits voluntary disruptions so a minimum number of pods stays available?
+    answer: PodDisruptionBudget
+
+  - id: pat-bluegreen-service
+    type: qa
+    prompt: In plain Kubernetes blue-green, which resource kind is repointed to switch traffic to the new pods?
+    answer: Service
+
+  - id: pat-bluegreen-selector
+    type: fill_blank
+    prompt: In plain Kubernetes blue-green, traffic is switched by changing the Service's label _____.
+    answer: selector
+
+  - id: pat-bluegreen-green
+    type: qa
+    prompt: In blue-green naming, which colour usually denotes the new version?
+    answer: green
+
+  - id: pat-canary-mines
+    type: fill_blank
+    prompt: The canary strategy is named after canaries used in coal _____ as early warnings.
+    answer: mines
+
+  - id: pat-canary-metrics
+    type: qa
+    prompt: What kind of data, such as error rate and latency, should decide whether a canary is widened? Answer with one word.
+    answer: metrics
+
+  - id: pat-canary-blast
+    type: fill_blank
+    prompt: A canary limits the _____ radius of a bad release to a small share of users.
+    answer: blast
+
+  - id: pat-rolling-mixed
+    type: fill_blank
+    prompt: During a rolling update, the old and new _____ serve traffic at the same time.
+    answer: versions
+
+  - id: pat-shadow-mirroring
+    type: qa
+    prompt: What is another name for the shadow pattern? Answer with a two-word term beginning with "traffic".
+    answer: traffic mirroring
+
+  - id: pat-shadow-side-effects
+    type: fill_blank
+    prompt: Shadowing a service that charges cards risks _____ side effects, such as double payments.
+    answer: duplicate
+
+  - id: pat-ab-affinity
+    type: qa
+    prompt: Which load-balancer feature keeps a user on the same variant across requests in A/B testing? Answer with a two-word term beginning with "session".
+    answer: session affinity
+
+  - id: pat-ab-business
+    type: fill_blank
+    prompt: A/B testing compares variants to measure user _____, not just technical health.
+    answer: behaviour
+
+  - id: pat-dark-launch
+    type: qa
+    prompt: What is deploying a feature to production while keeping it hidden from users called? Answer with a two-word term.
+    answer: dark launch
+
+  - id: pat-kill-switch
+    type: qa
+    prompt: Which feature-flag use disables a misbehaving feature instantly in production? Answer with a two-word term.
+    answer: kill switch
+
+  - id: pat-flag-decouple
+    type: fill_blank
+    prompt: Feature flags decouple deployment from _____.
+    answer: release
+
+  - id: pat-openfeature
+    type: qa
+    prompt: Which CNCF project defines a vendor-neutral feature flagging API and SDKs?
+    answer: OpenFeature
+
+  - id: pat-ring
+    type: qa
+    prompt: Which strategy releases to successive user groups such as internal staff, then early adopters, then everyone? Answer with a two-word term.
+    answer: ring deployment
+
+  - id: pat-roll-forward
+    type: qa
+    prompt: A team fixes a failed release by shipping a newer fixed version instead of reverting. What is this called? Answer in the form "roll ...".
+    answer: roll forward
+
+  - id: pat-release-train
+    type: qa
+    prompt: What is shipping releases on a fixed schedule, regardless of which features are ready, called? Answer with a two-word term.
+    answer: release train
+
+  - id: pat-deployed-not-released
+    type: qa
+    prompt: Version 2 is running in production but no users can reach it yet. Has it been deployed or released?
+    answer: deployed
+
+  - id: pat-expand-contract
+    type: qa
+    prompt: Which database migration pattern adds new schema first and removes old schema later so two app versions can coexist? Answer in the form "expand and ...".
+    answer: expand and contract
+
+  - id: pat-build-once
+    type: fill_blank
+    prompt: A key release practice is to build an artifact _____ and promote that same artifact through environments.
+    answer: once
+
+  - id: pat-promotion
+    type: qa
+    prompt: What is moving a tested version from one environment's configuration to the next called? Answer with one word.
+    answer: promotion
+
+  - id: pat-promotion-pr
+    type: qa
+    prompt: Which GitHub artifact is typically opened to promote a new image tag into the production configuration? Answer with a two-word term.
+    answer: pull request
+
+  - id: pat-overlay
+    type: qa
+    prompt: Which Kustomize concept holds environment-specific patches on top of shared manifests?
+    answer: overlay
+
+  - id: pat-base
+    type: fill_blank
+    prompt: In Kustomize, shared manifests live in a _____ that environment overlays reference.
+    answer: base
+
+  - id: pat-kustomize-images
+    type: qa
+    prompt: Which kustomization.yaml field overrides an image tag without editing the Deployment manifest?
+    answer: images
+
+  - id: pat-flux-image-automation
+    type: qa
+    prompt: Which Flux controller commits updated image tags back to Git?
+    answer: image-automation-controller
+
+  - id: pat-flux-image-reflector
+    type: qa
+    prompt: Which Flux controller scans container registries for available image tags?
+    answer: image-reflector-controller
+
+  - id: pat-flux-imagepolicy
+    type: qa
+    prompt: Which Flux custom resource kind selects the latest image tag using a semver range?
+    answer: ImagePolicy
+
+  - id: pat-argocd-image-updater
+    type: qa
+    prompt: Which Argo project automatically updates image versions of Argo CD applications?
+    answer: Argo CD Image Updater
+
+  - id: pat-semver-major
+    type: qa
+    prompt: In semantic versioning MAJOR.MINOR.PATCH, which part increments for backward-incompatible changes?
+    answer: MAJOR
+
+  - id: pat-semver-minor
+    type: qa
+    prompt: In semantic versioning, which part increments for new backward-compatible functionality?
+    answer: MINOR
+
+  - id: pat-semver-patch
+    type: fill_blank
+    prompt: In semantic versioning, a backward-compatible bug fix increments the _____ version.
+    answer: PATCH
+
+  - id: pat-trunk
+    type: qa
+    prompt: Which branching model has developers merge small changes into one main branch frequently? Answer with a hyphenated term ending in "development".
+    answer: trunk-based development
+
+  - id: pat-gitops-rollback
+    type: fill_blank
+    prompt: In GitOps, the preferred rollback of a bad release is a git _____ of the release commit.
+    answer: revert
+
+  - id: pat-hook-annotation
+    type: qa
+    prompt: Which annotation marks a resource as an Argo CD resource hook?
+    answer: argocd.argoproj.io/hook
+
+  - id: pat-presync
+    type: qa
+    prompt: Which Argo CD hook runs before manifests are applied, for example a database migration Job?
+    answer: PreSync
+
+  - id: pat-postsync
+    type: qa
+    prompt: Which Argo CD hook runs after all Sync resources are applied and healthy, for example smoke tests?
+    answer: PostSync
+
+  - id: pat-syncfail
+    type: qa
+    prompt: Which Argo CD hook runs when a sync operation fails?
+    answer: SyncFail
+
+  - id: pat-hook-succeeded
+    type: qa
+    prompt: Which Argo CD hook deletion policy deletes the hook after it succeeds?
+    answer: HookSucceeded
+
+  - id: pat-before-hook-creation
+    type: qa
+    prompt: Which Argo CD hook deletion policy deletes the existing hook before a new one is created?
+    answer: BeforeHookCreation
+
+  - id: pat-wave-annotation
+    type: qa
+    prompt: Which annotation sets a resource's Argo CD sync wave?
+    answer: argocd.argoproj.io/sync-wave
+
+  - id: pat-wave-default
+    type: fill_blank
+    prompt: Resources without a sync-wave annotation are in wave _____.
+    answer: "0"
+
+  - id: pat-wave-negative
+    type: qa
+    prompt: Can Argo CD sync waves be negative numbers? Answer Yes or No.
+    answer: "Yes"
+
+  - id: pat-wave-after-phase
+    type: qa
+    prompt: Argo CD orders a sync by phase first. What does it order by next? Answer with one word.
+    answer: wave
+
+  - id: pat-window-deny
+    type: qa
+    prompt: Besides allow, which kind can an Argo CD sync window be?
+    answer: deny
+
+  - id: pat-window-where
+    type: qa
+    prompt: In which Argo CD custom resource kind are sync windows defined?
+    answer: AppProject
+
+  - id: pat-window-precedence
+    type: qa
+    prompt: When an allow and a deny sync window both match, which one takes precedence?
+    answer: deny
+
+  - id: pat-window-manual
+    type: qa
+    prompt: Which sync window field still allows manual syncs while a deny window is active?
+    answer: manualSync
+
+  - id: pat-window-cron
+    type: fill_blank
+    prompt: An Argo CD sync window's schedule is written in _____ format.
+    answer: cron
+
+  - id: pat-window-freeze
+    type: qa
+    prompt: Which Argo CD feature can block automated syncs during a holiday change freeze? Answer with a two-word term.
+    answer: sync window
+
+  - id: pat-prune-last
+    type: qa
+    prompt: Which Argo CD sync option prunes only after all other resources are synced and healthy? Give it as Name=value.
+    answer: PruneLast=true
+
+  - id: pat-create-namespace
+    type: qa
+    prompt: Which Argo CD sync option creates the destination namespace if it is missing? Give it as Name=value.
+    answer: CreateNamespace=true
+
+  - id: pat-apply-outofsync-only
+    type: qa
+    prompt: Which Argo CD sync option applies only resources that are out of sync? Give it as Name=value.
+    answer: ApplyOutOfSyncOnly=true
+
+  - id: pat-sync-retry
+    type: qa
+    prompt: Which Argo CD syncPolicy field configures automatic retries with backoff for failed syncs?
+    answer: retry
+
+  - id: pat-flux-dependson-helm
+    type: qa
+    prompt: Besides Kustomization, which Flux kind supports dependsOn for ordering releases?
+    answer: HelmRelease
+
+  - id: pat-flux-suspend-field
+    type: qa
+    prompt: Which Flux Kustomization boolean field halts its reconciliation, for example during a release freeze?
+    answer: suspend
+
+  - id: pat-fb-maxunavailable-zero
+    type: fill_blank
+    prompt: A rolling update with maxUnavailable set to _____ never drops below the desired number of available pods.
+    answer: "0"
+
+  - id: pat-fb-strategy-field
+    type: fill_blank
+    prompt: A Deployment's update strategy is set under spec._____.type.
+    answer: strategy
+
+  - id: pat-fb-sts-field
+    type: fill_blank
+    prompt: A StatefulSet's update strategy is set under spec._____.type.
+    answer: updateStrategy
+
+  - id: pat-fb-bluegreen-back
+    type: fill_blank
+    prompt: In blue-green naming where green is the new release, rollback is near-instant because traffic is switched back to the _____ environment.
+    answer: blue
+
+  - id: pat-fb-flag-runtime
+    type: fill_blank
+    prompt: Feature flags are evaluated at _____, so behaviour changes without a redeploy.
+    answer: runtime
+
+  - id: pat-fb-dark-hidden
+    type: fill_blank
+    prompt: A dark launch deploys code to production while keeping the feature _____ from users.
+    answer: hidden
+
+  - id: pat-fb-sync-phase-order
+    type: fill_blank
+    prompt: Argo CD runs the main sync phases in the order PreSync, _____, PostSync.
+    answer: Sync
+
+  - id: pat-fb-hook-failed
+    type: fill_blank
+    prompt: The _____ deletion policy deletes an Argo CD hook after it fails.
+    answer: HookFailed
+
+  - id: pat-fb-sync-options-annotation
+    type: fill_blank
+    prompt: Per-resource Argo CD sync options are set with the argocd.argoproj.io/_____ annotation.
+    answer: sync-options
+
+  - id: pat-fb-dependson-ready
+    type: fill_blank
+    prompt: A Flux Kustomization with dependsOn is not applied until its dependencies are _____.
+    answer: ready
+
+  - id: pat-fb-window-duration
+    type: fill_blank
+    prompt: Besides a schedule, an Argo CD sync window needs a _____ such as 1h.
+    answer: duration
+
+  - id: pat-fb-semver-form
+    type: fill_blank
+    prompt: Semantic versions take the form MAJOR._____.PATCH.
+    answer: MINOR
+
+  - id: pat-fb-image-update-automation
+    type: fill_blank
+    prompt: Flux's _____ custom resource defines how and where image tag updates are committed to Git.
+    answer: ImageUpdateAutomation
+
+  - id: pat-fb-kustomize-newtag
+    type: fill_blank
+    prompt: In a kustomization.yaml images entry, the _____ field sets the replacement tag.
+    answer: newTag

@@ -5,7 +5,7 @@ cards:
   answer: workspace
 - id: hcp-required
   type: qa
-  prompt: In HCP Terraform's workspace-driven workflow, can resources be managed without a workspace?
+  prompt: In HCP Terraform's workspace-driven workflow, can resources be managed without a workspace? Answer Yes or No.
   answer: 'No'
 - id: cli-workspace-isolation
   type: qa
@@ -25,15 +25,15 @@ cards:
   answer: One
 - id: default-project-delete
   type: qa
-  prompt: Can the default project in HCP Terraform be deleted?
+  prompt: Can the default project in HCP Terraform be deleted? Answer Yes or No.
   answer: 'No'
 - id: default-project-rename
   type: qa
-  prompt: Can the default project in HCP Terraform be renamed?
+  prompt: Can the default project in HCP Terraform be renamed? Answer Yes or No.
   answer: 'Yes'
 - id: move-project
   type: qa
-  prompt: Can a workspace be moved to a different project after creation?
+  prompt: Can a workspace be moved to a different project after creation? Answer Yes or No.
   answer: 'Yes'
 - id: remote-mode
   type: fill_blank
@@ -53,15 +53,15 @@ cards:
   answer: cloud
 - id: cloud-name-tags
   type: qa
-  prompt: Can the cloud block set both name and tags for workspace selection?
+  prompt: Can the cloud block set both name and tags for workspace selection? Answer Yes or No.
   answer: 'No'
 - id: cloud-vs-remote
   type: qa
-  prompt: 'Which does HashiCorp recommend since Terraform 1.1: the remote backend or HCP''s built-in integration?'
+  prompt: 'Which does HashiCorp recommend since Terraform 1.1 for connecting to HCP Terraform: the remote backend or the cloud block?'
   answer: cloud block
 - id: cloud-prefix
   type: qa
-  prompt: Does the cloud block support the prefix argument?
+  prompt: Does the cloud block support the prefix argument? Answer Yes or No.
   answer: 'No'
 - id: cloud-workspaces-name
   type: qa
@@ -81,11 +81,11 @@ cards:
   answer: credentials.tfrc.json
 - id: token-storage
   type: qa
-  prompt: Does terraform login store the API token in plain text?
+  prompt: Does terraform login store the API token in plain text? Answer Yes or No.
   answer: 'Yes'
 - id: login-ci
   type: qa
-  prompt: Is terraform login suitable for non-interactive CI use?
+  prompt: Is terraform login suitable for non-interactive CI use? Answer Yes or No.
   answer: 'No'
 - id: run-trigger
   type: qa
@@ -93,7 +93,7 @@ cards:
   answer: Run trigger
 - id: run-trigger-auto
   type: qa
-  prompt: Do run-triggered runs auto-apply by default?
+  prompt: Do run-triggered runs auto-apply by default? Answer Yes or No.
   answer: 'No'
 - id: run-trigger-limit
   type: qa
@@ -109,7 +109,7 @@ cards:
   answer: Project-owned
 - id: variable-set-tie
   type: qa
-  prompt: How are same-scope variable set conflicts resolved?
+  prompt: How are conflicts between variable sets of the same scope resolved? Answer with the two-word ordering rule applied to set names.
   answer: Lexical order
 - id: priority-set
   type: qa
@@ -193,7 +193,7 @@ cards:
   answer: Standard
 - id: health-requirements
   type: qa
-  prompt: Can HCP Terraform Health run in local execution mode?
+  prompt: Can HCP Terraform Health run in local execution mode? Answer Yes or No.
   answer: 'No'
 - id: hcp-cli-workflow
   type: qa
@@ -223,3 +223,991 @@ cards:
   type: qa
   prompt: Which execution mode uses pools of self-hosted workers?
   answer: Agent
+- id: former-name
+  type: fill_blank
+  prompt: HCP Terraform was previously named Terraform _____.
+  answer: Cloud
+- id: tfe-self-hosted
+  type: fill_blank
+  prompt: Terraform Enterprise is the self-hosted distribution of _____.
+  answer: HCP Terraform
+- id: tfe-product
+  type: qa
+  prompt: Which HashiCorp product lets an organization run its own private installation of HCP Terraform?
+  answer: Terraform Enterprise
+- id: hcp-acronym
+  type: fill_blank
+  prompt: In HCP Terraform, HCP stands for HashiCorp _____ Platform.
+  answer: Cloud
+- id: vcs-acronym
+  type: qa
+  prompt: What does VCS stand for in the HCP Terraform VCS-driven workflow?
+  answer: Version control system
+- id: rum-acronym
+  type: qa
+  prompt: What does RUM stand for in HCP Terraform billing?
+  answer: Resources under management
+- id: organization-top
+  type: fill_blank
+  prompt: The top-level HCP Terraform container that holds projects, workspaces, teams, and settings is the _____.
+  answer: organization
+- id: hierarchy-middle
+  type: qa
+  prompt: In the HCP Terraform hierarchy organization > ? > workspace, what object sits in the middle?
+  answer: Project
+- id: owners-team
+  type: fill_blank
+  prompt: Every HCP Terraform organization has a special team called _____ whose members have full access to the organization.
+  answer: owners
+- id: owners-delete
+  type: qa
+  prompt: Can the owners team of an HCP Terraform organization be deleted? Answer Yes or No.
+  answer: 'No'
+- id: run-definition
+  type: fill_blank
+  prompt: In HCP Terraform, a _____ is one execution of a plan and, optionally, an apply in a workspace.
+  answer: run
+- id: config-version
+  type: qa
+  prompt: Which HCP Terraform object is created each time new Terraform configuration is uploaded from VCS, the CLI, or the API?
+  answer: Configuration version
+- id: workspace-contents-state
+  type: fill_blank
+  prompt: Each HCP Terraform workspace keeps its own configuration, variable values, run history, and _____.
+  answer: state
+- id: workspace-name-unique
+  type: fill_blank
+  prompt: HCP Terraform workspace names must be unique within an _____.
+  answer: organization
+- id: workspace-name-cross-project
+  type: qa
+  prompt: Can two workspaces in different projects of one organization share the same name? Answer Yes or No.
+  answer: 'No'
+- id: workspace-runs-tab
+  type: qa
+  prompt: Which workspace page lists past and current plans and applies?
+  answer: Runs
+- id: workspace-states-tab
+  type: qa
+  prompt: Which workspace page lists every saved state snapshot?
+  answer: States
+- id: workspace-variables-tab
+  type: qa
+  prompt: Which workspace page is where you add Terraform and environment variables?
+  answer: Variables
+- id: workspace-health-tab
+  type: qa
+  prompt: Which workspace page shows drift detection and continuous validation results?
+  answer: Health
+- id: auto-apply
+  type: fill_blank
+  prompt: The _____ workspace setting makes successful plans apply without manual confirmation.
+  answer: auto-apply
+- id: apply-method-default
+  type: qa
+  prompt: What is the default apply method of a new HCP Terraform workspace? Answer Manual or Auto.
+  answer: Manual
+- id: auto-apply-run-triggers
+  type: qa
+  prompt: Which workspace setting makes runs queued by run triggers apply without confirmation?
+  answer: Auto-apply run triggers
+- id: working-directory
+  type: fill_blank
+  prompt: The Terraform _____ setting tells HCP Terraform which repository subdirectory to run Terraform in.
+  answer: working directory
+- id: terraform-version-setting
+  type: fill_blank
+  prompt: Each HCP Terraform workspace has a Terraform _____ setting that chooses the binary used for its runs.
+  answer: version
+- id: general-settings
+  type: qa
+  prompt: Which workspace settings page holds the execution mode, apply method, and Terraform version?
+  answer: General
+- id: lock-workspace
+  type: qa
+  prompt: What can you do to a workspace to stop new runs from being applied while you investigate a problem? Answer with one verb.
+  answer: Lock
+- id: auto-lock-during-run
+  type: fill_blank
+  prompt: HCP Terraform automatically _____ a workspace's state while a run is in progress.
+  answer: locks
+- id: run-queue
+  type: fill_blank
+  prompt: Runs in a single HCP Terraform workspace are processed one at a time through the workspace's run _____.
+  answer: queue
+- id: one-run-at-a-time
+  type: qa
+  prompt: How many runs can a single HCP Terraform workspace plan and apply at the same time, ignoring speculative plans?
+  answer: One
+- id: safe-delete
+  type: fill_blank
+  prompt: _____ delete removes a workspace only if it manages no resources. Answer with one word.
+  answer: Safe
+- id: force-delete
+  type: fill_blank
+  prompt: _____ delete removes a workspace even if it still manages resources. Answer with one word.
+  answer: Force
+- id: force-delete-infra
+  type: fill_blank
+  prompt: Force deleting an HCP Terraform workspace does not _____ the real infrastructure it manages.
+  answer: destroy
+- id: destruction-settings
+  type: qa
+  prompt: Which workspace settings page lets you queue a destroy plan or delete the workspace?
+  answer: Destruction and Deletion
+- id: ssh-key
+  type: qa
+  prompt: Which workspace setting lets HCP Terraform clone private Git module sources over SSH?
+  answer: SSH key
+- id: workspace-tags-cloud
+  type: qa
+  prompt: Workspace tags let the CLI select a group of workspaces through which Terraform block?
+  answer: cloud
+- id: auto-destroy
+  type: qa
+  prompt: Which workspace setting destroys a workspace's infrastructure at a scheduled time or after a period of inactivity? Answer with the hyphenated name.
+  answer: auto-destroy
+- id: ephemeral-workspace
+  type: fill_blank
+  prompt: A workspace configured to destroy its own infrastructure automatically is often called an _____ workspace.
+  answer: ephemeral
+- id: default-exec-mode
+  type: qa
+  prompt: Unless the organization default is changed, which execution mode does a new HCP Terraform workspace use?
+  answer: Remote
+- id: local-mode-machine
+  type: fill_blank
+  prompt: In _____ execution mode, plans and applies run on your own machine while HCP Terraform only stores state.
+  answer: local
+- id: local-mode-vars
+  type: fill_blank
+  prompt: In local execution mode, HCP Terraform workspace _____ are not used, because Terraform runs on your machine.
+  answer: variables
+- id: org-default-mode
+  type: qa
+  prompt: At which level can you set a default execution mode that new workspaces inherit?
+  answer: Organization
+- id: agent-private-network
+  type: qa
+  prompt: Which execution mode suits a workspace that must reach resources in a private on-premises network without opening inbound firewall ports?
+  answer: Agent
+- id: agent-outbound
+  type: fill_blank
+  prompt: HCP Terraform agents only need _____ network access to HCP Terraform, not inbound access.
+  answer: outbound
+- id: agent-poll
+  type: fill_blank
+  prompt: HCP Terraform agents _____ HCP Terraform for queued work instead of accepting inbound connections.
+  answer: poll
+- id: agent-image
+  type: qa
+  prompt: What is the official HCP Terraform agent Docker image? Answer in the form owner/name.
+  answer: hashicorp/tfc-agent
+- id: agent-token-env
+  type: qa
+  prompt: Which environment variable passes the agent token to tfc-agent?
+  answer: TFC_AGENT_TOKEN
+- id: agent-token-type
+  type: qa
+  prompt: Which type of HCP Terraform API token authenticates self-hosted agents?
+  answer: Agent token
+- id: cloud-in-terraform
+  type: fill_blank
+  prompt: The cloud block is nested inside the top-level _____ block.
+  answer: terraform
+- id: cloud-organization-arg
+  type: fill_blank
+  prompt: In the cloud block, the _____ argument sets which HCP Terraform org to use.
+  answer: organization
+- id: cloud-hostname-arg
+  type: qa
+  prompt: Which cloud block argument points the CLI at a Terraform Enterprise instance instead of HCP Terraform?
+  answer: hostname
+- id: cloud-hostname-default
+  type: qa
+  prompt: What is the default value of the cloud block's hostname argument?
+  answer: app.terraform.io
+- id: cloud-workspaces-block
+  type: qa
+  prompt: Which nested block inside the cloud block selects the workspace or workspaces to use?
+  answer: workspaces
+- id: cloud-token-arg
+  type: qa
+  prompt: Which cloud block argument can hold an API token inline, although HashiCorp discourages it?
+  answer: token
+- id: tf-cloud-organization-env
+  type: qa
+  prompt: Which environment variable supplies the organization when the cloud block omits it?
+  answer: TF_CLOUD_ORGANIZATION
+- id: tf-cloud-hostname-env
+  type: qa
+  prompt: Which environment variable supplies the hostname when the cloud block omits it?
+  answer: TF_CLOUD_HOSTNAME
+- id: tf-workspace-env
+  type: qa
+  prompt: Which environment variable picks one workspace from the set matched by the cloud block's tags?
+  answer: TF_WORKSPACE
+- id: tf-token-env
+  type: qa
+  prompt: Which environment variable supplies an API token for app.terraform.io in CI? Give the full variable name.
+  answer: TF_TOKEN_app_terraform_io
+- id: tf-token-dots
+  type: fill_blank
+  prompt: In TF_TOKEN_ host-specific variables, the dots in the hostname are replaced with _____.
+  answer: underscores
+- id: cloud-and-backend
+  type: qa
+  prompt: Can one Terraform configuration contain both a cloud block and a backend block? Answer Yes or No.
+  answer: 'No'
+- id: cloud-no-vars
+  type: fill_blank
+  prompt: Like a backend block, the cloud block cannot reference input _____.
+  answer: variables
+- id: cloud-init
+  type: qa
+  prompt: Which command must you run after adding or changing a cloud block?
+  answer: terraform init
+- id: cloud-init-migrate
+  type: qa
+  prompt: When you first add a cloud block to a configuration with local state, what does terraform init offer to do with that state? Answer with one verb.
+  answer: Migrate
+- id: cloud-init-create
+  type: fill_blank
+  prompt: If the cloud block names a workspace that does not exist yet, terraform _____ creates it.
+  answer: init
+- id: cloud-version
+  type: qa
+  prompt: In which Terraform version was the cloud block introduced?
+  answer: '1.1'
+- id: remote-backend-legacy
+  type: qa
+  prompt: Which backend type connected the CLI to HCP Terraform before the cloud block existed?
+  answer: remote
+- id: ws-select-tags
+  type: qa
+  prompt: Which command switches between workspaces matched by the cloud block's tags?
+  answer: terraform workspace select
+- id: ws-new-tags
+  type: fill_blank
+  prompt: With a tag-based cloud block, terraform workspace _____ creates an additional HCP Terraform workspace that carries those tags.
+  answer: new
+- id: ws-list-tags
+  type: qa
+  prompt: Which command lists the HCP Terraform workspaces matched by the cloud block's tags?
+  answer: terraform workspace list
+- id: ws-show
+  type: qa
+  prompt: Which command prints the name of the currently selected workspace?
+  answer: terraform workspace show
+- id: cli-plan-where
+  type: qa
+  prompt: In the CLI-driven workflow with remote execution, where does terraform plan actually run? Answer with the product name.
+  answer: HCP Terraform
+- id: cli-stream
+  type: fill_blank
+  prompt: In the CLI-driven workflow, Terraform uploads the local configuration and _____ the remote run's logs back to the terminal.
+  answer: streams
+- id: cli-plan-speculative
+  type: qa
+  prompt: What kind of run does terraform plan create in a CLI-driven HCP Terraform workspace?
+  answer: Speculative plan
+- id: cli-auto-approve
+  type: qa
+  prompt: Which flag skips the interactive approval when running terraform apply against HCP Terraform? Include the leading dash.
+  answer: -auto-approve
+- id: terraformignore-default
+  type: fill_blank
+  prompt: Without an ignore file, the CLI still excludes the .git directory and Terraform's own _____ directory from uploads.
+  answer: .terraform
+- id: terraformignore-syntax
+  type: fill_blank
+  prompt: The .terraformignore file uses the same pattern syntax as _____.
+  answer: .gitignore
+- id: vcs-blocks-apply
+  type: qa
+  prompt: For a VCS-connected workspace, which CLI command is rejected because changes must come through version control?
+  answer: terraform apply
+- id: vcs-allows-plan
+  type: qa
+  prompt: For a VCS-connected workspace, which CLI command can still start a speculative plan?
+  answer: terraform plan
+- id: cli-workflow-scenario
+  type: qa
+  prompt: A developer wants to run terraform plan from a laptop while the run executes remotely. Which HCP Terraform workflow is this?
+  answer: CLI-driven
+- id: logout-command
+  type: qa
+  prompt: Which command removes stored HCP Terraform credentials from the local machine?
+  answer: terraform logout
+- id: logout-revoke
+  type: qa
+  prompt: Does terraform logout revoke the token on the HCP Terraform side? Answer Yes or No.
+  answer: 'No'
+- id: login-default-host
+  type: qa
+  prompt: Which hostname does terraform login use when no hostname argument is given?
+  answer: app.terraform.io
+- id: login-dir
+  type: qa
+  prompt: In which directory does terraform login save credentials on Linux and macOS? Give the path starting with ~.
+  answer: ~/.terraform.d
+- id: login-token-type
+  type: fill_blank
+  prompt: terraform login opens a browser so you can generate a _____ API token.
+  answer: user
+- id: team-token
+  type: qa
+  prompt: Which API token type is tied to a team's permissions and is commonly used by CI pipelines?
+  answer: Team token
+- id: org-token
+  type: qa
+  prompt: Which API token type is intended for managing organization-level resources such as teams and workspaces?
+  answer: Organization token
+- id: login-private-registry
+  type: qa
+  prompt: Which command authenticates the CLI so terraform init can download modules from the HCP Terraform private registry?
+  answer: terraform login
+- id: vcs-branch
+  type: fill_blank
+  prompt: In the VCS-driven workflow, a push or merge to the workspace's tracked _____ queues a run.
+  answer: branch
+- id: vcs-pr-run
+  type: qa
+  prompt: In the VCS-driven workflow, what type of run does opening a pull request trigger?
+  answer: Speculative plan
+- id: vcs-status-check
+  type: fill_blank
+  prompt: HCP Terraform reports speculative plan results on a pull request as a commit _____ check.
+  answer: status
+- id: vcs-webhooks
+  type: fill_blank
+  prompt: VCS-driven workspaces learn about new commits and pull requests through _____ sent by the VCS provider.
+  answer: webhooks
+- id: vcs-azure
+  type: qa
+  prompt: Which Microsoft VCS service does HCP Terraform support alongside GitHub, GitLab, and Bitbucket?
+  answer: Azure DevOps
+- id: vcs-provider-config
+  type: fill_blank
+  prompt: A VCS connection is configured once per organization as a VCS _____, then reused by workspaces.
+  answer: provider
+- id: vcs-github-app
+  type: qa
+  prompt: 'Which GitHub connection method does HCP Terraform recommend for GitHub.com: GitHub App or OAuth?'
+  answer: GitHub App
+- id: vcs-tags-trigger
+  type: qa
+  prompt: Besides branch commits, which Git objects can a VCS-driven workspace be set to trigger runs on? Answer with one plural word.
+  answer: Tags
+- id: speculative-not-applied
+  type: fill_blank
+  prompt: A speculative plan shows proposed changes but can never be _____.
+  answer: applied
+- id: api-config-version
+  type: fill_blank
+  prompt: In the API-driven workflow, you upload a _____ version containing the Terraform files, then create a run.
+  answer: configuration
+- id: api-archive
+  type: qa
+  prompt: In which archive format do you upload a configuration version through the API?
+  answer: tar.gz
+- id: api-base-path
+  type: fill_blank
+  prompt: HCP Terraform API endpoints live under the base path _____.
+  answer: /api/v2
+- id: api-spec
+  type: qa
+  prompt: Which API specification does the HCP Terraform API follow?
+  answer: JSON:API
+- id: api-workflow-scenario
+  type: qa
+  prompt: A custom CI/CD pipeline packages configuration itself and calls HCP Terraform over HTTP to start runs. Which workflow is this?
+  answer: API-driven
+- id: tfe-provider
+  type: qa
+  prompt: Which Terraform provider manages HCP Terraform workspaces, teams, and variables as code?
+  answer: tfe
+- id: tfe-workspace
+  type: qa
+  prompt: Which tfe provider resource creates an HCP Terraform workspace?
+  answer: tfe_workspace
+- id: tfe-project
+  type: qa
+  prompt: Which tfe provider resource creates an HCP Terraform project?
+  answer: tfe_project
+- id: tfe-variable
+  type: qa
+  prompt: Which tfe provider resource sets one variable on a workspace?
+  answer: tfe_variable
+- id: tfe-variable-set
+  type: qa
+  prompt: Which tfe provider resource creates a variable set?
+  answer: tfe_variable_set
+- id: tfe-ws-varset
+  type: qa
+  prompt: Which tfe provider resource attaches a variable set to a single workspace?
+  answer: tfe_workspace_variable_set
+- id: tfe-project-varset
+  type: qa
+  prompt: Which tfe provider resource attaches a variable set to a project?
+  answer: tfe_project_variable_set
+- id: tfe-run-trigger
+  type: qa
+  prompt: Which tfe provider resource connects a source workspace to a dependent workspace?
+  answer: tfe_run_trigger
+- id: tfe-team
+  type: qa
+  prompt: Which tfe provider resource creates a team?
+  answer: tfe_team
+- id: tfe-team-access
+  type: qa
+  prompt: Which tfe provider resource grants a team access to a workspace?
+  answer: tfe_team_access
+- id: tfe-policy-set
+  type: qa
+  prompt: Which tfe provider resource defines a policy set?
+  answer: tfe_policy_set
+- id: tfe-notification
+  type: qa
+  prompt: Which tfe provider resource configures workspace notifications?
+  answer: tfe_notification_configuration
+- id: tfe-agent-pool
+  type: qa
+  prompt: Which tfe provider resource creates an agent pool?
+  answer: tfe_agent_pool
+- id: tfe-registry-module
+  type: qa
+  prompt: Which tfe provider resource publishes a module to the private registry?
+  answer: tfe_registry_module
+- id: tfe-organization
+  type: qa
+  prompt: Which tfe provider resource manages an HCP Terraform organization?
+  answer: tfe_organization
+- id: cost-before-policy
+  type: fill_blank
+  prompt: In an HCP Terraform run, cost estimation happens before the _____ check, so policies can use cost data.
+  answer: policy
+- id: needs-confirmation
+  type: qa
+  prompt: Which run status does the UI show when a plan is waiting for someone to approve it?
+  answer: Needs Confirmation
+- id: discard-run
+  type: qa
+  prompt: Which UI action rejects a plan that is waiting for approval?
+  answer: Discard run
+- id: confirm-apply
+  type: qa
+  prompt: Which UI button approves a plan that is waiting for approval?
+  answer: Confirm & Apply
+- id: planned-finished
+  type: qa
+  prompt: Which run status means the plan found no changes, so nothing needed to be applied?
+  answer: Planned and finished
+- id: errored-status
+  type: fill_blank
+  prompt: A run that failed during plan or apply ends with the status _____.
+  answer: Errored
+- id: plan-only-run
+  type: qa
+  prompt: Which run type in the UI's new-run menu generates a plan without applying it?
+  answer: Plan only
+- id: override-continue
+  type: qa
+  prompt: Which UI action lets an authorized user continue a run after a soft-mandatory policy failure?
+  answer: Override & Continue
+- id: override-verb
+  type: fill_blank
+  prompt: A run that fails a soft-mandatory policy pauses until someone with permission chooses to _____ the failure.
+  answer: override
+- id: policy-before-apply
+  type: fill_blank
+  prompt: Because policies are checked after the plan, a hard-mandatory failure stops the run before the _____ stage.
+  answer: apply
+- id: tfc-run-id
+  type: qa
+  prompt: Which environment variable exposes the current run's ID inside an HCP Terraform run?
+  answer: TFC_RUN_ID
+- id: tfc-workspace-name
+  type: qa
+  prompt: Which environment variable exposes the current workspace's name inside an HCP Terraform run?
+  answer: TFC_WORKSPACE_NAME
+- id: tfe-parallelism
+  type: qa
+  prompt: Which environment variable sets Terraform's parallelism for HCP Terraform remote runs?
+  answer: TFE_PARALLELISM
+- id: var-categories
+  type: fill_blank
+  prompt: 'HCP Terraform workspace variables come in two categories: Terraform variables and _____ variables.'
+  answer: environment
+- id: var-env-credentials
+  type: qa
+  prompt: Which variable category should hold AWS_ACCESS_KEY_ID so the AWS provider can read it? Answer with one word.
+  answer: Environment
+- id: var-hcl
+  type: qa
+  prompt: Which variable checkbox makes HCP Terraform parse a value as a list or map?
+  answer: HCL
+- id: var-sensitive
+  type: qa
+  prompt: Which variable checkbox hides a value so it cannot be viewed in the UI or API after saving?
+  answer: Sensitive
+- id: var-write-only
+  type: fill_blank
+  prompt: 'A sensitive HCP Terraform variable is _____-only: you can replace its value but not read it back.'
+  answer: write
+- id: var-ws-over-varset
+  type: qa
+  prompt: 'Which wins when keys collide: a workspace-specific variable or a non-priority variable set? Answer Workspace or Variable set.'
+  answer: Workspace
+- id: varset-global
+  type: qa
+  prompt: What is a variable set called when it applies to every workspace in the organization?
+  answer: Global
+- id: varset-scopes
+  type: fill_blank
+  prompt: A variable set can be applied globally, to specific _____, or to specific workspaces.
+  answer: projects
+- id: varset-project-vs-global
+  type: qa
+  prompt: 'Which wins when keys collide: a project-scoped variable set or a global variable set? Answer Project-scoped or Global.'
+  answer: Project-scoped
+- id: varset-ws-vs-project
+  type: qa
+  prompt: 'Which wins when keys collide: a workspace-scoped variable set or a project-scoped variable set? Answer Workspace-scoped or Project-scoped.'
+  answer: Workspace-scoped
+- id: varset-owned-name
+  type: qa
+  prompt: What is a variable set called when it is created and managed inside a single project? Answer with the hyphenated term.
+  answer: Project-owned
+- id: varset-categories
+  type: fill_blank
+  prompt: Like workspace variables, a variable set can contain both Terraform variables and _____ variables.
+  answer: environment
+- id: run-trigger-source
+  type: fill_blank
+  prompt: With run triggers, the workspace whose successful apply starts the chain is the _____ workspace.
+  answer: source
+- id: run-trigger-config-where
+  type: qa
+  prompt: On which workspace do you configure a run trigger? Answer Source or Dependent.
+  answer: Dependent
+- id: run-trigger-cross-org
+  type: qa
+  prompt: Can a run trigger connect workspaces in two different organizations? Answer Yes or No.
+  answer: 'No'
+- id: run-trigger-event
+  type: fill_blank
+  prompt: A run trigger queues a run in the dependent workspace after a successful _____ in a source workspace.
+  answer: apply
+- id: remote-state-sharing
+  type: qa
+  prompt: Which workspace setting controls which other workspaces may read this workspace's state?
+  answer: Remote state sharing
+- id: tfe-outputs-nonsensitive
+  type: qa
+  prompt: Which tfe_outputs attribute returns only the outputs not marked sensitive?
+  answer: nonsensitive_values
+- id: tfe-outputs-values
+  type: qa
+  prompt: Which tfe_outputs attribute returns all outputs and is itself treated as sensitive?
+  answer: values
+- id: remote-state-backend
+  type: qa
+  prompt: Which backend value does terraform_remote_state use to read state from an HCP Terraform workspace?
+  answer: remote
+- id: state-version-new
+  type: fill_blank
+  prompt: HCP Terraform records a new state _____ each time a run changes state.
+  answer: version
+- id: state-locking-builtin
+  type: fill_blank
+  prompt: HCP Terraform provides state _____ automatically, so two applies cannot write the same state at once.
+  answer: locking
+- id: force-unlock
+  type: qa
+  prompt: Which CLI command releases a stuck state lock, including on an HCP Terraform workspace?
+  answer: terraform force-unlock
+- id: refresh-only-drift
+  type: qa
+  prompt: Which plan mode accepts real-world drift into state without changing infrastructure? Answer with the hyphenated mode name.
+  answer: refresh-only
+- id: default-project-name
+  type: fill_blank
+  prompt: Workspaces created without choosing a project are placed in the _____ Project.
+  answer: Default
+- id: project-delete-empty
+  type: qa
+  prompt: What must be true of an HCP Terraform project before you can delete it? Answer with one word.
+  answer: Empty
+- id: project-team-access
+  type: fill_blank
+  prompt: Granting a team access at the project level applies that access to every _____ in the project.
+  answer: workspace
+- id: project-admin
+  type: qa
+  prompt: Which fixed project permission lets a team manage project settings and team access and delete the project?
+  answer: Admin
+- id: project-read
+  type: qa
+  prompt: Which fixed project permission lets a team view the project and its workspaces without changing them?
+  answer: Read
+- id: project-maintain
+  type: fill_blank
+  prompt: The fixed project permission _____ sits between Write and Admin.
+  answer: Maintain
+- id: project-scenario
+  type: qa
+  prompt: A company wants separate access boundaries for the payments and marketing teams' workspaces in one organization. Which HCP Terraform object should group them?
+  answer: Project
+- id: project-varset-scope
+  type: fill_blank
+  prompt: A policy set or variable set scoped to a project applies to all _____ in that project.
+  answer: workspaces
+- id: perm-plan
+  type: qa
+  prompt: Which fixed workspace permission lets a team queue plans but not apply them?
+  answer: Plan
+- id: perm-write
+  type: qa
+  prompt: Which fixed workspace permission lets a team approve and apply runs but not change workspace settings?
+  answer: Write
+- id: perm-admin
+  type: qa
+  prompt: Which fixed workspace permission lets a team change workspace settings and manage team access?
+  answer: Admin
+- id: perm-read
+  type: qa
+  prompt: Which fixed workspace permission lets a team view runs but not queue them?
+  answer: Read
+- id: perm-custom
+  type: fill_blank
+  prompt: Besides the fixed permission sets, HCP Terraform lets you grant _____ permissions for fine-grained access.
+  answer: custom
+- id: perm-via-teams
+  type: fill_blank
+  prompt: In HCP Terraform, users receive permissions through membership in _____.
+  answer: teams
+- id: org-perm-overrides
+  type: qa
+  prompt: Which organization permission lets a team override soft-mandatory policy failures?
+  answer: Manage Policy Overrides
+- id: org-perm-policies
+  type: qa
+  prompt: Which organization permission lets a team create and edit policies and policy sets?
+  answer: Manage Policies
+- id: team-secret
+  type: qa
+  prompt: Which team visibility setting hides a team from organization members who are not on it?
+  answer: Secret
+- id: team-visible
+  type: fill_blank
+  prompt: A team whose visibility is set to _____ can be seen by every member of the organization.
+  answer: Visible
+- id: sso-saml
+  type: fill_blank
+  prompt: HCP Terraform single sign-on with identity providers such as Okta uses the _____ standard.
+  answer: SAML
+- id: two-factor
+  type: fill_blank
+  prompt: Organizations can require every member to enable _____-factor authentication.
+  answer: two
+- id: policy-set
+  type: fill_blank
+  prompt: A _____ set groups policies and attaches them to workspaces, projects, or the whole organization.
+  answer: policy
+- id: policy-set-source
+  type: fill_blank
+  prompt: A policy set can be sourced from a connected _____ repository or uploaded through the API.
+  answer: VCS
+- id: sentinel-hcl
+  type: fill_blank
+  prompt: A Sentinel policy set declares its policies and enforcement levels in the file _____.
+  answer: sentinel.hcl
+- id: opa-policies-hcl
+  type: fill_blank
+  prompt: An OPA policy set declares its policies and enforcement levels in the file _____.
+  answer: policies.hcl
+- id: sentinel-ext
+  type: qa
+  prompt: What file extension do Sentinel policy files use? Include the dot.
+  answer: .sentinel
+- id: rego-ext
+  type: qa
+  prompt: What file extension do OPA Rego policy files use? Include the dot.
+  answer: .rego
+- id: sentinel-advisory
+  type: qa
+  prompt: Which Sentinel enforcement level logs a failure but lets the run continue?
+  answer: advisory
+- id: sentinel-level-count
+  type: qa
+  prompt: How many enforcement levels does Sentinel offer in HCP Terraform? Answer with a digit.
+  answer: '3'
+- id: opa-level-count
+  type: qa
+  prompt: How many enforcement levels does OPA offer in HCP Terraform? Answer with a digit.
+  answer: '2'
+- id: opa-advisory
+  type: fill_blank
+  prompt: An OPA policy with the _____ enforcement level only warns when it fails.
+  answer: advisory
+- id: opa-acronym
+  type: qa
+  prompt: What does OPA stand for?
+  answer: Open Policy Agent
+- id: sentinel-tfplan
+  type: qa
+  prompt: Which Sentinel import gives policies access to planned resource changes? Omit any version suffix.
+  answer: tfplan
+- id: sentinel-tfconfig
+  type: qa
+  prompt: Which Sentinel import gives policies access to the Terraform configuration itself? Omit any version suffix.
+  answer: tfconfig
+- id: sentinel-tfstate
+  type: qa
+  prompt: Which Sentinel import gives policies access to the current state? Omit any version suffix.
+  answer: tfstate
+- id: sentinel-tfrun
+  type: qa
+  prompt: Which Sentinel import exposes run metadata such as the workspace and cost estimate?
+  answer: tfrun
+- id: sentinel-test
+  type: qa
+  prompt: Which Sentinel CLI command runs a policy's test cases locally?
+  answer: sentinel test
+- id: sentinel-mocks
+  type: fill_blank
+  prompt: You can download Sentinel _____ data from a run to test policies locally against realistic input.
+  answer: mock
+- id: policy-as-code
+  type: qa
+  prompt: What is the practice of writing organizational rules, such as required tags, as code that runs are checked against?
+  answer: Policy as code
+- id: policy-opa-k8s
+  type: qa
+  prompt: A team already writes Rego policies for Kubernetes. Which HCP Terraform policy framework lets it reuse that skill?
+  answer: OPA
+- id: policy-before-apply-purpose
+  type: fill_blank
+  prompt: Policy enforcement lets organizations block non-compliant changes _____ they are applied.
+  answer: before
+- id: run-task-pre-plan
+  type: fill_blank
+  prompt: The _____ run task stage runs before Terraform generates the plan.
+  answer: Pre-plan
+- id: run-task-post-plan
+  type: qa
+  prompt: Which run task stage runs right after Terraform generates the plan?
+  answer: Post-plan
+- id: run-task-pre-apply
+  type: qa
+  prompt: Which run task stage runs just before the apply begins?
+  answer: Pre-apply
+- id: run-task-post-apply
+  type: fill_blank
+  prompt: The _____ run task stage runs after the apply completes.
+  answer: Post-apply
+- id: run-task-mandatory
+  type: qa
+  prompt: Which run task enforcement level stops the run if the task fails?
+  answer: Mandatory
+- id: run-task-advisory
+  type: fill_blank
+  prompt: A run task with the _____ enforcement level reports a failure but lets the run continue.
+  answer: Advisory
+- id: run-task-hmac
+  type: fill_blank
+  prompt: HCP Terraform signs run task requests with an _____ key so the external service can verify them.
+  answer: HMAC
+- id: run-task-callback
+  type: fill_blank
+  prompt: After a run task request is sent, the external service reports its result back to HCP Terraform through a _____ URL.
+  answer: callback
+- id: cost-monthly
+  type: fill_blank
+  prompt: Cost estimation shows the estimated _____ cost change a run would cause.
+  answer: monthly
+- id: cost-sentinel
+  type: qa
+  prompt: Which HCP Terraform feature's results can a Sentinel policy read through the tfrun import to cap spending?
+  answer: Cost estimation
+- id: drift-term
+  type: fill_blank
+  prompt: Health assessments detect _____, where real infrastructure no longer matches the state.
+  answer: drift
+- id: health-frequency
+  type: qa
+  prompt: Roughly how often do HCP Terraform health assessments run automatically? Answer with the number of hours.
+  answer: '24'
+- id: health-refresh-only
+  type: fill_blank
+  prompt: Health assessments run a _____ plan, so they never change infrastructure or state.
+  answer: refresh-only
+- id: cv-version
+  type: qa
+  prompt: What is the minimum Terraform version for continuous validation?
+  answer: '1.3'
+- id: drift-version
+  type: qa
+  prompt: What is the minimum Terraform version for drift detection?
+  answer: 0.15.4
+- id: cv-check-block
+  type: fill_blank
+  prompt: Continuous validation re-evaluates preconditions, postconditions, and _____ blocks on a schedule.
+  answer: check
+- id: check-block-warning
+  type: fill_blank
+  prompt: A failing check block assertion produces a _____ rather than stopping the run.
+  answer: warning
+- id: drift-revert
+  type: qa
+  prompt: Health reports drift that should be reverted. Which command makes infrastructure match the configuration again?
+  answer: terraform apply
+- id: health-org-enforce
+  type: fill_blank
+  prompt: Health assessments can be enforced for every workspace from the _____ settings.
+  answer: organization
+- id: health-last-apply
+  type: fill_blank
+  prompt: Health assessments only run when the workspace's most recent apply was _____.
+  answer: successful
+- id: health-notify-drift
+  type: qa
+  prompt: Which workspace notification trigger fires when a health assessment finds drift?
+  answer: Drift detected
+- id: health-notify-check
+  type: qa
+  prompt: Which workspace notification trigger fires when continuous validation finds a failing assertion?
+  answer: Check failed
+- id: oidc-acronym
+  type: qa
+  prompt: What does OIDC stand for?
+  answer: OpenID Connect
+- id: workload-identity
+  type: fill_blank
+  prompt: Dynamic provider credentials rely on a _____ identity token that HCP Terraform issues for each run phase.
+  answer: workload
+- id: token-per-phase
+  type: fill_blank
+  prompt: Workload identity tokens are issued separately for each run _____, such as plan and apply.
+  answer: phase
+- id: dyn-trust
+  type: fill_blank
+  prompt: Before using dynamic credentials, you must configure the cloud provider to _____ HCP Terraform as an OIDC identity provider.
+  answer: trust
+- id: dyn-aws-auth
+  type: qa
+  prompt: Which environment variable enables dynamic credentials for AWS? Give the full name.
+  answer: TFC_AWS_PROVIDER_AUTH
+- id: dyn-aws-true
+  type: fill_blank
+  prompt: To enable AWS dynamic credentials, set TFC_AWS_PROVIDER_AUTH to _____.
+  answer: 'true'
+- id: dyn-aws-role
+  type: qa
+  prompt: Which environment variable sets the IAM role ARN that HCP Terraform assumes for AWS dynamic credentials?
+  answer: TFC_AWS_RUN_ROLE_ARN
+- id: dyn-azure-auth
+  type: qa
+  prompt: Which environment variable enables dynamic credentials for Azure?
+  answer: TFC_AZURE_PROVIDER_AUTH
+- id: dyn-gcp-auth
+  type: qa
+  prompt: Which environment variable enables dynamic credentials for Google Cloud?
+  answer: TFC_GCP_PROVIDER_AUTH
+- id: dyn-vault-auth
+  type: qa
+  prompt: Which environment variable enables dynamic credentials for Vault?
+  answer: TFC_VAULT_PROVIDER_AUTH
+- id: dyn-sub-claim
+  type: qa
+  prompt: Which workload identity token claim names the organization, project, workspace, and run phase, and is matched in cloud trust policies?
+  answer: sub
+- id: dyn-aws-audience
+  type: qa
+  prompt: What is the default audience value in workload identity tokens for AWS dynamic credentials?
+  answer: aws.workload.identity
+- id: dyn-vault-backed
+  type: qa
+  prompt: Which HashiCorp product can broker cloud credentials for HCP Terraform runs in vault-backed dynamic credentials?
+  answer: Vault
+- id: dyn-env-category
+  type: fill_blank
+  prompt: Dynamic credentials are switched on by setting workspace _____ variables such as TFC_AWS_PROVIDER_AUTH.
+  answer: environment
+- id: registry-module-name
+  type: qa
+  prompt: A repository named terraform-aws-vpc is published to the private registry. What is the module's name?
+  answer: vpc
+- id: registry-module-provider
+  type: qa
+  prompt: A repository named terraform-google-network is published to the private registry. Which provider does the module target?
+  answer: google
+- id: registry-repo-prefix
+  type: fill_blank
+  prompt: Module repositories published to the private registry must be named _____-<PROVIDER>-<NAME>.
+  answer: terraform
+- id: registry-semver
+  type: fill_blank
+  prompt: With tag-based publishing, private registry module versions come from Git tags that follow _____ versioning.
+  answer: semantic
+- id: registry-source-org
+  type: qa
+  prompt: In the module source app.terraform.io/acme/vpc/aws, which part is the organization name?
+  answer: acme
+- id: registry-source-parts
+  type: qa
+  prompt: How many slash-separated parts does a private registry module source have, including the hostname?
+  answer: '4'
+- id: registry-version-arg
+  type: qa
+  prompt: Which module block argument pins a private registry module to a release?
+  answer: version
+- id: registry-providers
+  type: fill_blank
+  prompt: Besides modules, the HCP Terraform private registry can host private _____.
+  answer: providers
+- id: registry-publish-methods
+  type: qa
+  prompt: 'Which module publishing method creates versions from Git tags: tag-based or branch-based?'
+  answer: Tag-based
+- id: no-code
+  type: qa
+  prompt: Which HCP Terraform feature lets users deploy infrastructure from a module without writing Terraform configuration?
+  answer: No-code provisioning
+- id: no-code-ready
+  type: fill_blank
+  prompt: A module must be marked no-code _____ before users can deploy it through no-code provisioning.
+  answer: ready
+- id: no-code-workspace
+  type: qa
+  prompt: Which HCP Terraform object does no-code provisioning create to hold each deployment's state?
+  answer: Workspace
+- id: explorer-versions
+  type: fill_blank
+  prompt: Explorer lets you query workspaces, modules, providers, and Terraform _____ across an organization.
+  answer: versions
+- id: explorer-csv
+  type: fill_blank
+  prompt: Explorer query results can be exported as a _____ file.
+  answer: CSV
+- id: change-request-where
+  type: fill_blank
+  prompt: Change requests created from Explorer appear on the affected _____.
+  answer: workspaces
+- id: notify-webhook
+  type: qa
+  prompt: Which notification destination type sends a JSON payload to any HTTP endpoint you choose?
+  answer: Webhook
+- id: notify-ms-teams
+  type: qa
+  prompt: Which Microsoft chat tool is a supported HCP Terraform notification destination?
+  answer: Microsoft Teams
+- id: notify-needs-attention
+  type: qa
+  prompt: Which run notification trigger fires when a run needs confirmation or a policy override?
+  answer: Needs attention
+- id: notify-errored
+  type: fill_blank
+  prompt: The _____ notification trigger fires when a run fails.
+  answer: Errored

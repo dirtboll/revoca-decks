@@ -21,7 +21,7 @@ cards:
   answer: source
 - id: local-source
   type: qa
-  prompt: Which module source prefix marks a local path?
+  prompt: Which two-character module source prefix marks a local path within the current directory?
   answer: ./
 - id: registry-address
   type: fill_blank
@@ -37,11 +37,11 @@ cards:
   answer: ref
 - id: version-git
   type: qa
-  prompt: Does the version argument work with Git module sources?
+  prompt: Does the version argument work with Git module sources? Answer Yes or No.
   answer: 'No'
 - id: child-scope
   type: qa
-  prompt: Can a child module read a variable declared only in the root module?
+  prompt: Can a child module read a variable declared only in the root module? Answer Yes or No.
   answer: 'No'
 - id: module-input
   type: fill_blank
@@ -61,8 +61,8 @@ cards:
   answer: -upgrade
 - id: module-remove
   type: qa
-  prompt: What happens by default to a module's resources when its module block is removed?
-  answer: They are destroyed
+  prompt: What happens by default to a module's resources when its module block is removed and the change is applied? Answer with one word.
+  answer: Destroyed
 - id: module-count
   type: qa
   prompt: Which meta-argument takes a fixed whole number of instances?
@@ -81,9 +81,389 @@ cards:
   answer: Module composition
 - id: module-version-guidance
   type: qa
-  prompt: Should a reusable module constrain only its minimum version or pin one exact version?
+  prompt: Should a reusable module constrain only the minimum provider version or pin one exact provider version? Answer 'Minimum version' or 'Exact version'.
   answer: Minimum version
 - id: terraform-get
   type: qa
   prompt: Which command downloads modules without initializing providers?
   answer: terraform get
+- id: mod-min-count
+  type: qa
+  prompt: What is the minimum number of modules in any Terraform configuration?
+  answer: '1'
+- id: mod-file-types
+  type: fill_blank
+  prompt: A module is a set of .tf and/or _____ files kept together in one directory.
+  answer: .tf.json
+- id: mod-encapsulate
+  type: fill_blank
+  prompt: Modules _____ related resources into logical components, hiding their internal complexity.
+  answer: encapsulate
+- id: mod-public-registry-host
+  type: qa
+  prompt: What is the hostname of the public Terraform Registry?
+  answer: registry.terraform.io
+- id: mod-var-prefix
+  type: fill_blank
+  prompt: Inside a module, input variables are referenced with the _____ prefix.
+  answer: var
+- id: src-namespace
+  type: qa
+  prompt: In the registry source hashicorp/consul/aws, which segment is the namespace?
+  answer: hashicorp
+- id: src-name
+  type: qa
+  prompt: In the registry source terraform-aws-modules/vpc/aws, which segment is the module name?
+  answer: vpc
+- id: src-provider-seg
+  type: qa
+  prompt: In the registry source terraform-aws-modules/vpc/aws, which segment is the target provider?
+  answer: aws
+- id: src-private-host
+  type: fill_blank
+  prompt: A private registry module source adds a leading _____ segment before <NAMESPACE>/<NAME>/<PROVIDER>.
+  answer: hostname
+- id: src-hcp-host
+  type: qa
+  prompt: Which hostname begins module sources from the HCP Terraform private registry?
+  answer: app.terraform.io
+- id: src-github-shorthand
+  type: qa
+  prompt: Which hostname, written without a scheme, does Terraform recognize as a GitHub shorthand source?
+  answer: github.com
+- id: src-github-protocol
+  type: qa
+  prompt: Which protocol does Terraform use by default to clone a github.com/<org>/<repo> module source?
+  answer: HTTPS
+- id: src-git-prefix
+  type: fill_blank
+  prompt: To use an arbitrary Git repository as a module source, prefix the URL with _____.
+  answer: 'git::'
+- id: src-git-ssh
+  type: qa
+  prompt: Give the prefix plus scheme used for a generic Git module source over SSH.
+  answer: git::ssh://
+- id: src-bitbucket
+  type: qa
+  prompt: Besides GitHub, which hosting service has a recognized shorthand module source using its own hostname?
+  answer: Bitbucket
+- id: src-depth
+  type: fill_blank
+  prompt: Adding the Git query parameter _____=1 performs a shallow clone of a module repository.
+  answer: depth
+- id: src-subdir
+  type: qa
+  prompt: Which two-character separator in a module source selects a subdirectory within a package?
+  answer: //
+- id: src-hg
+  type: fill_blank
+  prompt: Mercurial repositories are used as module sources with the prefix _____.
+  answer: 'hg::'
+- id: src-s3
+  type: fill_blank
+  prompt: Modules stored as archives in an Amazon S3 bucket use the source prefix _____.
+  answer: 's3::'
+- id: src-gcs
+  type: fill_blank
+  prompt: Modules stored in Google Cloud Storage use the source prefix _____.
+  answer: 'gcs::'
+- id: src-http-header
+  type: qa
+  prompt: Which HTTP response header can redirect Terraform to a module's real download location?
+  answer: X-Terraform-Get
+- id: src-archive
+  type: fill_blank
+  prompt: For HTTP URLs without a recognized file extension, the _____ query parameter tells Terraform the archive format.
+  answer: archive
+- id: src-literal
+  type: qa
+  prompt: Can a module's source argument be set from a variable or other expression? Answer Yes or No.
+  answer: 'No'
+- id: src-parent-prefix
+  type: qa
+  prompt: Which three-character prefix marks a local module path in the parent directory?
+  answer: ../
+- id: src-modules-dir
+  type: qa
+  prompt: Into which directory are remote modules downloaded? Give the path relative to the working directory.
+  answer: .terraform/modules
+- id: src-modules-json
+  type: fill_blank
+  prompt: Terraform records installed modules in the manifest file .terraform/modules/_____.
+  answer: modules.json
+- id: src-registry-login
+  type: qa
+  prompt: Which command stores an API token so Terraform can download modules from an HCP Terraform private registry?
+  answer: terraform login
+- id: reg-repo-name
+  type: qa
+  prompt: A public registry module for the AWS provider named vpc must live in a GitHub repository with what name?
+  answer: terraform-aws-vpc
+- id: reg-github
+  type: fill_blank
+  prompt: The public Terraform Registry publishes modules from public repositories on _____.
+  answer: GitHub
+- id: reg-semver
+  type: fill_blank
+  prompt: Registry module releases come from Git tags that follow _____ versioning.
+  answer: semantic
+- id: reg-standard
+  type: fill_blank
+  prompt: The registry expects the _____ module structure with main.tf, variables.tf, outputs.tf and a README.
+  answer: standard
+- id: reg-readme
+  type: qa
+  prompt: Which file does the registry use to render a module's documentation page?
+  answer: README.md
+- id: reg-nested-dir
+  type: fill_blank
+  prompt: In the standard module structure, nested modules go under the _____/ directory.
+  answer: modules
+- id: reg-examples-dir
+  type: fill_blank
+  prompt: In the standard module structure, usage examples go under the _____/ directory.
+  answer: examples
+- id: reg-license
+  type: qa
+  prompt: Which file in the standard module structure states the module's license terms?
+  answer: LICENSE
+- id: reg-no-version
+  type: qa
+  prompt: A registry module block omits version. Which version does init install? Answer with one word.
+  answer: Latest
+- id: ver-pessimistic
+  type: fill_blank
+  prompt: The version operator _____ allows only the rightmost specified component to increase.
+  answer: ~>
+- id: ver-tilde-patch
+  type: qa
+  prompt: With version = "~> 1.2.0", what is the highest minor release allowed? Answer in the form major.minor.
+  answer: '1.2'
+- id: ver-tilde-minor
+  type: qa
+  prompt: With version = "~> 1.2", what is the highest major version allowed?
+  answer: '1'
+- id: ver-comma
+  type: fill_blank
+  prompt: Multiple version constraints, such as >= 1.0 and < 2.0, are combined with a _____.
+  answer: comma
+- id: ver-exclude
+  type: qa
+  prompt: Which version constraint operator excludes one specific version?
+  answer: '!='
+- id: ver-exact-op
+  type: qa
+  prompt: Which version constraint operator explicitly requires one exact version?
+  answer: '='
+- id: ver-lockfile
+  type: qa
+  prompt: Does .terraform.lock.hcl record module versions? Answer Yes or No.
+  answer: 'No'
+- id: ver-prerelease
+  type: fill_blank
+  prompt: Prerelease module versions such as 1.1.0-beta are selected only by an _____ version constraint.
+  answer: exact
+- id: ver-init-upgrade
+  type: qa
+  prompt: Your constraint allows 2.x but 2.0.0 is installed. Write the command and flag that fetch the newest allowed 2.x.
+  answer: terraform init -upgrade
+- id: ver-get-update
+  type: fill_blank
+  prompt: terraform get _____ checks for and downloads newer versions of installed modules.
+  answer: -update
+- id: ver-required-version
+  type: fill_blank
+  prompt: Reusable modules declare a minimum Terraform CLI version with the _____ argument.
+  answer: required_version
+- id: ver-required-providers
+  type: qa
+  prompt: In which nested terraform block should a module declare its provider sources and versions?
+  answer: required_providers
+- id: scope-variable-block
+  type: fill_blank
+  prompt: A child module declares each of its inputs with a _____ block.
+  answer: variable
+- id: scope-required-input
+  type: fill_blank
+  prompt: A child variable without a default becomes a _____ argument of the module block.
+  answer: required
+- id: scope-optional-input
+  type: fill_blank
+  prompt: A child module input becomes optional when its variable declares a _____.
+  answer: default
+- id: scope-locals
+  type: fill_blank
+  prompt: Local values are visible only within the _____ that declares them.
+  answer: module
+- id: scope-child-resource
+  type: qa
+  prompt: Can a root module read a child's resource attribute directly, as in module.net.aws_vpc.this.id? Answer Yes or No.
+  answer: 'No'
+- id: scope-expose
+  type: fill_blank
+  prompt: The only values a child module exposes to its caller are its _____.
+  answer: outputs
+- id: scope-module-type
+  type: qa
+  prompt: When module.network is referenced on its own, what type of value is it? Answer with the type name.
+  answer: object
+- id: scope-count-ref
+  type: qa
+  prompt: Write the reference to output id from the first instance of module web, which uses count.
+  answer: module.web[0].id
+- id: scope-foreach-ref
+  type: qa
+  prompt: Write the reference to output id from instance "prod" of module web, which uses for_each.
+  answer: module.web["prod"].id
+- id: scope-splat
+  type: qa
+  prompt: Write the splat expression that collects output id from every instance of module web, which uses count.
+  answer: module.web[*].id
+- id: scope-root-outputs
+  type: fill_blank
+  prompt: Only _____ module outputs are shown by terraform output and after apply.
+  answer: root
+- id: scope-reexport
+  type: fill_blank
+  prompt: To show a child module's output on the CLI, declare a root _____ block that references it.
+  answer: output
+- id: scope-sensitive-root
+  type: qa
+  prompt: A root output references a sensitive child output. Which argument and value must the root output set? Give it as argument = value.
+  answer: sensitive = true
+- id: scope-ephemeral-root
+  type: qa
+  prompt: Can an output with ephemeral = true be declared in the root module? Answer Yes or No.
+  answer: 'No'
+- id: scope-tfvars-root
+  type: fill_blank
+  prompt: Values from terraform.tfvars and TF_VAR_ environment variables set only _____ module variables.
+  answer: root
+- id: scope-validation
+  type: fill_blank
+  prompt: A child module can reject invalid input values with a _____ block inside a variable block.
+  answer: validation
+- id: scope-path-module
+  type: fill_blank
+  prompt: The expression _____ returns the filesystem path of the module in which it appears.
+  answer: path.module
+- id: scope-path-root
+  type: qa
+  prompt: Which expression returns the filesystem path of the root module?
+  answer: path.root
+- id: cond-precondition
+  type: qa
+  prompt: Which block inside a resource's lifecycle checks an assumption before Terraform evaluates that resource?
+  answer: precondition
+- id: cond-postcondition
+  type: qa
+  prompt: Which block inside a resource's lifecycle checks a guarantee after the resource is applied?
+  answer: postcondition
+- id: cond-output
+  type: qa
+  prompt: Which custom condition block can appear inside an output block?
+  answer: precondition
+- id: cond-error-message
+  type: fill_blank
+  prompt: Every validation, precondition and postcondition must define condition and _____.
+  answer: error_message
+- id: meta-lifecycle
+  type: qa
+  prompt: Is lifecycle a supported meta-argument in module blocks? Answer Yes or No.
+  answer: 'No'
+- id: meta-depends-on
+  type: qa
+  prompt: Which meta-argument makes all of a module's resources wait for another object?
+  answer: depends_on
+- id: meta-each-key
+  type: fill_blank
+  prompt: Inside a module block that uses for_each, _____ returns the current map key.
+  answer: each.key
+- id: meta-count-index
+  type: fill_blank
+  prompt: Inside a module block that uses count, _____ returns the current instance number.
+  answer: count.index
+- id: prov-inherit
+  type: qa
+  prompt: Do child modules automatically inherit the root's default (unaliased) provider configurations? Answer Yes or No.
+  answer: 'Yes'
+- id: prov-alias-implicit
+  type: qa
+  prompt: Are aliased provider configurations passed to child modules automatically? Answer Yes or No.
+  answer: 'No'
+- id: prov-config-aliases
+  type: fill_blank
+  prompt: A child module declares the aliased providers it expects with _____ inside required_providers.
+  answer: configuration_aliases
+- id: prov-root-only
+  type: fill_blank
+  prompt: Provider configurations should be defined only in the _____ module.
+  answer: root
+- id: prov-legacy
+  type: fill_blank
+  prompt: A module that contains its own provider blocks is a _____ module and cannot use count, for_each or depends_on.
+  answer: legacy
+- id: prov-map-entry
+  type: qa
+  prompt: Write the providers map entry that passes aws.west into a child as its default aws provider.
+  answer: aws = aws.west
+- id: addr-in-module
+  type: qa
+  prompt: Write the address of aws_vpc.this inside the module named network.
+  answer: module.network.aws_vpc.this
+- id: addr-nested
+  type: qa
+  prompt: Write the address of aws_subnet.a inside module b, which is nested inside module a.
+  answer: module.a.module.b.aws_subnet.a
+- id: move-into-module
+  type: fill_blank
+  prompt: When moving a resource into a module, add a _____ block so Terraform does not destroy and recreate it.
+  answer: moved
+- id: move-rename-to
+  type: qa
+  prompt: You rename module block app to web. What is the moved block's to address?
+  answer: module.web
+- id: removed-module-keep
+  type: qa
+  prompt: In a removed block for a module, which lifecycle setting keeps the real resources? Give it as argument = value.
+  answer: destroy = false
+- id: comp-flat
+  type: fill_blank
+  prompt: HashiCorp recommends keeping the module tree _____, with only one level of child modules where possible.
+  answer: flat
+- id: comp-dependency-inversion
+  type: qa
+  prompt: What pattern passes dependencies into a module as inputs instead of creating them inside it?
+  answer: Dependency inversion
+- id: comp-data-only
+  type: qa
+  prompt: What is a module called that contains only data sources to look up shared objects?
+  answer: Data-only module
+- id: comp-thin-wrapper
+  type: fill_blank
+  prompt: The docs discourage modules that are thin _____ around a single resource type.
+  answer: wrappers
+- id: comp-private-registry
+  type: qa
+  prompt: Where in HCP Terraform can an organization share approved modules privately with its teams?
+  answer: Private registry
+- id: comp-no-code
+  type: fill_blank
+  prompt: HCP Terraform _____ provisioning lets users deploy a module without writing configuration.
+  answer: no-code
+- id: cmd-edit-local
+  type: qa
+  prompt: You edit .tf files inside an already-installed local module. Must you rerun terraform init? Answer Yes or No.
+  answer: 'No'
+- id: cmd-providers-tree
+  type: qa
+  prompt: Which command prints provider requirements for the root and every child module as a tree?
+  answer: terraform providers
+- id: cmd-tftest
+  type: fill_blank
+  prompt: Module authors write tests in files ending in _____ and run them with terraform test.
+  answer: .tftest.hcl
+- id: cmd-target-module
+  type: qa
+  prompt: Write the plan flag that limits planning to the module named db, in the form -flag=address.
+  answer: -target=module.db

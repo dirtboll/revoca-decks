@@ -128,3 +128,573 @@ cards:
       - Delete the namespace
       - Edit live resources
     answer: git revert
+
+  - id: ex-pat-default-strategy
+    type: multiple_choice
+    prompt: A Deployment sets no strategy. Which one is used?
+    options:
+      - Recreate
+      - RollingUpdate
+      - BlueGreen
+      - Canary
+    answer: RollingUpdate
+
+  - id: ex-pat-maxsurge
+    type: multiple_choice
+    prompt: Which field allows extra pods above the desired count during an update?
+    options:
+      - maxUnavailable
+      - minReadySeconds
+      - maxSurge
+      - replicas
+    answer: maxSurge
+
+  - id: ex-pat-surge-unavail-zero
+    type: multiple_choice
+    prompt: maxUnavailable is 0 and maxSurge is 1. How does the rollout proceed?
+    options:
+      - All old pods deleted first
+      - The rollout cannot start
+      - Traffic is mirrored
+      - New pod ready before an old one goes
+    answer: New pod ready before an old one goes
+
+  - id: ex-pat-surge-defaults
+    type: multiple_choice
+    prompt: What are the default maxSurge and maxUnavailable values?
+    options:
+      - 25% each
+      - 50% each
+      - 1 and 0
+      - 0 and 1
+    answer: 25% each
+
+  - id: ex-pat-progress-deadline
+    type: multiple_choice
+    prompt: A rollout makes no progress for 10 minutes with default settings. What happens?
+    options:
+      - It rolls back automatically
+      - It is reported as failed
+      - It is deleted
+      - It restarts from scratch
+    answer: It is reported as failed
+
+  - id: ex-pat-undo-gitops
+    type: multiple_choice
+    prompt: Why avoid kubectl rollout undo in a GitOps-managed cluster?
+    options:
+      - It deletes the namespace
+      - It is unsupported
+      - It causes drift from Git
+      - It requires Helm
+    answer: It causes drift from Git
+
+  - id: ex-pat-revision-history
+    type: multiple_choice
+    prompt: How many old ReplicaSets does a Deployment keep by default?
+    options:
+      - "2"
+      - "5"
+      - Unlimited
+      - "10"
+    answer: "10"
+
+  - id: ex-pat-readiness
+    type: multiple_choice
+    prompt: What gates Service traffic to new pods during a rolling update?
+    options:
+      - Readiness probe
+      - Liveness probe
+      - Startup taint
+      - Node affinity
+    answer: Readiness probe
+
+  - id: ex-pat-sts-ondelete
+    type: multiple_choice
+    prompt: Which StatefulSet strategy updates pods only when you delete them?
+    options:
+      - Recreate
+      - OnDelete
+      - Partition
+      - Manual
+    answer: OnDelete
+
+  - id: ex-pat-sts-partition
+    type: multiple_choice
+    prompt: Which StatefulSet field stages an update to the highest ordinals first?
+    options:
+      - maxSurge
+      - podManagementPolicy
+      - partition
+      - serviceName
+    answer: partition
+
+  - id: ex-pat-pdb
+    type: multiple_choice
+    prompt: Which resource keeps a minimum number of pods up during voluntary disruptions?
+    options:
+      - HorizontalPodAutoscaler
+      - ResourceQuota
+      - LimitRange
+      - PodDisruptionBudget
+    answer: PodDisruptionBudget
+
+  - id: ex-pat-bluegreen-cost
+    type: multiple_choice
+    prompt: What is the main cost of blue-green deployment?
+    options:
+      - Double capacity during the switch
+      - Slow rollback
+      - Mixed versions serving
+      - No pre-release testing
+    answer: Double capacity during the switch
+
+  - id: ex-pat-bluegreen-switch
+    type: multiple_choice
+    prompt: In plain Kubernetes, how is blue-green traffic switched?
+    options:
+      - Scale the Deployment
+      - Change the Service selector
+      - Change the IngressClass
+      - Restart kube-proxy
+    answer: Change the Service selector
+
+  - id: ex-pat-canary-blast
+    type: multiple_choice
+    prompt: Which strategy limits a bad release to a small fraction of users?
+    options:
+      - Blue-green
+      - Recreate
+      - Canary
+      - Big bang
+    answer: Canary
+
+  - id: ex-pat-recreate-scenario
+    type: multiple_choice
+    prompt: An app cannot run two versions at once and brief downtime is acceptable. Which strategy fits?
+    options:
+      - Canary
+      - Rolling update
+      - A/B testing
+      - Recreate
+    answer: Recreate
+
+  - id: ex-pat-rolling-side-effect
+    type: multiple_choice
+    prompt: What is a side effect of a rolling update?
+    options:
+      - Two versions serve at once
+      - Capacity drops to zero
+      - Infrastructure doubles
+      - Rollback is impossible
+    answer: Two versions serve at once
+
+  - id: ex-pat-shadow-risk
+    type: multiple_choice
+    prompt: What is a key risk when shadowing a payment service?
+    options:
+      - Users see errors
+      - Duplicate side effects
+      - Slow DNS
+      - Image pull failures
+    answer: Duplicate side effects
+
+  - id: ex-pat-shadow-alias
+    type: multiple_choice
+    prompt: What is shadow deployment also known as?
+    options:
+      - Canary analysis
+      - Session affinity
+      - Traffic mirroring
+      - Dark switching
+    answer: Traffic mirroring
+
+  - id: ex-pat-ab-goal
+    type: multiple_choice
+    prompt: What does A/B testing mainly evaluate?
+    options:
+      - Pod startup time
+      - Image size
+      - Node capacity
+      - User behaviour between variants
+    answer: User behaviour between variants
+
+  - id: ex-pat-ab-sticky
+    type: multiple_choice
+    prompt: Users flip between A/B variants on each request. What is missing?
+    options:
+      - Session affinity
+      - A readiness probe
+      - A PodDisruptionBudget
+      - A sync wave
+    answer: Session affinity
+
+  - id: ex-pat-dark-launch
+    type: multiple_choice
+    prompt: Code runs in production behind a disabled flag. What is this called?
+    options:
+      - Canary
+      - Dark launch
+      - Blue-green
+      - Recreate
+    answer: Dark launch
+
+  - id: ex-pat-kill-switch
+    type: multiple_choice
+    prompt: A new feature misbehaves. What disables it fastest without a deployment?
+    options:
+      - A git revert
+      - A Recreate rollout
+      - A feature flag kill switch
+      - A node drain
+    answer: A feature flag kill switch
+
+  - id: ex-pat-openfeature
+    type: multiple_choice
+    prompt: Which CNCF project standardizes feature flag APIs?
+    options:
+      - OpenTelemetry
+      - OpenGitOps
+      - Open Policy Agent
+      - OpenFeature
+    answer: OpenFeature
+
+  - id: ex-pat-ring
+    type: multiple_choice
+    prompt: Release to internal staff, then early adopters, then everyone. Which pattern is this?
+    options:
+      - Ring deployment
+      - Recreate
+      - Shadow
+      - Rolling update
+    answer: Ring deployment
+
+  - id: ex-pat-roll-forward
+    type: multiple_choice
+    prompt: A team fixes an outage by shipping v1.2.1 instead of reverting. What is this?
+    options:
+      - Rollback
+      - Roll forward
+      - Dark launch
+      - Blue-green
+    answer: Roll forward
+
+  - id: ex-pat-deployed-not-released
+    type: multiple_choice
+    prompt: Version 2 runs in production behind a disabled flag. What is its state?
+    options:
+      - Released, not deployed
+      - Neither
+      - Deployed, not released
+      - Rolled back
+    answer: Deployed, not released
+
+  - id: ex-pat-release-train
+    type: multiple_choice
+    prompt: Releases ship every two weeks regardless of feature readiness. What is this?
+    options:
+      - Ring deployment
+      - Dark launch
+      - Canary
+      - Release train
+    answer: Release train
+
+  - id: ex-pat-expand-contract
+    type: multiple_choice
+    prompt: Which pattern keeps a database schema compatible across two app versions?
+    options:
+      - Expand and contract
+      - Big bang migration
+      - Recreate
+      - Shadow
+    answer: Expand and contract
+
+  - id: ex-pat-build-once
+    type: multiple_choice
+    prompt: Which practice ensures production runs exactly what staging tested?
+    options:
+      - Rebuild per environment
+      - Promote the same artifact
+      - Use latest tags
+      - Edit live pods
+    answer: Promote the same artifact
+
+  - id: ex-pat-promotion-gitops
+    type: multiple_choice
+    prompt: How is a version promoted to production in GitOps?
+    options:
+      - kubectl apply from CI
+      - SSH and pull the image
+      - Commit to the prod config
+      - Edit prod pods
+    answer: Commit to the prod config
+
+  - id: ex-pat-overlay
+    type: multiple_choice
+    prompt: Where do production-specific patches live in Kustomize?
+    options:
+      - The base
+      - A CRD
+      - A Helm hook
+      - An overlay
+    answer: An overlay
+
+  - id: ex-pat-kustomize-images
+    type: multiple_choice
+    prompt: Which kustomization.yaml field is dedicated to overriding image tags?
+    options:
+      - images
+      - patches
+      - resources
+      - namespace
+    answer: images
+
+  - id: ex-pat-image-automation
+    type: multiple_choice
+    prompt: Which Flux component writes new image tags back to Git?
+    options:
+      - image-reflector-controller
+      - image-automation-controller
+      - source-controller
+      - notification-controller
+    answer: image-automation-controller
+
+  - id: ex-pat-imagepolicy
+    type: multiple_choice
+    prompt: Which Flux kind picks the newest tag matching a semver range?
+    options:
+      - ImageRepository
+      - ImageUpdateAutomation
+      - ImagePolicy
+      - OCIRepository
+    answer: ImagePolicy
+
+  - id: ex-pat-image-updater
+    type: multiple_choice
+    prompt: Which tool automatically updates image versions for Argo CD applications?
+    options:
+      - Argo Workflows
+      - Argo Events
+      - Argo Rollouts
+      - Argo CD Image Updater
+    answer: Argo CD Image Updater
+
+  - id: ex-pat-semver-major
+    type: multiple_choice
+    prompt: Which semver part changes for a breaking API change?
+    options:
+      - MAJOR
+      - MINOR
+      - PATCH
+      - Build metadata
+    answer: MAJOR
+
+  - id: ex-pat-semver-patch
+    type: multiple_choice
+    prompt: A version moves from 2.4.1 to 2.4.2. What does this signal?
+    options:
+      - A breaking change
+      - A backward-compatible fix
+      - A new feature
+      - A pre-release
+    answer: A backward-compatible fix
+
+  - id: ex-pat-trunk
+    type: multiple_choice
+    prompt: Which branching model favours short-lived branches merged often to main?
+    options:
+      - Gitflow
+      - Release branching
+      - Trunk-based development
+      - Forking workflow
+    answer: Trunk-based development
+
+  - id: ex-pat-rollback-preferred
+    type: multiple_choice
+    prompt: A bad release reached production via GitOps. What is the preferred rollback?
+    options:
+      - kubectl rollout undo
+      - Delete the pods
+      - Edit the live Deployment
+      - Revert the commit in Git
+    answer: Revert the commit in Git
+
+  - id: ex-pat-presync
+    type: multiple_choice
+    prompt: A database migration Job must run before app manifests apply. Which Argo CD hook?
+    options:
+      - PreSync
+      - PostSync
+      - SyncFail
+      - Skip
+    answer: PreSync
+
+  - id: ex-pat-postsync
+    type: multiple_choice
+    prompt: Smoke tests must run after a healthy sync. Which Argo CD hook?
+    options:
+      - PreSync
+      - PostSync
+      - SyncFail
+      - PostDelete
+    answer: PostSync
+
+  - id: ex-pat-syncfail
+    type: multiple_choice
+    prompt: Which Argo CD hook runs cleanup when a sync fails?
+    options:
+      - PostSync
+      - PreSync
+      - SyncFail
+      - Sync
+    answer: SyncFail
+
+  - id: ex-pat-hook-annotation
+    type: multiple_choice
+    prompt: Which annotation declares an Argo CD resource hook?
+    options:
+      - argocd.argoproj.io/sync-wave
+      - argocd.argoproj.io/sync-options
+      - argocd.argoproj.io/compare-options
+      - argocd.argoproj.io/hook
+    answer: argocd.argoproj.io/hook
+
+  - id: ex-pat-wave-default
+    type: multiple_choice
+    prompt: Which sync wave is a resource in when it has no wave annotation?
+    options:
+      - "0"
+      - "1"
+      - "-1"
+      - "10"
+    answer: "0"
+
+  - id: ex-pat-wave-scenario
+    type: multiple_choice
+    prompt: Resource A must be applied and healthy before resource B. Which Argo CD feature fits?
+    options:
+      - Sync windows
+      - Sync waves
+      - Prune
+      - ignoreDifferences
+    answer: Sync waves
+
+  - id: ex-pat-sort-order
+    type: multiple_choice
+    prompt: Within the same phase, what does Argo CD order resources by next?
+    options:
+      - Resource name
+      - Namespace
+      - Sync wave
+      - Creation time
+    answer: Sync wave
+
+  - id: ex-pat-hook-delete
+    type: multiple_choice
+    prompt: Which policy removes an Argo CD hook after it succeeds?
+    options:
+      - HookFailed
+      - BeforeHookCreation
+      - PruneLast
+      - HookSucceeded
+    answer: HookSucceeded
+
+  - id: ex-pat-window-freeze
+    type: multiple_choice
+    prompt: Automated syncs must be blocked during a holiday freeze. What fits?
+    options:
+      - A deny sync window
+      - A PreSync hook
+      - A sync wave
+      - ignoreDifferences
+    answer: A deny sync window
+
+  - id: ex-pat-window-precedence
+    type: multiple_choice
+    prompt: An allow window and a deny window overlap. Which wins?
+    options:
+      - Allow
+      - Deny
+      - The newer one
+      - The longer one
+    answer: Deny
+
+  - id: ex-pat-window-manual
+    type: multiple_choice
+    prompt: Which field still permits manual syncs during a deny window?
+    options:
+      - allowEmpty
+      - selfHeal
+      - manualSync
+      - timeZone
+    answer: manualSync
+
+  - id: ex-pat-window-location
+    type: multiple_choice
+    prompt: Where are Argo CD sync windows configured?
+    options:
+      - Application
+      - Rollout
+      - Kustomization
+      - AppProject
+    answer: AppProject
+
+  - id: ex-pat-prunelast
+    type: multiple_choice
+    prompt: Removed resources should be deleted only after everything else is healthy. Which sync option?
+    options:
+      - PruneLast=true
+      - Prune=false
+      - Replace=true
+      - Validate=false
+    answer: PruneLast=true
+
+  - id: ex-pat-createns
+    type: multiple_choice
+    prompt: Which sync option creates a missing destination namespace?
+    options:
+      - ServerSideApply=true
+      - CreateNamespace=true
+      - PruneLast=true
+      - Replace=true
+    answer: CreateNamespace=true
+
+  - id: ex-pat-retry
+    type: multiple_choice
+    prompt: Which Argo CD syncPolicy field retries failed syncs with backoff?
+    options:
+      - automated
+      - syncOptions
+      - retry
+      - managedNamespaceMetadata
+    answer: retry
+
+  - id: ex-pat-flux-dependson-helm
+    type: multiple_choice
+    prompt: An infra HelmRelease must be ready before an app HelmRelease. Which field?
+    options:
+      - wait
+      - interval
+      - suspend
+      - dependsOn
+    answer: dependsOn
+
+  - id: ex-pat-flux-suspend
+    type: multiple_choice
+    prompt: Pause a single Flux Kustomization during a change freeze. Which field?
+    options:
+      - suspend
+      - prune
+      - force
+      - wait
+    answer: suspend
+
+  - id: ex-pat-canary-signal
+    type: multiple_choice
+    prompt: What should decide whether a canary is widened?
+    options:
+      - Commit message length
+      - Error rate and latency
+      - Image size
+      - Pod names
+    answer: Error rate and latency

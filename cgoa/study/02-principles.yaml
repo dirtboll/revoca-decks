@@ -31,7 +31,7 @@ cards:
 
   - id: prin-declarative-imperative-tools
     type: qa
-    prompt: Does the declarative principle forbid imperative tooling from existing elsewhere in the organisation?
+    prompt: Does the declarative principle forbid imperative tooling from existing elsewhere in the organisation? Answer Yes or No.
     answer: "No"
 
   - id: prin-versioned-history
@@ -61,7 +61,7 @@ cards:
 
   - id: prin-versioned-any-vcs
     type: qa
-    prompt: Does using any version control system automatically satisfy the Versioned and Immutable principle?
+    prompt: Does using any version control system automatically satisfy the Versioned and Immutable principle? Answer Yes or No.
     answer: "No"
 
   - id: prin-versioned-branch-protection
@@ -86,7 +86,7 @@ cards:
 
   - id: prin-pull-inbound
     type: qa
-    prompt: Does a pull-based GitOps cluster need inbound network access from the CI system?
+    prompt: Does a pull-based GitOps cluster need inbound network access from the CI system? Answer Yes or No.
     answer: "No"
 
   - id: prin-pull-triggers-exclusive
@@ -116,12 +116,12 @@ cards:
 
   - id: prin-reconcile-guarantee
     type: qa
-    prompt: Does continuous reconciliation guarantee that convergence succeeds?
+    prompt: Does continuous reconciliation guarantee that convergence succeeds? Answer Yes or No.
     answer: "No"
 
   - id: prin-reconcile-failure
     type: qa
-    prompt: A reconcile attempt fails repeatedly. Does that failure alone violate the Continuously Reconciled principle?
+    prompt: A reconcile attempt fails repeatedly. Does that failure alone violate the Continuously Reconciled principle? Answer Yes or No.
     answer: "No"
 
   - id: prin-reconcile-drift
@@ -136,17 +136,17 @@ cards:
 
   - id: prin-order
     type: qa
-    prompt: Are the four GitOps principles ordered by importance?
+    prompt: Are the four GitOps principles ordered by importance? Answer Yes or No.
     answer: "No"
 
   - id: prin-yaml-alone
     type: qa
-    prompt: Does storing YAML in Git by itself satisfy all four GitOps principles?
+    prompt: Does storing YAML in Git by itself satisfy all four GitOps principles? Answer Yes or No.
     answer: "No"
 
   - id: prin-kubernetes-required
     type: qa
-    prompt: Do the GitOps principles require Kubernetes?
+    prompt: Do the GitOps principles require Kubernetes? Answer Yes or No.
     answer: "No"
 
   - id: prin-oci-store
@@ -156,7 +156,7 @@ cards:
 
   - id: prin-immutable-revert
     type: qa
-    prompt: Does immutability mean that committed changes can never be reverted?
+    prompt: Does immutability mean that committed changes can never be reverted? Answer Yes or No.
     answer: "No"
 
   - id: prin-manual-deploy-only
@@ -201,7 +201,7 @@ cards:
 
   - id: prin-new-commit-trigger
     type: qa
-    prompt: A new commit is synced to the cluster. Is this reconciliation triggered by drift?
+    prompt: A new commit is synced to the cluster. Is this reconciliation triggered by drift? Answer Yes or No.
     answer: "No"
 
   - id: prin-full-history
@@ -211,5 +211,889 @@ cards:
 
   - id: prin-no-inbound
     type: qa
-    prompt: A cluster accepts no inbound connections. Does that block pull-based GitOps?
+    prompt: A cluster accepts no inbound connections. Does that block pull-based GitOps? Answer Yes or No.
     answer: "No"
+
+  # --- OpenGitOps framing and exact wording ---
+
+  - id: prin-framing-desired-state
+    type: fill_blank
+    prompt: OpenGitOps lists the four principles as properties that the _____ state of a GitOps managed system must have.
+    answer: desired
+
+  - id: prin-gitops-set-of
+    type: fill_blank
+    prompt: OpenGitOps describes GitOps as a set of _____ for operating and managing software systems.
+    answer: principles
+
+  - id: prin-rooted-practices
+    type: fill_blank
+    prompt: The GitOps principles are derived from modern software operations and rooted in pre-existing, widely adopted best _____.
+    answer: practices
+
+  - id: prin-release-version
+    type: qa
+    prompt: Which release of the OpenGitOps principles is current? Answer in the form vX.Y.Z.
+    answer: v1.0.0
+
+  - id: prin-site-domain
+    type: qa
+    prompt: Which website publishes the OpenGitOps principles? Give the domain name only.
+    answer: opengitops.dev
+
+  - id: prin-github-org
+    type: qa
+    prompt: Which GitHub organisation hosts the OpenGitOps documents repository?
+    answer: open-gitops
+
+  - id: prin-glossary-file
+    type: fill_blank
+    prompt: In the OpenGitOps documents repository, the principles live in PRINCIPLES.md and the term definitions live in _____.md.
+    answer: GLOSSARY
+
+  - id: prin-working-group
+    type: fill_blank
+    prompt: OpenGitOps was created by the CNCF _____ Working Group.
+    answer: GitOps
+
+  - id: prin-coined-by
+    type: qa
+    prompt: Which company coined the term GitOps?
+    answer: Weaveworks
+
+  - id: prin-agents-phrase
+    type: qa
+    prompt: Principles 3 and 4 both begin with which two-word phrase naming the actor?
+    answer: Software agents
+
+  - id: prin-number-declarative
+    type: qa
+    prompt: What number does the Declarative principle have in OpenGitOps v1.0.0? Answer with a digit.
+    answer: "1"
+
+  - id: prin-number-two-name
+    type: qa
+    prompt: Which principle is numbered 2 in OpenGitOps v1.0.0?
+    answer: Versioned and Immutable
+
+  - id: prin-number-three-name
+    type: qa
+    prompt: Which principle is numbered 3 in OpenGitOps v1.0.0?
+    answer: Pulled Automatically
+
+  - id: prin-number-reconciled
+    type: qa
+    prompt: What number does the Continuously Reconciled principle have in OpenGitOps v1.0.0? Answer with a digit.
+    answer: "4"
+
+  - id: prin-word-desired
+    type: fill_blank
+    prompt: "OpenGitOps wording: a system managed by GitOps must have its _____ state expressed declaratively."
+    answer: desired
+
+  - id: prin-word-versioning
+    type: fill_blank
+    prompt: "OpenGitOps wording: desired state is stored in a way that enforces immutability, _____ and retains a complete version history."
+    answer: versioning
+
+  - id: prin-word-retains
+    type: fill_blank
+    prompt: "OpenGitOps wording: desired state is stored in a way that enforces immutability, versioning and _____ a complete version history."
+    answer: retains
+
+  - id: prin-word-software
+    type: fill_blank
+    prompt: "OpenGitOps wording: _____ agents automatically pull the desired state declarations from the source."
+    answer: Software
+
+  - id: prin-word-automatically
+    type: fill_blank
+    prompt: "OpenGitOps wording: software agents _____ pull the desired state declarations from the source."
+    answer: automatically
+
+  - id: prin-word-declarations
+    type: fill_blank
+    prompt: "OpenGitOps wording: software agents automatically pull the desired state _____ from the source."
+    answer: declarations
+
+  - id: prin-word-source
+    type: fill_blank
+    prompt: "OpenGitOps wording: software agents automatically pull the desired state declarations from the _____."
+    answer: source
+
+  - id: prin-word-continuously
+    type: fill_blank
+    prompt: "OpenGitOps wording: software agents _____ observe actual system state and attempt to apply the desired state."
+    answer: continuously
+
+  - id: prin-word-observe
+    type: fill_blank
+    prompt: "OpenGitOps wording: software agents continuously _____ actual system state and attempt to apply the desired state."
+    answer: observe
+
+  - id: prin-word-actual-system
+    type: fill_blank
+    prompt: "OpenGitOps wording: software agents continuously observe actual _____ state and attempt to apply the desired state."
+    answer: system
+
+  - id: prin-word-apply
+    type: fill_blank
+    prompt: "OpenGitOps wording: software agents continuously observe actual system state and attempt to _____ the desired state."
+    answer: apply
+
+  - id: prin-keyword-source
+    type: qa
+    prompt: Which principle's exact wording contains the word "source"?
+    answer: Pulled Automatically
+
+  - id: prin-keyword-observe
+    type: qa
+    prompt: Which principle's exact wording contains the word "observe"?
+    answer: Continuously Reconciled
+
+  - id: prin-keyword-history
+    type: qa
+    prompt: Which principle's exact wording contains the phrase "complete version history"?
+    answer: Versioned and Immutable
+
+  - id: prin-keyword-system-managed
+    type: qa
+    prompt: Which principle's exact wording begins "A system managed by GitOps must have..."?
+    answer: Declarative
+
+  - id: prin-source-glossary-term
+    type: qa
+    prompt: The third principle says agents pull from "the source". Which OpenGitOps glossary term names that source?
+    answer: State Store
+
+  - id: prin-agent-example-argo
+    type: qa
+    prompt: In an Argo CD installation, which piece of software plays the role of the "software agent" in principles 3 and 4? Answer with the product name.
+    answer: Argo CD
+
+  # --- Declarative ---
+
+  - id: prin-decl-expressed
+    type: fill_blank
+    prompt: The Declarative principle is about how desired state is _____, while the second principle is about how it is stored.
+    answer: expressed
+
+  - id: prin-decl-how
+    type: fill_blank
+    prompt: A declarative description says what the desired state is without specifying _____ that state will be achieved.
+    answer: how
+
+  - id: prin-decl-imperative-term
+    type: qa
+    prompt: Which style of configuration lists the ordered commands needed to reach a state? Answer with one word.
+    answer: imperative
+
+  - id: prin-decl-kubectl-apply
+    type: qa
+    prompt: Which kubectl subcommand applies manifests from files declaratively? Give the subcommand only.
+    answer: apply
+
+  - id: prin-decl-kubectl-scale
+    type: qa
+    prompt: Running kubectl scale to change replicas on a live Deployment is which style of management? Answer declarative or imperative.
+    answer: imperative
+
+  - id: prin-decl-set-image
+    type: qa
+    prompt: Which two-word kubectl subcommand imperatively changes a container image on a live Deployment?
+    answer: set image
+
+  - id: prin-decl-spec
+    type: fill_blank
+    prompt: In a Kubernetes object, the _____ field holds the declared desired state.
+    answer: spec
+
+  - id: prin-decl-status
+    type: fill_blank
+    prompt: In a Kubernetes object, the _____ field is written by the system to report observed actual state.
+    answer: status
+
+  - id: prin-decl-idempotency
+    type: qa
+    prompt: Applying the same declarative manifest many times gives the same result. Which property is this? Answer with the noun ending in -ency.
+    answer: idempotency
+
+  - id: prin-decl-terraform
+    type: qa
+    prompt: Which HashiCorp tool declares infrastructure desired state in HCL files?
+    answer: Terraform
+
+  - id: prin-decl-rendered
+    type: fill_blank
+    prompt: Helm and Kustomize generate configuration, but what they render is still _____ manifests.
+    answer: declarative
+
+  - id: prin-decl-runbook
+    type: qa
+    prompt: Deployments depend on a runbook that says "run these 12 commands in order". Which principle does this violate?
+    answer: Declarative
+
+  - id: prin-decl-post-script
+    type: qa
+    prompt: Terraform declares the resources, but a follow-up bash script tweaks them by hand after every apply. Which principle is weakened?
+    answer: Declarative
+
+  - id: prin-decl-python-script
+    type: qa
+    prompt: Desired state is kept as a Python script that calls a cloud API step by step. Which principle is unmet?
+    answer: Declarative
+
+  - id: prin-decl-diff
+    type: fill_blank
+    prompt: Because desired state is declarative, an agent can compare it with actual state and compute a _____ without replaying commands.
+    answer: diff
+
+  - id: prin-decl-rebuild
+    type: qa
+    prompt: An environment can be recreated from the state store alone, without a runbook. Which principle about how state is expressed makes this possible?
+    answer: Declarative
+
+  - id: prin-decl-json
+    type: qa
+    prompt: Besides YAML, which data format can Kubernetes manifests be written in?
+    answer: JSON
+
+  - id: prin-decl-level-triggered
+    type: fill_blank
+    prompt: Kubernetes controllers act on the current difference between desired and actual state rather than on individual events, a design called _____-triggered.
+    answer: level
+
+  - id: prin-decl-last-applied
+    type: fill_blank
+    prompt: Client-side kubectl apply records the previously applied manifest in the kubectl.kubernetes.io/_____ annotation.
+    answer: last-applied-configuration
+
+  - id: prin-decl-sealed-secrets
+    type: qa
+    prompt: Which Bitnami tool encrypts Kubernetes Secrets into a custom resource so the ciphertext can be stored declaratively in Git?
+    answer: Sealed Secrets
+
+  - id: prin-decl-sops
+    type: qa
+    prompt: Which tool encrypts values inside YAML files with KMS, PGP or age keys and is supported natively by Flux for decryption?
+    answer: SOPS
+
+  - id: prin-decl-eso
+    type: qa
+    prompt: Which operator syncs secrets from external managers such as AWS Secrets Manager into Kubernetes, based on a declared ExternalSecret resource?
+    answer: External Secrets Operator
+
+  - id: prin-decl-cloudformation
+    type: qa
+    prompt: Is an AWS CloudFormation template a declarative or an imperative description? Answer with one word.
+    answer: declarative
+
+  - id: prin-decl-run-instances
+    type: qa
+    prompt: A pipeline calls "aws ec2 run-instances" to add servers. Is this declarative or imperative? Answer with one word.
+    answer: imperative
+
+  - id: prin-decl-what-not-how
+    type: fill_blank
+    prompt: "In short: declarative configuration describes _____, imperative configuration describes how."
+    answer: what
+
+  - id: prin-decl-kubectl-create
+    type: qa
+    prompt: Which is the declarative way to manage a Deployment from a file, kubectl create or kubectl apply? Give the subcommand only.
+    answer: apply
+
+  - id: prin-decl-server-side-apply
+    type: qa
+    prompt: Which kubectl apply mode tracks field ownership on the API server using managedFields? Answer in the form xxxxxx-xxxx apply.
+    answer: server-side apply
+
+  - id: prin-decl-yaml-required
+    type: qa
+    prompt: Does the Declarative principle require every desired-state file to be written in YAML? Answer Yes or No.
+    answer: "No"
+
+  # --- Versioned and Immutable ---
+
+  - id: prin-ver-commit-hash
+    type: fill_blank
+    prompt: Each Git commit is identified by a content-derived _____, so any change to history changes the identifiers.
+    answer: hash
+
+  - id: prin-ver-parent
+    type: fill_blank
+    prompt: Every Git commit records the hash of its _____ commit or commits, which chains history together.
+    answer: parent
+
+  - id: prin-ver-revert-subcommand
+    type: qa
+    prompt: To roll back desired state without rewriting history, which Git subcommand should you use? Give the subcommand only.
+    answer: revert
+
+  - id: prin-ver-reset-subcommand
+    type: qa
+    prompt: Which Git subcommand moves a branch pointer backwards and, if then force-pushed, rewrites shared history? Give the subcommand only.
+    answer: reset
+
+  - id: prin-ver-force-flag
+    type: qa
+    prompt: Which git push flag overwrites remote history and should be blocked on protected branches? Include the leading dashes.
+    answer: "--force"
+
+  - id: prin-ver-digest
+    type: fill_blank
+    prompt: A container image can be referenced immutably by its _____ instead of by a tag.
+    answer: digest
+
+  - id: prin-ver-digest-separator
+    type: qa
+    prompt: In an image reference such as nginx@sha256:..., which single character separates the image name from the digest?
+    answer: "@"
+
+  - id: prin-ver-digest-algo
+    type: qa
+    prompt: Which hash algorithm name appears before the colon in a typical OCI image digest?
+    answer: sha256
+
+  - id: prin-ver-tag-vs-digest
+    type: qa
+    prompt: Which kind of image reference can never be repointed to different content, a tag or a digest?
+    answer: digest
+
+  - id: prin-ver-tag-immutability
+    type: qa
+    prompt: Registries such as Amazon ECR can refuse to overwrite an existing tag. What is this feature called? Answer with the two-word name.
+    answer: tag immutability
+
+  - id: prin-ver-mutable-tag
+    type: qa
+    prompt: Manifests reference the image app:stable, which is retagged to a new build every day. Which principle is undermined?
+    answer: Versioned and Immutable
+
+  - id: prin-ver-signed
+    type: fill_blank
+    prompt: Requiring _____ commits lets reviewers cryptographically verify who authored each desired-state change.
+    answer: signed
+
+  - id: prin-ver-pull-request
+    type: qa
+    prompt: Which two-word GitHub term names the review step that proposes and approves a desired-state change before merge?
+    answer: pull request
+
+  - id: prin-ver-audit-trail
+    type: fill_blank
+    prompt: Because every desired-state change is a commit, the state store provides a built-in _____ trail of who changed what and when.
+    answer: audit
+
+  - id: prin-ver-compliance
+    type: qa
+    prompt: An auditor asks who changed production config last month and why. Which principle makes this answerable from the state store?
+    answer: Versioned and Immutable
+
+  - id: prin-ver-rollback-basis
+    type: qa
+    prompt: GitOps rollback to an exact earlier configuration relies most directly on which principle?
+    answer: Versioned and Immutable
+
+  - id: prin-ver-amend-force
+    type: qa
+    prompt: An engineer amends an already-merged commit and force-pushes main to hide a typo. Which property of stored versions is broken? Answer with one word.
+    answer: immutability
+
+  - id: prin-ver-immutability-def
+    type: qa
+    prompt: Which storage property ensures that a version, once stored, cannot be altered? Answer with one word.
+    answer: immutability
+
+  - id: prin-ver-versioning-def
+    type: qa
+    prompt: Which storage property gives each change an identifiable version that can be referenced later? Answer with one word.
+    answer: versioning
+
+  - id: prin-ver-new-version
+    type: fill_blank
+    prompt: Immutability does not forbid change; new desired state is added as a new _____ instead of editing an old one.
+    answer: version
+
+  - id: prin-ver-semver-patch
+    type: fill_blank
+    prompt: Semantic versioning uses the format MAJOR.MINOR._____.
+    answer: PATCH
+
+  - id: prin-ver-tilde-range
+    type: qa
+    prompt: A Helm dependency is declared as version "~1.2.0". Is that a pinned version or a range? Answer pinned or range.
+    answer: range
+
+  - id: prin-ver-git-tag
+    type: qa
+    prompt: Which Git object gives a specific commit a release name such as v1.4.0?
+    answer: tag
+
+  - id: prin-ver-target-revision
+    type: qa
+    prompt: Which Argo CD Application source field selects the branch, tag or commit to sync? Give the field name.
+    answer: targetRevision
+
+  - id: prin-ver-branch-tracking
+    type: fill_blank
+    prompt: Pointing production at a moving branch tracks the latest commit; pointing it at a tag or commit _____ pins one version.
+    answer: SHA
+
+  - id: prin-ver-precautions
+    type: qa
+    prompt: Branch protection, required reviews and signed commits are precautions that help a state store comply with which principle?
+    answer: Versioned and Immutable
+
+  - id: prin-ver-s3-overwrite
+    type: qa
+    prompt: Manifests live in an object storage bucket with versioning disabled, and each upload overwrites the same key. Which principle fails?
+    answer: Versioned and Immutable
+
+  - id: prin-ver-email
+    type: qa
+    prompt: Teams exchange manifests as email attachments and apply whatever arrived last. Which principle about storing state is unmet?
+    answer: Versioned and Immutable
+
+  - id: prin-ver-write-back
+    type: qa
+    prompt: Image automation finds a new image version. Where should it record the new tag so the change stays versioned? Answer with the glossary term.
+    answer: State Store
+
+  - id: prin-ver-flux-iac
+    type: qa
+    prompt: Which Flux controller commits updated image references back to Git?
+    answer: image-automation-controller
+
+  - id: prin-ver-helm-upgrade-bypass
+    type: qa
+    prompt: A change is made with helm upgrade directly against the cluster, bypassing the state store. Which Git object that would normally record it is missing?
+    answer: commit
+
+  - id: prin-ver-overwritten-tag-rollback
+    type: qa
+    prompt: Rollback fails because the previous image tag was overwritten with new content. Which principle was not honoured?
+    answer: Versioned and Immutable
+
+  - id: prin-ver-oci-gitless
+    type: fill_blank
+    prompt: Gitless GitOps keeps desired state as versioned _____ artifacts in a container registry.
+    answer: OCI
+
+  - id: prin-ver-flux-oci-kind
+    type: qa
+    prompt: Which Flux source kind fetches desired state stored as an OCI artifact in a container registry?
+    answer: OCIRepository
+
+  - id: prin-ver-flux-push
+    type: qa
+    prompt: Which flux CLI command packages a directory of manifests and pushes it to a registry as an OCI artifact? Give the command without arguments.
+    answer: flux push artifact
+
+  - id: prin-ver-store-criteria
+    type: fill_blank
+    prompt: A non-Git store may serve as the state store only if it meets the same criteria, including immutable versions plus access control and _____.
+    answer: auditing
+
+  - id: prin-ver-why-git
+    type: fill_blank
+    prompt: Git is the canonical state store, and the name GitOps is _____ from it.
+    answer: derived
+
+  # --- Pulled Automatically ---
+
+  - id: prin-pull-fetch-actor
+    type: qa
+    prompt: Under the third principle, which party fetches desired state, the agent or the CI pipeline?
+    answer: agent
+
+  - id: prin-pull-push-word
+    type: qa
+    prompt: Deployments where the CI system sends changes into the target environment follow which model? Answer push or pull.
+    answer: push
+
+  - id: prin-pull-ssh-compose
+    type: qa
+    prompt: After each build, a pipeline SSHs into servers and runs docker compose up. Which principle does this approach not follow?
+    answer: Pulled Automatically
+
+  - id: prin-pull-edge-devices
+    type: qa
+    prompt: An agent on each edge device periodically fetches config from a registry and applies it. Which principle describes the fetching behaviour?
+    answer: Pulled Automatically
+
+  - id: prin-pull-manual-fetch
+    type: qa
+    prompt: Every change reaches the cluster only after an operator runs a manual fetch command. Which principle is weakened?
+    answer: Pulled Automatically
+
+  - id: prin-pull-ci-creds
+    type: qa
+    prompt: In push-based CD, which system typically stores cluster-admin credentials? Answer with the two-letter acronym.
+    answer: CI
+
+  - id: prin-pull-outbound
+    type: qa
+    prompt: Pull-based agents can manage clusters behind NAT or firewalls because they only need connections in which direction?
+    answer: outbound
+
+  - id: prin-pull-serviceaccount
+    type: qa
+    prompt: An in-cluster agent gets its RBAC permissions through which Kubernetes resource kind?
+    answer: ServiceAccount
+
+  - id: prin-pull-polling
+    type: qa
+    prompt: What is it called when an agent checks the state store for changes at a fixed interval? Answer with one word.
+    answer: polling
+
+  - id: prin-pull-webhooks-latency
+    type: fill_blank
+    prompt: Polling adds delay between commit and deployment; _____ reduce that delay by notifying the agent of new commits.
+    answer: webhooks
+
+  - id: prin-pull-argocd-interval
+    type: qa
+    prompt: What is Argo CD's default Git polling interval? Answer in minutes as a number.
+    answer: "3"
+
+  - id: prin-pull-argocd-key
+    type: qa
+    prompt: Which argocd-cm key sets how often Argo CD polls Git for changes?
+    answer: timeout.reconciliation
+
+  - id: prin-pull-flux-interval
+    type: qa
+    prompt: Which spec field sets how often a Flux GitRepository checks for new commits? Give the field name.
+    answer: interval
+
+  - id: prin-pull-flux-receiver
+    type: qa
+    prompt: Which Flux custom resource kind accepts incoming webhooks and triggers an immediate source reconcile?
+    answer: Receiver
+
+  - id: prin-pull-repo-server
+    type: qa
+    prompt: Which Argo CD component clones Git repositories and renders manifests? Give the name without the argocd- prefix.
+    answer: repo-server
+
+  - id: prin-pull-source-controller
+    type: qa
+    prompt: Which Flux controller fetches artifacts from Git, OCI, Helm and bucket sources?
+    answer: source-controller
+
+  - id: prin-pull-flux-reconcile
+    type: qa
+    prompt: Which flux subcommand asks for an immediate reconciliation outside the normal interval? Give the subcommand only.
+    answer: reconcile
+
+  - id: prin-pull-ci-role
+    type: qa
+    prompt: In a pull model, CI builds and publishes the image, then updates which place instead of deploying? Answer with the glossary term.
+    answer: State Store
+
+  - id: prin-pull-ci-commit-pattern
+    type: qa
+    prompt: CI opens a pull request that bumps the image tag in the config repo and never touches the cluster. Which principle is this pattern designed to respect?
+    answer: Pulled Automatically
+
+  - id: prin-pull-reflector
+    type: fill_blank
+    prompt: Flux's image-_____-controller scans container registries and records the available image tags in the cluster.
+    answer: reflector
+
+  - id: prin-pull-image-updater
+    type: qa
+    prompt: Which Argo project add-on watches registries for new image versions and can write updated tags back to Git?
+    answer: Argo CD Image Updater
+
+  - id: prin-pull-data-direction
+    type: qa
+    prompt: Which principle is about the direction in which desired state flows between the state store and the runtime?
+    answer: Pulled Automatically
+
+  - id: prin-pull-security-benefit
+    type: qa
+    prompt: Which principle most directly removes the need to hand production cluster credentials to the CI system?
+    answer: Pulled Automatically
+
+  - id: prin-pull-auth-failure
+    type: qa
+    prompt: A commit merged an hour ago, but the cluster still runs the old version and the agent logs show authentication errors against the Git host. Which principle's mechanism is failing?
+    answer: Pulled Automatically
+
+  - id: prin-pull-helm-upgrade-ci
+    type: qa
+    prompt: Jenkins runs helm upgrade --install against production after every merge. Which principle does this violate?
+    answer: Pulled Automatically
+
+  - id: prin-pull-lifecycle-order
+    type: qa
+    prompt: In the GitOps loop, which happens first, pulling desired state or applying it? Answer pulling or applying.
+    answer: pulling
+
+  # --- Continuously Reconciled ---
+
+  - id: prin-rec-control-loop
+    type: fill_blank
+    prompt: The repeated observe, compare and act cycle that Kubernetes controllers run is called a control _____.
+    answer: loop
+
+  - id: prin-rec-selfheal
+    type: qa
+    prompt: Which Argo CD automated sync option reverts changes made directly in the cluster? Give the field name.
+    answer: selfHeal
+
+  - id: prin-rec-prune-argo
+    type: qa
+    prompt: Which Argo CD automated sync option deletes live resources that were removed from Git? Give the field name.
+    answer: prune
+
+  - id: prin-rec-outofsync
+    type: qa
+    prompt: Which Argo CD sync status means the live state differs from the target revision in Git?
+    answer: OutOfSync
+
+  - id: prin-rec-synced
+    type: qa
+    prompt: Which Argo CD sync status means the live state matches the target revision?
+    answer: Synced
+
+  - id: prin-rec-flux-suspend
+    type: qa
+    prompt: Which flux subcommand pauses reconciliation of a resource? Give the subcommand only.
+    answer: suspend
+
+  - id: prin-rec-flux-resume
+    type: qa
+    prompt: Which flux subcommand restarts reconciliation of a paused resource? Give the subcommand only.
+    answer: resume
+
+  - id: prin-rec-flux-ready
+    type: qa
+    prompt: Which status condition type does Flux set to True when a resource reconciled successfully?
+    answer: Ready
+
+  - id: prin-rec-continuous-term
+    type: qa
+    prompt: An agent reconciles every ten minutes. Which OpenGitOps glossary term clarifies that this can still satisfy the fourth principle?
+    answer: Continuous
+
+  - id: prin-rec-not-instant
+    type: fill_blank
+    prompt: Continuous reconciliation means reconciliation keeps happening; it does not have to be _____.
+    answer: instantaneous
+
+  - id: prin-rec-backoff
+    type: qa
+    prompt: Which retry strategy lengthens the wait after each failed reconcile attempt? Answer with the two-word name.
+    answer: exponential backoff
+
+  - id: prin-rec-policies-feedback
+    type: fill_blank
+    prompt: Reconciliation actions are guided by policies around _____ from the system and from previous reconciliation attempts.
+    answer: feedback
+
+  - id: prin-rec-drift-unintentional
+    type: qa
+    prompt: Reconciliation is triggered by divergence. What is the unintentional kind of divergence called? Answer with one word.
+    answer: drift
+
+  - id: prin-rec-new-version
+    type: fill_blank
+    prompt: Besides drift, reconciliation is triggered when a new desired state declaration _____ is committed intentionally.
+    answer: version
+
+  - id: prin-rec-self-healing
+    type: qa
+    prompt: Which principle gives a GitOps system its self-healing behaviour?
+    answer: Continuously Reconciled
+
+  - id: prin-rec-hpa-replicas
+    type: qa
+    prompt: An HPA scales a Deployment while Git also declares a fixed replica count, so the agent keeps reverting it. Which field should usually be removed from the manifest? Give the field name.
+    answer: replicas
+
+  - id: prin-rec-ignore-differences
+    type: qa
+    prompt: Which Argo CD Application field tells the diff to ignore specific fields, such as ones managed by another controller? Give the field name.
+    answer: ignoreDifferences
+
+  - id: prin-rec-disappearing-hotfix
+    type: qa
+    prompt: Engineers' kubectl hotfixes keep disappearing minutes after they are made. Which Argo CD automated sync option is most likely enabled? Give the field name.
+    answer: selfHeal
+
+  - id: prin-rec-orphan-symptom
+    type: qa
+    prompt: A Deployment deleted from Git keeps running in the cluster even though syncs succeed. Which reconciler option is probably off? Give the option name.
+    answer: prune
+
+  - id: prin-rec-flux-prune
+    type: fill_blank
+    prompt: In a Flux Kustomization, setting spec._____ to true deletes objects that were removed from the source.
+    answer: prune
+
+  - id: prin-rec-applies-once
+    type: qa
+    prompt: An agent pulls and applies desired state at install time but never checks the cluster again. Which principle is missing?
+    answer: Continuously Reconciled
+
+  - id: prin-rec-detect-not-fix
+    type: qa
+    prompt: Auto-sync is disabled and drift is shown as OutOfSync for weeks without anyone syncing. Which principle is only partly met?
+    answer: Continuously Reconciled
+
+  - id: prin-rec-closed-loop-type
+    type: fill_blank
+    prompt: Because observed results feed back into later attempts, reconciliation follows _____ theory rather than fire-and-forget automation.
+    answer: control
+
+  - id: prin-rec-open-loop
+    type: qa
+    prompt: A pipeline applies changes once and never checks the outcome. Is that an open-loop or a closed-loop process? Answer open or closed.
+    answer: open
+
+  - id: prin-rec-desired-vs-actual
+    type: fill_blank
+    prompt: Reconciliation aims to reduce the deviation between _____ state and desired state over time.
+    answer: actual
+
+  - id: prin-rec-health
+    type: qa
+    prompt: Besides sync status, which second Argo CD status reports whether resources are Healthy, Progressing or Degraded? Answer with one word.
+    answer: health
+
+  - id: prin-rec-fetch-vs-apply
+    type: fill_blank
+    prompt: Principle 3 covers fetching desired state; principle 4 covers observing the system and _____ desired state to it.
+    answer: applying
+
+  # --- Mapping benefits and principles ---
+
+  - id: prin-map-diffable
+    type: qa
+    prompt: Which principle makes desired state machine-comparable with actual state?
+    answer: Declarative
+
+  - id: prin-map-reduced-attack-surface
+    type: fill_blank
+    prompt: Pull-based delivery shrinks the attack surface because the cluster need not accept _____ connections from systems such as CI.
+    answer: inbound
+
+  - id: prin-map-mttr
+    type: fill_blank
+    prompt: Fast rollback by reverting to a known-good version lowers mean time to _____ (MTTR).
+    answer: recovery
+
+  - id: prin-map-dr
+    type: fill_blank
+    prompt: Declarative, versioned desired state supports _____ recovery, because a lost environment can be rebuilt from the state store.
+    answer: disaster
+
+  - id: prin-map-single-source
+    type: fill_blank
+    prompt: GitOps treats the state store as the single source of _____ for desired state.
+    answer: truth
+
+  - id: prin-map-consistency
+    type: fill_blank
+    prompt: Applying the same versioned declarations to every cluster keeps environments _____ and reduces configuration snowflakes.
+    answer: consistent
+
+  - id: prin-map-dev-workflow
+    type: fill_blank
+    prompt: In GitOps, a production change is proposed as a pull _____ and reviewed like application code.
+    answer: request
+
+  - id: prin-map-flow-order
+    type: fill_blank
+    prompt: "GitOps flow: a change is merged into the state store, the agent _____ the new desired state, then the agent reconciles the system."
+    answer: pulls
+
+  - id: prin-map-flow-after-reconcile
+    type: fill_blank
+    prompt: After applying new desired state, the agent keeps watching the live system so it can catch later _____.
+    answer: drift
+
+  - id: prin-map-who-observes
+    type: fill_blank
+    prompt: In the fourth principle, the agents observe the actual state of the _____, not of the state store.
+    answer: system
+
+  - id: prin-map-four-from-yaml
+    type: fill_blank
+    prompt: YAML in Git already gives the declarative and versioned properties; GitOps also needs agents that pull and _____ it.
+    answer: reconcile
+
+  - id: prin-map-glossary-system
+    type: qa
+    prompt: Runtime environments, management agents and access policies together form what? Answer with the OpenGitOps term.
+    answer: GitOps managed software system
+
+  # --- Misconceptions and distractors ---
+
+  - id: prin-mis-persistent-data
+    type: fill_blank
+    prompt: Desired state generally excludes persistent application _____, such as database contents.
+    answer: data
+
+  - id: prin-mis-ci-push
+    type: fill_blank
+    prompt: A common distractor is that pushing from CI is acceptable GitOps; in fact it violates the principle that desired state is _____ automatically.
+    answer: pulled
+
+  - id: prin-mis-reconcile-guarantee
+    type: fill_blank
+    prompt: The fourth principle only promises that agents _____ to apply desired state; it does not promise success.
+    answer: attempt
+
+  - id: prin-mis-git-only
+    type: fill_blank
+    prompt: Git is the _____ example of a state store, not the only allowed one.
+    answer: canonical
+
+  - id: prin-mis-latest-tag
+    type: fill_blank
+    prompt: The image tag _____ is the classic example of a reference that breaks versioned desired state.
+    answer: latest
+
+  - id: prin-mis-pull-vs-poll
+    type: fill_blank
+    prompt: Pulling does not have to mean polling only; an incoming _____ can prompt the agent to pull sooner.
+    answer: webhook
+
+  - id: prin-mis-immutable-container
+    type: qa
+    prompt: In principle 2, does "immutable" describe the stored desired-state versions or the running containers? Answer stored versions or running containers.
+    answer: stored versions
+
+  - id: prin-mis-kubectl-edit
+    type: qa
+    prompt: Which kubectl subcommand opens a live object in an editor and is a classic cause of drift? Give the subcommand only.
+    answer: edit
+
+  - id: prin-mis-argocd-ui-click
+    type: qa
+    prompt: Someone changes a live resource's YAML through a cluster dashboard instead of Git. What is the resulting difference from desired state called? Answer with one word.
+    answer: drift
+
+  - id: prin-mis-imperative-ok
+    type: fill_blank
+    prompt: Imperative tools may still be used for debugging, as long as the _____ state itself stays declarative.
+    answer: desired
+
+  - id: prin-mis-all-four
+    type: fill_blank
+    prompt: A system is GitOps-managed only when _____ four principles are met, not just one or two.
+    answer: all
+
+  - id: prin-mis-terraform-apply-ci
+    type: qa
+    prompt: Terraform files are in Git, but a CI job runs terraform apply on merge. Which principle is not met by this delivery step?
+    answer: Pulled Automatically
+
+  - id: prin-mis-terraform-controller
+    type: fill_blank
+    prompt: Running Terraform through an in-cluster controller that polls Git and re-applies on drift brings infrastructure closer to the Pulled Automatically and Continuously _____ principles.
+    answer: Reconciled

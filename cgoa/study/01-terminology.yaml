@@ -148,3 +148,843 @@ cards:
     type: fill_blank
     prompt: A state store must retain complete version _____ so rollback to an earlier desired state is possible.
     answer: history
+
+  - id: term-continuous-industry
+    type: fill_blank
+    prompt: OpenGitOps uses "continuous" to match the _____ standard meaning of the term.
+    answer: industry
+
+  - id: term-continuous-principle-name
+    type: qa
+    prompt: Which OpenGitOps principle contains the word continuous in its name? Answer with the full principle name.
+    answer: Continuously Reconciled
+
+  - id: term-continuous-observe-actual
+    type: fill_blank
+    prompt: Software agents continuously observe _____ system state and attempt to apply the desired state.
+    answer: actual
+
+  - id: term-continuous-oneshot
+    type: qa
+    prompt: A pipeline applies manifests once per release and never checks the cluster again. Which glossary property is missing, continuous or declarative?
+    answer: continuous
+
+  - id: term-continuous-control-loop
+    type: qa
+    prompt: What is the repeating observe, compare and act cycle of a GitOps agent called? Answer with a two-word term beginning with "control".
+    answer: control loop
+
+  - id: term-continuous-flux-interval
+    type: qa
+    prompt: Which Flux spec field sets how often a GitRepository or Kustomization is reconciled? Give the field name without the spec. prefix.
+    answer: interval
+
+  - id: term-continuous-argocd-default
+    type: qa
+    prompt: What is Argo CD's default interval for polling Git repositories, in minutes? Answer with a number.
+    answer: "3"
+
+  - id: term-continuous-argocd-key
+    type: qa
+    prompt: Which argocd-cm key sets Argo CD's repository polling interval?
+    answer: timeout.reconciliation
+
+  - id: term-continuous-level-triggered
+    type: qa
+    prompt: Kubernetes controllers act on the current difference between states rather than on individual events. Are they edge-triggered or level-triggered?
+    answer: level-triggered
+
+  - id: term-continuous-webhook
+    type: qa
+    prompt: Which HTTP callback mechanism lets a Git host notify a GitOps agent of a new commit immediately?
+    answer: webhook
+
+  - id: term-continuous-webhook-pull
+    type: qa
+    prompt: A webhook tells an agent to check Git, and the agent then fetches desired state itself. Is this pull or push delivery? Answer pull or push.
+    answer: pull
+
+  - id: term-declarative-principle-quote
+    type: fill_blank
+    prompt: "\"A system managed by GitOps must have its desired state expressed _____.\""
+    answer: declaratively
+
+  - id: term-declarative-opposite
+    type: qa
+    prompt: Which style, the opposite of declarative, specifies the step-by-step commands to run?
+    answer: imperative
+
+  - id: term-declarative-kubectl-scale
+    type: qa
+    prompt: Is `kubectl scale deployment web --replicas=3` declarative or imperative?
+    answer: imperative
+
+  - id: term-declarative-manifest
+    type: qa
+    prompt: Is a Kubernetes Deployment manifest stored in Git declarative or imperative?
+    answer: declarative
+
+  - id: term-declarative-terraform
+    type: qa
+    prompt: Is Terraform HCL that describes resources declarative or imperative?
+    answer: declarative
+
+  - id: term-declarative-apply
+    type: qa
+    prompt: Which kubectl subcommand applies declarative configuration files and can be run repeatedly with the same result? Give the subcommand only.
+    answer: apply
+
+  - id: term-declarative-idempotent
+    type: qa
+    prompt: Applying the same declaration many times produces the same end state. Which adjective describes this property?
+    answer: idempotent
+
+  - id: term-declarative-scripts
+    type: fill_blank
+    prompt: Commands, API calls and _____ are examples of the implementation that a declarative description separates from configuration.
+    answer: scripts
+
+  - id: term-declarative-yaml
+    type: qa
+    prompt: Which data serialization format is most commonly used for Kubernetes declarative manifests?
+    answer: YAML
+
+  - id: term-declarative-spec
+    type: qa
+    prompt: Which top-level field of a Kubernetes object holds its desired state?
+    answer: spec
+
+  - id: term-declarative-status
+    type: qa
+    prompt: Which top-level field of a Kubernetes object reports its observed actual state?
+    answer: status
+
+  - id: term-declarative-generation
+    type: qa
+    prompt: Which metadata field increments each time a Kubernetes object's spec changes?
+    answer: generation
+
+  - id: term-declarative-observed-generation
+    type: qa
+    prompt: Which status field lets a controller report the spec generation it last reconciled?
+    answer: observedGeneration
+
+  - id: term-desired-state-indistinguishable
+    type: fill_blank
+    prompt: Desired state is sufficient to recreate the system so that instances of it are behaviourally _____.
+    answer: indistinguishable
+
+  - id: term-desired-state-aggregate
+    type: fill_blank
+    prompt: Desired state is the _____ of all configuration data sufficient to recreate the system.
+    answer: aggregate
+
+  - id: term-desired-state-actual
+    type: qa
+    prompt: What term names the real, observed state of a running system, as opposed to desired state? Answer with a two-word term.
+    answer: actual state
+
+  - id: term-desired-state-argocd-live
+    type: qa
+    prompt: What does Argo CD call the actual state of an application's resources in the cluster? Answer with a two-word term.
+    answer: live state
+
+  - id: term-desired-state-argocd-target
+    type: qa
+    prompt: What does Argo CD call the desired state of an application as represented by files in Git? Answer with a two-word term.
+    answer: target state
+
+  - id: term-desired-state-where
+    type: qa
+    prompt: Where is desired state kept in GitOps? Answer with the two-word glossary term.
+    answer: state store
+
+  - id: term-desired-state-sot
+    type: fill_blank
+    prompt: In GitOps the state store acts as the single source of _____ for desired state.
+    answer: truth
+
+  - id: term-desired-state-sealed
+    type: qa
+    prompt: Which Bitnami project lets encrypted secrets be committed to Git as a custom resource that only the cluster can decrypt?
+    answer: Sealed Secrets
+
+  - id: term-desired-state-eso
+    type: qa
+    prompt: Which Kubernetes operator syncs values from external secret managers such as Vault into Secrets, so Git holds only references?
+    answer: External Secrets Operator
+
+  - id: term-desired-state-pod-names
+    type: qa
+    prompt: Are the generated names of individual pods created by a ReplicaSet part of desired state? Answer Yes or No.
+    answer: "No"
+
+  - id: term-desired-state-values
+    type: qa
+    prompt: What is the default name of the Helm file that holds configurable chart values in desired state?
+    answer: values.yaml
+
+  - id: term-desired-state-kustomization
+    type: qa
+    prompt: What file name does Kustomize read in a directory to know what to build?
+    answer: kustomization.yaml
+
+  - id: term-drift-compare
+    type: qa
+    prompt: To detect drift, an agent compares actual state with which other state? Answer with a two-word term.
+    answer: desired state
+
+  - id: term-drift-outofsync
+    type: qa
+    prompt: Which Argo CD sync status indicates that live state differs from target state?
+    answer: OutOfSync
+
+  - id: term-drift-synced
+    type: qa
+    prompt: Which Argo CD sync status indicates that live state matches target state?
+    answer: Synced
+
+  - id: term-drift-unknown
+    type: qa
+    prompt: Which Argo CD sync status is shown when the comparison between Git and live state cannot be determined?
+    answer: Unknown
+
+  - id: term-drift-selfheal
+    type: qa
+    prompt: Which Argo CD automated sync field reverts manual changes made to live resources?
+    answer: selfHeal
+
+  - id: term-drift-argocd-diff
+    type: qa
+    prompt: Which argocd CLI command shows the difference between live and target state? Give the two words after argocd.
+    answer: app diff
+
+  - id: term-drift-kubectl-diff
+    type: qa
+    prompt: Which kubectl subcommand previews differences between local manifests and live objects? Give the subcommand only.
+    answer: diff
+
+  - id: term-drift-hotfix
+    type: fill_blank
+    prompt: Manual hotfixes applied directly to production, bypassing Git, are a common cause of configuration _____.
+    answer: drift
+
+  - id: term-drift-snowflake
+    type: qa
+    prompt: What is a server called whose configuration has drifted into a unique, hard-to-reproduce state? Answer with a two-word term.
+    answer: snowflake server
+
+  - id: term-drift-ignore-differences
+    type: qa
+    prompt: An HPA changes a Deployment's replicas so Argo CD shows OutOfSync. Which Application spec field ignores that expected difference?
+    answer: ignoreDifferences
+
+  - id: term-drift-moving
+    type: qa
+    prompt: Can a system be described as drifting before it has fully diverged from desired state? Answer Yes or No.
+    answer: "Yes"
+
+  - id: term-drift-terraform
+    type: qa
+    prompt: A console change altered a Terraform-managed resource. Which Terraform command reveals the drift without changing anything?
+    answer: terraform plan
+
+  - id: term-reconciliation-converge
+    type: fill_blank
+    prompt: Repeated reconciliation makes actual state _____ toward desired state over time.
+    answer: converge
+
+  - id: term-reconciliation-policies-basis
+    type: fill_blank
+    prompt: During reconciliation, actions are taken based on _____ around feedback from the system and previous reconciliation attempts.
+    answer: policies
+
+  - id: term-reconciliation-deviation
+    type: fill_blank
+    prompt: Reconciliation actions are taken in order to reduce _____ over time.
+    answer: deviation
+
+  - id: term-reconciliation-software-agents
+    type: fill_blank
+    prompt: "\"_____ agents continuously observe actual system state and attempt to apply the desired state.\""
+    answer: Software
+
+  - id: term-reconciliation-divergence
+    type: qa
+    prompt: Which glossary word names any difference between actual and desired state that triggers reconciliation?
+    answer: divergence
+
+  - id: term-reconciliation-controller
+    type: qa
+    prompt: In Kubernetes, which kind of component runs a reconciliation loop for a resource type? Answer with one word.
+    answer: controller
+
+  - id: term-reconciliation-operator
+    type: qa
+    prompt: Which Kubernetes pattern combines custom resources with a custom controller that encodes operational knowledge? Answer with one word.
+    answer: operator
+
+  - id: term-reconciliation-argocd-controller
+    type: qa
+    prompt: Which Argo CD component continuously compares live state against target state? Answer with the two-word component name.
+    answer: application controller
+
+  - id: term-reconciliation-flux-kustomize
+    type: qa
+    prompt: Which Flux controller reconciles Kustomization resources?
+    answer: kustomize-controller
+
+  - id: term-reconciliation-flux-source
+    type: qa
+    prompt: Which Flux controller fetches artifacts from Git repositories, OCI registries and buckets?
+    answer: source-controller
+
+  - id: term-reconciliation-flux-cmd
+    type: qa
+    prompt: Which flux CLI subcommand triggers an immediate reconciliation? Give the subcommand only.
+    answer: reconcile
+
+  - id: term-reconciliation-flux-suspend
+    type: qa
+    prompt: Which flux CLI subcommand pauses reconciliation of a resource? Give the subcommand only.
+    answer: suspend
+
+  - id: term-reconciliation-flux-resume
+    type: qa
+    prompt: Which flux CLI subcommand restarts reconciliation of a suspended resource? Give the subcommand only.
+    answer: resume
+
+  - id: term-reconciliation-argocd-sync
+    type: qa
+    prompt: What does Argo CD call the process of making an application move to its target state? Answer with one word.
+    answer: sync
+
+  - id: term-reconciliation-argocd-refresh
+    type: qa
+    prompt: What does Argo CD call comparing the latest code in Git with the live state to find differences? Answer with one word.
+    answer: refresh
+
+  - id: term-reconciliation-prune
+    type: qa
+    prompt: Which Argo CD automated sync field deletes resources that are no longer defined in Git?
+    answer: prune
+
+  - id: term-reconciliation-allowempty
+    type: qa
+    prompt: Which Argo CD automated sync field allows pruning every resource when the source becomes empty?
+    answer: allowEmpty
+
+  - id: term-reconciliation-retry-interval
+    type: qa
+    prompt: Which Flux Kustomization field sets how soon to retry after a failed reconciliation?
+    answer: retryInterval
+
+  - id: term-reconciliation-timeout
+    type: qa
+    prompt: Which Flux Kustomization field bounds how long apply and health checking may take?
+    answer: timeout
+
+  - id: term-reconciliation-wait
+    type: qa
+    prompt: Which Flux Kustomization boolean field waits for all applied resources to become ready?
+    answer: wait
+
+  - id: term-reconciliation-ssa
+    type: qa
+    prompt: Which Kubernetes apply mode, used by Flux, records field ownership on the API server? Answer with a three-word hyphenated term.
+    answer: server-side apply
+
+  - id: term-reconciliation-dry-run
+    type: qa
+    prompt: Which kubectl flag validates a change on the API server without persisting it? Give the flag with its leading dashes and value.
+    answer: "--dry-run=server"
+
+  - id: term-software-system-runtime
+    type: fill_blank
+    prompt: A GitOps managed software system includes one or more _____ environments consisting of resources under management.
+    answer: runtime
+
+  - id: term-software-system-agents
+    type: fill_blank
+    prompt: A GitOps managed software system includes the management _____ within each runtime.
+    answer: agents
+
+  - id: term-software-system-policy-scope
+    type: qa
+    prompt: Software system policies control access and management of repositories, deployments and what else?
+    answer: runtimes
+
+  - id: term-software-system-cluster
+    type: qa
+    prompt: In a typical Kubernetes GitOps setup, what plays the role of a runtime environment? Answer with one word.
+    answer: cluster
+
+  - id: term-software-system-agent-role
+    type: qa
+    prompt: Argo CD and Flux are examples of which part of a GitOps managed software system? Answer with a two-word term.
+    answer: management agents
+
+  - id: term-software-system-application
+    type: qa
+    prompt: Which Argo CD custom resource kind defines a manifest source and a destination cluster and namespace?
+    answer: Application
+
+  - id: term-software-system-appproject
+    type: qa
+    prompt: Which Argo CD custom resource kind groups Applications and restricts their allowed sources and destinations?
+    answer: AppProject
+
+  - id: term-state-store-immutable
+    type: fill_blank
+    prompt: A state store is a system for storing _____ versions of desired state declarations.
+    answer: immutable
+
+  - id: term-state-store-access
+    type: fill_blank
+    prompt: A state store should provide access _____ and auditing on changes to desired state.
+    answer: control
+
+  - id: term-state-store-principles
+    type: fill_blank
+    prompt: Any state store must be configured to comply with the requirements set out in the GitOps _____.
+    answer: Principles
+
+  - id: term-state-store-ocirepo
+    type: qa
+    prompt: Which Flux source kind pulls manifests packaged as OCI artifacts from a container registry?
+    answer: OCIRepository
+
+  - id: term-state-store-bucket
+    type: qa
+    prompt: Which Flux source kind fetches manifests from S3-compatible object storage?
+    answer: Bucket
+
+  - id: term-state-store-gitrepo
+    type: qa
+    prompt: Which Flux source kind fetches manifests from a Git repository?
+    answer: GitRepository
+
+  - id: term-state-store-helmrepo
+    type: qa
+    prompt: Which Flux source kind points at a Helm chart repository?
+    answer: HelmRepository
+
+  - id: term-state-store-branch-protection
+    type: qa
+    prompt: Which Git hosting feature blocks direct pushes to main and requires reviews? Answer with a two-word term.
+    answer: branch protection
+
+  - id: term-state-store-pr
+    type: qa
+    prompt: Which GitHub artifact records who proposed, reviewed and approved a desired-state change? Answer with a two-word term.
+    answer: pull request
+
+  - id: term-state-store-mr
+    type: qa
+    prompt: What does GitLab call its equivalent of a GitHub pull request? Answer with a two-word term.
+    answer: merge request
+
+  - id: term-state-store-verify
+    type: qa
+    prompt: Which Flux GitRepository spec field makes Flux verify OpenPGP signatures on commits?
+    answer: verify
+
+  - id: term-state-store-sha
+    type: qa
+    prompt: Which hash acronym names the identifier that uniquely and immutably identifies a Git commit?
+    answer: SHA
+
+  - id: term-state-store-audit-trail
+    type: fill_blank
+    prompt: Because every change is a commit, the state store provides an audit _____ of who changed what and when.
+    answer: trail
+
+  - id: term-state-store-git-log
+    type: qa
+    prompt: Which git command shows commit history for auditing desired-state changes? Answer with the full command.
+    answer: git log
+
+  - id: term-state-store-monorepo
+    type: qa
+    prompt: What is a single repository holding desired state for many apps and environments called?
+    answer: monorepo
+
+  - id: term-state-store-sources
+    type: qa
+    prompt: Which Argo CD Application field, in plural form, lets one Application combine several repositories?
+    answer: sources
+
+  - id: term-feedback-control-theory
+    type: qa
+    prompt: Which engineering discipline does OpenGitOps follow for its feedback concept? Answer with a two-word term.
+    answer: control theory
+
+  - id: term-feedback-open-loop
+    type: qa
+    prompt: A deploy script fires and never checks the result. Is it an open or closed loop? Answer open or closed.
+    answer: open
+
+  - id: term-feedback-add-resources
+    type: fill_blank
+    prompt: If desired state requires more resources than exist, the software agent may attempt to _____ resources.
+    answer: add
+
+  - id: term-feedback-operators
+    type: fill_blank
+    prompt: Feedback may cause an agent to raise alerts to human _____.
+    answer: operators
+
+  - id: term-feedback-previous
+    type: fill_blank
+    prompt: Feedback represents how _____ attempts to apply a desired state have affected the actual state.
+    answer: previous
+
+  - id: term-feedback-health-status
+    type: qa
+    prompt: Which Argo CD status reports whether resources are working, with values such as Healthy or Degraded? Answer with a two-word term.
+    answer: health status
+
+  - id: term-feedback-healthy
+    type: fill_blank
+    prompt: An Argo CD application whose resources are all working reports the health status _____.
+    answer: Healthy
+
+  - id: term-feedback-degraded
+    type: qa
+    prompt: Which Argo CD health status means a resource has failed or cannot reach a healthy state?
+    answer: Degraded
+
+  - id: term-feedback-progressing
+    type: qa
+    prompt: Which Argo CD health status means a resource is not yet healthy but may still become healthy?
+    answer: Progressing
+
+  - id: term-feedback-missing
+    type: qa
+    prompt: Which Argo CD health status means a resource defined in Git does not exist in the cluster?
+    answer: Missing
+
+  - id: term-feedback-suspended
+    type: qa
+    prompt: Which Argo CD health status means a resource is paused, such as a suspended CronJob?
+    answer: Suspended
+
+  - id: term-feedback-lua
+    type: qa
+    prompt: In which scripting language are Argo CD custom resource health checks written?
+    answer: Lua
+
+  - id: term-feedback-flux-notif
+    type: qa
+    prompt: Which Flux controller sends reconciliation events to Slack, Microsoft Teams or generic webhooks?
+    answer: notification-controller
+
+  - id: term-feedback-argocd-notif
+    type: qa
+    prompt: Which Argo CD component sends alerts about application events to services such as Slack? Answer with the component name starting with "Argo CD".
+    answer: Argo CD Notifications
+
+  - id: term-feedback-conditions
+    type: qa
+    prompt: Which Kubernetes status field, a list of entries such as Ready=True, does Flux use to report reconciliation outcomes?
+    answer: conditions
+
+  - id: term-feedback-ready
+    type: qa
+    prompt: Which condition type does Flux set to True when a Kustomization reconciles successfully?
+    answer: Ready
+
+  - id: term-feedback-prometheus
+    type: qa
+    prompt: Which CNCF monitoring system typically scrapes reconciliation metrics from Argo CD and Flux controllers?
+    answer: Prometheus
+
+  - id: term-feedback-health-checks
+    type: qa
+    prompt: Which Flux Kustomization field lists specific resources whose health is checked after apply?
+    answer: healthChecks
+
+  - id: term-rollback-new-commit
+    type: fill_blank
+    prompt: git revert undoes a change by adding a new _____ instead of deleting history.
+    answer: commit
+
+  - id: term-rollback-pr-revert
+    type: fill_blank
+    prompt: A GitOps rollback is usually proposed as a pull request containing a git _____ of the faulty commit.
+    answer: revert
+
+  - id: term-rollback-selfheal
+    type: qa
+    prompt: After someone runs kubectl rollout undo, Argo CD with selfHeal enabled re-applies which version? Answer Git or cluster.
+    answer: Git
+
+  - id: term-rollback-argocd-cmd
+    type: qa
+    prompt: Which argocd CLI command rolls an application back to a previous history ID? Give the two words after argocd.
+    answer: app rollback
+
+  - id: term-rollback-argocd-auto
+    type: qa
+    prompt: Can argocd app rollback be used on an Application that has automated sync enabled? Answer Yes or No.
+    answer: "No"
+
+  - id: term-rollback-argocd-history
+    type: qa
+    prompt: Which argocd CLI command lists an application's deployment history? Give the two words after argocd.
+    answer: app history
+
+  - id: term-rollback-helm
+    type: qa
+    prompt: Which Flux HelmRelease remediation strategy value reverts a failed upgrade to the last successful release?
+    answer: rollback
+
+  - id: term-rollback-latest
+    type: fill_blank
+    prompt: An image tag such as latest hinders rollback because the tag is _____ and can point to different images over time.
+    answer: mutable
+
+  - id: term-rollback-digest
+    type: qa
+    prompt: Pinning an image by what immutable identifier guarantees a rollback restores exactly the same image?
+    answer: digest
+
+  - id: term-rollback-image-tag
+    type: qa
+    prompt: Rolling back a bad image release in GitOps usually means restoring which manifest value? Answer with a two-word term.
+    answer: image tag
+
+  - id: term-gitops-coined
+    type: qa
+    prompt: Which company coined the term GitOps in 2017?
+    answer: Weaveworks
+
+  - id: term-opengitops
+    type: qa
+    prompt: Which CNCF project publishes the GitOps principles and glossary?
+    answer: OpenGitOps
+
+  - id: term-principles-count
+    type: qa
+    prompt: How many principles does OpenGitOps v1.0.0 define? Answer with a number.
+    answer: "4"
+
+  - id: term-principles-version
+    type: qa
+    prompt: Which version of the OpenGitOps principles is the current one? Give the number without a v prefix.
+    answer: 1.0.0
+
+  - id: term-pulled-principle
+    type: fill_blank
+    prompt: "\"Software agents automatically _____ the desired state declarations from the source.\""
+    answer: pull
+
+  - id: term-versioned-principle
+    type: fill_blank
+    prompt: "\"Desired state is stored in a way that enforces _____, versioning and retains a complete version history.\""
+    answer: immutability
+
+  - id: term-pull-model
+    type: qa
+    prompt: In which delivery model does an agent inside the target environment fetch desired state? Answer pull or push.
+    answer: pull
+
+  - id: term-ci-role
+    type: qa
+    prompt: In pull-based GitOps, which system builds and publishes container images but does not deploy them? Answer with the two-letter abbreviation.
+    answer: CI
+
+  - id: term-ci-credentials
+    type: qa
+    prompt: In pull-based GitOps, does the CI system need credentials for the production cluster? Answer Yes or No.
+    answer: "No"
+
+  - id: term-iac
+    type: qa
+    prompt: What does IaC stand for?
+    answer: Infrastructure as Code
+
+  - id: term-cac
+    type: qa
+    prompt: What does CaC stand for in the CGOA curriculum?
+    answer: Configuration as Code
+
+  - id: term-oci
+    type: qa
+    prompt: What does OCI stand for in "OCI registry"?
+    answer: Open Container Initiative
+
+  - id: term-crd
+    type: qa
+    prompt: What does CRD stand for? Give the expansion as three separate words.
+    answer: Custom Resource Definition
+
+  - id: term-immutable-infra
+    type: qa
+    prompt: Which practice replaces servers or containers rather than modifying them in place? Answer with a two-word term.
+    answer: immutable infrastructure
+
+  - id: term-mutable-infra
+    type: qa
+    prompt: Is patching a running VM in place an example of mutable or immutable infrastructure? Answer mutable or immutable.
+    answer: mutable
+
+  - id: term-fb-desired-no-app-data
+    type: fill_blank
+    prompt: Desired state generally does not include persistent _____ data, such as database contents.
+    answer: application
+
+  - id: term-fb-drift-away
+    type: fill_blank
+    prompt: Drift is when a system's actual state has moved or is moving away from the _____ state.
+    answer: desired
+
+  - id: term-fb-reconciliation-matches
+    type: fill_blank
+    prompt: Reconciliation is the process of ensuring the actual state of a system _____ its desired state.
+    answer: matches
+
+  - id: term-fb-git-name
+    type: fill_blank
+    prompt: Git, from which GitOps derives its _____, is the canonical example of a state store.
+    answer: name
+
+  - id: term-fb-argocd-target-git
+    type: fill_blank
+    prompt: Argo CD's target state is the desired state as represented by files in a _____ repository.
+    answer: Git
+
+  - id: term-fb-apply-flag
+    type: fill_blank
+    prompt: "`kubectl apply _____ deploy/` applies every manifest in the deploy directory. Give the short flag."
+    answer: "-f"
+
+  - id: term-fb-flux-interval
+    type: fill_blank
+    prompt: "In a Flux manifest, an interval of five minutes is written as interval: _____."
+    answer: 5m
+
+  - id: term-fb-ignore-replicas
+    type: fill_blank
+    prompt: Argo CD ignoreDifferences is often used to ignore spec._____ on a Deployment scaled by an HPA.
+    answer: replicas
+
+  - id: term-fb-pull-inside
+    type: fill_blank
+    prompt: In pull-based GitOps, the agent runs _____ the target environment.
+    answer: inside
+
+  - id: term-fb-ci-push-violates
+    type: fill_blank
+    prompt: A CI job that runs kubectl apply against production violates the principle that desired state is _____ automatically.
+    answer: pulled
+
+  - id: term-fb-latest-tag
+    type: fill_blank
+    prompt: Using a mutable image tag such as _____ undermines the versioned and immutable principle.
+    answer: latest
+
+  - id: term-fb-sealed-controller
+    type: fill_blank
+    prompt: A SealedSecret can only be decrypted by the Sealed Secrets _____ running in the cluster.
+    answer: controller
+
+  - id: term-fb-status-spec
+    type: fill_blank
+    prompt: A Kubernetes controller works to make an object's observed status match its _____.
+    answer: spec
+
+  - id: term-fb-observe
+    type: fill_blank
+    prompt: "\"Software agents continuously _____ actual system state and attempt to apply the desired state.\""
+    answer: observe
+
+  - id: term-fb-attempt
+    type: fill_blank
+    prompt: "\"Software agents continuously observe actual system state and _____ to apply the desired state.\""
+    answer: attempt
+
+  - id: term-fb-desired-expressed
+    type: fill_blank
+    prompt: "\"A system managed by GitOps must have its _____ state expressed declaratively.\""
+    answer: desired
+
+  - id: term-fb-retains
+    type: fill_blank
+    prompt: "\"Desired state is stored in a way that enforces immutability, versioning and _____ a complete version history.\""
+    answer: retains
+
+  - id: term-fb-source
+    type: fill_blank
+    prompt: "\"Software agents automatically pull the desired state declarations from the _____.\""
+    answer: source
+
+  - id: term-fb-garbage
+    type: fill_blank
+    prompt: Setting spec.prune to true on a Flux Kustomization enables _____ collection of objects removed from the source.
+    answer: garbage
+
+  - id: term-fb-flux-push-artifact
+    type: fill_blank
+    prompt: The `flux _____ artifact` command uploads a directory of manifests to an OCI registry.
+    answer: push
+
+  - id: term-fb-gitrepo-ref
+    type: fill_blank
+    prompt: A Flux GitRepository selects a branch, tag or commit with spec._____.
+    answer: ref
+
+  - id: term-fb-argocd-target-revision
+    type: fill_blank
+    prompt: An Argo CD Application selects a branch, tag or commit with spec.source._____.
+    answer: targetRevision
+
+  - id: term-fb-recreate
+    type: fill_blank
+    prompt: Desired state is configuration data sufficient to _____ the system.
+    answer: recreate
+
+  - id: term-fb-under-management
+    type: fill_blank
+    prompt: In a GitOps managed software system, runtime environments consist of resources under _____.
+    answer: management
+
+  - id: term-fb-within-runtime
+    type: fill_blank
+    prompt: Management agents run _____ each runtime environment.
+    answer: within
+
+  - id: term-fb-pets
+    type: fill_blank
+    prompt: Immutable infrastructure treats servers as cattle rather than _____.
+    answer: pets
+
+  - id: term-fb-dryrun-client
+    type: fill_blank
+    prompt: "`kubectl apply --dry-run=_____` previews the object locally without sending it to the API server for persistence."
+    answer: client
+
+  - id: term-fb-changes-audited
+    type: fill_blank
+    prompt: A state store should provide access control and auditing on the _____ to the desired state.
+    answer: changes
+
+  - id: term-fb-sync-params
+    type: fill_blank
+    prompt: Argo CD automated sync attempts only one sync per unique combination of commit SHA and application _____.
+    answer: parameters
+
+  - id: term-fb-kustomize-build
+    type: fill_blank
+    prompt: The `kustomize _____` command renders the final manifests from a kustomization directory.
+    answer: build
+
+  - id: term-fb-helm-template
+    type: fill_blank
+    prompt: The `helm _____` command renders chart manifests locally without installing them.
+    answer: template
+
+  - id: term-fb-terraform-state
+    type: fill_blank
+    prompt: Terraform detects drift by comparing real infrastructure with its configuration and its recorded _____ file.
+    answer: state

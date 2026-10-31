@@ -138,3 +138,583 @@ cards:
       - Merge between branches
       - Delete the branch
     answer: Merge between branches
+
+  - id: ex-pat-push-creds
+    type: multiple_choice
+    prompt: A Jenkins job runs kubectl apply against production. What is the main security concern?
+    options:
+      - CI holds cluster credentials
+      - Git is unencrypted
+      - Images are too large
+      - Pods lack probes
+    answer: CI holds cluster credentials
+
+  - id: ex-pat-pull-firewall
+    type: multiple_choice
+    prompt: A cluster in a locked-down network accepts no inbound connections. Which model fits?
+    options:
+      - Manual kubectl
+      - SSH deploys
+      - Push-based
+      - Pull-based
+    answer: Pull-based
+
+  - id: ex-pat-push-drift
+    type: multiple_choice
+    prompt: Someone edits a Deployment by hand after a push pipeline ran. What happens?
+    options:
+      - It is reverted instantly
+      - Git is updated
+      - The pipeline fails
+      - Drift persists until the next run
+    answer: Drift persists until the next run
+
+  - id: ex-pat-pull-drift
+    type: multiple_choice
+    prompt: Why can pull-based agents correct drift?
+    options:
+      - They rebuild images
+      - They reconcile continuously
+      - They lock kubectl
+      - They own CI
+    answer: They reconcile continuously
+
+  - id: ex-pat-pull-outbound
+    type: multiple_choice
+    prompt: Which connection does an in-cluster pull agent make?
+    options:
+      - Outbound to CI
+      - Inbound from Git
+      - Outbound to the state store
+      - Inbound from CI
+    answer: Outbound to the state store
+
+  - id: ex-pat-webhook-pull
+    type: multiple_choice
+    prompt: A webhook notifies Flux of a push. Why is this still pull-based?
+    options:
+      - The agent fetches the state
+      - Webhooks carry YAML
+      - CI applies changes
+      - Git pushes manifests
+    answer: The agent fetches the state
+
+  - id: ex-pat-argocd-interval
+    type: multiple_choice
+    prompt: What is Argo CD's default Git polling interval?
+    options:
+      - 3 minutes
+      - 30 seconds
+      - 1 hour
+      - 10 minutes
+    answer: 3 minutes
+
+  - id: ex-pat-argocd-interval-key
+    type: multiple_choice
+    prompt: Where do you change Argo CD's polling interval?
+    options:
+      - spec.interval in Application
+      - timeout.reconciliation in argocd-cm
+      - The Git webhook
+      - argocd-rbac-cm
+    answer: timeout.reconciliation in argocd-cm
+
+  - id: ex-pat-argocd-webhook-path
+    type: multiple_choice
+    prompt: Which endpoint receives GitHub webhooks in Argo CD?
+    options:
+      - /webhooks/git
+      - /hook
+      - /api/v1/sync
+      - /api/webhook
+    answer: /api/webhook
+
+  - id: ex-pat-flux-receiver-kind
+    type: multiple_choice
+    prompt: Which Flux kind exposes a webhook endpoint?
+    options:
+      - Provider
+      - Alert
+      - Receiver
+      - GitRepository
+    answer: Receiver
+
+  - id: ex-pat-flux-interval
+    type: multiple_choice
+    prompt: Which field sets how often Flux checks a GitRepository?
+    options:
+      - spec.interval
+      - spec.ref
+      - spec.suspend
+      - spec.timeout
+    answer: spec.interval
+
+  - id: ex-pat-flux-reconcile
+    type: multiple_choice
+    prompt: Force Flux to fetch a Git source now. Which command?
+    options:
+      - flux bootstrap
+      - flux export
+      - flux suspend
+      - flux reconcile source git
+    answer: flux reconcile source git
+
+  - id: ex-pat-hard-refresh
+    type: multiple_choice
+    prompt: Argo CD shows stale rendered manifests from its cache. What clears it?
+    options:
+      - Prune
+      - Hard refresh
+      - Selective sync
+      - Sync window
+    answer: Hard refresh
+
+  - id: ex-pat-argocd-controller
+    type: multiple_choice
+    prompt: Which Argo CD component detects drift?
+    options:
+      - argocd-redis
+      - argocd-dex-server
+      - argocd-application-controller
+      - argocd-repo-server
+    answer: argocd-application-controller
+
+  - id: ex-pat-argocd-repo-server
+    type: multiple_choice
+    prompt: Which Argo CD component renders Helm and Kustomize?
+    options:
+      - argocd-redis
+      - argocd-server
+      - argocd-repo-server
+      - argocd-application-controller
+    answer: argocd-repo-server
+
+  - id: ex-pat-flux-source
+    type: multiple_choice
+    prompt: Which Flux controller fetches from Git?
+    options:
+      - source-controller
+      - helm-controller
+      - kustomize-controller
+      - notification-controller
+    answer: source-controller
+
+  - id: ex-pat-flux-kustomize
+    type: multiple_choice
+    prompt: Which Flux controller applies plain and Kustomize manifests?
+    options:
+      - source-controller
+      - kustomize-controller
+      - image-reflector-controller
+      - notification-controller
+    answer: kustomize-controller
+
+  - id: ex-pat-flux-bootstrap
+    type: multiple_choice
+    prompt: Install Flux so it manages itself from Git. Which command?
+    options:
+      - flux create source
+      - flux install
+      - flux push
+      - flux bootstrap
+    answer: flux bootstrap
+
+  - id: ex-pat-flux-ns
+    type: multiple_choice
+    prompt: Which namespace does Flux use by default?
+    options:
+      - gitops
+      - flux
+      - kube-system
+      - flux-system
+    answer: flux-system
+
+  - id: ex-pat-hub-pane
+    type: multiple_choice
+    prompt: Which benefit belongs to a hub reconciler?
+    options:
+      - Single pane of glass
+      - No inbound access
+      - No shared credentials
+      - Isolated failures
+    answer: Single pane of glass
+
+  - id: ex-pat-hub-spof
+    type: multiple_choice
+    prompt: The hub Argo CD goes down. What is the effect?
+    options:
+      - Git is deleted
+      - No cluster reconciles
+      - Clusters reboot
+      - All workloads stop
+    answer: No cluster reconciles
+
+  - id: ex-pat-per-cluster-con
+    type: multiple_choice
+    prompt: Which drawback belongs to per-cluster reconcilers?
+    options:
+      - Credential concentration
+      - Inbound API access
+      - Many instances to operate
+      - Single point of failure
+    answer: Many instances to operate
+
+  - id: ex-pat-cluster-add
+    type: multiple_choice
+    prompt: Register an external cluster with Argo CD. Which command?
+    options:
+      - argocd app create
+      - argocd proj create
+      - argocd cluster add
+      - argocd repo add
+    answer: argocd cluster add
+
+  - id: ex-pat-cluster-secret
+    type: multiple_choice
+    prompt: How does Argo CD store external cluster credentials?
+    options:
+      - ConfigMaps
+      - Application annotations
+      - Git commits
+      - Labeled Secrets
+    answer: Labeled Secrets
+
+  - id: ex-pat-in-cluster-url
+    type: multiple_choice
+    prompt: Which server URL means Argo CD's own cluster?
+    options:
+      - https://kubernetes.default.svc
+      - https://localhost:6443
+      - https://argocd.local
+      - https://kube-apiserver:443
+    answer: https://kubernetes.default.svc
+
+  - id: ex-pat-flux-remote
+    type: multiple_choice
+    prompt: How does a Flux Kustomization target a remote cluster?
+    options:
+      - spec.targetNamespace
+      - spec.kubeConfig
+      - A Receiver
+      - argocd cluster add
+    answer: spec.kubeConfig
+
+  - id: ex-pat-hub-network
+    type: multiple_choice
+    prompt: Which connection does a hub reconciler need?
+    options:
+      - None
+      - CI to spoke
+      - Spoke to hub API
+      - Hub to spoke API servers
+    answer: Hub to spoke API servers
+
+  - id: ex-pat-external-reconciler
+    type: multiple_choice
+    prompt: Where does an external reconciler run?
+    options:
+      - Outside the target cluster
+      - Inside Git
+      - Inside CI
+      - Inside each pod
+    answer: Outside the target cluster
+
+  - id: ex-pat-appproject
+    type: multiple_choice
+    prompt: Restrict a team to its own repos and namespaces in Argo CD. Which resource?
+    options:
+      - Application
+      - ApplicationSet
+      - AppProject
+      - ConfigMap
+    answer: AppProject
+
+  - id: ex-pat-default-project
+    type: multiple_choice
+    prompt: Which Argo CD project exists by default?
+    options:
+      - main
+      - default
+      - system
+      - argocd
+    answer: default
+
+  - id: ex-pat-app-kind
+    type: multiple_choice
+    prompt: Which Argo CD kind links one source to one destination?
+    options:
+      - ApplicationSet
+      - Cluster
+      - AppProject
+      - Application
+    answer: Application
+
+  - id: ex-pat-appset-cluster
+    type: multiple_choice
+    prompt: Deploy the same app to every registered cluster. Which generator?
+    options:
+      - List generator
+      - SCM Provider generator
+      - Cluster generator
+      - Pull Request generator
+    answer: Cluster generator
+
+  - id: ex-pat-appset-git
+    type: multiple_choice
+    prompt: Create one Application per directory under apps/. Which generator?
+    options:
+      - Pull Request generator
+      - Git generator
+      - Cluster generator
+      - List generator
+    answer: Git generator
+
+  - id: ex-pat-appset-matrix
+    type: multiple_choice
+    prompt: Deploy every app to every cluster by combining two generators. Which one?
+    options:
+      - Matrix generator
+      - SCM Provider generator
+      - Pull Request generator
+      - List generator
+    answer: Matrix generator
+
+  - id: ex-pat-appset-pr
+    type: multiple_choice
+    prompt: Spin up preview environments for open PRs. Which generator?
+    options:
+      - SCM Provider generator
+      - Cluster generator
+      - Pull Request generator
+      - List generator
+    answer: Pull Request generator
+
+  - id: ex-pat-appset-scm
+    type: multiple_choice
+    prompt: Discover all repositories in a GitHub organization. Which generator?
+    options:
+      - SCM Provider generator
+      - Git generator
+      - Cluster generator
+      - Pull Request generator
+    answer: SCM Provider generator
+
+  - id: ex-pat-bootstrap
+    type: multiple_choice
+    prompt: Bootstrap a new cluster from one root Application. Which pattern?
+    options:
+      - Branch per environment
+      - Blue-green
+      - Sidecar
+      - App-of-apps
+    answer: App-of-apps
+
+  - id: ex-pat-selfheal
+    type: multiple_choice
+    prompt: Revert kubectl edits automatically in Argo CD. Which option?
+    options:
+      - prune
+      - selfHeal
+      - validate
+      - replace
+    answer: selfHeal
+
+  - id: ex-pat-prune
+    type: multiple_choice
+    prompt: Delete resources removed from Git in Argo CD. Which option?
+    options:
+      - selfHeal
+      - allowEmpty
+      - prune
+      - retry
+    answer: prune
+
+  - id: ex-pat-monorepo
+    type: multiple_choice
+    prompt: One repository for all apps and environments is called what?
+    options:
+      - Polyrepo
+      - Submodule
+      - Fork
+      - Monorepo
+    answer: Monorepo
+
+  - id: ex-pat-polyrepo-pro
+    type: multiple_choice
+    prompt: Why choose a separate config repository per team?
+    options:
+      - Access isolation
+      - Fewer commits
+      - No reviews
+      - Faster CPUs
+    answer: Access isolation
+
+  - id: ex-pat-overlays
+    type: multiple_choice
+    prompt: In Kustomize, where do per-environment patches go?
+    options:
+      - Bases
+      - Overlays
+      - Hooks
+      - Charts
+    answer: Overlays
+
+  - id: ex-pat-dir-per-env
+    type: multiple_choice
+    prompt: Which environment layout on a single branch is generally recommended?
+    options:
+      - Commit per environment
+      - Branch per environment
+      - Directory per environment
+      - Tag per environment
+    answer: Directory per environment
+
+  - id: ex-pat-rendered
+    type: multiple_choice
+    prompt: Reviewers want to see exactly what will be applied. Which pattern?
+    options:
+      - App-of-apps
+      - Helm hooks
+      - Sync waves
+      - Rendered manifests
+    answer: Rendered manifests
+
+  - id: ex-pat-oci-source
+    type: multiple_choice
+    prompt: Reconcile from manifests pushed to a container registry. Which Flux kind?
+    options:
+      - HelmRepository
+      - OCIRepository
+      - Bucket
+      - GitRepository
+    answer: OCIRepository
+
+  - id: ex-pat-bucket-source
+    type: multiple_choice
+    prompt: Reconcile manifests from S3-compatible storage. Which Flux kind?
+    options:
+      - Bucket
+      - GitRepository
+      - OCIRepository
+      - HelmChart
+    answer: Bucket
+
+  - id: ex-pat-airgap
+    type: multiple_choice
+    prompt: An air-gapped cluster needs GitOps. What enables it?
+    options:
+      - Push from CI
+      - Public GitHub access
+      - An internal Git mirror
+      - Disabling reconciliation
+    answer: An internal Git mirror
+
+  - id: ex-pat-gitrepo-ref
+    type: multiple_choice
+    prompt: Track a semver tag range in a Flux GitRepository. Which field?
+    options:
+      - spec.ignore
+      - spec.interval
+      - spec.include
+      - spec.ref
+    answer: spec.ref
+
+  - id: ex-pat-flux-verify-oci
+    type: multiple_choice
+    prompt: Which providers can Flux use to verify OCI artifact signatures?
+    options:
+      - cosign or notation
+      - Rego or CUE
+      - SOPS or age
+      - GPG or SSH
+    answer: cosign or notation
+
+  - id: ex-pat-sealed
+    type: multiple_choice
+    prompt: Commit an encrypted Secret that only the cluster can decrypt. Which tool?
+    options:
+      - Kustomize
+      - Sealed Secrets
+      - Kyverno
+      - Helm
+    answer: Sealed Secrets
+
+  - id: ex-pat-eso
+    type: multiple_choice
+    prompt: Keep secrets in Vault rather than Git. Which tool syncs them into the cluster?
+    options:
+      - External Secrets Operator
+      - SOPS
+      - kubeseal
+      - Sealed Secrets
+    answer: External Secrets Operator
+
+  - id: ex-pat-sops-flux
+    type: multiple_choice
+    prompt: Which Flux Kustomization field enables SOPS decryption?
+    options:
+      - spec.force
+      - spec.prune
+      - spec.decryption
+      - spec.suspend
+    answer: spec.decryption
+
+  - id: ex-pat-plain-secret
+    type: multiple_choice
+    prompt: Why must a plain Kubernetes Secret not be committed to Git?
+    options:
+      - YAML cannot hold it
+      - Git rejects it
+      - Kubernetes ignores it
+      - Base64 is not encryption
+    answer: Base64 is not encryption
+
+  - id: ex-pat-impersonation
+    type: multiple_choice
+    prompt: Limit what a Flux tenant's Kustomization may change. Which field?
+    options:
+      - prune
+      - serviceAccountName
+      - targetNamespace
+      - interval
+    answer: serviceAccountName
+
+  - id: ex-pat-commit-status
+    type: multiple_choice
+    prompt: Developers want sync results shown on the PR commit. What provides this?
+    options:
+      - Commit status notifications
+      - Polling
+      - Pruning
+      - Sync waves
+    answer: Commit status notifications
+
+  - id: ex-pat-flux-alert
+    type: multiple_choice
+    prompt: Forward Flux events to Slack. Which pair of kinds?
+    options:
+      - Alert and Receiver
+      - Provider and Alert
+      - Receiver and Bucket
+      - Provider and Source
+    answer: Provider and Alert
+
+  - id: ex-pat-argocd-notify
+    type: multiple_choice
+    prompt: Which Argo CD component sends Slack messages?
+    options:
+      - argocd-dex-server
+      - argocd-redis
+      - argocd-repo-server
+      - argocd-notifications-controller
+    answer: argocd-notifications-controller
+
+  - id: ex-pat-revert
+    type: multiple_choice
+    prompt: Bad config reached production through GitOps. What is the preferred rollback?
+    options:
+      - Delete the namespace
+      - kubectl rollout undo
+      - git revert
+      - Disable the agent
+    answer: git revert

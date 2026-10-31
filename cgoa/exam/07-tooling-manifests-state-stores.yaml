@@ -118,3 +118,553 @@ cards:
       - Immutable, versioned, audited, access-controlled
       - Signed and scanned
     answer: Immutable, versioned, audited, access-controlled
+
+  - id: ex-tool-kustomization-file
+    type: multiple_choice
+    prompt: A directory is passed to kubectl apply -k. Which file must it contain?
+    options:
+      - kustomization.yaml
+      - Chart.yaml
+      - values.yaml
+      - plugin.yaml
+    answer: kustomization.yaml
+
+  - id: ex-tool-template-free
+    type: multiple_choice
+    prompt: A team wants environment variants of plain YAML without any templating language. Which tool fits?
+    options:
+      - Helm
+      - Kustomize
+      - Jsonnet
+      - ytt
+    answer: Kustomize
+
+  - id: ex-tool-helm-package-share
+    type: multiple_choice
+    prompt: A team must publish a parameterized, versioned package that other teams install with their own values. Which format fits best?
+    options:
+      - Kustomize overlay
+      - Plain directory
+      - Helm chart
+      - SealedSecret
+    answer: Helm chart
+
+  - id: ex-tool-kustomize-images
+    type: multiple_choice
+    prompt: CI must bump an image tag in a Kustomize overlay without writing a patch. Which field changes?
+    options:
+      - resources
+      - namePrefix
+      - components
+      - images
+    answer: images
+
+  - id: ex-tool-cm-hash
+    type: multiple_choice
+    prompt: Why does Kustomize add a hash suffix to generated ConfigMap names?
+    options:
+      - To trigger rollouts on change
+      - To encrypt the data
+      - To avoid name length limits
+      - To mark them immutable
+    answer: To trigger rollouts on change
+
+  - id: ex-tool-kustomize-component
+    type: multiple_choice
+    prompt: Several overlays should optionally include the same monitoring sidecar change. Which Kustomize feature fits?
+    options:
+      - configMapGenerator
+      - Component
+      - namePrefix
+      - helmCharts
+    answer: Component
+
+  - id: ex-tool-enable-helm
+    type: multiple_choice
+    prompt: A kustomization.yaml uses helmCharts. Which flag must kustomize build pass?
+    options:
+      - "--enable-alpha-plugins"
+      - "--load-restrictor"
+      - "--enable-helm"
+      - "--reorder"
+    answer: "--enable-helm"
+
+  - id: ex-tool-chart-yaml
+    type: multiple_choice
+    prompt: Which Helm chart file declares the chart name and version?
+    options:
+      - values.yaml
+      - index.yaml
+      - NOTES.txt
+      - Chart.yaml
+    answer: Chart.yaml
+
+  - id: ex-tool-helm-template-lang
+    type: multiple_choice
+    prompt: Helm templates are based on which template engine?
+    options:
+      - Go templates
+      - Jinja2
+      - Jsonnet
+      - Mustache
+    answer: Go templates
+
+  - id: ex-tool-tiller-removed
+    type: multiple_choice
+    prompt: Which component did Helm 3 remove?
+    options:
+      - Chart.yaml
+      - Tiller
+      - helm template
+      - values.yaml
+    answer: Tiller
+
+  - id: ex-tool-helm-list-argocd
+    type: multiple_choice
+    prompt: A chart deployed by Argo CD does not appear in helm list. Why?
+    options:
+      - The release failed
+      - Helm 3 hides it
+      - Argo CD uses helm template
+      - Tiller is missing
+    answer: Argo CD uses helm template
+
+  - id: ex-tool-helm-lookup
+    type: multiple_choice
+    prompt: A chart that uses Helm's lookup function behaves differently under Argo CD. Why?
+    options:
+      - Argo CD blocks Go templates
+      - lookup needs Tiller
+      - Argo CD uses Helm 2
+      - lookup is empty in helm template
+    answer: lookup is empty in helm template
+
+  - id: ex-tool-flux-helm-native
+    type: multiple_choice
+    prompt: A team wants Helm releases that appear in helm list with Helm's own release history. Which component does this natively?
+    options:
+      - Flux helm-controller
+      - Argo CD repo server
+      - Kustomize
+      - Tanka
+    answer: Flux helm-controller
+
+  - id: ex-tool-presync-map
+    type: multiple_choice
+    prompt: Argo CD maps a Helm pre-install hook to which Argo CD hook?
+    options:
+      - PostSync
+      - PreSync
+      - Sync
+      - SyncFail
+    answer: PreSync
+
+  - id: ex-tool-helm-oci-scheme
+    type: multiple_choice
+    prompt: Which URL scheme refers to a Helm chart stored in a container registry?
+    options:
+      - helm://
+      - git://
+      - oci://
+      - s3://
+    answer: oci://
+
+  - id: ex-tool-helm-index
+    type: multiple_choice
+    prompt: A classic HTTP Helm repository lists its charts in which file?
+    options:
+      - Chart.yaml
+      - repo.json
+      - values.yaml
+      - index.yaml
+    answer: index.yaml
+
+  - id: ex-tool-helm-storage
+    type: multiple_choice
+    prompt: Where does Helm 3 store release records by default?
+    options:
+      - Secrets in the release namespace
+      - ConfigMaps in kube-system
+      - A Tiller database
+      - The chart archive
+    answer: Secrets in the release namespace
+
+  - id: ex-tool-values-schema
+    type: multiple_choice
+    prompt: Which chart file makes Helm reject invalid values?
+    options:
+      - Chart.lock
+      - values.schema.json
+      - _helpers.tpl
+      - NOTES.txt
+    answer: values.schema.json
+
+  - id: ex-tool-helm-charts-dir
+    type: multiple_choice
+    prompt: Where does Helm place downloaded subcharts?
+    options:
+      - templates/
+      - crds/
+      - charts/
+      - values/
+    answer: charts/
+
+  - id: ex-tool-jsonnet
+    type: multiple_choice
+    prompt: Which language is a superset of JSON designed for data templating?
+    options:
+      - TOML
+      - HCL
+      - Starlark
+      - Jsonnet
+    answer: Jsonnet
+
+  - id: ex-tool-libsonnet
+    type: multiple_choice
+    prompt: Which file extension marks a Jsonnet library?
+    options:
+      - .libsonnet
+      - .jsonnet
+      - .tpl
+      - .cue
+    answer: .libsonnet
+
+  - id: ex-tool-tanka
+    type: multiple_choice
+    prompt: Which tool deploys Jsonnet-based Kubernetes configuration?
+    options:
+      - Timoni
+      - Tanka
+      - cdk8s
+      - Kustomize
+    answer: Tanka
+
+  - id: ex-tool-timoni
+    type: multiple_choice
+    prompt: Timoni modules are written in which language?
+    options:
+      - Jsonnet
+      - Go templates
+      - CUE
+      - Starlark
+    answer: CUE
+
+  - id: ex-tool-cdk8s
+    type: multiple_choice
+    prompt: A team wants to define manifests in TypeScript and synthesize YAML. Which tool?
+    options:
+      - Kustomize
+      - ytt
+      - Helm
+      - cdk8s
+    answer: cdk8s
+
+  - id: ex-tool-krm
+    type: multiple_choice
+    prompt: What does KRM stand for?
+    options:
+      - Kubernetes Resource Model
+      - Kubernetes Release Manager
+      - Kustomize Render Mode
+      - Kubernetes Registry Mirror
+    answer: Kubernetes Resource Model
+
+  - id: ex-tool-cmp
+    type: multiple_choice
+    prompt: Argo CD must render a manifest format it does not support natively. What should the team add?
+    options:
+      - An ApplicationSet
+      - A config management plugin
+      - A sync wave
+      - A Bucket source
+    answer: A config management plugin
+
+  - id: ex-tool-cmp-sidecar
+    type: multiple_choice
+    prompt: Where does a config management plugin run in a current Argo CD install?
+    options:
+      - API server
+      - Application controller
+      - Repo server sidecar
+      - Dex pod
+    answer: Repo server sidecar
+
+  - id: ex-tool-recurse
+    type: multiple_choice
+    prompt: An Argo CD directory source ignores manifests in subfolders. Which setting fixes this?
+    options:
+      - "prune: true"
+      - "selfHeal: true"
+      - "allowEmpty: true"
+      - "recurse: true"
+    answer: "recurse: true"
+
+  - id: ex-tool-multi-source
+    type: multiple_choice
+    prompt: An Argo CD app uses a public chart but keeps values in the team's own repo. Which feature fits?
+    options:
+      - Multiple sources
+      - Sync waves
+      - App of apps
+      - Server-side apply
+    answer: Multiple sources
+
+  - id: ex-tool-rendered
+    type: multiple_choice
+    prompt: Reviewers want to see the exact final YAML in every pull request. Which pattern fits?
+    options:
+      - Floating tags
+      - Rendered manifests
+      - Runtime templating
+      - Mutable branches
+    answer: Rendered manifests
+
+  - id: ex-tool-flux-gitrepository
+    type: multiple_choice
+    prompt: Which Flux kind tracks a branch of a Git repository?
+    options:
+      - Kustomization
+      - HelmRelease
+      - GitRepository
+      - ImagePolicy
+    answer: GitRepository
+
+  - id: ex-tool-source-controller
+    type: multiple_choice
+    prompt: Which Flux controller fetches sources and serves them as artifacts?
+    options:
+      - kustomize-controller
+      - helm-controller
+      - notification-controller
+      - source-controller
+    answer: source-controller
+
+  - id: ex-tool-helmrepo-oci
+    type: multiple_choice
+    prompt: A Flux HelmRepository points at a container registry. What must spec.type be?
+    options:
+      - oci
+      - default
+      - helm
+      - registry
+    answer: oci
+
+  - id: ex-tool-flux-push
+    type: multiple_choice
+    prompt: CI must publish manifests to a registry for Flux to consume. Which command?
+    options:
+      - flux bootstrap
+      - flux push artifact
+      - flux reconcile source
+      - helm template
+    answer: flux push artifact
+
+  - id: ex-tool-flux-no-kustomization
+    type: multiple_choice
+    prompt: A Flux Kustomization points at a folder of plain YAML with no kustomization.yaml. What happens?
+    options:
+      - Reconciliation fails
+      - Nothing is applied
+      - Flux generates one
+      - Only CRDs apply
+    answer: Flux generates one
+
+  - id: ex-tool-postbuild
+    type: multiple_choice
+    prompt: Flux must replace ${cluster_name} in manifests differently per cluster. Which field?
+    options:
+      - dependsOn
+      - healthChecks
+      - decryption
+      - postBuild.substitute
+    answer: postBuild.substitute
+
+  - id: ex-tool-flux-decryption
+    type: multiple_choice
+    prompt: Flux must decrypt SOPS-encrypted Secrets while applying them. Which Kustomization field configures this?
+    options:
+      - decryption
+      - postBuild
+      - verify
+      - wait
+    answer: decryption
+
+  - id: ex-tool-bucket-scenario
+    type: multiple_choice
+    prompt: Desired state lives in an S3 bucket. Which Flux source kind reads it?
+    options:
+      - GitRepository
+      - Bucket
+      - OCIRepository
+      - HelmRepository
+    answer: Bucket
+
+  - id: ex-tool-bucket-generic
+    type: multiple_choice
+    prompt: Which Flux Bucket provider value fits a self-hosted S3-compatible server such as MinIO?
+    options:
+      - aws
+      - gcp
+      - generic
+      - azure
+    answer: generic
+
+  - id: ex-tool-sealed
+    type: multiple_choice
+    prompt: Which tool commits asymmetrically encrypted secrets that only an in-cluster controller can decrypt?
+    options:
+      - External Secrets Operator
+      - Kustomize
+      - ORAS
+      - Sealed Secrets
+    answer: Sealed Secrets
+
+  - id: ex-tool-eso
+    type: multiple_choice
+    prompt: A team wants Git to hold only references to secrets stored in Vault. Which tool fits?
+    options:
+      - External Secrets Operator
+      - Sealed Secrets
+      - Kustomize
+      - cosign
+    answer: External Secrets Operator
+
+  - id: ex-tool-base64
+    type: multiple_choice
+    prompt: Why must plain Kubernetes Secrets not be committed to Git?
+    options:
+      - They are too large
+      - Base64 is not encryption
+      - Git rejects them
+      - They break pruning
+    answer: Base64 is not encryption
+
+  - id: ex-tool-sops-values
+    type: multiple_choice
+    prompt: Which tool encrypts YAML values but leaves keys readable in diffs?
+    options:
+      - kubeseal
+      - ORAS
+      - SOPS
+      - cosign
+    answer: SOPS
+
+  - id: ex-tool-store-def
+    type: multiple_choice
+    prompt: Per the OpenGitOps glossary, what does a state store hold?
+    options:
+      - Live cluster state
+      - Application data
+      - Build logs
+      - Immutable versions of desired state
+    answer: Immutable versions of desired state
+
+  - id: ex-tool-store-audit
+    type: multiple_choice
+    prompt: Per the glossary, which pair of capabilities should a state store provide on desired state changes?
+    options:
+      - Access control and auditing
+      - Caching and replication
+      - Encryption and compression
+      - Templating and packaging
+    answer: Access control and auditing
+
+  - id: ex-tool-force-push
+    type: multiple_choice
+    prompt: Which Git practice undermines a state store's immutable history?
+    options:
+      - Signed commits
+      - Force pushing
+      - Pull requests
+      - Release tags
+    answer: Force pushing
+
+  - id: ex-tool-revert
+    type: multiple_choice
+    prompt: A bad change reached the config repo. Which action rolls back while preserving history?
+    options:
+      - git push --force
+      - git reset --hard
+      - git revert
+      - Delete the branch
+    answer: git revert
+
+  - id: ex-tool-tag-mutable
+    type: multiple_choice
+    prompt: Why is an OCI tag weaker than a digest for pinning a version?
+    options:
+      - Tags are longer
+      - Tags need signatures
+      - Tags only work with Helm
+      - Tags can be repointed
+    answer: Tags can be repointed
+
+  - id: ex-tool-signature-keys
+    type: multiple_choice
+    prompt: Argo CD must only sync commits signed by approved GnuPG keys. Where is this configured?
+    options:
+      - AppProject signatureKeys
+      - ignoreDifferences
+      - argocd-rbac-cm
+      - Sync windows
+    answer: AppProject signatureKeys
+
+  - id: ex-tool-flux-cosign
+    type: multiple_choice
+    prompt: Flux must verify OCI artifacts signed with Sigstore. Which tool produces those signatures?
+    options:
+      - kubeseal
+      - cosign
+      - age
+      - Tanka
+    answer: cosign
+
+  - id: ex-tool-gitsign
+    type: multiple_choice
+    prompt: Which tool provides keyless signing of Git commits?
+    options:
+      - kubeseal
+      - ORAS
+      - gitsign
+      - age
+    answer: gitsign
+
+  - id: ex-tool-oci-acronym
+    type: multiple_choice
+    prompt: What does OCI stand for?
+    options:
+      - Open Cloud Interface
+      - Open Config Index
+      - Online Container Image
+      - Open Container Initiative
+    answer: Open Container Initiative
+
+  - id: ex-tool-oras
+    type: multiple_choice
+    prompt: Which tool stores arbitrary files in registries as OCI artifacts?
+    options:
+      - ORAS
+      - cosign
+      - kubeseal
+      - Tanka
+    answer: ORAS
+
+  - id: ex-tool-repo-secret
+    type: multiple_choice
+    prompt: How does Argo CD recognize a Secret that holds repository credentials?
+    options:
+      - A name prefix
+      - A secret-type label
+      - An owner reference
+      - A finalizer
+    answer: A secret-type label
+
+  - id: ex-tool-head
+    type: multiple_choice
+    prompt: An Argo CD app has targetRevision HEAD. What does it track?
+    options:
+      - The newest tag
+      - The first commit
+      - The default branch
+      - A fixed SHA
+    answer: The default branch

@@ -21,7 +21,7 @@ cards:
   type: multiple_choice
   prompt: Which statement compares HCP and CLI workspaces correctly?
   options:
-  - Both isolate state
+  - HCP optional; CLI required
   - HCP required; CLI isolates state
   - CLI required for HCP
   - HCP cannot store state
@@ -242,3 +242,1209 @@ cards:
   - Workspace
   - Run queue
   answer: Agent pool
+- id: mc-former-name
+  type: multiple_choice
+  prompt: A runbook still says "Terraform Cloud". What is the product's current name?
+  options:
+  - Terraform Enterprise
+  - HCP Vault
+  - HCP Terraform
+  - Terraform OSS
+  answer: HCP Terraform
+- id: mc-tfe-airgap
+  type: multiple_choice
+  prompt: A bank needs HCP Terraform features in an air-gapped data center. What should it use?
+  options:
+  - Terraform Enterprise
+  - HCP Terraform
+  - Terraform CLI only
+  - HCP Packer
+  answer: Terraform Enterprise
+- id: mc-hierarchy
+  type: multiple_choice
+  prompt: Which order lists HCP Terraform containers from largest to smallest?
+  options:
+  - Project > org > workspace
+  - Org > project > workspace
+  - Workspace > project > org
+  - Org > workspace > project
+  answer: Org > project > workspace
+- id: mc-owners-team
+  type: multiple_choice
+  prompt: What is true of the owners team in an HCP Terraform organization?
+  options:
+  - It can be deleted
+  - It is read-only
+  - It has full org access
+  - It is workspace-scoped
+  answer: It has full org access
+- id: mc-not-per-workspace
+  type: multiple_choice
+  prompt: Which item is NOT kept separately for each HCP Terraform workspace?
+  options:
+  - State
+  - Variables
+  - Run history
+  - SSO settings
+  answer: SSO settings
+- id: mc-ws-per-env
+  type: multiple_choice
+  prompt: A team manages dev, staging, and prod copies of one stack. How should it lay out HCP Terraform workspaces?
+  options:
+  - One workspace per environment
+  - One workspace for all
+  - One org per environment
+  - One project per resource
+  answer: One workspace per environment
+- id: mc-config-version
+  type: multiple_choice
+  prompt: Which object does HCP Terraform create each time new configuration arrives from VCS, the CLI, or the API?
+  options:
+  - State version
+  - Configuration version
+  - Policy set
+  - Run trigger
+  answer: Configuration version
+- id: mc-perm-plan
+  type: multiple_choice
+  prompt: A contractor team may queue plans but must never apply. Which fixed workspace permission fits?
+  options:
+  - Read
+  - Write
+  - Plan
+  - Admin
+  answer: Plan
+- id: mc-perm-write
+  type: multiple_choice
+  prompt: A team must approve and apply runs but not change workspace settings. Which fixed workspace permission fits?
+  options:
+  - Plan
+  - Admin
+  - Read
+  - Write
+  answer: Write
+- id: mc-perm-admin
+  type: multiple_choice
+  prompt: A team lead must manage which teams can access a workspace. Which fixed workspace permission is needed?
+  options:
+  - Admin
+  - Write
+  - Plan
+  - Read
+  answer: Admin
+- id: mc-perm-not-workspace
+  type: multiple_choice
+  prompt: Which is NOT a fixed workspace permission set?
+  options:
+  - Read
+  - Maintain
+  - Plan
+  - Write
+  answer: Maintain
+- id: mc-project-maintain
+  type: multiple_choice
+  prompt: Which fixed project permission sits between Write and Admin?
+  options:
+  - Plan
+  - Custom
+  - Maintain
+  - Owner
+  answer: Maintain
+- id: mc-org-perm-override
+  type: multiple_choice
+  prompt: Which organization permission lets a team override soft-mandatory policy failures?
+  options:
+  - Manage Policies
+  - Manage Workspaces
+  - Manage VCS Settings
+  - Manage Policy Overrides
+  answer: Manage Policy Overrides
+- id: mc-org-perm-policies
+  type: multiple_choice
+  prompt: A security team must author and attach policy sets. Which organization permission does it need?
+  options:
+  - Manage Policies
+  - Manage Policy Overrides
+  - Manage Projects
+  - Manage Membership
+  answer: Manage Policies
+- id: mc-team-secret
+  type: multiple_choice
+  prompt: Which team visibility hides a team from organization members outside it?
+  options:
+  - Private
+  - Secret
+  - Hidden
+  - Internal
+  answer: Secret
+- id: mc-sso
+  type: multiple_choice
+  prompt: Which protocol does HCP Terraform use for single sign-on with an identity provider?
+  options:
+  - LDAP
+  - Kerberos
+  - SAML
+  - RADIUS
+  answer: SAML
+- id: mc-perm-assign
+  type: multiple_choice
+  prompt: How do users normally receive permissions in HCP Terraform?
+  options:
+  - Per-user grants only
+  - Through variable sets
+  - Through policy sets
+  - Through team membership
+  answer: Through team membership
+- id: mc-mode-laptop
+  type: multiple_choice
+  prompt: An engineer wants plans to run on a laptop while HCP Terraform keeps the state. Which execution mode?
+  options:
+  - Local
+  - Remote
+  - Agent
+  - Speculative
+  answer: Local
+- id: mc-mode-private-net
+  type: multiple_choice
+  prompt: A workspace must manage vSphere in a private data center with no inbound firewall rules. Which execution mode?
+  options:
+  - Remote
+  - Agent
+  - Local
+  - Speculative
+  answer: Agent
+- id: mc-agent-connect
+  type: multiple_choice
+  prompt: How do HCP Terraform agents receive work?
+  options:
+  - Inbound webhooks
+  - SSH tunnels
+  - Outbound polling
+  - VPN peering
+  answer: Outbound polling
+- id: mc-agent-token-env
+  type: multiple_choice
+  prompt: Which environment variable gives tfc-agent its token?
+  options:
+  - TF_TOKEN_agent
+  - TFE_TOKEN
+  - TF_AGENT_KEY
+  - TFC_AGENT_TOKEN
+  answer: TFC_AGENT_TOKEN
+- id: mc-agent-token-type
+  type: multiple_choice
+  prompt: Which API token type authenticates a self-hosted agent?
+  options:
+  - Agent token
+  - Team token
+  - User token
+  - Organization token
+  answer: Agent token
+- id: mc-mode-not
+  type: multiple_choice
+  prompt: Which is NOT an HCP Terraform execution mode?
+  options:
+  - Remote
+  - Hybrid
+  - Local
+  - Agent
+  answer: Hybrid
+- id: mc-org-default-mode
+  type: multiple_choice
+  prompt: Where do you set the execution mode that new workspaces inherit?
+  options:
+  - The cloud block
+  - A variable set
+  - Organization settings
+  - A policy set
+  answer: Organization settings
+- id: mc-local-mode-vars
+  type: multiple_choice
+  prompt: A workspace uses local execution mode. What happens to its HCP Terraform workspace variables?
+  options:
+  - They override tfvars
+  - They become outputs
+  - They are encrypted twice
+  - They are not used
+  answer: They are not used
+- id: mc-ci-token
+  type: multiple_choice
+  prompt: A CI runner must authenticate the CLI to app.terraform.io without prompts. Which environment variable?
+  options:
+  - TF_TOKEN_app_terraform_io
+  - TF_CLOUD_TOKEN
+  - TFE_PARALLELISM
+  - TF_WORKSPACE
+  answer: TF_TOKEN_app_terraform_io
+- id: mc-cloud-org-env
+  type: multiple_choice
+  prompt: A cloud block omits organization. Which environment variable can supply it?
+  options:
+  - TF_ORG
+  - TF_CLOUD_ORGANIZATION
+  - TFC_ORG_NAME
+  - TF_CLOUD_HOSTNAME
+  answer: TF_CLOUD_ORGANIZATION
+- id: mc-cloud-hostname
+  type: multiple_choice
+  prompt: The CLI must use a Terraform Enterprise server at tfe.example.com. Which cloud block argument?
+  options:
+  - organization
+  - token
+  - hostname
+  - address
+  answer: hostname
+- id: mc-cloud-placement
+  type: multiple_choice
+  prompt: Where is the cloud block written?
+  options:
+  - Inside a provider block
+  - At the top level
+  - Inside a backend block
+  - Inside the terraform block
+  answer: Inside the terraform block
+- id: mc-cloud-plus-backend
+  type: multiple_choice
+  prompt: A configuration has backend "s3" and you add a cloud block. What happens?
+  options:
+  - 'Error: only one allowed'
+  - Both are used
+  - cloud overrides s3
+  - s3 overrides cloud
+  answer: 'Error: only one allowed'
+- id: mc-cloud-invalid
+  type: multiple_choice
+  prompt: Which workspaces configuration in a cloud block is invalid?
+  options:
+  - name only
+  - name and tags together
+  - tags only
+  - hostname omitted
+  answer: name and tags together
+- id: mc-cloud-after-add
+  type: multiple_choice
+  prompt: You add a cloud block to a project that has local state. What do you run next?
+  options:
+  - terraform apply
+  - terraform push
+  - terraform init
+  - terraform state push
+  answer: terraform init
+- id: mc-cloud-recommended
+  type: multiple_choice
+  prompt: Since Terraform 1.1, which integration does HashiCorp recommend for HCP Terraform?
+  options:
+  - remote backend
+  - s3 backend
+  - local backend
+  - cloud block
+  answer: cloud block
+- id: mc-tags-switch
+  type: multiple_choice
+  prompt: A tag-based cloud block matches several workspaces. Which command switches between them?
+  options:
+  - terraform workspace select
+  - terraform init -upgrade
+  - terraform state mv
+  - terraform login
+  answer: terraform workspace select
+- id: mc-tags-new
+  type: multiple_choice
+  prompt: With a tag-based cloud block, which command creates another workspace carrying those tags?
+  options:
+  - terraform workspace select
+  - terraform workspace new
+  - terraform init
+  - terraform apply
+  answer: terraform workspace new
+- id: mc-tags-select
+  type: multiple_choice
+  prompt: You want the CLI to work with every workspace labeled app=web. Which workspaces argument?
+  options:
+  - name
+  - prefix
+  - tags
+  - project
+  answer: tags
+- id: mc-ignore-default
+  type: multiple_choice
+  prompt: With no .terraformignore file, what does the CLI still leave out of uploads?
+  options:
+  - All .tf files
+  - All .tfvars files
+  - All hidden files
+  - .git and .terraform
+  answer: .git and .terraform
+- id: mc-ignore-scenario
+  type: multiple_choice
+  prompt: Large test fixtures in the repo slow down every CLI-driven upload. What fixes this?
+  options:
+  - Add a .terraformignore
+  - Use local mode
+  - Add a moved block
+  - Use -target
+  answer: Add a .terraformignore
+- id: mc-cli-plan-where
+  type: multiple_choice
+  prompt: In a CLI-driven workspace with remote execution, where does terraform plan run?
+  options:
+  - On the laptop
+  - On HCP Terraform workers
+  - In the VCS provider
+  - In the browser
+  answer: On HCP Terraform workers
+- id: mc-cli-plan-type
+  type: multiple_choice
+  prompt: What kind of run does terraform plan start in a CLI-driven HCP Terraform workspace?
+  options:
+  - Saved plan
+  - Destroy plan
+  - Speculative plan
+  - Apply run
+  answer: Speculative plan
+- id: mc-logout
+  type: multiple_choice
+  prompt: What does terraform logout do?
+  options:
+  - Deletes the workspace
+  - Unlocks the state
+  - Revokes all tokens
+  - Removes the local token
+  answer: Removes the local token
+- id: mc-team-token-ci
+  type: multiple_choice
+  prompt: Which API token type does HashiCorp suggest for a CI pipeline that acts for a team?
+  options:
+  - Team token
+  - User token
+  - Agent token
+  - Audit trail token
+  answer: Team token
+- id: mc-vcs-cli-apply
+  type: multiple_choice
+  prompt: A developer runs terraform apply locally against a VCS-connected workspace. What happens?
+  options:
+  - A remote apply runs
+  - The apply is rejected
+  - A local apply runs
+  - The state unlocks
+  answer: The apply is rejected
+- id: mc-vcs-cli-plan
+  type: multiple_choice
+  prompt: A developer runs terraform plan locally against a VCS-connected workspace. What happens?
+  options:
+  - The plan is rejected
+  - An apply is queued
+  - A speculative plan runs
+  - The state migrates
+  answer: A speculative plan runs
+- id: mc-vcs-pr
+  type: multiple_choice
+  prompt: A pull request is opened against a workspace's tracked branch. What does HCP Terraform do?
+  options:
+  - Applies the change
+  - Queues a destroy
+  - Nothing
+  - Runs a speculative plan
+  answer: Runs a speculative plan
+- id: mc-vcs-pr-results
+  type: multiple_choice
+  prompt: Where do speculative plan results for a pull request appear in the VCS provider?
+  options:
+  - As a commit status check
+  - In email only
+  - In the state file
+  - In the Sentinel log
+  answer: As a commit status check
+- id: mc-vcs-monorepo
+  type: multiple_choice
+  prompt: A monorepo keeps each environment's config in its own folder. Which workspace setting points at that folder?
+  options:
+  - Execution mode
+  - Terraform working directory
+  - Remote state sharing
+  - Agent pool
+  answer: Terraform working directory
+- id: mc-vcs-events
+  type: multiple_choice
+  prompt: How does HCP Terraform learn about new commits in a VCS-driven workspace?
+  options:
+  - Hourly polling
+  - Email
+  - Webhooks
+  - SSH
+  answer: Webhooks
+- id: mc-vcs-github
+  type: multiple_choice
+  prompt: Which method does HCP Terraform recommend for connecting to GitHub.com?
+  options:
+  - OAuth app
+  - Personal SSH key
+  - Deploy token
+  - GitHub App
+  answer: GitHub App
+- id: mc-vcs-ssh-modules
+  type: multiple_choice
+  prompt: Runs fail cloning a private Git module over SSH. Which workspace setting fixes this?
+  options:
+  - SSH key
+  - Team token
+  - Variable set
+  - Agent pool
+  answer: SSH key
+- id: mc-workflow-not
+  type: multiple_choice
+  prompt: Which is NOT an HCP Terraform workflow?
+  options:
+  - VCS-driven
+  - Pull-driven
+  - CLI-driven
+  - API-driven
+  answer: Pull-driven
+- id: mc-api-ci
+  type: multiple_choice
+  prompt: A CI system builds artifacts, uploads config over HTTP, and creates runs itself. Which workflow?
+  options:
+  - VCS-driven
+  - CLI-driven
+  - API-driven
+  - Local
+  answer: API-driven
+- id: mc-api-first-step
+  type: multiple_choice
+  prompt: In the API-driven workflow, what do you create before uploading the Terraform files?
+  options:
+  - State version
+  - Policy set
+  - Agent pool
+  - Configuration version
+  answer: Configuration version
+- id: mc-tfe-provider
+  type: multiple_choice
+  prompt: Which provider manages HCP Terraform workspaces and teams as code?
+  options:
+  - tfe
+  - hcp
+  - terraform
+  - cloud
+  answer: tfe
+- id: mc-tfe-workspace
+  type: multiple_choice
+  prompt: Which resource creates an HCP Terraform workspace?
+  options:
+  - hcp_workspace
+  - tfe_workspace
+  - terraform_workspace
+  - tfe_project
+  answer: tfe_workspace
+- id: mc-tfe-run-trigger
+  type: multiple_choice
+  prompt: Which resource connects a source workspace to a dependent one?
+  options:
+  - tfe_notification_configuration
+  - tfe_team_access
+  - tfe_run_trigger
+  - tfe_variable_set
+  answer: tfe_run_trigger
+- id: mc-tfe-project-varset
+  type: multiple_choice
+  prompt: Which resource attaches a variable set to a project?
+  options:
+  - tfe_workspace_variable_set
+  - tfe_variable
+  - tfe_project
+  - tfe_project_variable_set
+  answer: tfe_project_variable_set
+- id: mc-tfe-team-access
+  type: multiple_choice
+  prompt: Which resource grants a team permissions on a workspace?
+  options:
+  - tfe_team_access
+  - tfe_team
+  - tfe_team_token
+  - tfe_organization
+  answer: tfe_team_access
+- id: mc-discard
+  type: multiple_choice
+  prompt: A reviewer rejects a plan that is waiting for approval. Which action?
+  options:
+  - Cancel run
+  - Discard run
+  - Override & Continue
+  - Lock workspace
+  answer: Discard run
+- id: mc-no-changes
+  type: multiple_choice
+  prompt: A plan finds no changes. What is the run's final status?
+  options:
+  - Applied
+  - Discarded
+  - Planned and finished
+  - Errored
+  answer: Planned and finished
+- id: mc-auto-apply
+  type: multiple_choice
+  prompt: Auto-apply is enabled on a workspace. What happens after a successful plan?
+  options:
+  - It waits for approval
+  - It is discarded
+  - It becomes speculative
+  - It applies automatically
+  answer: It applies automatically
+- id: mc-trigger-no-auto
+  type: multiple_choice
+  prompt: Auto-apply is on, but auto-apply run triggers is off. A run trigger queues a run. What happens after its plan?
+  options:
+  - It waits for approval
+  - It applies automatically
+  - It is discarded
+  - It errors
+  answer: It waits for approval
+- id: mc-stage-between
+  type: multiple_choice
+  prompt: Which run stage sits between the plan and the Sentinel policy check?
+  options:
+  - Apply
+  - Cost estimation
+  - Pre-plan run task
+  - Post-apply run task
+  answer: Cost estimation
+- id: mc-queue
+  type: multiple_choice
+  prompt: Two commits land seconds apart on a VCS-driven workspace. How are the runs handled?
+  options:
+  - Run in parallel
+  - Merged into one
+  - Queued one at a time
+  - Both rejected
+  answer: Queued one at a time
+- id: mc-lock-maintenance
+  type: multiple_choice
+  prompt: No applies may happen during a maintenance window. What should you do to the workspace?
+  options:
+  - Delete it
+  - Disable VCS
+  - Enable auto-apply
+  - Lock it
+  answer: Lock it
+- id: mc-plan-only
+  type: multiple_choice
+  prompt: Which run type in the UI's new-run menu produces a plan that cannot be applied?
+  options:
+  - Plan only
+  - Plan and apply
+  - Refresh state
+  - Destroy
+  answer: Plan only
+- id: mc-run-id-env
+  type: multiple_choice
+  prompt: A script inside a run needs the run's ID. Which environment variable provides it?
+  options:
+  - TF_RUN
+  - TFC_RUN_ID
+  - TFE_RUN
+  - RUN_ID
+  answer: TFC_RUN_ID
+- id: mc-parallelism
+  type: multiple_choice
+  prompt: Remote runs must use higher parallelism. Which workspace environment variable?
+  options:
+  - TF_LOG
+  - TF_WORKSPACE
+  - TFE_PARALLELISM
+  - TF_CLI_CONFIG_FILE
+  answer: TFE_PARALLELISM
+- id: mc-force-delete
+  type: multiple_choice
+  prompt: A workspace still manages resources, but you must remove it and keep the infrastructure. Which option?
+  options:
+  - Safe delete
+  - Destroy run
+  - Lock workspace
+  - Force delete
+  answer: Force delete
+- id: mc-safe-delete
+  type: multiple_choice
+  prompt: Which deletion option refuses to remove a workspace that still manages resources?
+  options:
+  - Safe delete
+  - Force delete
+  - Discard run
+  - Auto-destroy
+  answer: Safe delete
+- id: mc-destroy-ui
+  type: multiple_choice
+  prompt: How do you destroy all infrastructure of a workspace from the UI?
+  options:
+  - Force delete it
+  - Queue a destroy plan
+  - Discard the run
+  - Lock the workspace
+  answer: Queue a destroy plan
+- id: mc-auto-destroy
+  type: multiple_choice
+  prompt: Dev environments should be torn down after three days of inactivity. Which feature?
+  options:
+  - Run triggers
+  - Health
+  - Auto-destroy
+  - Safe delete
+  answer: Auto-destroy
+- id: mc-varset-share
+  type: multiple_choice
+  prompt: Thirty workspaces need the same cloud credential environment variables. What should you use?
+  options:
+  - Run trigger
+  - Policy set
+  - Agent pool
+  - Variable set
+  answer: Variable set
+- id: mc-varset-project-global
+  type: multiple_choice
+  prompt: A global and a project-scoped variable set both define region. Which value applies?
+  options:
+  - Project-scoped set
+  - Global set
+  - Alphabetically first
+  - Newest set
+  answer: Project-scoped set
+- id: mc-var-ws-vs-set
+  type: multiple_choice
+  prompt: A workspace variable and a workspace-scoped variable set define the same key. Which value wins?
+  options:
+  - Variable set
+  - Workspace variable
+  - Older value
+  - Neither; error
+  answer: Workspace variable
+- id: mc-varset-priority
+  type: multiple_choice
+  prompt: Security needs a variable set value that workspace variables cannot override. What should it use?
+  options:
+  - Sensitive variable
+  - Global variable set
+  - Priority variable set
+  - HCL variable
+  answer: Priority variable set
+- id: mc-var-sensitive
+  type: multiple_choice
+  prompt: A database password must never be readable in the UI after saving. What do you do?
+  options:
+  - Mark it HCL
+  - Use local mode
+  - Add a tag
+  - Mark it sensitive
+  answer: Mark it sensitive
+- id: mc-var-hcl
+  type: multiple_choice
+  prompt: A Terraform variable must hold a list. What do you enable on it?
+  options:
+  - HCL
+  - Sensitive
+  - Priority
+  - Environment
+  answer: HCL
+- id: mc-var-env
+  type: multiple_choice
+  prompt: A provider reads ARM_CLIENT_SECRET from its environment. Which variable category?
+  options:
+  - Terraform variable
+  - Environment variable
+  - Output value
+  - Local value
+  answer: Environment variable
+- id: mc-varset-same-scope
+  type: multiple_choice
+  prompt: Two global variable sets define the same key. How is the conflict resolved?
+  options:
+  - Creation date
+  - Random choice
+  - Lexical order of names
+  - Run fails
+  answer: Lexical order of names
+- id: mc-trigger-where
+  type: multiple_choice
+  prompt: Where do you configure a run trigger?
+  options:
+  - On the source workspace
+  - In org settings
+  - In project settings
+  - On the dependent workspace
+  answer: On the dependent workspace
+- id: mc-trigger-cross-org
+  type: multiple_choice
+  prompt: Can a run trigger link workspaces in different organizations?
+  options:
+  - No, same org only
+  - Yes, always
+  - Only with agents
+  - Only via API
+  answer: No, same org only
+- id: mc-trigger-event
+  type: multiple_choice
+  prompt: What starts a run-triggered run in a dependent workspace?
+  options:
+  - Source plan starts
+  - Source apply succeeds
+  - Source is locked
+  - Source variable changes
+  answer: Source apply succeeds
+- id: mc-remote-state-sharing
+  type: multiple_choice
+  prompt: Only two named workspaces may read this workspace's state. Which setting?
+  options:
+  - Run triggers
+  - Agent pools
+  - Remote state sharing
+  - Notifications
+  answer: Remote state sharing
+- id: mc-tfe-outputs-scenario
+  type: multiple_choice
+  prompt: An app workspace needs a VPC ID output from the network workspace. What is recommended?
+  options:
+  - terraform_remote_state
+  - A run trigger
+  - A variable set
+  - tfe_outputs data source
+  answer: tfe_outputs data source
+- id: mc-tfe-outputs-sensitive
+  type: multiple_choice
+  prompt: Which tfe_outputs attribute includes sensitive outputs?
+  options:
+  - values
+  - nonsensitive_values
+  - outputs
+  - secrets
+  answer: values
+- id: mc-remote-state-backend
+  type: multiple_choice
+  prompt: Which backend value does terraform_remote_state use to read an HCP Terraform workspace?
+  options:
+  - cloud
+  - remote
+  - hcp
+  - tfe
+  answer: remote
+- id: mc-default-project
+  type: multiple_choice
+  prompt: A workspace is created without choosing a project. Where does it go?
+  options:
+  - No project
+  - Owners project
+  - Default Project
+  - Newest project
+  answer: Default Project
+- id: mc-project-delete
+  type: multiple_choice
+  prompt: You try to delete a project that still contains workspaces. What must happen first?
+  options:
+  - Lock the project
+  - Rename the project
+  - Disable VCS
+  - Empty the project
+  answer: Empty the project
+- id: mc-project-access
+  type: multiple_choice
+  prompt: A team needs access to all 40 payments workspaces. What is the most efficient grant?
+  options:
+  - Project-level access
+  - 40 workspace grants
+  - Owners team
+  - A variable set
+  answer: Project-level access
+- id: mc-project-scope
+  type: multiple_choice
+  prompt: A policy set is scoped to a project. Which workspaces does it apply to?
+  options:
+  - Only the first one
+  - All in that project
+  - The whole org
+  - Only new ones
+  answer: All in that project
+- id: mc-move-workspace
+  type: multiple_choice
+  prompt: A workspace was created in the wrong project. What can you do?
+  options:
+  - Recreate it only
+  - Nothing
+  - Move it
+  - Rename the project
+  answer: Move it
+- id: mc-hard-mandatory
+  type: multiple_choice
+  prompt: A policy must stop non-compliant runs with no override possible. Which Sentinel level?
+  options:
+  - soft-mandatory
+  - advisory
+  - mandatory
+  - hard-mandatory
+  answer: hard-mandatory
+- id: mc-soft-fail
+  type: multiple_choice
+  prompt: A soft-mandatory policy fails. Who can let the run continue?
+  options:
+  - A user with override rights
+  - Any workspace reader
+  - Nobody
+  - The VCS provider
+  answer: A user with override rights
+- id: mc-advisory-fail
+  type: multiple_choice
+  prompt: An advisory policy fails. What happens to the run?
+  options:
+  - It stops
+  - It continues with a warning
+  - It needs an override
+  - The workspace locks
+  answer: It continues with a warning
+- id: mc-opa-override
+  type: multiple_choice
+  prompt: An OPA mandatory policy fails. Can the run proceed?
+  options:
+  - No, never
+  - Only via API
+  - Yes, with an override
+  - Only in local mode
+  answer: Yes, with an override
+- id: mc-sentinel-not-level
+  type: multiple_choice
+  prompt: Which is NOT a Sentinel enforcement level?
+  options:
+  - advisory
+  - soft-mandatory
+  - hard-mandatory
+  - mandatory
+  answer: mandatory
+- id: mc-sentinel-hcl
+  type: multiple_choice
+  prompt: Which file configures a Sentinel policy set?
+  options:
+  - sentinel.hcl
+  - policies.hcl
+  - policy.rego
+  - main.tf
+  answer: sentinel.hcl
+- id: mc-opa-hcl
+  type: multiple_choice
+  prompt: Which file configures an OPA policy set?
+  options:
+  - sentinel.hcl
+  - policies.hcl
+  - opa.json
+  - rego.hcl
+  answer: policies.hcl
+- id: mc-sentinel-tfplan
+  type: multiple_choice
+  prompt: A Sentinel policy must inspect planned resource changes. Which import?
+  options:
+  - tfstate
+  - tfconfig
+  - tfplan
+  - tfrun
+  answer: tfplan
+- id: mc-sentinel-cost
+  type: multiple_choice
+  prompt: A Sentinel policy caps the monthly cost increase of a run. Which import supplies the estimate?
+  options:
+  - tfplan
+  - tfconfig
+  - tfstate
+  - tfrun
+  answer: tfrun
+- id: mc-policy-timing
+  type: multiple_choice
+  prompt: When are policy checks evaluated in a run?
+  options:
+  - After plan, before apply
+  - Before plan
+  - After apply
+  - During init
+  answer: After plan, before apply
+- id: mc-sentinel-mocks
+  type: multiple_choice
+  prompt: Why download Sentinel mock data from a run?
+  options:
+  - To seed state
+  - To test policies locally
+  - To estimate cost
+  - To import resources
+  answer: To test policies locally
+- id: mc-policy-set-scope
+  type: multiple_choice
+  prompt: Which is NOT a valid policy set scope?
+  options:
+  - Organization
+  - Project
+  - Agent pool
+  - Workspace
+  answer: Agent pool
+- id: mc-run-task-scanner
+  type: multiple_choice
+  prompt: A third-party security scanner must review every plan before it can be applied. Which feature?
+  options:
+  - Run trigger
+  - Notification
+  - Variable set
+  - Run task
+  answer: Run task
+- id: mc-run-task-post-plan
+  type: multiple_choice
+  prompt: A scanner needs the plan output. At which run task stage should it run?
+  options:
+  - Post-plan
+  - Pre-plan
+  - Post-apply
+  - Pre-init
+  answer: Post-plan
+- id: mc-run-task-not-stage
+  type: multiple_choice
+  prompt: Which is NOT a run task stage?
+  options:
+  - Pre-plan
+  - Pre-init
+  - Post-plan
+  - Pre-apply
+  answer: Pre-init
+- id: mc-run-task-mandatory
+  type: multiple_choice
+  prompt: Which run task enforcement level stops the run when the task fails?
+  options:
+  - Advisory
+  - Hard-mandatory
+  - Mandatory
+  - Soft-mandatory
+  answer: Mandatory
+- id: mc-run-task-hmac
+  type: multiple_choice
+  prompt: How can an external service verify that a run task request came from HCP Terraform?
+  options:
+  - OIDC audience
+  - SSH key
+  - Team token
+  - HMAC signature
+  answer: HMAC signature
+- id: mc-cost-estimation
+  type: multiple_choice
+  prompt: Reviewers want to see the monthly cost change before approving a run. Which feature?
+  options:
+  - Cost estimation
+  - Explorer
+  - Health
+  - Run triggers
+  answer: Cost estimation
+- id: mc-drift-daily
+  type: multiple_choice
+  prompt: Someone keeps changing resources in the cloud console. Which feature flags this automatically?
+  options:
+  - Run triggers
+  - Drift detection
+  - Speculative plans
+  - Cost estimation
+  answer: Drift detection
+- id: mc-drift-accept
+  type: multiple_choice
+  prompt: Detected drift is intended and should be kept. What do you run?
+  options:
+  - Destroy run
+  - Force-unlock
+  - Refresh-only apply
+  - Speculative plan
+  answer: Refresh-only apply
+- id: mc-drift-revert
+  type: multiple_choice
+  prompt: Detected drift is unwanted. How do you restore the intended configuration?
+  options:
+  - Refresh-only apply
+  - Delete the workspace
+  - Remove the state
+  - Run a normal apply
+  answer: Run a normal apply
+- id: mc-cv-checks
+  type: multiple_choice
+  prompt: What does continuous validation re-evaluate?
+  options:
+  - check blocks
+  - moved blocks
+  - provider blocks
+  - backend blocks
+  answer: check blocks
+- id: mc-drift-min-version
+  type: multiple_choice
+  prompt: What is the minimum Terraform version for drift detection?
+  options:
+  - 1.3.0
+  - 0.15.4
+  - 1.5.0
+  - 0.12.0
+  answer: 0.15.4
+- id: mc-health-mode
+  type: multiple_choice
+  prompt: In which execution mode do health assessments NOT run?
+  options:
+  - Remote
+  - Agent
+  - Local
+  - Remote and Agent
+  answer: Local
+- id: mc-health-state
+  type: multiple_choice
+  prompt: Do health assessments change state or infrastructure?
+  options:
+  - Yes, they apply
+  - Only with auto-apply
+  - Only on drift
+  - No, never
+  answer: No, never
+- id: mc-health-enforce
+  type: multiple_choice
+  prompt: Health assessments must be on for every workspace. Where do you enforce this?
+  options:
+  - Organization settings
+  - Workspace variables
+  - A policy set
+  - The cloud block
+  answer: Organization settings
+- id: mc-health-notify
+  type: multiple_choice
+  prompt: Which notification trigger alerts when infrastructure drifts?
+  options:
+  - Needs attention
+  - Drift detected
+  - Completed
+  - Created
+  answer: Drift detected
+- id: mc-dyn-aws-enable
+  type: multiple_choice
+  prompt: To use AWS dynamic credentials, which environment variable must be set to true?
+  options:
+  - AWS_ACCESS_KEY_ID
+  - TF_TOKEN_aws
+  - TFC_AWS_PROVIDER_AUTH
+  - TFC_AWS_RUN_ROLE_ARN
+  answer: TFC_AWS_PROVIDER_AUTH
+- id: mc-dyn-aws-role
+  type: multiple_choice
+  prompt: Which environment variable holds the IAM role ARN for AWS dynamic credentials?
+  options:
+  - AWS_ROLE
+  - TFC_AWS_PROVIDER_AUTH
+  - AWS_PROFILE
+  - TFC_AWS_RUN_ROLE_ARN
+  answer: TFC_AWS_RUN_ROLE_ARN
+- id: mc-dyn-sub
+  type: multiple_choice
+  prompt: An IAM trust policy must allow only one workspace's runs. Which token claim should it match?
+  options:
+  - sub
+  - aud
+  - iss
+  - exp
+  answer: sub
+- id: mc-dyn-benefit
+  type: multiple_choice
+  prompt: What is the main benefit of dynamic provider credentials?
+  options:
+  - Faster plans
+  - No stored static secrets
+  - Free cost estimates
+  - Fewer workspaces
+  answer: No stored static secrets
+- id: mc-dyn-vault-backed
+  type: multiple_choice
+  prompt: With vault-backed dynamic credentials, which product generates the cloud credentials?
+  options:
+  - Consul
+  - Boundary
+  - Vault
+  - Nomad
+  answer: Vault
+- id: mc-dyn-setup
+  type: multiple_choice
+  prompt: What must exist in the cloud account before dynamic credentials work?
+  options:
+  - A static access key
+  - An agent pool
+  - A Sentinel policy
+  - OIDC trust for HCP
+  answer: OIDC trust for HCP
+- id: mc-registry-repo
+  type: multiple_choice
+  prompt: Which repository name can be published as a private registry module?
+  options:
+  - terraform-aws-vpc
+  - aws-vpc-module
+  - vpc
+  - module-aws-vpc
+  answer: terraform-aws-vpc
+- id: mc-registry-versions
+  type: multiple_choice
+  prompt: With tag-based publishing, where do private registry module versions come from?
+  options:
+  - Commit messages
+  - Semver Git tags
+  - Branch names
+  - Workspace names
+  answer: Semver Git tags
+- id: mc-registry-source
+  type: multiple_choice
+  prompt: Which is a valid private registry module source?
+  options:
+  - acme/vpc/aws/app
+  - registry/acme/vpc
+  - app.terraform.io/acme/vpc/aws
+  - git::acme/vpc
+  answer: app.terraform.io/acme/vpc/aws
+- id: mc-registry-401
+  type: multiple_choice
+  prompt: terraform init gets 401 Unauthorized fetching a private registry module from a laptop. What fixes it?
+  options:
+  - Run terraform fmt
+  - Add a moved block
+  - Delete the lock file
+  - Run terraform login
+  answer: Run terraform login
+- id: mc-no-code
+  type: multiple_choice
+  prompt: Non-Terraform users must deploy approved modules from the UI without writing code. Which feature?
+  options:
+  - No-code provisioning
+  - Run triggers
+  - Explorer
+  - Sentinel
+  answer: No-code provisioning
+- id: mc-explorer-old
+  type: multiple_choice
+  prompt: Platform engineers must find every workspace still pinned to an old provider version. Which feature?
+  options:
+  - Health
+  - Explorer
+  - Private registry
+  - Run tasks
+  answer: Explorer
+- id: mc-change-request
+  type: multiple_choice
+  prompt: After an Explorer query, you want to log follow-up work on each affected workspace. Which feature?
+  options:
+  - Notifications
+  - Run tasks
+  - Change requests
+  - Policy sets
+  answer: Change requests
+- id: mc-notify-webhook
+  type: multiple_choice
+  prompt: Run events must go to an internal HTTP service. Which notification destination?
+  options:
+  - Slack
+  - Email
+  - Microsoft Teams
+  - Generic webhook
+  answer: Generic webhook
+- id: mc-notify-attention
+  type: multiple_choice
+  prompt: Which notification trigger fires when a run awaits confirmation?
+  options:
+  - Needs attention
+  - Completed
+  - Created
+  - Errored
+  answer: Needs attention

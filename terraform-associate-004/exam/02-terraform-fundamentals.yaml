@@ -125,3 +125,597 @@ cards:
   - 'No'
   - Only Linux
   answer: 'No'
+- id: mc-api-auth
+  type: multiple_choice
+  prompt: Which component authenticates to a cloud platform's API?
+  options:
+  - Provider plugin
+  - Terraform Core
+  - State backend
+  - Lock file
+  answer: Provider plugin
+- id: mc-core-role
+  type: multiple_choice
+  prompt: Which task belongs to Terraform Core?
+  options:
+  - Authenticating to AWS
+  - Defining resource schemas
+  - Hosting the registry
+  - Building the resource graph
+  answer: Building the resource graph
+- id: mc-core-plugin-comm
+  type: multiple_choice
+  prompt: How does Terraform Core talk to provider plugins?
+  options:
+  - RPC
+  - SSH
+  - Webhooks
+  - Shared files
+  answer: RPC
+- id: mc-full-source
+  type: multiple_choice
+  prompt: What is the fully qualified form of hashicorp/aws?
+  options:
+  - app.terraform.io/hashicorp/aws
+  - registry.terraform.io/hashicorp/aws
+  - releases.hashicorp.com/aws
+  - github.com/hashicorp/aws
+  answer: registry.terraform.io/hashicorp/aws
+- id: mc-implied-namespace
+  type: multiple_choice
+  prompt: A config uses google resources without declaring the provider. Which namespace is assumed?
+  options:
+  - google
+  - terraform
+  - hashicorp
+  - builtin
+  answer: hashicorp
+- id: mc-tier-official
+  type: multiple_choice
+  prompt: Which registry tier marks providers maintained by HashiCorp?
+  options:
+  - Partner
+  - Community
+  - Archived
+  - Official
+  answer: Official
+- id: mc-tier-partner
+  type: multiple_choice
+  prompt: A vendor publishes and maintains a provider for its own API. Which tier is it?
+  options:
+  - Partner
+  - Official
+  - Community
+  - Archived
+  answer: Partner
+- id: mc-tier-archived
+  type: multiple_choice
+  prompt: Which registry tier marks a provider that is no longer maintained?
+  options:
+  - Community
+  - Archived
+  - Partner
+  - Deprecated
+  answer: Archived
+- id: mc-remote-state-ds
+  type: multiple_choice
+  prompt: Which data source reads another configuration's root outputs?
+  options:
+  - terraform_data
+  - external
+  - terraform_remote_state
+  - http
+  answer: terraform_remote_state
+- id: mc-terraform-data
+  type: multiple_choice
+  prompt: Which built-in resource replaces most uses of null_resource?
+  options:
+  - null_data
+  - local_exec
+  - terraform_null
+  - terraform_data
+  answer: terraform_data
+- id: mc-builtin-provider
+  type: multiple_choice
+  prompt: Which provider needs no installation from a registry?
+  options:
+  - terraform.io/builtin/terraform
+  - hashicorp/null
+  - hashicorp/random
+  - hashicorp/local
+  answer: terraform.io/builtin/terraform
+- id: mc-no-constraint
+  type: multiple_choice
+  prompt: No version constraint and no lock file exist. Which version does init select?
+  options:
+  - Oldest available
+  - Newest available
+  - Version 1.0.0
+  - It prompts the user
+  answer: Newest available
+- id: mc-patch-only
+  type: multiple_choice
+  prompt: Which constraint allows only 5.31.x patch releases?
+  options:
+  - ~> 5.31
+  - '>= 5.31'
+  - ~> 5.31.0
+  - = 5.31.0
+  answer: ~> 5.31.0
+- id: mc-minor-range
+  type: multiple_choice
+  prompt: Which constraint allows any 5.x release at or above 5.31?
+  options:
+  - ~> 5.31.0
+  - ~> 5.0.0
+  - = 5.31
+  - ~> 5.31
+  answer: ~> 5.31
+- id: mc-exclude-version
+  type: multiple_choice
+  prompt: Which constraint skips a known-buggy release 3.1.4?
+  options:
+  - '!= 3.1.4'
+  - ~> 3.1.4
+  - < 3.1.4
+  - = 3.1.4
+  answer: '!= 3.1.4'
+- id: mc-prerelease-pin
+  type: multiple_choice
+  prompt: A team must test the pre-release 6.0.0-beta1. Which constraint works?
+  options:
+  - ~> 6.0
+  - = 6.0.0-beta1
+  - '>= 6.0.0-beta1'
+  - ~> 6.0.0
+  answer: = 6.0.0-beta1
+- id: mc-reusable-module
+  type: multiple_choice
+  prompt: How should a reusable module constrain provider versions?
+  options:
+  - Exact pin with =
+  - No constraint
+  - Minimum version with >=
+  - Upper bound only
+  answer: Minimum version with >=
+- id: mc-terraform-block-vars
+  type: multiple_choice
+  prompt: Can the terraform block use var.region?
+  options:
+  - Yes, any expression
+  - Only with locals
+  - Only in HCP Terraform
+  - No, constants only
+  answer: No, constants only
+- id: mc-required-version-home
+  type: multiple_choice
+  prompt: Where is required_version declared?
+  options:
+  - terraform block
+  - provider block
+  - backend block
+  - variable block
+  answer: terraform block
+- id: mc-required-version-fail
+  type: multiple_choice
+  prompt: The CLI version fails required_version. What happens?
+  options:
+  - It downloads a new CLI
+  - Terraform errors out
+  - It warns and continues
+  - It ignores the constraint
+  answer: Terraform errors out
+- id: mc-lock-modules
+  type: multiple_choice
+  prompt: Does the dependency lock file record module versions?
+  options:
+  - Yes, both
+  - Only registry modules
+  - No, providers only
+  - Only local modules
+  answer: No, providers only
+- id: mc-teammate-newer
+  type: multiple_choice
+  prompt: One teammate keeps getting a newer provider version than everyone else. Likely cause?
+  options:
+  - State not locked
+  - fmt not run
+  - Backend misconfigured
+  - Lock file not committed
+  answer: Lock file not committed
+- id: mc-lock-conflict
+  type: multiple_choice
+  prompt: The lock file selects 4.67.0 but config now requires ~> 5.0. What fixes init?
+  options:
+  - terraform init -upgrade
+  - terraform plan -refresh-only
+  - terraform fmt
+  - terraform validate
+  answer: terraform init -upgrade
+- id: mc-ci-lock-readonly
+  type: multiple_choice
+  prompt: CI must fail if the lock file would change. Which init option?
+  options:
+  - -upgrade
+  - -lockfile=readonly
+  - -reconfigure
+  - -lock=false
+  answer: -lockfile=readonly
+- id: mc-platform-flag
+  type: multiple_choice
+  prompt: Which option of terraform providers lock adds another OS and architecture?
+  options:
+  - -arch
+  - -os
+  - -platform
+  - -target
+  answer: -platform
+- id: mc-hash-prefixes
+  type: multiple_choice
+  prompt: Which hash prefixes appear in the lock file?
+  options:
+  - 'md5: and sha1:'
+  - 'sha512: only'
+  - 'crc32: only'
+  - 'h1: and zh:'
+  answer: 'h1: and zh:'
+- id: mc-lock-existing
+  type: multiple_choice
+  prompt: A lock entry exists and a newer matching version is released. What does plain init install?
+  options:
+  - The locked version
+  - The newest version
+  - The oldest version
+  - Nothing
+  answer: The locked version
+- id: mc-dont-commit-dir
+  type: multiple_choice
+  prompt: Which should NOT be committed to version control?
+  options:
+  - .terraform.lock.hcl
+  - .terraform directory
+  - main.tf
+  - variables.tf
+  answer: .terraform directory
+- id: mc-dont-commit-state
+  type: multiple_choice
+  prompt: Which file should stay out of Git because it may contain secrets?
+  options:
+  - main.tf
+  - .terraform.lock.hcl
+  - terraform.tfstate
+  - outputs.tf
+  answer: terraform.tfstate
+- id: mc-airgapped
+  type: multiple_choice
+  prompt: An air-gapped runner has providers pre-downloaded to a folder. Which init option uses only that folder?
+  options:
+  - -upgrade
+  - -reconfigure
+  - -backend=false
+  - -plugin-dir
+  answer: -plugin-dir
+- id: mc-mirror-populate
+  type: multiple_choice
+  prompt: Which command fills a directory to serve as a provider mirror?
+  options:
+  - terraform providers mirror
+  - terraform get
+  - terraform init -upgrade
+  - terraform providers lock
+  answer: terraform providers mirror
+- id: mc-plugin-cache
+  type: multiple_choice
+  prompt: Many working directories should share downloaded providers. What should be set?
+  options:
+  - TF_DATA_DIR
+  - TF_PLUGIN_CACHE_DIR
+  - TF_LOG_PATH
+  - TF_WORKSPACE
+  answer: TF_PLUGIN_CACHE_DIR
+- id: mc-cli-config-linux
+  type: multiple_choice
+  prompt: What is the CLI configuration file on Linux?
+  options:
+  - terraform.rc
+  - .tfconfig
+  - .terraformrc
+  - terraform.cfg
+  answer: .terraformrc
+- id: mc-network-mirror
+  type: multiple_choice
+  prompt: Which provider installation method uses an HTTPS mirror service?
+  options:
+  - filesystem_mirror
+  - direct
+  - dev_overrides
+  - network_mirror
+  answer: network_mirror
+- id: mc-providers-tree
+  type: multiple_choice
+  prompt: Which command lists the providers required by the config and state?
+  options:
+  - terraform providers
+  - terraform version
+  - terraform graph
+  - terraform output
+  answer: terraform providers
+- id: mc-replace-provider
+  type: multiple_choice
+  prompt: A provider moved to a new namespace. Which command updates the address in state?
+  options:
+  - terraform state mv
+  - terraform state replace-provider
+  - terraform import
+  - terraform init -upgrade
+  answer: terraform state replace-provider
+- id: mc-module-providers-map
+  type: multiple_choice
+  prompt: How does a module block pass aws.west as the child's default aws provider?
+  options:
+  - provider = aws.west
+  - alias = aws.west
+  - providers = { aws = aws.west }
+  - region = aws.west
+  answer: providers = { aws = aws.west }
+- id: mc-configuration-aliases
+  type: multiple_choice
+  prompt: How does a child module declare that it expects an aliased provider?
+  options:
+  - provider_aliases
+  - alias_required
+  - providers_meta
+  - configuration_aliases
+  answer: configuration_aliases
+- id: mc-provider-home
+  type: multiple_choice
+  prompt: Where should provider configuration blocks normally live?
+  options:
+  - Root module
+  - Every child module
+  - Backend block
+  - Lock file
+  answer: Root module
+- id: mc-credentials-source
+  type: multiple_choice
+  prompt: Where should provider credentials come from?
+  options:
+  - Hard-coded arguments
+  - Environment variables
+  - Committed tfvars
+  - Output values
+  answer: Environment variables
+- id: mc-azurerm-features
+  type: multiple_choice
+  prompt: Which nested block must the azurerm provider block contain?
+  options:
+  - settings
+  - subscription
+  - features
+  - azure
+  answer: features
+- id: mc-google-prefix
+  type: multiple_choice
+  prompt: Which provider manages google_storage_bucket by default?
+  options:
+  - storage
+  - gcp
+  - hashicorp
+  - google
+  answer: google
+- id: mc-azure-local-name
+  type: multiple_choice
+  prompt: What is the local name of the Azure Resource Manager provider?
+  options:
+  - azurerm
+  - azure
+  - arm
+  - microsoft
+  answer: azurerm
+- id: mc-no-alias-block
+  type: multiple_choice
+  prompt: What does a provider block without alias represent?
+  options:
+  - Invalid configuration
+  - Default configuration
+  - Legacy configuration
+  - Module-only configuration
+  answer: Default configuration
+- id: mc-not-in-state
+  type: multiple_choice
+  prompt: Which is NOT written to state?
+  options:
+  - Resource attributes
+  - Root outputs
+  - Ephemeral values
+  - Data source results
+  answer: Ephemeral values
+- id: mc-state-format
+  type: multiple_choice
+  prompt: In which format is state stored?
+  options:
+  - HCL
+  - YAML
+  - Binary
+  - JSON
+  answer: JSON
+- id: mc-serial
+  type: multiple_choice
+  prompt: Which state field increments on every write?
+  options:
+  - serial
+  - lineage
+  - version
+  - terraform_version
+  answer: serial
+- id: mc-lineage
+  type: multiple_choice
+  prompt: Which state field identifies a state's history from creation?
+  options:
+  - serial
+  - lineage
+  - version
+  - backend
+  answer: lineage
+- id: mc-removed-block-plan
+  type: multiple_choice
+  prompt: A resource block is deleted but its object is still in state. What does the next plan do?
+  options:
+  - Ignore it
+  - Import it
+  - Plan to destroy it
+  - Error out
+  answer: Plan to destroy it
+- id: mc-lost-state
+  type: multiple_choice
+  prompt: The state file is lost while resources still exist. What does the next apply attempt?
+  options:
+  - Adopt them automatically
+  - Destroy them
+  - Skip them
+  - Create them again
+  answer: Create them again
+- id: mc-forget-resource
+  type: multiple_choice
+  prompt: Which command stops tracking a resource without destroying it?
+  options:
+  - terraform state rm
+  - terraform destroy -target
+  - terraform apply -replace
+  - terraform taint
+  answer: terraform state rm
+- id: mc-purpose-syncing
+  type: multiple_choice
+  prompt: Which state purpose lets a team share the latest state?
+  options:
+  - Mapping
+  - Syncing
+  - Metadata
+  - Performance
+  answer: Syncing
+- id: mc-purpose-performance
+  type: multiple_choice
+  prompt: Which state purpose lets large configs skip querying every resource?
+  options:
+  - Mapping
+  - Metadata
+  - Performance
+  - Syncing
+  answer: Performance
+- id: mc-purpose-metadata
+  type: multiple_choice
+  prompt: Which state purpose keeps dependencies for destroying removed resources in order?
+  options:
+  - Mapping
+  - Syncing
+  - Performance
+  - Metadata
+  answer: Metadata
+- id: mc-why-not-tags
+  type: multiple_choice
+  prompt: Why does Terraform use state instead of tags to map resources?
+  options:
+  - Not all resources support tags
+  - Tags are too slow
+  - Tags are encrypted
+  - Tags expire
+  answer: Not all resources support tags
+- id: mc-show-state
+  type: multiple_choice
+  prompt: Which command prints state in human-readable form?
+  options:
+  - terraform graph
+  - terraform show
+  - terraform console
+  - terraform fmt
+  answer: terraform show
+- id: mc-output-source
+  type: multiple_choice
+  prompt: Where does terraform output read values from?
+  options:
+  - Plan file
+  - Lock file
+  - State
+  - .terraform directory
+  answer: State
+- id: mc-secure-state
+  type: multiple_choice
+  prompt: Where is the best place for state that contains secrets?
+  options:
+  - Public Git repository
+  - Shared wiki
+  - Developer laptop
+  - Secured remote backend
+  answer: Secured remote backend
+- id: mc-provisioner-type
+  type: multiple_choice
+  prompt: Which plugin type runs scripts on a resource after creation?
+  options:
+  - Provisioner
+  - Provider
+  - Backend
+  - Module
+  answer: Provisioner
+- id: mc-binary-name
+  type: multiple_choice
+  prompt: How are provider plugin binaries named?
+  options:
+  - tf-plugin-NAME
+  - terraform-provider-NAME
+  - provider-NAME
+  - hashicorp-NAME
+  answer: terraform-provider-NAME
+- id: mc-lock-location
+  type: multiple_choice
+  prompt: Where is .terraform.lock.hcl written?
+  options:
+  - .terraform/providers
+  - Home directory
+  - Root working directory
+  - Remote backend
+  answer: Root working directory
+- id: mc-write-only
+  type: multiple_choice
+  prompt: What happens to a write-only argument's value?
+  options:
+  - It is encrypted in state
+  - It goes in the lock file
+  - It goes in .terraform
+  - It is not stored in state
+  answer: It is not stored in state
+- id: mc-many-providers
+  type: multiple_choice
+  prompt: How many providers can one configuration use?
+  options:
+  - As many as needed
+  - Exactly one
+  - One per backend
+  - One per region
+  answer: As many as needed
+- id: mc-private-registry
+  type: multiple_choice
+  prompt: Which source address points at a private registry in HCP Terraform?
+  options:
+  - hashicorp/aws
+  - app.terraform.io/acme/aws
+  - acme/aws
+  - registry.terraform.io/acme/aws
+  answer: app.terraform.io/acme/aws
+- id: mc-provider-unknown-values
+  type: multiple_choice
+  prompt: Provider arguments reference a value unknown until apply. Why is this a problem?
+  options:
+  - Providers cannot use variables
+  - State is locked
+  - Values must be known first
+  - Aliases are required
+  answer: Values must be known first
+- id: mc-data-provider
+  type: multiple_choice
+  prompt: How does a data block use the aws.west configuration?
+  options:
+  - alias = aws.west
+  - providers = aws.west
+  - source = aws.west
+  - provider = aws.west
+  answer: provider = aws.west

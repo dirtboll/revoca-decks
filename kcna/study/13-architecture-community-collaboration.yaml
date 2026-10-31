@@ -88,3 +88,493 @@ cards:
     type: qa
     prompt: "Which CNCF group provides cross-project technical advice, a TAG or a SIG?"
     answer: "TAG"
+
+  - id: "cncf-parent-foundation"
+    type: qa
+    prompt: "The CNCF is part of which larger open source foundation?"
+    answer: "Linux Foundation"
+
+  - id: "cncf-founded-year"
+    type: qa
+    prompt: "In which year was the CNCF founded?"
+    answer: "2015"
+
+  - id: "k8s-donor"
+    type: qa
+    prompt: "Which company created Kubernetes and donated it to the CNCF?"
+    answer: "Google"
+
+  - id: "k8s-borg"
+    type: fill_blank
+    prompt: "Kubernetes was inspired by Google's internal cluster manager called _____."
+    answer: "Borg"
+
+  - id: "k8s-first-graduated"
+    type: qa
+    prompt: "Which project was the first to graduate in the CNCF?"
+    answer: "Kubernetes"
+
+  - id: "k8s-greek-meaning"
+    type: fill_blank
+    prompt: "The name Kubernetes comes from the Greek word for helmsman or _____."
+    answer: "pilot"
+
+  - id: "k8s-numeronym"
+    type: fill_blank
+    prompt: "In the abbreviation K8s, the 8 counts the _____ between the K and the s."
+    answer: "letters"
+
+  - id: "k8s-license"
+    type: qa
+    prompt: "Under which open source license is Kubernetes released? Answer like 'MIT 1.0'."
+    answer: "Apache 2.0"
+
+  - id: "k8s-1-0-year"
+    type: qa
+    prompt: "In which year was Kubernetes 1.0 released?"
+    answer: "2015"
+
+  - id: "kubecon-organizer"
+    type: qa
+    prompt: "Which foundation organizes KubeCon + CloudNativeCon? Give the acronym."
+    answer: "CNCF"
+
+  - id: "kubecon-europe"
+    type: fill_blank
+    prompt: "Besides North America, KubeCon + CloudNativeCon holds a major annual event in _____."
+    answer: "Europe"
+
+  - id: "toc-expansion"
+    type: qa
+    prompt: "What does TOC stand for in the CNCF?"
+    answer: "Technical Oversight Committee"
+
+  - id: "toc-votes-maturity"
+    type: fill_blank
+    prompt: "The CNCF _____ votes on accepting projects and on moving them between maturity levels."
+    answer: "TOC"
+
+  - id: "tag-expansion"
+    type: qa
+    prompt: "What does TAG stand for in the CNCF?"
+    answer: "Technical Advisory Group"
+
+  - id: "tags-former-name"
+    type: qa
+    prompt: "Before being renamed TAGs, CNCF technical advisory groups were called what? Give the plural acronym."
+    answer: "SIGs"
+
+  - id: "board-vs-toc"
+    type: fill_blank
+    prompt: "In the CNCF, the TOC owns technical direction while the _____ owns budget and marketing."
+    answer: "Governing Board"
+
+  - id: "sandbox-entry"
+    type: fill_blank
+    prompt: "New projects usually join the CNCF at the _____ maturity level."
+    answer: "Sandbox"
+
+  - id: "level-before-graduated"
+    type: qa
+    prompt: "Which CNCF maturity level comes directly before Graduated?"
+    answer: "Incubating"
+
+  - id: "graduation-two-orgs"
+    type: qa
+    prompt: "To graduate, a CNCF project needs committers from at least how many organizations?"
+    answer: "2"
+
+  - id: "graduation-badge"
+    type: qa
+    prompt: "Which best-practices badge must a CNCF project earn to graduate? Give its current name."
+    answer: "OpenSSF Best Practices"
+
+  - id: "graduation-audit"
+    type: fill_blank
+    prompt: "To graduate, a CNCF project must complete an independent _____-party security audit."
+    answer: "third"
+
+  - id: "adopters-file"
+    type: qa
+    prompt: "Which file in many CNCF project repositories lists organizations using the project in production?"
+    answer: "ADOPTERS.md"
+
+  - id: "vendor-neutral"
+    type: fill_blank
+    prompt: "The CNCF hosts projects under neutral governance so that no single _____ controls them."
+    answer: "vendor"
+
+  - id: "cncf-coc"
+    type: qa
+    prompt: "Which code of conduct applies to Kubernetes and other CNCF projects?"
+    answer: "CNCF Code of Conduct"
+
+  - id: "landscape-host"
+    type: qa
+    prompt: "What is the hostname of the CNCF Landscape?"
+    answer: "landscape.cncf.io"
+
+  - id: "glossary-host"
+    type: qa
+    prompt: "What is the hostname of the CNCF glossary?"
+    answer: "glossary.cncf.io"
+
+  - id: "steering-committee"
+    type: fill_blank
+    prompt: "The Kubernetes _____ Committee is the elected body that provides overall project governance."
+    answer: "Steering"
+
+  - id: "security-response-committee"
+    type: qa
+    prompt: "Which Kubernetes committee handles privately reported vulnerabilities?"
+    answer: "Security Response Committee"
+
+  - id: "coc-committee"
+    type: qa
+    prompt: "Which Kubernetes committee enforces the code of conduct?"
+    answer: "Code of Conduct Committee"
+
+  - id: "wg-owns-code"
+    type: qa
+    prompt: "Do Kubernetes working groups own code? Answer Yes or No."
+    answer: "No"
+
+  - id: "wg-sponsors"
+    type: fill_blank
+    prompt: "Each Kubernetes working group is sponsored by one or more _____."
+    answer: "SIGs"
+
+  - id: "sig-charter"
+    type: fill_blank
+    prompt: "Each Kubernetes SIG documents its scope and governance in a _____."
+    answer: "charter"
+
+  - id: "sig-chair"
+    type: qa
+    prompt: "Besides Tech Lead, which SIG leadership role runs meetings and handles operations? Answer in the singular."
+    answer: "Chair"
+
+  - id: "sig-subproject"
+    type: qa
+    prompt: "What is a SIG-owned unit of code, such as a repository or component, called?"
+    answer: "subproject"
+
+  - id: "community-repo"
+    type: qa
+    prompt: "Which GitHub repository holds Kubernetes governance docs, SIG lists, and the contributor guide? Give org/repo."
+    answer: "kubernetes/community"
+
+  - id: "sigs-yaml"
+    type: qa
+    prompt: "Which file in kubernetes/community is the source of truth for SIG and working group metadata?"
+    answer: "sigs.yaml"
+
+  - id: "kubernetes-sigs-org"
+    type: fill_blank
+    prompt: "Many SIG subprojects live in the kubernetes-_____ GitHub organization."
+    answer: "sigs"
+
+  - id: "lazy-consensus"
+    type: qa
+    prompt: "Which decision model treats a proposal as accepted unless someone objects within a set time?"
+    answer: "lazy consensus"
+
+  - id: "sig-meetings-public"
+    type: qa
+    prompt: "Are Kubernetes SIG meetings open to the public? Answer Yes or No."
+    answer: "Yes"
+
+  - id: "sig-cluster-lifecycle"
+    type: fill_blank
+    prompt: "kubeadm is owned by SIG _____."
+    answer: "Cluster Lifecycle"
+
+  - id: "sig-cli"
+    type: fill_blank
+    prompt: "kubectl and Kustomize are owned by SIG _____."
+    answer: "CLI"
+
+  - id: "sig-network"
+    type: qa
+    prompt: "Which SIG owns Services, DNS, and Gateway API?"
+    answer: "SIG Network"
+
+  - id: "sig-storage"
+    type: fill_blank
+    prompt: "PersistentVolumes and CSI integration are owned by SIG _____."
+    answer: "Storage"
+
+  - id: "sig-auth"
+    type: qa
+    prompt: "Which SIG owns authentication, authorization, and RBAC?"
+    answer: "SIG Auth"
+
+  - id: "sig-node"
+    type: fill_blank
+    prompt: "The kubelet is owned by SIG _____."
+    answer: "Node"
+
+  - id: "sig-apps"
+    type: qa
+    prompt: "Which SIG owns workload APIs such as Deployments and StatefulSets?"
+    answer: "SIG Apps"
+
+  - id: "sig-scheduling"
+    type: fill_blank
+    prompt: "kube-scheduler is owned by SIG _____."
+    answer: "Scheduling"
+
+  - id: "sig-api-machinery"
+    type: fill_blank
+    prompt: "The API server's core machinery, CRDs, and garbage collection are owned by SIG _____."
+    answer: "API Machinery"
+
+  - id: "sig-instrumentation"
+    type: qa
+    prompt: "Which SIG owns metrics and structured logging in Kubernetes components?"
+    answer: "SIG Instrumentation"
+
+  - id: "sig-autoscaling"
+    type: qa
+    prompt: "Which SIG owns the Cluster Autoscaler and the HPA?"
+    answer: "SIG Autoscaling"
+
+  - id: "sig-docs"
+    type: fill_blank
+    prompt: "The kubernetes.io documentation is maintained by SIG _____."
+    answer: "Docs"
+
+  - id: "sig-release"
+    type: qa
+    prompt: "Which SIG runs the Kubernetes release process and the release team?"
+    answer: "SIG Release"
+
+  - id: "sig-contribex"
+    type: fill_blank
+    prompt: "Contributor guides, mentoring, and community tooling belong to SIG _____."
+    answer: "Contributor Experience"
+
+  - id: "sig-architecture"
+    type: qa
+    prompt: "Which SIG maintains the API conventions and the Production Readiness Review process?"
+    answer: "SIG Architecture"
+
+  - id: "sig-testing"
+    type: qa
+    prompt: "Which SIG maintains Prow and the test infrastructure?"
+    answer: "SIG Testing"
+
+  - id: "kep-repo"
+    type: qa
+    prompt: "Which GitHub repository tracks KEPs? Give org/repo."
+    answer: "kubernetes/enhancements"
+
+  - id: "kep-yaml"
+    type: fill_blank
+    prompt: "A KEP records its stage and target milestones in the metadata file _____."
+    answer: "kep.yaml"
+
+  - id: "prr-expansion"
+    type: qa
+    prompt: "What does PRR stand for in the KEP process?"
+    answer: "Production Readiness Review"
+
+  - id: "kep-exception"
+    type: fill_blank
+    prompt: "To add a KEP after enhancement freeze, its owner must file an _____ request."
+    answer: "exception"
+
+  - id: "prow-ci"
+    type: qa
+    prompt: "Which Kubernetes CI system runs tests and responds to slash commands on pull requests?"
+    answer: "Prow"
+
+  - id: "tide-merge"
+    type: fill_blank
+    prompt: "The Prow component that merges pull requests once required labels are present is _____."
+    answer: "Tide"
+
+  - id: "lgtm-command"
+    type: fill_blank
+    prompt: "A reviewer signals 'looks good to me' by commenting /_____."
+    answer: "lgtm"
+
+  - id: "approve-command"
+    type: qa
+    prompt: "Which Prow command adds the approved label to a pull request? Include the slash."
+    answer: "/approve"
+
+  - id: "hold-command"
+    type: qa
+    prompt: "Which Prow command blocks a pull request from merging even when it is approved? Include the slash."
+    answer: "/hold"
+
+  - id: "retest-command"
+    type: qa
+    prompt: "Which Prow command reruns failed tests on a pull request? Include the slash."
+    answer: "/retest"
+
+  - id: "ok-to-test-command"
+    type: qa
+    prompt: "Which Prow command does an org member comment so tests run on a non-member's pull request? Include the slash."
+    answer: "/ok-to-test"
+
+  - id: "kind-bug-command"
+    type: qa
+    prompt: "Which Prow command labels a pull request as a bug fix? Include the slash and argument."
+    answer: "/kind bug"
+
+  - id: "sig-node-command"
+    type: qa
+    prompt: "Which Prow command routes an issue to SIG Node? Include the slash and argument."
+    answer: "/sig node"
+
+  - id: "owners-aliases"
+    type: qa
+    prompt: "Which file defines reusable groups of people referenced from OWNERS files?"
+    answer: "OWNERS_ALIASES"
+
+  - id: "owners-approvers-key"
+    type: fill_blank
+    prompt: "An OWNERS file lists people under the reviewers key and the _____ key."
+    answer: "approvers"
+
+  - id: "good-first-issue"
+    type: qa
+    prompt: "Which GitHub label marks beginner-friendly Kubernetes issues?"
+    answer: "good first issue"
+
+  - id: "help-wanted"
+    type: qa
+    prompt: "Which label marks issues where maintainers welcome outside contributors, not only beginners?"
+    answer: "help wanted"
+
+  - id: "dco-git-flag"
+    type: qa
+    prompt: "Which short git commit flag, including the dash, adds a DCO sign-off line?"
+    answer: "-s"
+
+  - id: "dco-trailer"
+    type: fill_blank
+    prompt: "A DCO sign-off adds a _____ trailer with your name and email to the commit message."
+    answer: "Signed-off-by"
+
+  - id: "easycla"
+    type: qa
+    prompt: "Which Linux Foundation tool checks that pull request authors have signed the CLA?"
+    answer: "EasyCLA"
+
+  - id: "member-sponsors"
+    type: qa
+    prompt: "How many sponsors does a contributor need to become a Kubernetes org member?"
+    answer: "2"
+
+  - id: "ladder-member"
+    type: fill_blank
+    prompt: "On the Kubernetes contributor ladder, the role between contributor and reviewer is org _____."
+    answer: "member"
+
+  - id: "ladder-subproject-owner"
+    type: qa
+    prompt: "Which contributor ladder role sits above approver and is responsible for a whole subproject?"
+    answer: "subproject owner"
+
+  - id: "website-repo"
+    type: qa
+    prompt: "Which GitHub repository holds the source of kubernetes.io? Give org/repo."
+    answer: "kubernetes/website"
+
+  - id: "hugo-site"
+    type: qa
+    prompt: "Which static site generator builds kubernetes.io?"
+    answer: "Hugo"
+
+  - id: "release-lead"
+    type: qa
+    prompt: "Which release team role leads a Kubernetes release cycle?"
+    answer: "Release Lead"
+
+  - id: "release-shadows"
+    type: qa
+    prompt: "What are release team members who learn a role alongside its lead called? Answer in the plural."
+    answer: "shadows"
+
+  - id: "release-managers"
+    type: qa
+    prompt: "Which SIG Release group cuts and publishes Kubernetes patch releases?"
+    answer: "Release Managers"
+
+  - id: "supported-minors-13"
+    type: fill_blank
+    prompt: "The Kubernetes project maintains release branches for the most recent _____ minor releases. Answer as a digit."
+    answer: "3"
+
+  - id: "slack-platform"
+    type: qa
+    prompt: "Which chat platform does the Kubernetes community primarily use?"
+    answer: "Slack"
+
+  - id: "discuss-forum"
+    type: qa
+    prompt: "Which hostname serves the Kubernetes community discussion forum?"
+    answer: "discuss.kubernetes.io"
+
+  - id: "contributor-summit"
+    type: fill_blank
+    prompt: "The Kubernetes _____ Summit gathers people who build the project, usually alongside KubeCon."
+    answer: "Contributor"
+
+  - id: "kcd-expansion"
+    type: qa
+    prompt: "What does KCD stand for in community-organized local events?"
+    answer: "Kubernetes Community Days"
+
+  - id: "cncf-ambassadors"
+    type: qa
+    prompt: "Which CNCF program recognizes community advocates who speak, write, and teach about cloud native?"
+    answer: "CNCF Ambassadors"
+
+  - id: "kubestronaut"
+    type: fill_blank
+    prompt: "The CNCF title for someone holding all five Kubernetes certifications is _____."
+    answer: "Kubestronaut"
+
+  - id: "lfx-mentorship"
+    type: qa
+    prompt: "Which Linux Foundation program pairs paid mentees with open source project mentors?"
+    answer: "LFX Mentorship"
+
+  - id: "sre-acronym"
+    type: fill_blank
+    prompt: "SRE stands for Site _____ Engineering."
+    answer: "Reliability"
+
+  - id: "sre-role"
+    type: qa
+    prompt: "Which role, by acronym, manages SLOs and error budgets for production services?"
+    answer: "SRE"
+
+  - id: "platform-engineer"
+    type: qa
+    prompt: "Which role builds internal developer platforms that give app teams self-service infrastructure? Answer in two words."
+    answer: "platform engineer"
+
+  - id: "devsecops"
+    type: qa
+    prompt: "Which practice builds security into DevOps workflows from the start?"
+    answer: "DevSecOps"
+
+  - id: "finops"
+    type: qa
+    prompt: "Which practice brings financial accountability to cloud spending across teams?"
+    answer: "FinOps"
+
+  - id: "shift-left"
+    type: fill_blank
+    prompt: "Moving testing and security earlier in the development lifecycle is called shifting _____."
+    answer: "left"
+
+  - id: "blameless-postmortem"
+    type: fill_blank
+    prompt: "A _____ postmortem focuses on systems and processes rather than on individual fault."
+    answer: "blameless"

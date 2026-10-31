@@ -428,3 +428,1923 @@ cards:
       - "env"
       - "workingDir"
     answer: "command"
+
+  - id: "x-etcd-only-apiserver"
+    type: multiple_choice
+    prompt: "Which component is the only one that talks directly to etcd?"
+    options:
+      - "kube-scheduler"
+      - "kubelet"
+      - "kube-proxy"
+      - "kube-apiserver"
+    answer: "kube-apiserver"
+
+  - id: "x-etcd-lose-one"
+    type: multiple_choice
+    prompt: "A three-member etcd cluster loses one member. What happens to writes?"
+    options:
+      - "Writes continue"
+      - "All writes stop"
+      - "etcd becomes read-only"
+      - "Data is wiped"
+    answer: "Writes continue"
+
+  - id: "x-etcd-lose-two"
+    type: multiple_choice
+    prompt: "A three-member etcd cluster loses two members. What is the effect?"
+    options:
+      - "Writes continue normally"
+      - "Writes fail, no quorum"
+      - "Only the leader writes"
+      - "Pods are deleted"
+    answer: "Writes fail, no quorum"
+
+  - id: "x-etcd-client-port"
+    type: multiple_choice
+    prompt: "Which port do etcd clients such as kube-apiserver use by default?"
+    options:
+      - "2380"
+      - "6443"
+      - "2379"
+      - "10250"
+    answer: "2379"
+
+  - id: "x-apiserver-port"
+    type: multiple_choice
+    prompt: "kubectl on a kubeadm cluster connects to which API server port by default?"
+    options:
+      - "443"
+      - "8080"
+      - "10250"
+      - "6443"
+    answer: "6443"
+
+  - id: "x-kubelet-port"
+    type: multiple_choice
+    prompt: "The API server fetches container logs from the kubelet. Which kubelet port does it reach by default?"
+    options:
+      - "10250"
+      - "10257"
+      - "6443"
+      - "2379"
+    answer: "10250"
+
+  - id: "x-scheduler-phases"
+    type: multiple_choice
+    prompt: "How does kube-scheduler choose a node for a Pod?"
+    options:
+      - "Round-robin"
+      - "Filter, then score"
+      - "Random choice"
+      - "Alphabetical order"
+    answer: "Filter, then score"
+
+  - id: "x-scheduler-no-fit"
+    type: multiple_choice
+    prompt: "No node passes the scheduler's filtering for a new Pod. What phase is the Pod in?"
+    options:
+      - "Failed"
+      - "Unknown"
+      - "Pending"
+      - "Succeeded"
+    answer: "Pending"
+
+  - id: "x-controllers-one-process"
+    type: multiple_choice
+    prompt: "How are kube-controller-manager's built-in controllers packaged?"
+    options:
+      - "One Pod per controller"
+      - "One DaemonSet per node"
+      - "Inside the kubelet"
+      - "One binary, one process"
+    answer: "One binary, one process"
+
+  - id: "x-node-controller"
+    type: multiple_choice
+    prompt: "A node stops sending heartbeats. Which controller sets its Ready condition to Unknown?"
+    options:
+      - "Node controller"
+      - "Job controller"
+      - "Route controller"
+      - "EndpointSlice controller"
+    answer: "Node controller"
+
+  - id: "x-ccm-lb"
+    type: multiple_choice
+    prompt: "You create a LoadBalancer Service on a cloud cluster. Which component provisions the cloud load balancer?"
+    options:
+      - "kube-proxy"
+      - "cloud-controller-manager"
+      - "kube-scheduler"
+      - "CoreDNS"
+    answer: "cloud-controller-manager"
+
+  - id: "x-ccm-skip"
+    type: multiple_choice
+    prompt: "When can a cluster run without cloud-controller-manager?"
+    options:
+      - "When using Deployments"
+      - "When etcd is external"
+      - "On-premises, no cloud"
+      - "When kube-proxy is off"
+    answer: "On-premises, no cloud"
+
+  - id: "x-kubelet-unmanaged"
+    type: multiple_choice
+    prompt: "Someone starts a container on a node directly with a runtime CLI. Does the kubelet manage it?"
+    options:
+      - "Yes, it adopts it"
+      - "Yes, as a mirror Pod"
+      - "Only in kube-system"
+      - "No, K8s did not create it"
+    answer: "No, K8s did not create it"
+
+  - id: "x-kube-proxy-not-mode"
+    type: multiple_choice
+    prompt: "Which is NOT a kube-proxy mode on Linux?"
+    options:
+      - "vxlan"
+      - "iptables"
+      - "ipvs"
+      - "nftables"
+    answer: "vxlan"
+
+  - id: "x-kube-proxy-omit"
+    type: multiple_choice
+    prompt: "A CNI plugin implements Service forwarding itself. Which component can be left out?"
+    options:
+      - "kubelet"
+      - "kube-proxy"
+      - "CoreDNS"
+      - "kube-scheduler"
+    answer: "kube-proxy"
+
+  - id: "x-cri-o"
+    type: multiple_choice
+    prompt: "Which container runtime was built specifically to implement the Kubernetes CRI?"
+    options:
+      - "Docker Engine"
+      - "runc"
+      - "CRI-O"
+      - "Podman"
+    answer: "CRI-O"
+
+  - id: "x-runtime-role"
+    type: multiple_choice
+    prompt: "Which node component actually pulls images and runs containers?"
+    options:
+      - "kube-proxy"
+      - "kube-apiserver"
+      - "CoreDNS"
+      - "Container runtime"
+    answer: "Container runtime"
+
+  - id: "x-coredns-role"
+    type: multiple_choice
+    prompt: "Which addon answers DNS queries for Service names?"
+    options:
+      - "CoreDNS"
+      - "etcd"
+      - "kube-proxy"
+      - "Konnectivity"
+    answer: "CoreDNS"
+
+  - id: "x-lease-heartbeat"
+    type: multiple_choice
+    prompt: "Which object kind does each kubelet renew to signal that its node is alive?"
+    options:
+      - "Event"
+      - "Lease"
+      - "Endpoints"
+      - "ConfigMap"
+    answer: "Lease"
+
+  - id: "x-node-lease-ns"
+    type: multiple_choice
+    prompt: "In which namespace are node heartbeat Leases stored?"
+    options:
+      - "kube-system"
+      - "kube-public"
+      - "kube-node-lease"
+      - "default"
+    answer: "kube-node-lease"
+
+  - id: "x-leader-election"
+    type: multiple_choice
+    prompt: "Three kube-scheduler replicas run in an HA control plane. How do they avoid making conflicting decisions?"
+    options:
+      - "Sharding by node"
+      - "Per-Pod etcd locks"
+      - "Round-robin turns"
+      - "Leader election"
+    answer: "Leader election"
+
+  - id: "x-apiserver-active-active"
+    type: multiple_choice
+    prompt: "Which control-plane component can run as several active instances behind a load balancer?"
+    options:
+      - "kube-apiserver"
+      - "kube-scheduler"
+      - "kube-controller-manager"
+      - "cloud-controller-manager"
+    answer: "kube-apiserver"
+
+  - id: "x-memory-pressure"
+    type: multiple_choice
+    prompt: "kubectl describe node shows MemoryPressure True. What does this mean?"
+    options:
+      - "Pods exceed CPU limits"
+      - "Node is low on memory"
+      - "etcd is full"
+      - "Swap is disabled"
+    answer: "Node is low on memory"
+
+  - id: "x-pid-pressure"
+    type: multiple_choice
+    prompt: "Which Node condition signals that the node is running too many processes?"
+    options:
+      - "DiskPressure"
+      - "MemoryPressure"
+      - "PIDPressure"
+      - "NetworkUnavailable"
+    answer: "PIDPressure"
+
+  - id: "x-pause-container"
+    type: multiple_choice
+    prompt: "What does the pause container do in a Pod?"
+    options:
+      - "Runs health probes"
+      - "Collects logs"
+      - "Pulls images"
+      - "Holds shared namespaces"
+    answer: "Holds shared namespaces"
+
+  - id: "x-mirror-pod"
+    type: multiple_choice
+    prompt: "A static Pod shows up in kubectl get pods. What API object are you seeing?"
+    options:
+      - "A mirror Pod"
+      - "A ReplicaSet Pod"
+      - "An ephemeral container"
+      - "A Pod template"
+    answer: "A mirror Pod"
+
+  - id: "x-mirror-pod-delete"
+    type: multiple_choice
+    prompt: "You delete a static Pod's mirror Pod with kubectl. What happens?"
+    options:
+      - "It is gone for good"
+      - "The kubelet recreates it"
+      - "The scheduler moves it"
+      - "A Deployment recreates it"
+    answer: "The kubelet recreates it"
+
+  - id: "x-control-plane-taint"
+    type: multiple_choice
+    prompt: "Why do ordinary Pods avoid kubeadm control-plane nodes by default?"
+    options:
+      - "No kubelet there"
+      - "No CNI there"
+      - "A control-plane taint"
+      - "A namespace quota"
+    answer: "A control-plane taint"
+
+  - id: "x-konnectivity"
+    type: multiple_choice
+    prompt: "Which component can replace SSH tunnels for control-plane-to-node traffic?"
+    options:
+      - "kube-proxy"
+      - "CoreDNS"
+      - "etcd"
+      - "Konnectivity"
+    answer: "Konnectivity"
+
+  - id: "x-hub-component"
+    type: multiple_choice
+    prompt: "In the hub-and-spoke model, which component is the hub that nodes and clients talk to?"
+    options:
+      - "kube-apiserver"
+      - "etcd"
+      - "kube-scheduler"
+      - "kubelet"
+    answer: "kube-apiserver"
+
+  - id: "x-configmap-apiversion"
+    type: multiple_choice
+    prompt: "Which apiVersion does a ConfigMap manifest use?"
+    options:
+      - "apps/v1"
+      - "v1"
+      - "core/v1"
+      - "config/v1"
+    answer: "v1"
+
+  - id: "x-sts-apiversion"
+    type: multiple_choice
+    prompt: "Which apiVersion does a StatefulSet manifest use?"
+    options:
+      - "v1"
+      - "batch/v1"
+      - "apps/v1"
+      - "stateful/v1"
+    answer: "apps/v1"
+
+  - id: "x-cronjob-apiversion"
+    type: multiple_choice
+    prompt: "Which apiVersion does a CronJob manifest use?"
+    options:
+      - "apps/v1"
+      - "cron/v1"
+      - "v1"
+      - "batch/v1"
+    answer: "batch/v1"
+
+  - id: "x-netpol-group"
+    type: multiple_choice
+    prompt: "Which API group defines NetworkPolicy?"
+    options:
+      - "networking.k8s.io"
+      - "policy"
+      - "apps"
+      - "security.k8s.io"
+    answer: "networking.k8s.io"
+
+  - id: "x-rolebinding-apiversion"
+    type: multiple_choice
+    prompt: "Which apiVersion does a RoleBinding use?"
+    options:
+      - "v1"
+      - "rbac.authorization.k8s.io/v1"
+      - "auth/v1"
+      - "authorization.k8s.io/v1"
+    answer: "rbac.authorization.k8s.io/v1"
+
+  - id: "x-hpa-apiversion"
+    type: multiple_choice
+    prompt: "Which apiVersion supports HPA scaling on multiple and custom metrics?"
+    options:
+      - "autoscaling/v1"
+      - "apps/v1"
+      - "autoscaling/v2"
+      - "metrics/v1"
+    answer: "autoscaling/v2"
+
+  - id: "x-pdb-apiversion"
+    type: multiple_choice
+    prompt: "Which apiVersion does a PodDisruptionBudget use?"
+    options:
+      - "apps/v1"
+      - "v1"
+      - "disruption/v1"
+      - "policy/v1"
+    answer: "policy/v1"
+
+  - id: "x-crd-group"
+    type: multiple_choice
+    prompt: "Which API group contains CustomResourceDefinition?"
+    options:
+      - "apiextensions.k8s.io"
+      - "apiregistration.k8s.io"
+      - "apps"
+      - "crd.k8s.io"
+    answer: "apiextensions.k8s.io"
+
+  - id: "x-apis-path"
+    type: multiple_choice
+    prompt: "Under which REST path are Deployments served?"
+    options:
+      - "/api/v1"
+      - "/apis/apps/v1"
+      - "/apis/v1"
+      - "/api/apps/v1"
+    answer: "/apis/apps/v1"
+
+  - id: "x-alpha-default"
+    type: multiple_choice
+    prompt: "A feature is only available in an alpha API version. What is its default state?"
+    options:
+      - "Enabled"
+      - "Deprecated"
+      - "Disabled"
+      - "Removed"
+    answer: "Disabled"
+
+  - id: "x-api-resources"
+    type: multiple_choice
+    prompt: "Which command lists every resource kind with its short names?"
+    options:
+      - "kubectl api-versions"
+      - "kubectl explain"
+      - "kubectl get all"
+      - "kubectl api-resources"
+    answer: "kubectl api-resources"
+
+  - id: "x-explain"
+    type: multiple_choice
+    prompt: "You need the documented fields under deployment.spec.strategy. Which command helps?"
+    options:
+      - "kubectl explain"
+      - "kubectl describe"
+      - "kubectl api-resources"
+      - "kubectl get"
+    answer: "kubectl explain"
+
+  - id: "x-request-order"
+    type: multiple_choice
+    prompt: "In what order does the API server process a write request?"
+    options:
+      - "AuthZ, AuthN, admission"
+      - "AuthN, AuthZ, admission"
+      - "Admission, AuthN, AuthZ"
+      - "AuthN, admission, AuthZ"
+    answer: "AuthN, AuthZ, admission"
+
+  - id: "x-admission-order"
+    type: multiple_choice
+    prompt: "Which admission phase runs first?"
+    options:
+      - "Validating"
+      - "Both in parallel"
+      - "Mutating"
+      - "Random order"
+    answer: "Mutating"
+
+  - id: "x-inject-sidecar"
+    type: multiple_choice
+    prompt: "A platform team wants to inject a sidecar into every new Pod at admission. Which object should they register?"
+    options:
+      - "ValidatingWebhookConfiguration"
+      - "NetworkPolicy"
+      - "PodDisruptionBudget"
+      - "MutatingWebhookConfiguration"
+    answer: "MutatingWebhookConfiguration"
+
+  - id: "x-vap-cel"
+    type: multiple_choice
+    prompt: "Which kind enforces rules written in CEL without running an external webhook?"
+    options:
+      - "ValidatingAdmissionPolicy"
+      - "MutatingWebhookConfiguration"
+      - "ResourceQuota"
+      - "LimitRange"
+    answer: "ValidatingAdmissionPolicy"
+
+  - id: "x-controllers-watch"
+    type: multiple_choice
+    prompt: "How do controllers learn about object changes efficiently?"
+    options:
+      - "They poll etcd directly"
+      - "They watch the API"
+      - "They read kubelet logs"
+      - "They query CoreDNS"
+    answer: "They watch the API"
+
+  - id: "x-resourceversion-conflict"
+    type: multiple_choice
+    prompt: "Two clients update the same object and one gets a conflict error. Which field drives this check?"
+    options:
+      - "generation"
+      - "uid"
+      - "resourceVersion"
+      - "creationTimestamp"
+    answer: "resourceVersion"
+
+  - id: "x-generation"
+    type: multiple_choice
+    prompt: "Which field increments when a Deployment's spec changes but not when only its status changes?"
+    options:
+      - "metadata.resourceVersion"
+      - "status.replicas"
+      - "metadata.uid"
+      - "metadata.generation"
+    answer: "metadata.generation"
+
+  - id: "x-uid-recreate"
+    type: multiple_choice
+    prompt: "An object is deleted and recreated with the same name. Which field is different?"
+    options:
+      - "metadata.uid"
+      - "metadata.name"
+      - "kind"
+      - "apiVersion"
+    answer: "metadata.uid"
+
+  - id: "x-finalizer-stuck"
+    type: multiple_choice
+    prompt: "A namespace is stuck in Terminating. What is a common cause?"
+    options:
+      - "Too many labels"
+      - "Unresolved finalizers"
+      - "Missing apiVersion"
+      - "An unused ServiceAccount"
+    answer: "Unresolved finalizers"
+
+  - id: "x-ownerreferences"
+    type: multiple_choice
+    prompt: "Which field lets the garbage collector find a ReplicaSet's Pods when the ReplicaSet is deleted?"
+    options:
+      - "annotations"
+      - "finalizers"
+      - "ownerReferences"
+      - "generateName"
+    answer: "ownerReferences"
+
+  - id: "x-cascade-orphan"
+    type: multiple_choice
+    prompt: "You must delete a Deployment but keep its Pods running. Which flag do you add?"
+    options:
+      - "--cascade=foreground"
+      - "--grace-period=0"
+      - "--force"
+      - "--cascade=orphan"
+    answer: "--cascade=orphan"
+
+  - id: "x-cascade-default"
+    type: multiple_choice
+    prompt: "Which cascading deletion mode does kubectl delete use by default?"
+    options:
+      - "background"
+      - "foreground"
+      - "orphan"
+      - "none"
+    answer: "background"
+
+  - id: "x-cascade-foreground"
+    type: multiple_choice
+    prompt: "Which cascading deletion mode removes dependents before the owner object disappears?"
+    options:
+      - "background"
+      - "foreground"
+      - "orphan"
+      - "recursive"
+    answer: "foreground"
+
+  - id: "x-name-max"
+    type: multiple_choice
+    prompt: "What is the maximum length of most object names, which must be DNS subdomain names?"
+    options:
+      - "63"
+      - "128"
+      - "253"
+      - "255"
+    answer: "253"
+
+  - id: "x-label-value-max"
+    type: multiple_choice
+    prompt: "What is the maximum length of a label value?"
+    options:
+      - "253"
+      - "128"
+      - "1024"
+      - "63"
+    answer: "63"
+
+  - id: "x-generatename"
+    type: multiple_choice
+    prompt: "A controller needs the API server to make unique Pod names with random suffixes. Which metadata field does it set?"
+    options:
+      - "generateName"
+      - "uid"
+      - "labels"
+      - "namespace"
+    answer: "generateName"
+
+  - id: "x-ssa"
+    type: multiple_choice
+    prompt: "Which apply mode records field ownership in managedFields on the server?"
+    options:
+      - "Client-side apply"
+      - "Server-side apply"
+      - "kubectl replace"
+      - "kubectl edit"
+    answer: "Server-side apply"
+
+  - id: "x-last-applied"
+    type: multiple_choice
+    prompt: "Where does client-side kubectl apply keep the previously applied configuration?"
+    options:
+      - "In a ConfigMap"
+      - "In an etcd snapshot"
+      - "In an annotation"
+      - "In a label"
+    answer: "In an annotation"
+
+  - id: "x-imperative-commands"
+    type: multiple_choice
+    prompt: "kubectl run web --image=nginx is an example of which management technique?"
+    options:
+      - "Imperative object configuration"
+      - "Declarative object configuration"
+      - "GitOps"
+      - "Imperative commands"
+    answer: "Imperative commands"
+
+  - id: "x-declarative-config"
+    type: multiple_choice
+    prompt: "Which technique applies a whole directory of manifests and keeps changes made to live objects by other writers?"
+    options:
+      - "Declarative object configuration"
+      - "Imperative commands"
+      - "Imperative object configuration"
+      - "kubectl edit"
+    answer: "Declarative object configuration"
+
+  - id: "x-diff"
+    type: multiple_choice
+    prompt: "Before applying a manifest, you want to see what would change on the live objects. Which command?"
+    options:
+      - "kubectl describe"
+      - "kubectl diff"
+      - "kubectl get"
+      - "kubectl explain"
+    answer: "kubectl diff"
+
+  - id: "x-dry-run"
+    type: multiple_choice
+    prompt: "Which flag lets kubectl generate a manifest without creating anything?"
+    options:
+      - "--force"
+      - "--record"
+      - "--dry-run=client"
+      - "--watch"
+    answer: "--dry-run=client"
+
+  - id: "x-jsonpath"
+    type: multiple_choice
+    prompt: "You need only the Pod IPs from kubectl get, with no other columns. Which output format fits?"
+    options:
+      - "wide"
+      - "yaml"
+      - "name"
+      - "jsonpath"
+    answer: "jsonpath"
+
+  - id: "x-all-namespaces"
+    type: multiple_choice
+    prompt: "Which flag makes kubectl get list Pods in every namespace?"
+    options:
+      - "-A"
+      - "-n all"
+      - "--namespace=*"
+      - "-w"
+    answer: "-A"
+
+  - id: "x-cluster-scoped"
+    type: multiple_choice
+    prompt: "Which of these resources is cluster-scoped?"
+    options:
+      - "PersistentVolumeClaim"
+      - "PersistentVolume"
+      - "ConfigMap"
+      - "Deployment"
+    answer: "PersistentVolume"
+
+  - id: "x-namespaced"
+    type: multiple_choice
+    prompt: "Which of these resources is namespaced?"
+    options:
+      - "Node"
+      - "StorageClass"
+      - "ServiceAccount"
+      - "ClusterRole"
+    answer: "ServiceAccount"
+
+  - id: "x-crd-scope"
+    type: multiple_choice
+    prompt: "Which CRD field decides whether custom objects live in a namespace?"
+    options:
+      - "names"
+      - "group"
+      - "versions"
+      - "scope"
+    answer: "scope"
+
+  - id: "x-aggregation"
+    type: multiple_choice
+    prompt: "An add-on serves its own API through kube-apiserver from a separate server. Which mechanism is this?"
+    options:
+      - "API aggregation layer"
+      - "CustomResourceDefinition"
+      - "Admission webhook"
+      - "Ingress"
+    answer: "API aggregation layer"
+
+  - id: "x-reconcile"
+    type: multiple_choice
+    prompt: "You delete a Pod owned by a Deployment and an identical Pod appears. Which principle explains this?"
+    options:
+      - "Imperative scripting"
+      - "Reconciliation loop"
+      - "Manual healing"
+      - "DNS caching"
+    answer: "Reconciliation loop"
+
+  - id: "x-event-ttl"
+    type: multiple_choice
+    prompt: "Events from yesterday are missing from kubectl get events. What is the likely reason?"
+    options:
+      - "Events need a sidecar"
+      - "Events last 30 days"
+      - "Default event TTL is 1 hour"
+      - "kubectl hides old events"
+    answer: "Default event TTL is 1 hour"
+
+  - id: "x-borg"
+    type: multiple_choice
+    prompt: "Which internal Google system influenced the design of Kubernetes?"
+    options:
+      - "Mesos"
+      - "Nomad"
+      - "Swarm"
+      - "Borg"
+    answer: "Borg"
+
+  - id: "x-k8s-maturity"
+    type: multiple_choice
+    prompt: "What is Kubernetes' CNCF maturity level?"
+    options:
+      - "Graduated"
+      - "Incubating"
+      - "Sandbox"
+      - "Archived"
+    answer: "Graduated"
+
+  - id: "x-release-cadence"
+    type: multiple_choice
+    prompt: "How many Kubernetes minor releases ship in a typical year?"
+    options:
+      - "Two"
+      - "Three"
+      - "Four"
+      - "Twelve"
+    answer: "Three"
+
+  - id: "x-skew-kubelet"
+    type: multiple_choice
+    prompt: "kube-apiserver runs v1.37. Which kubelet version is NOT supported?"
+    options:
+      - "1.36"
+      - "1.35"
+      - "1.38"
+      - "1.34"
+    answer: "1.38"
+
+  - id: "x-skew-kubectl"
+    type: multiple_choice
+    prompt: "kube-apiserver runs v1.37. Which kubectl version is within the supported skew?"
+    options:
+      - "1.34"
+      - "1.33"
+      - "1.40"
+      - "1.36"
+    answer: "1.36"
+
+  - id: "x-supported-branches"
+    type: multiple_choice
+    prompt: "For how many of the most recent minor releases does the project maintain release branches?"
+    options:
+      - "Three"
+      - "One"
+      - "Five"
+      - "Ten"
+    answer: "Three"
+
+  - id: "x-default-ns-omit"
+    type: multiple_choice
+    prompt: "You run kubectl get pods with no -n flag and no namespace set in your context. Which namespace is queried?"
+    options:
+      - "kube-system"
+      - "default"
+      - "kube-public"
+      - "All namespaces"
+    answer: "default"
+
+  - id: "x-kube-public"
+    type: multiple_choice
+    prompt: "Which namespace is readable by unauthenticated clients and holds public cluster information?"
+    options:
+      - "kube-system"
+      - "default"
+      - "kube-public"
+      - "kube-node-lease"
+    answer: "kube-public"
+
+  - id: "x-kube-prefix"
+    type: multiple_choice
+    prompt: "Why should you avoid naming a namespace kube-apps?"
+    options:
+      - "Names must be numeric"
+      - "It is too long"
+      - "Names need dots"
+      - "The kube- prefix is reserved"
+    answer: "The kube- prefix is reserved"
+
+  - id: "x-svc-fqdn"
+    type: multiple_choice
+    prompt: "What is the fully qualified DNS name of Service api in namespace shop?"
+    options:
+      - "api.shop.svc.cluster.local"
+      - "shop.api.svc.cluster.local"
+      - "api.svc.shop.cluster.local"
+      - "api.shop.cluster.local"
+    answer: "api.shop.svc.cluster.local"
+
+  - id: "x-short-name-ns"
+    type: multiple_choice
+    prompt: "A Pod in namespace dev looks up the short name db. Which Service does it reach?"
+    options:
+      - "db in default"
+      - "db in dev"
+      - "db in kube-system"
+      - "Any db Service"
+    answer: "db in dev"
+
+  - id: "x-set-ns-context"
+    type: multiple_choice
+    prompt: "You want kubectl to target namespace dev by default. Which command does that?"
+    options:
+      - "kubectl config use-context dev"
+      - "kubectl create namespace dev"
+      - "kubectl config set-context --current --namespace=dev"
+      - "kubectl get ns dev"
+    answer: "kubectl config set-context --current --namespace=dev"
+
+  - id: "x-namespace-versions"
+    type: multiple_choice
+    prompt: "A team runs v1 and v2 of the same app side by side. What do the docs recommend to tell them apart?"
+    options:
+      - "Separate clusters"
+      - "Separate namespaces"
+      - "Finalizers"
+      - "Labels"
+    answer: "Labels"
+
+  - id: "x-namespace-nesting"
+    type: multiple_choice
+    prompt: "Can a namespace contain another namespace?"
+    options:
+      - "No, namespaces are flat"
+      - "Yes, up to 3 levels"
+      - "Yes, unlimited"
+      - "Only kube-system"
+    answer: "No, namespaces are flat"
+
+  - id: "x-quota-scope"
+    type: multiple_choice
+    prompt: "A team needs a cap on total CPU requests for its workloads. At which scope does a ResourceQuota apply?"
+    options:
+      - "Node"
+      - "Namespace"
+      - "Cluster"
+      - "Container"
+    answer: "Namespace"
+
+  - id: "x-set-based-in"
+    type: multiple_choice
+    prompt: "Which selector matches Pods whose env label is prod or staging?"
+    options:
+      - "env=prod,env=staging"
+      - "env!=dev"
+      - "env in (prod,staging)"
+      - "!env"
+    answer: "env in (prod,staging)"
+
+  - id: "x-comma-and"
+    type: multiple_choice
+    prompt: "What does the selector app=web,tier=db match?"
+    options:
+      - "Objects with either label"
+      - "Only app=web objects"
+      - "Objects with neither"
+      - "Objects with both labels"
+    answer: "Objects with both labels"
+
+  - id: "x-matchexpressions"
+    type: multiple_choice
+    prompt: "A selector must match Pods whose tier label is not cache. Which selector field supports this?"
+    options:
+      - "matchExpressions"
+      - "matchLabels"
+      - "nodeSelector"
+      - "fieldSelector"
+    answer: "matchExpressions"
+
+  - id: "x-service-selector-type"
+    type: multiple_choice
+    prompt: "Which selector style can a Service's spec.selector use?"
+    options:
+      - "Set-based only"
+      - "Equality-based only"
+      - "Both styles"
+      - "Field selectors"
+    answer: "Equality-based only"
+
+  - id: "x-label-flag"
+    type: multiple_choice
+    prompt: "Which command lists only Pods labeled app=web?"
+    options:
+      - "kubectl get pods -n app=web"
+      - "kubectl get pods -o app=web"
+      - "kubectl get pods -l app=web"
+      - "kubectl get pods -c app=web"
+    answer: "kubectl get pods -l app=web"
+
+  - id: "x-field-selector"
+    type: multiple_choice
+    prompt: "You want to list only Pods in the Running phase. Which flag filters on that field?"
+    options:
+      - "--show-labels"
+      - "-o wide"
+      - "--sort-by=.status"
+      - "--field-selector status.phase=Running"
+    answer: "--field-selector status.phase=Running"
+
+  - id: "x-show-labels"
+    type: multiple_choice
+    prompt: "Which flag shows every label of each object in a column?"
+    options:
+      - "--show-labels"
+      - "--labels"
+      - "--all-labels"
+      - "-o labels"
+    answer: "--show-labels"
+
+  - id: "x-label-overwrite"
+    type: multiple_choice
+    prompt: "kubectl label pod web tier=api fails because tier already has a value. Which flag fixes it?"
+    options:
+      - "--force"
+      - "--overwrite"
+      - "--replace"
+      - "--all"
+    answer: "--overwrite"
+
+  - id: "x-quarantine"
+    type: multiple_choice
+    prompt: "You remove the selector label from one Pod managed by a ReplicaSet. What happens?"
+    options:
+      - "The Pod is deleted"
+      - "Nothing changes"
+      - "ReplicaSet creates a new Pod"
+      - "ReplicaSet scales down"
+    answer: "ReplicaSet creates a new Pod"
+
+  - id: "x-rec-label-managed-by"
+    type: multiple_choice
+    prompt: "Which recommended label records that Helm manages an application?"
+    options:
+      - "app.kubernetes.io/part-of"
+      - "app.kubernetes.io/instance"
+      - "app.kubernetes.io/component"
+      - "app.kubernetes.io/managed-by"
+    answer: "app.kubernetes.io/managed-by"
+
+  - id: "x-rec-label-name"
+    type: multiple_choice
+    prompt: "Which recommended label key holds an application's name, such as mysql?"
+    options:
+      - "app.kubernetes.io/name"
+      - "app.kubernetes.io/instance"
+      - "app.kubernetes.io/component"
+      - "app.kubernetes.io/version"
+    answer: "app.kubernetes.io/name"
+
+  - id: "x-annotation-use"
+    type: multiple_choice
+    prompt: "You want to attach a build URL to a Deployment without affecting any selector. Which field fits?"
+    options:
+      - "labels"
+      - "annotations"
+      - "spec"
+      - "finalizers"
+    answer: "annotations"
+
+  - id: "x-label-uniqueness"
+    type: multiple_choice
+    prompt: "Do labels uniquely identify an object?"
+    options:
+      - "Yes, always"
+      - "Only in kube-system"
+      - "No, many can share them"
+      - "Only with a prefix"
+    answer: "No, many can share them"
+
+  - id: "x-pod-localhost"
+    type: multiple_choice
+    prompt: "A sidecar must call the main container's port 8080 in the same Pod. Which address works?"
+    options:
+      - "The Service ClusterIP"
+      - "The node IP"
+      - "The Ingress host"
+      - "localhost:8080"
+    answer: "localhost:8080"
+
+  - id: "x-same-port"
+    type: multiple_choice
+    prompt: "Two containers in one Pod both try to bind port 80. What happens?"
+    options:
+      - "A port conflict"
+      - "Both succeed"
+      - "The kubelet remaps one"
+      - "They split across nodes"
+    answer: "A port conflict"
+
+  - id: "x-shared-volume"
+    type: multiple_choice
+    prompt: "Two containers in a Pod must exchange files. What do they use?"
+    options:
+      - "A Service"
+      - "A shared volume"
+      - "A NetworkPolicy"
+      - "An Ingress"
+    answer: "A shared volume"
+
+  - id: "x-phase-succeeded"
+    type: multiple_choice
+    prompt: "All containers in a Job's Pod exit with code 0. What is the Pod phase?"
+    options:
+      - "Running"
+      - "Failed"
+      - "Succeeded"
+      - "Completed"
+    answer: "Succeeded"
+
+  - id: "x-phase-unknown"
+    type: multiple_choice
+    prompt: "A Pod's node loses contact with the control plane. Which phase may the Pod show?"
+    options:
+      - "Pending"
+      - "Succeeded"
+      - "Running"
+      - "Unknown"
+    answer: "Unknown"
+
+  - id: "x-phase-pending-images"
+    type: multiple_choice
+    prompt: "A Pod is bound to a node but still pulling a large image. What is its phase?"
+    options:
+      - "Pending"
+      - "Running"
+      - "Unknown"
+      - "Waiting"
+    answer: "Pending"
+
+  - id: "x-condition-initialized"
+    type: multiple_choice
+    prompt: "Which Pod condition becomes True after all init containers finish?"
+    options:
+      - "Ready"
+      - "Initialized"
+      - "PodScheduled"
+      - "ContainersReady"
+    answer: "Initialized"
+
+  - id: "x-podscheduled-false"
+    type: multiple_choice
+    prompt: "A Pod's PodScheduled condition is False. What does that tell you?"
+    options:
+      - "Image pull failed"
+      - "A probe failed"
+      - "No node assigned yet"
+      - "A container crashed"
+    answer: "No node assigned yet"
+
+  - id: "x-crashloop"
+    type: multiple_choice
+    prompt: "A container exits right after start and kubectl shows CrashLoopBackOff. What is the kubelet doing?"
+    options:
+      - "Pulling the image again"
+      - "Rescheduling the Pod"
+      - "Deleting the Pod"
+      - "Restarting with growing delays"
+    answer: "Restarting with growing delays"
+
+  - id: "x-imagepullbackoff"
+    type: multiple_choice
+    prompt: "kubectl get pods shows ImagePullBackOff. What is the most likely cause?"
+    options:
+      - "Wrong image name or tag"
+      - "Liveness probe failure"
+      - "Insufficient CPU"
+      - "Missing Service"
+    answer: "Wrong image name or tag"
+
+  - id: "x-backoff-cap"
+    type: multiple_choice
+    prompt: "What is the maximum restart back-off delay for a crashing container?"
+    options:
+      - "30 seconds"
+      - "5 minutes"
+      - "1 hour"
+      - "10 minutes"
+    answer: "5 minutes"
+
+  - id: "x-bare-pod"
+    type: multiple_choice
+    prompt: "A Pod created without any controller sits on a node that fails. What happens to it?"
+    options:
+      - "A ReplicaSet replaces it"
+      - "The scheduler moves it"
+      - "It is not recreated"
+      - "The kubelet migrates it"
+    answer: "It is not recreated"
+
+  - id: "x-init-order"
+    type: multiple_choice
+    prompt: "A Pod has three init containers. How do they run?"
+    options:
+      - "All in parallel"
+      - "After app containers"
+      - "In random order"
+      - "One at a time, in order"
+    answer: "One at a time, in order"
+
+  - id: "x-init-failure"
+    type: multiple_choice
+    prompt: "An init container keeps failing. What happens to the Pod's app containers?"
+    options:
+      - "They never start"
+      - "They start anyway"
+      - "They start in parallel"
+      - "They are deleted"
+    answer: "They never start"
+
+  - id: "x-liveness"
+    type: multiple_choice
+    prompt: "An app deadlocks but its process stays alive. Which probe lets the kubelet restart it?"
+    options:
+      - "readiness"
+      - "liveness"
+      - "startup"
+      - "preStop"
+    answer: "liveness"
+
+  - id: "x-readiness"
+    type: multiple_choice
+    prompt: "An app must stop receiving Service traffic while it reloads a cache, without restarting. Which probe?"
+    options:
+      - "liveness"
+      - "startup"
+      - "readiness"
+      - "postStart"
+    answer: "readiness"
+
+  - id: "x-startup"
+    type: multiple_choice
+    prompt: "A legacy app takes three minutes to boot and liveness checks kill it too early. Which probe solves this?"
+    options:
+      - "readiness"
+      - "exec"
+      - "preStop"
+      - "startup"
+    answer: "startup"
+
+  - id: "x-probe-not-mechanism"
+    type: multiple_choice
+    prompt: "Which is NOT a probe mechanism?"
+    options:
+      - "udpSocket"
+      - "httpGet"
+      - "tcpSocket"
+      - "exec"
+    answer: "udpSocket"
+
+  - id: "x-probe-302"
+    type: multiple_choice
+    prompt: "An httpGet probe receives HTTP 302. What is the result?"
+    options:
+      - "Failure"
+      - "Success"
+      - "Unknown"
+      - "Retry"
+    answer: "Success"
+
+  - id: "x-sigterm-first"
+    type: multiple_choice
+    prompt: "During graceful Pod shutdown, which signal do containers receive first?"
+    options:
+      - "SIGKILL"
+      - "SIGHUP"
+      - "SIGTERM"
+      - "SIGSTOP"
+    answer: "SIGTERM"
+
+  - id: "x-grace-default"
+    type: multiple_choice
+    prompt: "What is the default terminationGracePeriodSeconds?"
+    options:
+      - "10"
+      - "60"
+      - "0"
+      - "30"
+    answer: "30"
+
+  - id: "x-prestop-order"
+    type: multiple_choice
+    prompt: "When does a preStop hook run during Pod termination?"
+    options:
+      - "Before SIGTERM"
+      - "After SIGKILL"
+      - "After Pod deletion"
+      - "Only on node failure"
+    answer: "Before SIGTERM"
+
+  - id: "x-force-delete"
+    type: multiple_choice
+    prompt: "Which command removes a stuck Pod object immediately?"
+    options:
+      - "kubectl delete pod web --cascade=orphan"
+      - "kubectl delete pod web --grace-period=0 --force"
+      - "kubectl drain web"
+      - "kubectl rollout undo web"
+    answer: "kubectl delete pod web --grace-period=0 --force"
+
+  - id: "x-args-vs-command"
+    type: multiple_choice
+    prompt: "You need to keep the image ENTRYPOINT but change its default arguments. Which container field do you set?"
+    options:
+      - "command"
+      - "env"
+      - "args"
+      - "workingDir"
+    answer: "args"
+
+  - id: "x-envfrom"
+    type: multiple_choice
+    prompt: "You want every key in a ConfigMap as environment variables without listing them one by one. Which field?"
+    options:
+      - "env"
+      - "volumeMounts"
+      - "valueFrom"
+      - "envFrom"
+    answer: "envFrom"
+
+  - id: "x-downward-api"
+    type: multiple_choice
+    prompt: "An app needs its own Pod name and namespace at runtime. Which feature provides them?"
+    options:
+      - "Downward API"
+      - "Service discovery"
+      - "Ingress"
+      - "Ephemeral container"
+    answer: "Downward API"
+
+  - id: "x-containerport"
+    type: multiple_choice
+    prompt: "A container listens on 9090 but its Pod spec has no containerPort entry. What happens?"
+    options:
+      - "Traffic is blocked"
+      - "Port is still reachable"
+      - "Pod fails validation"
+      - "Kubelet restarts it"
+    answer: "Port is still reachable"
+
+  - id: "x-logs-previous"
+    type: multiple_choice
+    prompt: "A container crashed and restarted. Which command shows the crashed instance's logs?"
+    options:
+      - "kubectl logs web -f"
+      - "kubectl describe pod web"
+      - "kubectl logs web --previous"
+      - "kubectl get events"
+    answer: "kubectl logs web --previous"
+
+  - id: "x-logs-container"
+    type: multiple_choice
+    prompt: "Pod web has two containers. Which flag picks one of them for kubectl logs?"
+    options:
+      - "-p"
+      - "-n"
+      - "-l"
+      - "-c"
+    answer: "-c"
+
+  - id: "x-exec-shell"
+    type: multiple_choice
+    prompt: "Which command opens an interactive shell in a running container?"
+    options:
+      - "kubectl exec -it web -- sh"
+      - "kubectl run web -- sh"
+      - "kubectl logs web -it"
+      - "kubectl cp web sh"
+    answer: "kubectl exec -it web -- sh"
+
+  - id: "x-port-forward"
+    type: multiple_choice
+    prompt: "You need to reach a Pod's port 8080 from your laptop without creating a Service. Which command?"
+    options:
+      - "kubectl expose"
+      - "kubectl port-forward"
+      - "kubectl cp"
+      - "kubectl attach"
+    answer: "kubectl port-forward"
+
+  - id: "x-debug-distroless"
+    type: multiple_choice
+    prompt: "A distroless container has no shell. Which command lets you troubleshoot it with an extra container?"
+    options:
+      - "kubectl exec"
+      - "kubectl logs"
+      - "kubectl debug"
+      - "kubectl cp"
+    answer: "kubectl debug"
+
+  - id: "x-pod-immutable"
+    type: multiple_choice
+    prompt: "You edit a running Pod to change a container's command and the API rejects it. Why?"
+    options:
+      - "RBAC denies all edits"
+      - "The Pod is Pending"
+      - "Edits require --force"
+      - "Most Pod spec fields are immutable"
+    answer: "Most Pod spec fields are immutable"
+
+  - id: "x-restartpolicy-default"
+    type: multiple_choice
+    prompt: "A Pod manifest does not set restartPolicy. Which value applies?"
+    options:
+      - "Always"
+      - "OnFailure"
+      - "Never"
+      - "UnlessStopped"
+    answer: "Always"
+
+  - id: "x-rolling-default"
+    type: multiple_choice
+    prompt: "A Deployment omits its strategy. Which strategy is used?"
+    options:
+      - "Recreate"
+      - "RollingUpdate"
+      - "BlueGreen"
+      - "Canary"
+    answer: "RollingUpdate"
+
+  - id: "x-recreate-use"
+    type: multiple_choice
+    prompt: "An app cannot run two versions at the same time. Which Deployment strategy fits?"
+    options:
+      - "RollingUpdate"
+      - "OnDelete"
+      - "Recreate"
+      - "Parallel"
+    answer: "Recreate"
+
+  - id: "x-maxsurge"
+    type: multiple_choice
+    prompt: "During a rollout, at most 2 Pods may exist above the desired count. Which field controls this?"
+    options:
+      - "maxUnavailable"
+      - "replicas"
+      - "minReadySeconds"
+      - "maxSurge"
+    answer: "maxSurge"
+
+  - id: "x-maxunavailable-zero"
+    type: multiple_choice
+    prompt: "You set maxUnavailable to 0 on a Deployment. What does this ensure during a rolling update?"
+    options:
+      - "Available Pods never drop below desired"
+      - "Rollouts are paused"
+      - "No new Pods are created"
+      - "Old Pods are kept forever"
+    answer: "Available Pods never drop below desired"
+
+  - id: "x-rolling-defaults"
+    type: multiple_choice
+    prompt: "What are the default maxSurge and maxUnavailable values of a Deployment?"
+    options:
+      - "1 and 0"
+      - "25% and 25%"
+      - "50% and 0%"
+      - "0 and 1"
+    answer: "25% and 25%"
+
+  - id: "x-rollout-undo"
+    type: multiple_choice
+    prompt: "A new image breaks the app. Which command quickly reverts the Deployment?"
+    options:
+      - "kubectl rollout pause"
+      - "kubectl delete rs"
+      - "kubectl rollout undo"
+      - "kubectl rollout status"
+    answer: "kubectl rollout undo"
+
+  - id: "x-rollout-restart"
+    type: multiple_choice
+    prompt: "You updated a Secret that a Deployment consumes as environment variables. Which command recreates its Pods without editing the manifest?"
+    options:
+      - "kubectl rollout undo"
+      - "kubectl rollout history"
+      - "kubectl rollout status"
+      - "kubectl rollout restart"
+    answer: "kubectl rollout restart"
+
+  - id: "x-rollout-trigger"
+    type: multiple_choice
+    prompt: "Which change to a Deployment triggers a new rollout?"
+    options:
+      - "Changing the Pod template"
+      - "Changing replicas"
+      - "Adding a Deployment annotation"
+      - "Running kubectl scale"
+    answer: "Changing the Pod template"
+
+  - id: "x-revision-history"
+    type: multiple_choice
+    prompt: "You want a Deployment to keep only 3 old ReplicaSets. Which field?"
+    options:
+      - "progressDeadlineSeconds"
+      - "revisionHistoryLimit"
+      - "minReadySeconds"
+      - "backoffLimit"
+    answer: "revisionHistoryLimit"
+
+  - id: "x-progress-deadline"
+    type: multiple_choice
+    prompt: "A rollout makes no progress for 10 minutes and its Progressing condition turns False. Which field set that timeout?"
+    options:
+      - "activeDeadlineSeconds"
+      - "terminationGracePeriodSeconds"
+      - "progressDeadlineSeconds"
+      - "periodSeconds"
+    answer: "progressDeadlineSeconds"
+
+  - id: "x-pod-template-hash"
+    type: multiple_choice
+    prompt: "Why do Deployment-created Pods carry a pod-template-hash label?"
+    options:
+      - "To pin Pods to nodes"
+      - "To encrypt the template"
+      - "To store the image digest"
+      - "To keep ReplicaSets distinct"
+    answer: "To keep ReplicaSets distinct"
+
+  - id: "x-deploy-selector-immutable"
+    type: multiple_choice
+    prompt: "You try to change a Deployment's spec.selector in apps/v1. What happens?"
+    options:
+      - "The API rejects it"
+      - "Pods are relabeled"
+      - "A new Deployment is made"
+      - "It applies silently"
+    answer: "The API rejects it"
+
+  - id: "x-sts-kafka"
+    type: multiple_choice
+    prompt: "Kafka brokers each need a fixed name such as kafka-0 and their own disk. Which workload fits?"
+    options:
+      - "Deployment"
+      - "StatefulSet"
+      - "DaemonSet"
+      - "ReplicaSet"
+    answer: "StatefulSet"
+
+  - id: "x-sts-scale-down"
+    type: multiple_choice
+    prompt: "StatefulSet db with 3 replicas scales to 2. Which Pod is removed?"
+    options:
+      - "db-0"
+      - "db-1"
+      - "db-2"
+      - "A random Pod"
+    answer: "db-2"
+
+  - id: "x-sts-pvc-retain"
+    type: multiple_choice
+    prompt: "A StatefulSet scales from 3 to 1 with default settings. What happens to the removed Pods' PVCs?"
+    options:
+      - "They are deleted"
+      - "They are resized"
+      - "They move to the first Pod"
+      - "They are kept"
+    answer: "They are kept"
+
+  - id: "x-sts-headless"
+    type: multiple_choice
+    prompt: "What kind of Service does a StatefulSet's serviceName normally point to?"
+    options:
+      - "A headless Service"
+      - "A LoadBalancer Service"
+      - "A NodePort Service"
+      - "An ExternalName Service"
+    answer: "A headless Service"
+
+  - id: "x-sts-ordered"
+    type: multiple_choice
+    prompt: "With the default podManagementPolicy, how does a StatefulSet create its Pods?"
+    options:
+      - "All at once"
+      - "One at a time, in order"
+      - "Highest ordinal first"
+      - "In random order"
+    answer: "One at a time, in order"
+
+  - id: "x-ds-log-agent"
+    type: multiple_choice
+    prompt: "Every node, including nodes added later, needs a log-shipping agent. Which workload fits?"
+    options:
+      - "Deployment"
+      - "StatefulSet"
+      - "DaemonSet"
+      - "Job"
+    answer: "DaemonSet"
+
+  - id: "x-ds-ondelete"
+    type: multiple_choice
+    prompt: "Which DaemonSet update strategy replaces Pods only when you delete them yourself?"
+    options:
+      - "RollingUpdate"
+      - "Recreate"
+      - "Manual"
+      - "OnDelete"
+    answer: "OnDelete"
+
+  - id: "x-kube-proxy-ds"
+    type: multiple_choice
+    prompt: "kube-proxy usually runs on every node as which kind of workload?"
+    options:
+      - "DaemonSet"
+      - "StatefulSet"
+      - "Deployment"
+      - "Job"
+    answer: "DaemonSet"
+
+  - id: "x-job-migration"
+    type: multiple_choice
+    prompt: "A database migration must run once to completion. Which workload fits?"
+    options:
+      - "Deployment"
+      - "Job"
+      - "DaemonSet"
+      - "StatefulSet"
+    answer: "Job"
+
+  - id: "x-job-backoff"
+    type: multiple_choice
+    prompt: "A Job's Pods keep failing. By default, after how many retries is the Job marked failed?"
+    options:
+      - "3"
+      - "10"
+      - "6"
+      - "Unlimited"
+    answer: "6"
+
+  - id: "x-job-parallel"
+    type: multiple_choice
+    prompt: "A Job must finish 10 work items with at most 2 Pods at once. Which fields do you set?"
+    options:
+      - "replicas and maxSurge"
+      - "backoffLimit and suspend"
+      - "schedule and suspend"
+      - "completions and parallelism"
+    answer: "completions and parallelism"
+
+  - id: "x-job-always"
+    type: multiple_choice
+    prompt: "A Job's Pod template sets restartPolicy Always. What happens?"
+    options:
+      - "The API rejects it"
+      - "The Job runs forever"
+      - "Pods never start"
+      - "It becomes a CronJob"
+    answer: "The API rejects it"
+
+  - id: "x-job-ttl"
+    type: multiple_choice
+    prompt: "Finished Jobs pile up in a namespace. Which field cleans them up automatically?"
+    options:
+      - "activeDeadlineSeconds"
+      - "ttlSecondsAfterFinished"
+      - "backoffLimit"
+      - "completions"
+    answer: "ttlSecondsAfterFinished"
+
+  - id: "x-cron-forbid"
+    type: multiple_choice
+    prompt: "A nightly CronJob sometimes runs past its next start time, and runs must never overlap. Which concurrencyPolicy?"
+    options:
+      - "Allow"
+      - "Replace"
+      - "Forbid"
+      - "Serial"
+    answer: "Forbid"
+
+  - id: "x-cron-replace"
+    type: multiple_choice
+    prompt: "A CronJob should cancel a still-running Job when the next run is due. Which concurrencyPolicy?"
+    options:
+      - "Forbid"
+      - "Allow"
+      - "Restart"
+      - "Replace"
+    answer: "Replace"
+
+  - id: "x-cron-hourly"
+    type: multiple_choice
+    prompt: "Which CronJob schedule runs at minute 0 of every hour?"
+    options:
+      - "0 * * * *"
+      - "* 0 * * *"
+      - "0 0 * * *"
+      - "* * * * 0"
+    answer: "0 * * * *"
+
+  - id: "x-cron-suspend"
+    type: multiple_choice
+    prompt: "You need to pause a CronJob during maintenance without deleting it. Which field?"
+    options:
+      - "paused"
+      - "suspend"
+      - "schedule"
+      - "concurrencyPolicy"
+    answer: "suspend"
+
+  - id: "x-cron-history"
+    type: multiple_choice
+    prompt: "By default, how many successful Jobs does a CronJob keep?"
+    options:
+      - "1"
+      - "5"
+      - "3"
+      - "10"
+    answer: "3"
+
+  - id: "x-replicationcontroller"
+    type: multiple_choice
+    prompt: "Which legacy controller did ReplicaSet supersede?"
+    options:
+      - "DaemonSet"
+      - "StatefulSet"
+      - "Job"
+      - "ReplicationController"
+    answer: "ReplicationController"
+
+  - id: "x-targetport"
+    type: multiple_choice
+    prompt: "A Service listens on port 80 and its Pods listen on 8080. Which Service field should be 8080?"
+    options:
+      - "targetPort"
+      - "port"
+      - "nodePort"
+      - "hostPort"
+    answer: "targetPort"
+
+  - id: "x-svc-no-endpoints"
+    type: multiple_choice
+    prompt: "A Service has no endpoints although matching Pods seem to be running. What is the most likely cause?"
+    options:
+      - "Too many replicas"
+      - "Selector does not match labels"
+      - "Wrong apiVersion"
+      - "Missing annotation"
+    answer: "Selector does not match labels"
+
+  - id: "x-session-affinity"
+    type: multiple_choice
+    prompt: "Clients must keep reaching the same backend Pod. Which Service setting helps?"
+    options:
+      - "type: NodePort"
+      - "clusterIP: None"
+      - "sessionAffinity: ClientIP"
+      - "externalName: pod"
+    answer: "sessionAffinity: ClientIP"
+
+  - id: "x-expose"
+    type: multiple_choice
+    prompt: "Which command creates a Service for Deployment web on port 80?"
+    options:
+      - "kubectl create deployment web --port=80"
+      - "kubectl run web --port=80"
+      - "kubectl scale deployment web --port=80"
+      - "kubectl expose deployment web --port=80"
+    answer: "kubectl expose deployment web --port=80"
+
+  - id: "x-endpointslice"
+    type: multiple_choice
+    prompt: "Which kind stores a Service's backend addresses in scalable chunks?"
+    options:
+      - "EndpointSlice"
+      - "Ingress"
+      - "IngressClass"
+      - "Lease"
+    answer: "EndpointSlice"
+
+  - id: "x-configmap-size"
+    type: multiple_choice
+    prompt: "A team wants to store a 5 MiB file in a ConfigMap. What is the problem?"
+    options:
+      - "ConfigMaps cannot hold files"
+      - "ConfigMaps max out at 1 MiB"
+      - "The limit is 64 KiB"
+      - "Only Secrets hold files"
+    answer: "ConfigMaps max out at 1 MiB"
+
+  - id: "x-env-not-refreshed"
+    type: multiple_choice
+    prompt: "You update a ConfigMap that containers consume as environment variables. When do they see the new values?"
+    options:
+      - "Immediately"
+      - "Within 60 seconds"
+      - "After they restart"
+      - "Never, even after restart"
+    answer: "After they restart"
+
+  - id: "x-volume-refresh"
+    type: multiple_choice
+    prompt: "A ConfigMap is mounted as a volume without subPath. What happens after you update it?"
+    options:
+      - "The Pod restarts"
+      - "Nothing changes"
+      - "The Pod is evicted"
+      - "Files update eventually"
+    answer: "Files update eventually"
+
+  - id: "x-subpath"
+    type: multiple_choice
+    prompt: "A ConfigMap file mounted with subPath never changes after updates. Why?"
+    options:
+      - "subPath mounts are not updated"
+      - "The ConfigMap is immutable"
+      - "The kubelet is down"
+      - "RBAC blocks reads"
+    answer: "subPath mounts are not updated"
+
+  - id: "x-secret-tls-type"
+    type: multiple_choice
+    prompt: "Which Secret type should hold an Ingress TLS certificate and key?"
+    options:
+      - "Opaque"
+      - "kubernetes.io/tls"
+      - "kubernetes.io/basic-auth"
+      - "kubernetes.io/ssh-auth"
+    answer: "kubernetes.io/tls"
+
+  - id: "x-docker-registry"
+    type: multiple_choice
+    prompt: "Pods must pull from a private registry. Which command creates the right Secret?"
+    options:
+      - "kubectl create secret generic"
+      - "kubectl create secret tls"
+      - "kubectl create secret docker-registry"
+      - "kubectl create configmap"
+    answer: "kubectl create secret docker-registry"
+
+  - id: "x-encryption-at-rest"
+    type: multiple_choice
+    prompt: "Security policy requires Secrets to be encrypted in etcd. What do you configure on the API server?"
+    options:
+      - "A NetworkPolicy"
+      - "stringData"
+      - "An immutable ConfigMap"
+      - "EncryptionConfiguration"
+    answer: "EncryptionConfiguration"
+
+  - id: "x-secret-tmpfs"
+    type: multiple_choice
+    prompt: "Where does the kubelet keep Secret volume data on a node?"
+    options:
+      - "tmpfs"
+      - "The root disk"
+      - "etcd"
+      - "The container image"
+    answer: "tmpfs"
+
+  - id: "x-default-sa"
+    type: multiple_choice
+    prompt: "A Pod spec omits serviceAccountName. Which ServiceAccount does it use?"
+    options:
+      - "kube-system"
+      - "default"
+      - "admin"
+      - "No account"
+    answer: "default"
+
+  - id: "x-automount"
+    type: multiple_choice
+    prompt: "A Pod never calls the Kubernetes API. How do you avoid mounting its API token?"
+    options:
+      - "serviceAccountName: none"
+      - "imagePullSecrets: []"
+      - "automountServiceAccountToken: false"
+      - "hostNetwork: true"
+    answer: "automountServiceAccountToken: false"
+
+  - id: "x-kubeconfig-path"
+    type: multiple_choice
+    prompt: "Where does kubectl look for its configuration by default?"
+    options:
+      - "/etc/kubernetes/kubelet.conf"
+      - "~/.kubectl"
+      - "/var/lib/kubelet/config"
+      - "~/.kube/config"
+    answer: "~/.kube/config"
+
+  - id: "x-kubeconfig-env"
+    type: multiple_choice
+    prompt: "kubectl should merge two kubeconfig files for one shell session. What do you set?"
+    options:
+      - "KUBECONFIG"
+      - "KUBE_CONTEXT"
+      - "KUBECTL_PATH"
+      - "KUBE_HOME"
+    answer: "KUBECONFIG"
+
+  - id: "x-context-parts"
+    type: multiple_choice
+    prompt: "Which items does a kubeconfig context tie together?"
+    options:
+      - "Node, Pod, Service"
+      - "Cluster, user, namespace"
+      - "Role, binding, user"
+      - "Image, tag, registry"
+    answer: "Cluster, user, namespace"
+
+  - id: "x-current-context"
+    type: multiple_choice
+    prompt: "Which command shows which context kubectl is using right now?"
+    options:
+      - "kubectl cluster-info"
+      - "kubectl version"
+      - "kubectl config current-context"
+      - "kubectl get ns"
+    answer: "kubectl config current-context"
+
+  - id: "x-rollout-status"
+    type: multiple_choice
+    prompt: "A CI job must wait until a Deployment finishes rolling out. Which command?"
+    options:
+      - "kubectl rollout history"
+      - "kubectl get rs"
+      - "kubectl describe svc"
+      - "kubectl rollout status"
+    answer: "kubectl rollout status"
+
+  - id: "x-scale"
+    type: multiple_choice
+    prompt: "Which command sets Deployment web to 5 replicas imperatively?"
+    options:
+      - "kubectl scale deployment web --replicas=5"
+      - "kubectl set replicas web 5"
+      - "kubectl rollout web 5"
+      - "kubectl expose web --replicas=5"
+    answer: "kubectl scale deployment web --replicas=5"
+
+  - id: "x-set-image"
+    type: multiple_choice
+    prompt: "Which command changes Deployment web's container image imperatively?"
+    options:
+      - "kubectl set env"
+      - "kubectl set image"
+      - "kubectl patch svc"
+      - "kubectl rollout undo"
+    answer: "kubectl set image"
+
+  - id: "x-short-sts"
+    type: multiple_choice
+    prompt: "What is the kubectl short name for statefulsets?"
+    options:
+      - "ss"
+      - "sfs"
+      - "sts"
+      - "st"
+    answer: "sts"
+
+  - id: "x-short-cm"
+    type: multiple_choice
+    prompt: "kubectl get cm lists which resource?"
+    options:
+      - "CronJobs"
+      - "ClusterRoles"
+      - "Certificates"
+      - "ConfigMaps"
+    answer: "ConfigMaps"
+
+  - id: "x-max-pods"
+    type: multiple_choice
+    prompt: "What is the kubelet's default maximum number of Pods per node?"
+    options:
+      - "110"
+      - "100"
+      - "250"
+      - "500"
+    answer: "110"
+
+  - id: "x-coscheduled"
+    type: multiple_choice
+    prompt: "Where does Kubernetes place the containers of a single Pod?"
+    options:
+      - "Spread across nodes"
+      - "All on the same node"
+      - "One per zone"
+      - "On control-plane nodes"
+    answer: "All on the same node"
+
+  - id: "x-describe-events"
+    type: multiple_choice
+    prompt: "A Pod is Pending. Where do you first look for the scheduler's reason?"
+    options:
+      - "kubectl logs output"
+      - "The container image"
+      - "Events in kubectl describe"
+      - "The kubeconfig file"
+    answer: "Events in kubectl describe"

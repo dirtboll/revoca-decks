@@ -170,3 +170,741 @@ cards:
   - terraform console
   - terraform state show
   answer: terraform console
+- id: mc-import-block-scenario
+  type: multiple_choice
+  prompt: A team wants imports reviewed in a pull request plan before state changes. What should they use?
+  options:
+  - terraform import
+  - terraform state push
+  - terraform refresh
+  - import block
+  answer: import block
+- id: mc-import-vcs
+  type: multiple_choice
+  prompt: A VCS-driven HCP Terraform workspace must adopt an existing bucket. Which method works?
+  options:
+  - terraform import locally
+  - import block
+  - terraform state rm
+  - terraform taint
+  answer: import block
+- id: mc-import-required-arg
+  type: multiple_choice
+  prompt: Which import block argument is required?
+  options:
+  - id
+  - identity
+  - to
+  - provider
+  answer: to
+- id: mc-import-identity
+  type: multiple_choice
+  prompt: Which import block argument, new in 1.12, is an alternative to id?
+  options:
+  - key
+  - selector
+  - lookup
+  - identity
+  answer: identity
+- id: mc-import-id-identity
+  type: multiple_choice
+  prompt: What happens if an import block sets both id and identity?
+  options:
+  - Error
+  - id wins
+  - identity wins
+  - Both are used
+  answer: Error
+- id: mc-import-provider-alias
+  type: multiple_choice
+  prompt: How do you import into a resource that uses provider aws.west?
+  options:
+  - alias = west
+  - provider = aws.west
+  - region = west
+  - -provider=west
+  answer: provider = aws.west
+- id: mc-import-block-version
+  type: multiple_choice
+  prompt: Which Terraform version introduced import blocks?
+  options:
+  - '1.2'
+  - '1.7'
+  - '1.5'
+  - '1.10'
+  answer: '1.5'
+- id: mc-import-for-each-version
+  type: multiple_choice
+  prompt: Which version added for_each to import blocks?
+  options:
+  - '1.5'
+  - '1.9'
+  - '1.12'
+  - '1.7'
+  answer: '1.7'
+- id: mc-import-id-known
+  type: multiple_choice
+  prompt: When must an import block's id value be known?
+  options:
+  - During plan
+  - During apply
+  - During init
+  - Never
+  answer: During plan
+- id: mc-import-apply
+  type: multiple_choice
+  prompt: Which command actually adds import block targets to state?
+  options:
+  - terraform plan
+  - terraform apply
+  - terraform init
+  - terraform validate
+  answer: terraform apply
+- id: mc-import-plan-summary
+  type: multiple_choice
+  prompt: Which plan summary shows one pending import?
+  options:
+  - 1 to add, 0 to import
+  - 1 to change, 0 to add
+  - 1 to import, 0 to add
+  - 1 to move, 0 to add
+  answer: 1 to import, 0 to add
+- id: mc-import-child-address
+  type: multiple_choice
+  prompt: Import into aws_instance.web inside module.app. What is the to address?
+  options:
+  - module.app.aws_instance.web
+  - app.aws_instance.web
+  - aws_instance.web.app
+  - module.aws_instance.web
+  answer: module.app.aws_instance.web
+- id: mc-import-cli-syntax
+  type: multiple_choice
+  prompt: Which terraform import syntax is correct?
+  options:
+  - terraform import ID ADDR
+  - terraform import ADDR ID
+  - terraform import -id ID
+  - terraform import ADDR
+  answer: terraform import ADDR ID
+- id: mc-import-cli-prereq
+  type: multiple_choice
+  prompt: 'terraform import fails: the address is not in configuration. What is missing?'
+  options:
+  - A data block
+  - A backend block
+  - A resource block
+  - A moved block
+  answer: A resource block
+- id: mc-import-cli-effect
+  type: multiple_choice
+  prompt: What does terraform import change?
+  options:
+  - Infrastructure only
+  - Config and state
+  - Lock file
+  - State only
+  answer: State only
+- id: mc-import-cli-many
+  type: multiple_choice
+  prompt: How many resources can one terraform import command import?
+  options:
+  - One
+  - Ten
+  - Unlimited
+  - One per module
+  answer: One
+- id: mc-import-bulk
+  type: multiple_choice
+  prompt: Fifty existing buckets must be imported in one plan. What is most efficient?
+  options:
+  - 50 import commands
+  - import with for_each
+  - terraform state push
+  - removed blocks
+  answer: import with for_each
+- id: mc-import-foreach-to
+  type: multiple_choice
+  prompt: In an import block with for_each, which to address is valid?
+  options:
+  - aws_s3_bucket.b.each
+  - aws_s3_bucket.b[count]
+  - aws_s3_bucket.b[each.key]
+  - each.aws_s3_bucket.b
+  answer: aws_s3_bucket.b[each.key]
+- id: mc-import-foreach-id
+  type: multiple_choice
+  prompt: An import for_each iterates a map of name to ID. What is id?
+  options:
+  - each.key
+  - count.index
+  - self.id
+  - each.value
+  answer: each.value
+- id: mc-genconfig-scenario
+  type: multiple_choice
+  prompt: You have import blocks but no resource blocks yet. How do you get starter HCL?
+  options:
+  - plan -generate-config-out
+  - terraform fmt
+  - terraform show -json
+  - terraform console
+  answer: plan -generate-config-out
+- id: mc-genconfig-needs
+  type: multiple_choice
+  prompt: -generate-config-out requires which blocks?
+  options:
+  - moved
+  - import
+  - removed
+  - check
+  answer: import
+- id: mc-genconfig-status
+  type: multiple_choice
+  prompt: What is the documented status of configuration generation?
+  options:
+  - Deprecated
+  - Removed
+  - Experimental
+  - Stable since 0.13
+  answer: Experimental
+- id: mc-genconfig-conflict
+  type: multiple_choice
+  prompt: Generated config has conflicting ipv6 arguments. What should you do?
+  options:
+  - Delete the file
+  - Run terraform taint
+  - Use -force
+  - Remove one, re-plan
+  answer: Remove one, re-plan
+- id: mc-genconfig-existing
+  type: multiple_choice
+  prompt: Configuration generation skips an import target when what exists?
+  options:
+  - Its resource block
+  - A lock file
+  - A backend
+  - An output
+  answer: Its resource block
+- id: mc-genconfig-review
+  type: multiple_choice
+  prompt: Before applying generated configuration, what should you do?
+  options:
+  - Commit state
+  - Review and edit it
+  - Delete import blocks
+  - Run destroy
+  answer: Review and edit it
+- id: mc-genconfig-for-each
+  type: multiple_choice
+  prompt: Which import blocks cannot use -generate-config-out?
+  options:
+  - Those using id
+  - Those in root
+  - Those using for_each
+  - Those with provider
+  answer: Those using for_each
+- id: mc-import-one-address
+  type: multiple_choice
+  prompt: What is wrong with importing one VM into two resource addresses?
+  options:
+  - State gets encrypted
+  - Terraform merges them
+  - Nothing
+  - Both would manage it
+  answer: Both would manage it
+- id: mc-import-after-plan
+  type: multiple_choice
+  prompt: After a correct import, what does terraform plan show for that resource?
+  options:
+  - No changes
+  - Destroy
+  - Replace
+  - Create
+  answer: No changes
+- id: mc-import-verify
+  type: multiple_choice
+  prompt: After a CLI import, how do you confirm config matches reality?
+  options:
+  - Run terraform fmt
+  - Run terraform plan
+  - Run terraform init
+  - Run state pull
+  answer: Run terraform plan
+- id: mc-import-destroy
+  type: multiple_choice
+  prompt: An imported resource is later run through terraform destroy. What happens?
+  options:
+  - It is skipped
+  - It is untracked
+  - It is destroyed
+  - It errors
+  answer: It is destroyed
+- id: mc-import-vs-data
+  type: multiple_choice
+  prompt: Terraform should manage an existing VPC's full lifecycle. Which approach?
+  options:
+  - Data source
+  - Output value
+  - Local value
+  - Import it
+  answer: Import it
+- id: mc-data-vs-import
+  type: multiple_choice
+  prompt: Another team owns a VPC; you only need its ID. Which approach?
+  options:
+  - Data source
+  - Import block
+  - terraform import
+  - moved block
+  answer: Data source
+- id: mc-import-idempotent
+  type: multiple_choice
+  prompt: An applied import block remains in config. What happens on the next plan?
+  options:
+  - Re-import
+  - No new import
+  - Error
+  - Duplicate resource
+  answer: No new import
+- id: mc-import-count-address
+  type: multiple_choice
+  prompt: Which address imports the second instance of a count resource?
+  options:
+  - aws_instance.app[2]
+  - aws_instance.app.1
+  - aws_instance.app[1]
+  - aws_instance.app["1"]
+  answer: aws_instance.app[1]
+- id: mc-state-show-scenario
+  type: multiple_choice
+  prompt: You need every attribute of aws_instance.web from state. Which command?
+  options:
+  - terraform state list
+  - terraform output
+  - terraform providers
+  - terraform state show
+  answer: terraform state show
+- id: mc-state-list-filter
+  type: multiple_choice
+  prompt: List only resources in module.network. Which command?
+  options:
+  - terraform state list module.network
+  - terraform state show module.network
+  - terraform show module.network
+  - terraform output module.network
+  answer: terraform state list module.network
+- id: mc-state-list-id
+  type: multiple_choice
+  prompt: Which flag finds the state address for remote ID i-abc123?
+  options:
+  - -filter
+  - -id
+  - -address
+  - -match
+  answer: -id
+- id: mc-state-list-data
+  type: multiple_choice
+  prompt: In state list output, which prefix marks a data source?
+  options:
+  - ds.
+  - source.
+  - data.
+  - read.
+  answer: data.
+- id: mc-state-list-foreach
+  type: multiple_choice
+  prompt: State shows aws_instance.web["a"]. What created the key?
+  options:
+  - count
+  - depends_on
+  - dynamic
+  - for_each
+  answer: for_each
+- id: mc-state-show-count
+  type: multiple_choice
+  prompt: How many addresses does terraform state show accept?
+  options:
+  - One
+  - Two
+  - Unlimited
+  - Zero
+  answer: One
+- id: mc-show-json-parse
+  type: multiple_choice
+  prompt: A script must parse resource attributes. Which command fits best?
+  options:
+  - terraform state show
+  - terraform show -json
+  - terraform output
+  - terraform state list
+  answer: terraform show -json
+- id: mc-show-plan-file
+  type: multiple_choice
+  prompt: How do you inspect saved plan tfplan?
+  options:
+  - terraform plan tfplan
+  - terraform output tfplan
+  - terraform show tfplan
+  - terraform state show tfplan
+  answer: terraform show tfplan
+- id: mc-show-json-key
+  type: multiple_choice
+  prompt: Which plan JSON key lists per-resource actions?
+  options:
+  - planned_values
+  - prior_state
+  - configuration
+  - resource_changes
+  answer: resource_changes
+- id: mc-show-json-prior
+  type: multiple_choice
+  prompt: Which plan JSON key holds state before planning?
+  options:
+  - prior_state
+  - planned_values
+  - output_changes
+  - resource_changes
+  answer: prior_state
+- id: mc-state-mv-scenario
+  type: multiple_choice
+  prompt: Rename aws_instance.a to aws_instance.b imperatively without recreating. Which command?
+  options:
+  - terraform state rm
+  - terraform state mv
+  - terraform import
+  - terraform taint
+  answer: terraform state mv
+- id: mc-state-mv-preferred
+  type: multiple_choice
+  prompt: Which approach to a rename is reviewed in a plan?
+  options:
+  - terraform state mv
+  - terraform state push
+  - moved block
+  - state file edit
+  answer: moved block
+- id: mc-state-rm-preferred
+  type: multiple_choice
+  prompt: Which declarative alternative replaces terraform state rm?
+  options:
+  - moved block
+  - import block
+  - check block
+  - removed block
+  answer: removed block
+- id: mc-state-dry-run
+  type: multiple_choice
+  prompt: Which flag previews state mv or rm?
+  options:
+  - -dry-run
+  - -preview
+  - -plan
+  - -check
+  answer: -dry-run
+- id: mc-state-rm-next
+  type: multiple_choice
+  prompt: After state rm, the resource block remains. What does the next plan do?
+  options:
+  - Plans to destroy it
+  - Plans to create it
+  - No changes
+  - Errors
+  answer: Plans to create it
+- id: mc-state-rm-remote
+  type: multiple_choice
+  prompt: What happens to the cloud object after terraform state rm?
+  options:
+  - Destroyed
+  - Stopped
+  - Nothing
+  - Tagged
+  answer: Nothing
+- id: mc-state-pull-backup
+  type: multiple_choice
+  prompt: Before risky state edits, how do you save a copy of remote state?
+  options:
+  - terraform state push backup.tfstate
+  - terraform output > backup.tfstate
+  - terraform show -raw
+  - terraform state pull > backup.tfstate
+  answer: terraform state pull > backup.tfstate
+- id: mc-state-push-force
+  type: multiple_choice
+  prompt: Which flag lets state push bypass lineage and serial checks?
+  options:
+  - -force
+  - -lock=false
+  - -auto-approve
+  - -ignore
+  answer: -force
+- id: mc-state-lineage
+  type: multiple_choice
+  prompt: Which state field identifies one state's history?
+  options:
+  - serial
+  - lineage
+  - version
+  - terraform_version
+  answer: lineage
+- id: mc-state-serial
+  type: multiple_choice
+  prompt: Which state field increments on every write?
+  options:
+  - lineage
+  - format_version
+  - serial
+  - id
+  answer: serial
+- id: mc-replace-provider-scenario
+  type: multiple_choice
+  prompt: State references a forked provider source you replaced. Which command fixes state?
+  options:
+  - terraform init -upgrade
+  - terraform providers lock
+  - terraform state mv
+  - terraform state replace-provider
+  answer: terraform state replace-provider
+- id: mc-state-backup
+  type: multiple_choice
+  prompt: State subcommands that modify local state also write what?
+  options:
+  - A backup file
+  - A plan file
+  - A lock file
+  - A log file
+  answer: A backup file
+- id: mc-output-raw
+  type: multiple_choice
+  prompt: A shell script needs a string output without quotes. Which flag?
+  options:
+  - -json
+  - -raw
+  - -no-color
+  - -state
+  answer: -raw
+- id: mc-output-map
+  type: multiple_choice
+  prompt: Which flag prints a map output for a script?
+  options:
+  - -raw
+  - -list
+  - -json
+  - -map
+  answer: -json
+- id: mc-output-sensitive-list
+  type: multiple_choice
+  prompt: How does plain terraform output list a sensitive output?
+  options:
+  - (hidden)
+  - '*****'
+  - 'null'
+  - <sensitive>
+  answer: <sensitive>
+- id: mc-output-source
+  type: multiple_choice
+  prompt: terraform output reads values from where?
+  options:
+  - State
+  - Configuration
+  - Provider API
+  - Plan file
+  answer: State
+- id: mc-console-scenario
+  type: multiple_choice
+  prompt: You want to test what cidrsubnet returns before writing config. Which command?
+  options:
+  - terraform validate
+  - terraform console
+  - terraform fmt
+  - terraform graph
+  answer: terraform console
+- id: mc-console-concurrent
+  type: multiple_choice
+  prompt: terraform console is open. Why might terraform apply wait or fail?
+  options:
+  - Console disables providers
+  - Console deletes plans
+  - Console holds state lock
+  - Console runs fmt
+  answer: Console holds state lock
+- id: mc-providers-cmd
+  type: multiple_choice
+  prompt: Which command shows provider requirements across modules?
+  options:
+  - terraform version
+  - terraform state list
+  - terraform show
+  - terraform providers
+  answer: terraform providers
+- id: mc-version-cmd
+  type: multiple_choice
+  prompt: Which command shows the Terraform CLI version?
+  options:
+  - terraform version
+  - terraform providers
+  - terraform -check
+  - terraform show
+  answer: terraform version
+- id: mc-log-trace-scenario
+  type: multiple_choice
+  prompt: A GitHub issue template asks for the most detailed log possible. What value of TF_LOG?
+  options:
+  - DEBUG
+  - TRACE
+  - INFO
+  - WARN
+  answer: TRACE
+- id: mc-log-level-order
+  type: multiple_choice
+  prompt: Which lists levels from most to least verbose?
+  options:
+  - DEBUG TRACE INFO WARN ERROR
+  - ERROR WARN INFO DEBUG TRACE
+  - TRACE DEBUG INFO WARN ERROR
+  - TRACE INFO DEBUG WARN ERROR
+  answer: TRACE DEBUG INFO WARN ERROR
+- id: mc-log-least
+  type: multiple_choice
+  prompt: Which level is least verbose?
+  options:
+  - WARN
+  - INFO
+  - TRACE
+  - ERROR
+  answer: ERROR
+- id: mc-log-file-scenario
+  type: multiple_choice
+  prompt: Logs must be saved to tf.log. Which pair of variables?
+  options:
+  - TF_LOG and TF_LOG_PATH
+  - TF_LOG_PATH only
+  - TF_LOG_FILE and TF_LOG
+  - TF_DEBUG and TF_LOG_PATH
+  answer: TF_LOG and TF_LOG_PATH
+- id: mc-log-append
+  type: multiple_choice
+  prompt: TF_LOG_PATH points to an existing file. What happens?
+  options:
+  - File is overwritten
+  - Logs are appended
+  - Terraform errors
+  - File is rotated
+  answer: Logs are appended
+- id: mc-log-provider-scenario
+  type: multiple_choice
+  prompt: You suspect a bug in the AWS provider plugin only. Which variable isolates its logs?
+  options:
+  - TF_LOG_CORE
+  - TF_LOG_PATH
+  - TF_LOG_PROVIDER
+  - TF_PROVIDER_LOG
+  answer: TF_LOG_PROVIDER
+- id: mc-log-core-scenario
+  type: multiple_choice
+  prompt: You need logs from Terraform core only. Which variable?
+  options:
+  - TF_LOG_PROVIDER
+  - TF_CORE
+  - TF_LOG_PATH
+  - TF_LOG_CORE
+  answer: TF_LOG_CORE
+- id: mc-log-json-scenario
+  type: multiple_choice
+  prompt: A log aggregator needs machine-parseable Terraform logs. What should TF_LOG be?
+  options:
+  - JSON
+  - TRACE
+  - STRUCT
+  - YAML
+  answer: JSON
+- id: mc-log-hcp
+  type: multiple_choice
+  prompt: How do you enable TF_LOG for HCP Terraform remote runs?
+  options:
+  - terraform.tfvars
+  - Workspace env variable
+  - Terraform variable
+  - cloud block argument
+  answer: Workspace env variable
+- id: mc-log-disable
+  type: multiple_choice
+  prompt: How do you turn off Terraform logging in bash?
+  options:
+  - TF_LOG=NONE
+  - TF_LOG_PATH=
+  - unset TF_LOG
+  - terraform log off
+  answer: unset TF_LOG
+- id: mc-log-when
+  type: multiple_choice
+  prompt: When should you enable verbose logging?
+  options:
+  - On every run
+  - Only in production
+  - Never
+  - While troubleshooting
+  answer: While troubleshooting
+- id: mc-error-type-language
+  type: multiple_choice
+  prompt: validate reports an unsupported argument. What error type is it?
+  options:
+  - Language
+  - State
+  - Core
+  - Provider
+  answer: Language
+- id: mc-error-type-state
+  type: multiple_choice
+  prompt: Plan fails with a state lock error. What error type is it?
+  options:
+  - Language
+  - State
+  - Core
+  - Provider
+  answer: State
+- id: mc-error-type-provider
+  type: multiple_choice
+  prompt: A cloud API returns 403 during apply. What error type is it?
+  options:
+  - Language
+  - State
+  - Provider
+  - Core
+  answer: Provider
+- id: mc-error-type-core
+  type: multiple_choice
+  prompt: Terraform panics in its graph walker. What error type is it?
+  options:
+  - Provider
+  - Language
+  - State
+  - Core
+  answer: Core
+- id: mc-tf-input
+  type: multiple_choice
+  prompt: Which environment variable disables interactive prompts?
+  options:
+  - TF_INPUT
+  - TF_IN_AUTOMATION
+  - TF_CLI_ARGS
+  - TF_PROMPT
+  answer: TF_INPUT
+- id: mc-tf-cli-args-plan
+  type: multiple_choice
+  prompt: Which variable adds default flags only to terraform plan?
+  options:
+  - TF_CLI_ARGS
+  - TF_CLI_ARGS_plan
+  - TF_PLAN_ARGS
+  - TF_ARGS_plan
+  answer: TF_CLI_ARGS_plan
+- id: mc-tf-data-dir
+  type: multiple_choice
+  prompt: Which variable relocates the .terraform directory?
+  options:
+  - TF_LOG_PATH
+  - TF_PLUGIN_CACHE_DIR
+  - TF_DATA_DIR
+  - TF_CLI_CONFIG_FILE
+  answer: TF_DATA_DIR

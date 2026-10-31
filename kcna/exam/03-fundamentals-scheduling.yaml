@@ -158,3 +158,674 @@ cards:
       - "Zero"
       - "One per namespace"
     answer: "One"
+
+
+  - id: "x-scheduler-component"
+    type: multiple_choice
+    prompt: "Which control plane component assigns newly created Pods to nodes?"
+    options:
+      - "kube-controller-manager"
+      - "kube-scheduler"
+      - "kubelet"
+      - "kube-proxy"
+    answer: "kube-scheduler"
+
+  - id: "x-scheduler-watch-field"
+    type: multiple_choice
+    prompt: "The scheduler looks for Pods that have no value in which spec field?"
+    options:
+      - "hostname"
+      - "schedulerName"
+      - "nodeSelector"
+      - "nodeName"
+    answer: "nodeName"
+
+  - id: "x-scheduler-phases-order"
+    type: multiple_choice
+    prompt: "In what order does the scheduler evaluate nodes for a Pod?"
+    options:
+      - "Filter, then score"
+      - "Score, then filter"
+      - "Bind, then filter"
+      - "Preempt, then score"
+    answer: "Filter, then score"
+
+  - id: "x-filter-meaning"
+    type: multiple_choice
+    prompt: "What does the scheduler's filtering step produce?"
+    options:
+      - "The highest-scored node"
+      - "A list of evicted Pods"
+      - "The set of feasible nodes"
+      - "A new ReplicaSet"
+    answer: "The set of feasible nodes"
+
+  - id: "x-score-meaning"
+    type: multiple_choice
+    prompt: "What happens during the scoring step?"
+    options:
+      - "Pods are evicted"
+      - "Images are pulled"
+      - "Nodes are cordoned"
+      - "Feasible nodes are ranked"
+    answer: "Feasible nodes are ranked"
+
+  - id: "x-failed-scheduling-event"
+    type: multiple_choice
+    prompt: "A Pod stays Pending. Which Event reason confirms the scheduler could not place it?"
+    options:
+      - "BackOff"
+      - "FailedMount"
+      - "FailedScheduling"
+      - "Unhealthy"
+    answer: "FailedScheduling"
+
+  - id: "x-insufficient-cpu"
+    type: multiple_choice
+    prompt: "Events show \"0/5 nodes are available: 5 Insufficient cpu.\" What is the most direct fix?"
+    options:
+      - "Raise the Pod's CPU limits"
+      - "Lower the Pod's CPU requests"
+      - "Add a liveness probe"
+      - "Change imagePullPolicy"
+    answer: "Lower the Pod's CPU requests"
+
+  - id: "x-nodename-bypass"
+    type: multiple_choice
+    prompt: "A manifest sets spec.nodeName to worker-2. What happens?"
+    options:
+      - "The scheduler is bypassed"
+      - "The Pod is rejected"
+      - "The scheduler scores worker-2 first"
+      - "The Pod becomes a static Pod"
+    answer: "The scheduler is bypassed"
+
+  - id: "x-custom-scheduler"
+    type: multiple_choice
+    prompt: "A team runs a second scheduler for batch jobs. How does a Pod choose it?"
+    options:
+      - "spec.schedulerName"
+      - "spec.priorityClassName"
+      - "spec.runtimeClassName"
+      - "spec.nodeName"
+    answer: "spec.schedulerName"
+
+  - id: "x-default-scheduler-name"
+    type: multiple_choice
+    prompt: "What schedulerName does a Pod get if none is set?"
+    options:
+      - "kube-scheduler"
+      - "scheduler"
+      - "primary"
+      - "default-scheduler"
+    answer: "default-scheduler"
+
+  - id: "x-scheduler-config"
+    type: multiple_choice
+    prompt: "Which object configures kube-scheduler profiles and plugins?"
+    options:
+      - "KubeletConfiguration"
+      - "KubeSchedulerConfiguration"
+      - "SchedulerPolicy"
+      - "PriorityClass"
+    answer: "KubeSchedulerConfiguration"
+
+  - id: "x-scheduler-actual-usage"
+    type: multiple_choice
+    prompt: "A node is busy at runtime, but its Pods requested little CPU. How does the scheduler see it?"
+    options:
+      - "As full"
+      - "As tainted"
+      - "As having free capacity"
+      - "As NotReady"
+    answer: "As having free capacity"
+
+  - id: "x-allocatable"
+    type: multiple_choice
+    prompt: "Which node value does the scheduler compare Pod requests against?"
+    options:
+      - "Capacity"
+      - "Current usage"
+      - "Limits total"
+      - "Allocatable"
+    answer: "Allocatable"
+
+  - id: "x-imagelocality"
+    type: multiple_choice
+    prompt: "Which scheduler plugin prefers nodes that already cache the Pod's images?"
+    options:
+      - "NodeAffinity"
+      - "ImageLocality"
+      - "VolumeBinding"
+      - "NodePorts"
+    answer: "ImageLocality"
+
+  - id: "x-binpacking"
+    type: multiple_choice
+    prompt: "A team wants to pack Pods tightly to free whole nodes. Which scoring strategy fits?"
+    options:
+      - "LeastAllocated"
+      - "BalancedAllocation"
+      - "MostAllocated"
+      - "ImageLocality"
+    answer: "MostAllocated"
+
+  - id: "x-wait-for-first-consumer"
+    type: multiple_choice
+    prompt: "Which volumeBindingMode lets the scheduler pick a node before a zonal volume is provisioned?"
+    options:
+      - "WaitForFirstConsumer"
+      - "Immediate"
+      - "Retain"
+      - "ReadWriteOnce"
+    answer: "WaitForFirstConsumer"
+
+  - id: "x-scheduling-gates"
+    type: multiple_choice
+    prompt: "A controller must finish setup before a Pod may be scheduled. Which Pod field supports this?"
+    options:
+      - "initContainers"
+      - "schedulingGates"
+      - "readinessGates"
+      - "finalizers"
+    answer: "schedulingGates"
+
+  - id: "x-scheduler-ha"
+    type: multiple_choice
+    prompt: "Three kube-scheduler replicas run in an HA control plane. How many actively schedule at once?"
+    options:
+      - "Three"
+      - "Two"
+      - "None"
+      - "One"
+    answer: "One"
+
+  - id: "x-scheduler-port"
+    type: multiple_choice
+    prompt: "What is kube-scheduler's default secure port?"
+    options:
+      - "10259"
+      - "10250"
+      - "6443"
+      - "2379"
+    answer: "10259"
+
+  - id: "x-cpu-units"
+    type: multiple_choice
+    prompt: "A container requests 250m CPU. How much CPU is that?"
+    options:
+      - "250 cores"
+      - "250 MHz"
+      - "A quarter of a core"
+      - "25% of the node"
+    answer: "A quarter of a core"
+
+  - id: "x-memory-units"
+    type: multiple_choice
+    prompt: "Which memory quantity equals 1024 Mi?"
+    options:
+      - "1G"
+      - "1000Mi"
+      - "1Mi"
+      - "1Gi"
+    answer: "1Gi"
+
+  - id: "x-request-default"
+    type: multiple_choice
+    prompt: "A container sets only limits, with no requests. What are its requests?"
+    options:
+      - "Equal to the limits"
+      - "Zero"
+      - "Half the limits"
+      - "Unbounded"
+    answer: "Equal to the limits"
+
+  - id: "x-cpu-over-limit"
+    type: multiple_choice
+    prompt: "A container hits its CPU limit. What happens?"
+    options:
+      - "It is OOMKilled"
+      - "It is evicted"
+      - "It is throttled"
+      - "It is rescheduled"
+    answer: "It is throttled"
+
+  - id: "x-memory-over-limit"
+    type: multiple_choice
+    prompt: "A container exceeds its memory limit. What is the usual result?"
+    options:
+      - "It is throttled"
+      - "It is OOMKilled"
+      - "It is cordoned"
+      - "It is paused"
+    answer: "It is OOMKilled"
+
+  - id: "x-burstable-qos"
+    type: multiple_choice
+    prompt: "One container sets a CPU request lower than its limit. Which QoS class does the Pod get?"
+    options:
+      - "Guaranteed"
+      - "BestEffort"
+      - "Critical"
+      - "Burstable"
+    answer: "Burstable"
+
+  - id: "x-qos-eviction-order"
+    type: multiple_choice
+    prompt: "Under memory pressure, which QoS class is evicted first?"
+    options:
+      - "BestEffort"
+      - "Burstable"
+      - "Guaranteed"
+      - "System"
+    answer: "BestEffort"
+
+  - id: "x-eviction-actor"
+    type: multiple_choice
+    prompt: "Which component evicts Pods when a node runs low on memory?"
+    options:
+      - "kube-scheduler"
+      - "kube-proxy"
+      - "kubelet"
+      - "etcd"
+    answer: "kubelet"
+
+  - id: "x-memorypressure"
+    type: multiple_choice
+    prompt: "The kubelet's memory.available signal crosses its threshold. Which node condition turns True?"
+    options:
+      - "DiskPressure"
+      - "MemoryPressure"
+      - "PIDPressure"
+      - "NetworkUnavailable"
+    answer: "MemoryPressure"
+
+  - id: "x-gpu-request"
+    type: multiple_choice
+    prompt: "How does a Pod request one NVIDIA GPU?"
+    options:
+      - "gpu: true in nodeSelector"
+      - "runtimeClassName: gpu"
+      - "A GPU toleration only"
+      - "nvidia.com/gpu: 1 in limits"
+    answer: "nvidia.com/gpu: 1 in limits"
+
+  - id: "x-device-plugin"
+    type: multiple_choice
+    prompt: "How do GPUs become schedulable resources on a node?"
+    options:
+      - "The scheduler probes PCI buses"
+      - "A device plugin advertises them"
+      - "etcd discovers them"
+      - "kube-proxy registers them"
+    answer: "A device plugin advertises them"
+
+  - id: "x-affinity-hard"
+    type: multiple_choice
+    prompt: "Using node affinity, a Pod must run only on nodes labeled disktype=ssd. Which field fits?"
+    options:
+      - "preferredDuringSchedulingIgnoredDuringExecution"
+      - "PreferNoSchedule taint"
+      - "requiredDuringSchedulingIgnoredDuringExecution"
+      - "topologySpreadConstraints"
+    answer: "requiredDuringSchedulingIgnoredDuringExecution"
+
+  - id: "x-affinity-soft"
+    type: multiple_choice
+    prompt: "A Pod should prefer zone-a but may run elsewhere. Which rule fits?"
+    options:
+      - "preferredDuringSchedulingIgnoredDuringExecution"
+      - "requiredDuringSchedulingIgnoredDuringExecution"
+      - "nodeSelector"
+      - "NoSchedule taint"
+    answer: "preferredDuringSchedulingIgnoredDuringExecution"
+
+  - id: "x-ignored-during-execution"
+    type: multiple_choice
+    prompt: "A node loses a label that a running Pod's required node affinity matched. What happens?"
+    options:
+      - "The Pod is evicted immediately"
+      - "The Pod keeps running"
+      - "The Pod restarts"
+      - "The node is cordoned"
+    answer: "The Pod keeps running"
+
+  - id: "x-affinity-operators"
+    type: multiple_choice
+    prompt: "Which operator is valid in node affinity but not in pod affinity?"
+    options:
+      - "Gt"
+      - "In"
+      - "Exists"
+      - "NotIn"
+    answer: "Gt"
+
+  - id: "x-node-selector-terms"
+    type: multiple_choice
+    prompt: "A Pod's required node affinity lists two nodeSelectorTerms. When is a node acceptable?"
+    options:
+      - "Only if it matches both"
+      - "Only if it matches neither"
+      - "If it has no taints"
+      - "If it matches either term"
+    answer: "If it matches either term"
+
+  - id: "x-pod-affinity-cache"
+    type: multiple_choice
+    prompt: "A cache Pod should run on the same node as the web Pods it serves. Which feature fits?"
+    options:
+      - "Pod anti-affinity"
+      - "Taints"
+      - "Pod affinity"
+      - "PodDisruptionBudget"
+    answer: "Pod affinity"
+
+  - id: "x-antiaffinity-zones"
+    type: multiple_choice
+    prompt: "Replicas must never share a zone. Which topologyKey should required pod anti-affinity use?"
+    options:
+      - "kubernetes.io/hostname"
+      - "topology.kubernetes.io/zone"
+      - "kubernetes.io/os"
+      - "kubernetes.io/arch"
+    answer: "topology.kubernetes.io/zone"
+
+  - id: "x-topology-spread-even"
+    type: multiple_choice
+    prompt: "A team wants replicas spread evenly across zones with at most a difference of one. Which field fits best?"
+    options:
+      - "nodeSelector"
+      - "tolerations"
+      - "priorityClassName"
+      - "topologySpreadConstraints"
+    answer: "topologySpreadConstraints"
+
+  - id: "x-maxskew"
+    type: multiple_choice
+    prompt: "In topologySpreadConstraints, what does maxSkew limit?"
+    options:
+      - "Total replica count"
+      - "CPU per node"
+      - "Imbalance between domains"
+      - "Restart count"
+    answer: "Imbalance between domains"
+
+  - id: "x-whenunsatisfiable"
+    type: multiple_choice
+    prompt: "Which whenUnsatisfiable value still schedules a Pod if spreading cannot be met?"
+    options:
+      - "ScheduleAnyway"
+      - "DoNotSchedule"
+      - "NoExecute"
+      - "IgnoreSkew"
+    answer: "ScheduleAnyway"
+
+  - id: "x-taint-location"
+    type: multiple_choice
+    prompt: "Where are taints defined?"
+    options:
+      - "On Pods"
+      - "On Services"
+      - "On nodes"
+      - "On namespaces"
+    answer: "On nodes"
+
+  - id: "x-taint-command"
+    type: multiple_choice
+    prompt: "Which command taints node1 so only tolerating Pods can be scheduled there?"
+    options:
+      - "kubectl taint nodes node1 key=value:NoSchedule"
+      - "kubectl label nodes node1 key=value"
+      - "kubectl cordon node1 key=value"
+      - "kubectl annotate nodes node1 key=value"
+    answer: "kubectl taint nodes node1 key=value:NoSchedule"
+
+  - id: "x-taint-remove"
+    type: multiple_choice
+    prompt: "How do you remove the taint key=value:NoSchedule from node1?"
+    options:
+      - "kubectl untaint node1 key"
+      - "kubectl taint nodes node1 key=value:NoSchedule-"
+      - "kubectl delete taint node1 key"
+      - "kubectl uncordon node1"
+    answer: "kubectl taint nodes node1 key=value:NoSchedule-"
+
+  - id: "x-exists-operator"
+    type: multiple_choice
+    prompt: "A toleration has operator Exists and no key. What does it tolerate?"
+    options:
+      - "No taints"
+      - "Only NoSchedule taints"
+      - "Only control plane taints"
+      - "Every taint"
+    answer: "Every taint"
+
+  - id: "x-tolerationseconds"
+    type: multiple_choice
+    prompt: "A Pod should stay 60 seconds on a node after it becomes unreachable. Which toleration field sets this?"
+    options:
+      - "gracePeriodSeconds"
+      - "activeDeadlineSeconds"
+      - "periodSeconds"
+      - "tolerationSeconds"
+    answer: "tolerationSeconds"
+
+  - id: "x-default-unreachable-seconds"
+    type: multiple_choice
+    prompt: "How long do Pods tolerate the default not-ready and unreachable taints before eviction?"
+    options:
+      - "300 seconds"
+      - "30 seconds"
+      - "60 seconds"
+      - "600 seconds"
+    answer: "300 seconds"
+
+  - id: "x-control-plane-taint"
+    type: multiple_choice
+    prompt: "Why do ordinary Pods avoid kubeadm control plane nodes?"
+    options:
+      - "A RuntimeClass"
+      - "A NoSchedule taint"
+      - "A ResourceQuota"
+      - "A NetworkPolicy"
+    answer: "A NoSchedule taint"
+
+  - id: "x-dedicated-nodes"
+    type: multiple_choice
+    prompt: "GPU nodes must accept only GPU workloads, and GPU workloads must land only on GPU nodes. Which combination fits?"
+    options:
+      - "Toleration only"
+      - "Pod anti-affinity only"
+      - "Taint plus toleration and node affinity"
+      - "PodDisruptionBudget plus HPA"
+    answer: "Taint plus toleration and node affinity"
+
+  - id: "x-cordon-effect"
+    type: multiple_choice
+    prompt: "What does kubectl cordon do?"
+    options:
+      - "Evicts all Pods"
+      - "Marks a node unschedulable"
+      - "Deletes the node"
+      - "Restarts the kubelet"
+    answer: "Marks a node unschedulable"
+
+  - id: "x-drain-pdb"
+    type: multiple_choice
+    prompt: "kubectl drain stalls on a Deployment's Pods. What is a likely cause?"
+    options:
+      - "A PodDisruptionBudget blocks eviction"
+      - "A missing HPA"
+      - "A LimitRange default"
+      - "An unused PriorityClass"
+    answer: "A PodDisruptionBudget blocks eviction"
+
+  - id: "x-pdb-voluntary"
+    type: multiple_choice
+    prompt: "Which event does a PodDisruptionBudget protect against?"
+    options:
+      - "A power failure"
+      - "A kernel panic"
+      - "A hardware failure"
+      - "A node drain"
+    answer: "A node drain"
+
+  - id: "x-priorityclass-scope"
+    type: multiple_choice
+    prompt: "What is the scope of a PriorityClass?"
+    options:
+      - "Namespaced"
+      - "Node-scoped"
+      - "Cluster-scoped"
+      - "Deployment-scoped"
+    answer: "Cluster-scoped"
+
+  - id: "x-preemption-never"
+    type: multiple_choice
+    prompt: "A batch class should jump the queue but never evict other Pods. Which setting fits?"
+    options:
+      - "preemptionPolicy: Never"
+      - "globalDefault: true"
+      - "value: 0"
+      - "PreemptLowerPriority"
+    answer: "preemptionPolicy: Never"
+
+  - id: "x-system-critical"
+    type: multiple_choice
+    prompt: "Which built-in PriorityClass has the highest priority value?"
+    options:
+      - "system-cluster-critical"
+      - "high-priority"
+      - "system-node-critical"
+      - "default"
+    answer: "system-node-critical"
+
+  - id: "x-nominated-node"
+    type: multiple_choice
+    prompt: "After preemption, where is the preemptor's intended node recorded?"
+    options:
+      - "spec.nodeName"
+      - "status.nominatedNodeName"
+      - "metadata.annotations"
+      - "status.hostIP"
+    answer: "status.nominatedNodeName"
+
+  - id: "x-hpa-api"
+    type: multiple_choice
+    prompt: "Which API version supports HPA scaling on multiple and custom metrics?"
+    options:
+      - "autoscaling/v1"
+      - "apps/v1"
+      - "policy/v1"
+      - "autoscaling/v2"
+    answer: "autoscaling/v2"
+
+  - id: "x-hpa-formula"
+    type: multiple_choice
+    prompt: "An HPA targets 60% CPU. Three replicas average 90%. How many replicas will it want?"
+    options:
+      - "3"
+      - "4"
+      - "5"
+      - "6"
+    answer: "5"
+
+  - id: "x-hpa-requests-missing"
+    type: multiple_choice
+    prompt: "An HPA reports unknown CPU utilization for a Deployment. Which missing setting is a likely cause?"
+    options:
+      - "CPU limits"
+      - "Liveness probes"
+      - "Node labels"
+      - "CPU requests"
+    answer: "CPU requests"
+
+  - id: "x-hpa-daemonset"
+    type: multiple_choice
+    prompt: "Which workload cannot be a target of a HorizontalPodAutoscaler?"
+    options:
+      - "Deployment"
+      - "DaemonSet"
+      - "StatefulSet"
+      - "ReplicaSet"
+    answer: "DaemonSet"
+
+  - id: "x-hpa-flapping"
+    type: multiple_choice
+    prompt: "Replica counts thrash during short traffic dips. Which HPA behavior setting smooths scale-down?"
+    options:
+      - "stabilizationWindowSeconds"
+      - "terminationGracePeriodSeconds"
+      - "progressDeadlineSeconds"
+      - "minReadySeconds"
+    answer: "stabilizationWindowSeconds"
+
+  - id: "x-cluster-autoscaler"
+    type: multiple_choice
+    prompt: "Pods are Pending for lack of CPU across all nodes. Which component adds nodes?"
+    options:
+      - "HorizontalPodAutoscaler"
+      - "Cluster Autoscaler"
+      - "VerticalPodAutoscaler"
+      - "kube-scheduler"
+    answer: "Cluster Autoscaler"
+
+  - id: "x-vpa-off"
+    type: multiple_choice
+    prompt: "A team wants VPA sizing advice without any Pod changes. Which updateMode fits?"
+    options:
+      - "Auto"
+      - "Recreate"
+      - "Off"
+      - "Initial"
+    answer: "Off"
+
+  - id: "x-keda-scale-zero"
+    type: multiple_choice
+    prompt: "A queue consumer should scale to zero when its queue is empty. Which CNCF project fits?"
+    options:
+      - "KEDA"
+      - "metrics-server"
+      - "Descheduler"
+      - "Cluster Autoscaler"
+    answer: "KEDA"
+
+  - id: "x-kubectl-top"
+    type: multiple_choice
+    prompt: "Which command shows per-Pod CPU and memory usage?"
+    options:
+      - "kubectl get pods -o wide"
+      - "kubectl describe pods"
+      - "kubectl logs pods"
+      - "kubectl top pods"
+    answer: "kubectl top pods"
+
+  - id: "x-static-pod-scheduler"
+    type: multiple_choice
+    prompt: "Who places a static Pod on its node?"
+    options:
+      - "The scheduler"
+      - "The DaemonSet controller"
+      - "The API server"
+      - "The kubelet"
+    answer: "The kubelet"
+
+  - id: "x-daemonset-cordoned"
+    type: multiple_choice
+    prompt: "A node is cordoned. What happens to new DaemonSet Pods for that node?"
+    options:
+      - "They can still be placed"
+      - "They are blocked"
+      - "They move to another node"
+      - "They are deleted"
+    answer: "They can still be placed"
+
+  - id: "x-descheduler"
+    type: multiple_choice
+    prompt: "Nodes became unbalanced after new nodes joined. Which tool evicts Pods so they can be rebalanced?"
+    options:
+      - "Cluster Autoscaler"
+      - "kube-proxy"
+      - "Descheduler"
+      - "metrics-server"
+    answer: "Descheduler"

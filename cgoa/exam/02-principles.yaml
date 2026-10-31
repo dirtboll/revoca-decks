@@ -308,3 +308,1273 @@ cards:
       - Low latency
       - Public access
     answer: Complete version history
+
+  - id: ex-prin-word-pull
+    type: multiple_choice
+    prompt: 'Complete principle 3: "Software agents automatically _____ the desired state declarations from the source."'
+    options:
+      - Push
+      - Pull
+      - Receive
+      - Render
+    answer: Pull
+
+  - id: ex-prin-word-observe
+    type: multiple_choice
+    prompt: 'Complete principle 4: "Software agents continuously _____ actual system state."'
+    options:
+      - Observe
+      - Replace
+      - Snapshot
+      - Ignore
+    answer: Observe
+
+  - id: ex-prin-word-history
+    type: multiple_choice
+    prompt: 'Complete principle 2: "...enforces immutability, versioning and retains a complete version _____."'
+    options:
+      - Backup
+      - History
+      - Archive
+      - Snapshot
+    answer: History
+
+  - id: ex-prin-word-system-managed
+    type: multiple_choice
+    prompt: 'Which principle begins "A system managed by GitOps must have..."?'
+    options:
+      - Versioned and Immutable
+      - Pulled Automatically
+      - Declarative
+      - Continuously Reconciled
+    answer: Declarative
+
+  - id: ex-prin-source-where
+    type: multiple_choice
+    prompt: In principle 3, where do agents pull desired state declarations from?
+    options:
+      - The CI server
+      - The cluster API
+      - A developer laptop
+      - The source
+    answer: The source
+
+  - id: ex-prin-shared-actor
+    type: multiple_choice
+    prompt: Which actor is named in both principles 3 and 4?
+    options:
+      - Software agents
+      - CI pipelines
+      - Platform engineers
+      - Git hosting providers
+    answer: Software agents
+
+  - id: ex-prin-framing
+    type: multiple_choice
+    prompt: OpenGitOps frames the four principles as requirements on what?
+    options:
+      - The CI pipeline
+      - The desired state
+      - The container runtime
+      - The team structure
+    answer: The desired state
+
+  - id: ex-prin-authors
+    type: multiple_choice
+    prompt: Which group produced the OpenGitOps principles?
+    options:
+      - Kubernetes SIG Apps
+      - OpenSSF
+      - CNCF GitOps Working Group
+      - IETF
+    answer: CNCF GitOps Working Group
+
+  - id: ex-prin-coined
+    type: multiple_choice
+    prompt: Which company coined the term GitOps?
+    options:
+      - Red Hat
+      - HashiCorp
+      - Google
+      - Weaveworks
+    answer: Weaveworks
+
+  - id: ex-prin-release
+    type: multiple_choice
+    prompt: Which OpenGitOps principles release is current?
+    options:
+      - v1.0.0
+      - v0.1.0
+      - v2.0.0
+      - v1.2.0
+    answer: v1.0.0
+
+  - id: ex-prin-glossary-doc
+    type: multiple_choice
+    prompt: Which OpenGitOps document defines terms such as Drift and State Store?
+    options:
+      - Principles
+      - Glossary
+      - Charter
+      - Roadmap
+    answer: Glossary
+
+  - id: ex-prin-number-three
+    type: multiple_choice
+    prompt: Which principle is number 3?
+    options:
+      - Declarative
+      - Versioned and Immutable
+      - Pulled Automatically
+      - Continuously Reconciled
+    answer: Pulled Automatically
+
+  - id: ex-prin-number-two
+    type: multiple_choice
+    prompt: Which principle is number 2?
+    options:
+      - Declarative
+      - Pulled Automatically
+      - Continuously Reconciled
+      - Versioned and Immutable
+    answer: Versioned and Immutable
+
+  - id: ex-prin-not-principle-event
+    type: multiple_choice
+    prompt: Which is NOT one of the four OpenGitOps principles?
+    options:
+      - Event-Driven
+      - Declarative
+      - Pulled Automatically
+      - Continuously Reconciled
+    answer: Event-Driven
+
+  - id: ex-prin-not-principle-container
+    type: multiple_choice
+    prompt: Which of these is NOT an OpenGitOps principle?
+    options:
+      - Versioned and Immutable
+      - Containerized
+      - Declarative
+      - Continuously Reconciled
+    answer: Containerized
+
+  - id: ex-prin-not-principle-push
+    type: multiple_choice
+    prompt: Which name is a distractor, not a real GitOps principle?
+    options:
+      - Pulled Automatically
+      - Versioned and Immutable
+      - Pushed on Merge
+      - Declarative
+    answer: Pushed on Merge
+
+  - id: ex-prin-source-term
+    type: multiple_choice
+    prompt: 'Which glossary term names "the source" in principle 3?'
+    options:
+      - Feedback Loop
+      - Runtime
+      - Registry Mirror
+      - State Store
+    answer: State Store
+
+  - id: ex-prin-decl-example
+    type: multiple_choice
+    prompt: Which of these is a declarative description?
+    options:
+      - A Deployment manifest
+      - A bash install script
+      - A kubectl scale command
+      - An SSH runbook
+    answer: A Deployment manifest
+
+  - id: ex-prin-decl-imperative-sub
+    type: multiple_choice
+    prompt: Which kubectl subcommand imperatively changes a live object?
+    options:
+      - apply
+      - scale
+      - diff
+      - explain
+    answer: scale
+
+  - id: ex-prin-decl-spec
+    type: multiple_choice
+    prompt: Which Kubernetes object field expresses desired state?
+    options:
+      - status
+      - metadata.uid
+      - spec
+      - managedFields
+    answer: spec
+
+  - id: ex-prin-decl-status-commit
+    type: multiple_choice
+    prompt: Which field should not be committed as desired state because the cluster writes it?
+    options:
+      - spec
+      - labels
+      - annotations
+      - status
+    answer: status
+
+  - id: ex-prin-decl-api-calls
+    type: multiple_choice
+    prompt: Desired state is kept as an ordered list of cloud API calls. Which principle is unmet?
+    options:
+      - Declarative
+      - Versioned and Immutable
+      - Pulled Automatically
+      - Continuously Reconciled
+    answer: Declarative
+
+  - id: ex-prin-decl-separates
+    type: multiple_choice
+    prompt: What does a declarative description separate?
+    options:
+      - Code from tests
+      - Configuration from implementation
+      - Dev from Ops
+      - Secrets from config
+    answer: Configuration from implementation
+
+  - id: ex-prin-decl-why-diff
+    type: multiple_choice
+    prompt: Why does declarative state make reconciliation possible?
+    options:
+      - Builds run faster
+      - No storage is needed
+      - Agents can diff desired vs actual
+      - RBAC is unnecessary
+    answer: Agents can diff desired vs actual
+
+  - id: ex-prin-decl-idempotent
+    type: multiple_choice
+    prompt: Which property lets one manifest be applied repeatedly with the same result?
+    options:
+      - Immutability
+      - Atomicity
+      - Elasticity
+      - Idempotency
+    answer: Idempotency
+
+  - id: ex-prin-decl-helm-output
+    type: multiple_choice
+    prompt: What does Helm render its templates into?
+    options:
+      - Declarative manifests
+      - Shell scripts
+      - Container images
+      - Git commits
+    answer: Declarative manifests
+
+  - id: ex-prin-decl-secrets
+    type: multiple_choice
+    prompt: How should secrets appear in declarative desired state?
+    options:
+      - Plaintext in Git
+      - Encrypted or referenced
+      - Typed in by hand
+      - Baked into images
+    answer: Encrypted or referenced
+
+  - id: ex-prin-decl-sealed
+    type: multiple_choice
+    prompt: Which tool turns a Secret into an encrypted SealedSecret resource for Git?
+    options:
+      - ExternalDNS
+      - Velero
+      - Sealed Secrets
+      - Kyverno
+    answer: Sealed Secrets
+
+  - id: ex-prin-decl-sops-flux
+    type: multiple_choice
+    prompt: Which encryption tool can Flux decrypt natively during reconciliation?
+    options:
+      - Vault Agent
+      - cert-manager
+      - Notary
+      - SOPS
+    answer: SOPS
+
+  - id: ex-prin-decl-level
+    type: multiple_choice
+    prompt: Kubernetes controllers react to current state differences. What is this design called?
+    options:
+      - Level-triggered
+      - Edge-triggered
+      - Time-triggered
+      - Manually triggered
+    answer: Level-triggered
+
+  - id: ex-prin-decl-belongs
+    type: multiple_choice
+    prompt: Which item belongs in desired state?
+    options:
+      - Customer table rows
+      - Deployment replica count
+      - Uploaded user files
+      - Session cache contents
+    answer: Deployment replica count
+
+  - id: ex-prin-decl-not-desired
+    type: multiple_choice
+    prompt: Which item is generally NOT part of desired state?
+    options:
+      - Ingress rules
+      - RBAC roles
+      - Database contents
+      - ConfigMaps
+    answer: Database contents
+
+  - id: ex-prin-decl-db-includes
+    type: multiple_choice
+    prompt: For a database, what does desired state often include?
+    options:
+      - Table rows
+      - Query logs
+      - Cache entries
+      - Access credentials
+    answer: Access credentials
+
+  - id: ex-prin-decl-safe-kubectl
+    type: multiple_choice
+    prompt: Which kubectl activity does NOT conflict with declarative desired state?
+    options:
+      - kubectl logs
+      - kubectl edit
+      - kubectl scale
+      - kubectl set image
+    answer: kubectl logs
+
+  - id: ex-prin-decl-post-script
+    type: multiple_choice
+    prompt: Terraform declares resources, but a script edits them after every apply. Which principle is weakened?
+    options:
+      - Versioned and Immutable
+      - Declarative
+      - Pulled Automatically
+      - Continuously Reconciled
+    answer: Declarative
+
+  - id: ex-prin-decl-hcl
+    type: multiple_choice
+    prompt: Which configuration style is declarative?
+    options:
+      - Ansible ad-hoc commands
+      - A bash script
+      - Terraform HCL
+      - PowerShell steps
+    answer: Terraform HCL
+
+  - id: ex-prin-decl-ssa
+    type: multiple_choice
+    prompt: Which apply mode tracks field ownership on the API server?
+    options:
+      - Client-side apply
+      - kubectl replace
+      - kubectl patch
+      - Server-side apply
+    answer: Server-side apply
+
+  - id: ex-prin-decl-last-applied
+    type: multiple_choice
+    prompt: Where does client-side kubectl apply store the last applied manifest?
+    options:
+      - An annotation
+      - A ConfigMap
+      - An etcd snapshot
+      - A label
+    answer: An annotation
+
+  - id: ex-prin-decl-dr
+    type: multiple_choice
+    prompt: A whole cluster is lost. What does declarative, versioned desired state allow?
+    options:
+      - Restore database rows
+      - Rebuild from the state store
+      - Skip testing
+      - Avoid all backups
+    answer: Rebuild from the state store
+
+  - id: ex-prin-decl-clickops
+    type: multiple_choice
+    prompt: Infrastructure is created by clicking in a cloud console; apps use Argo CD. Which principle is unmet for infrastructure?
+    options:
+      - Versioned and Immutable
+      - Pulled Automatically
+      - Declarative
+      - Continuously Reconciled
+    answer: Declarative
+
+  - id: ex-prin-decl-crd
+    type: multiple_choice
+    prompt: How can GitOps manage cloud resources declaratively from a cluster?
+    options:
+      - Via kubectl exec
+      - Via cron scripts
+      - Via SSH loops
+      - Via CRDs and controllers
+    answer: Via CRDs and controllers
+
+  - id: ex-prin-ver-immutable-ref
+    type: multiple_choice
+    prompt: Which image reference is immutable?
+    options:
+      - A digest reference
+      - The latest tag
+      - A stable tag
+      - A major-version tag
+    answer: A digest reference
+
+  - id: ex-prin-ver-undo-git
+    type: multiple_choice
+    prompt: Which Git operation undoes a change while preserving history?
+    options:
+      - git push --force
+      - git revert
+      - git commit --amend
+      - git reset --hard
+    answer: git revert
+
+  - id: ex-prin-ver-branch-protect
+    type: multiple_choice
+    prompt: Which repository setting blocks history rewrites on main?
+    options:
+      - Shallow clone
+      - Sparse checkout
+      - Branch protection
+      - Git LFS
+    answer: Branch protection
+
+  - id: ex-prin-ver-authorship
+    type: multiple_choice
+    prompt: Which practice proves who authored a desired-state change?
+    options:
+      - Shallow clones
+      - Squash merges
+      - Git LFS
+      - Signed commits
+    answer: Signed commits
+
+  - id: ex-prin-ver-registry-setting
+    type: multiple_choice
+    prompt: Which registry setting prevents an existing tag from being overwritten?
+    options:
+      - Tag immutability
+      - Lifecycle policy
+      - Image scanning
+      - Replication
+    answer: Tag immutability
+
+  - id: ex-prin-ver-caret
+    type: multiple_choice
+    prompt: 'A Helm dependency is declared as "^1.2.0". What is it?'
+    options:
+      - A pinned version
+      - A version range
+      - A digest
+      - A Git tag
+    answer: A version range
+
+  - id: ex-prin-ver-target-revision
+    type: multiple_choice
+    prompt: Which Argo CD Application field pins a source to a tag or commit?
+    options:
+      - syncPolicy
+      - destination
+      - targetRevision
+      - project
+    answer: targetRevision
+
+  - id: ex-prin-ver-oci-kind
+    type: multiple_choice
+    prompt: Which Flux source kind fetches manifests stored as OCI artifacts?
+    options:
+      - GitRepository
+      - HelmRelease
+      - Kustomization
+      - OCIRepository
+    answer: OCIRepository
+
+  - id: ex-prin-ver-tamper
+    type: multiple_choice
+    prompt: What makes Git history tamper-evident?
+    options:
+      - Hash-chained commits
+      - Branch names
+      - File timestamps
+      - The .gitignore file
+    answer: Hash-chained commits
+
+  - id: ex-prin-ver-bucket-overwrite
+    type: multiple_choice
+    prompt: Manifests live in a bucket with versioning off, overwritten in place. Which principle fails?
+    options:
+      - Declarative
+      - Versioned and Immutable
+      - Pulled Automatically
+      - Continuously Reconciled
+    answer: Versioned and Immutable
+
+  - id: ex-prin-ver-moved-tag
+    type: multiple_choice
+    prompt: Release tags are moved to new commits after publishing. What property is broken?
+    options:
+      - Declarativeness
+      - Pull direction
+      - Immutability
+      - Reconcile frequency
+    answer: Immutability
+
+  - id: ex-prin-ver-audit
+    type: multiple_choice
+    prompt: An auditor asks who changed production config and when. Which principle answers this?
+    options:
+      - Declarative
+      - Pulled Automatically
+      - Continuously Reconciled
+      - Versioned and Immutable
+    answer: Versioned and Immutable
+
+  - id: ex-prin-ver-not-prevent
+    type: multiple_choice
+    prompt: What does immutability NOT prevent?
+    options:
+      - Adding new versions
+      - Rewriting old versions
+      - Deleting history
+      - Overwriting tags
+    answer: Adding new versions
+
+  - id: ex-prin-ver-stable-drift
+    type: multiple_choice
+    prompt: Two clusters sync the same commit hours apart, but its image tag is retagged daily. What runs?
+    options:
+      - Identical images
+      - Possibly different images
+      - No images
+      - Only signed images
+    answer: Possibly different images
+
+  - id: ex-prin-ver-image-automation
+    type: multiple_choice
+    prompt: Image automation detects a new tag. What is the GitOps-friendly next step?
+    options:
+      - Run kubectl set image
+      - Restart the pods
+      - Commit the tag to Git
+      - Edit the live Deployment
+    answer: Commit the tag to Git
+
+  - id: ex-prin-ver-flux-writer
+    type: multiple_choice
+    prompt: Which Flux controller writes image updates back to Git?
+    options:
+      - image-reflector-controller
+      - source-controller
+      - helm-controller
+      - image-automation-controller
+    answer: image-automation-controller
+
+  - id: ex-prin-ver-flux-scanner
+    type: multiple_choice
+    prompt: Which Flux controller scans registries for available image tags?
+    options:
+      - image-reflector-controller
+      - image-automation-controller
+      - kustomize-controller
+      - notification-controller
+    answer: image-reflector-controller
+
+  - id: ex-prin-ver-native-rollback
+    type: multiple_choice
+    prompt: Which is the GitOps-native way to roll back a bad release?
+    options:
+      - kubectl rollout undo
+      - Revert the commit
+      - Delete the namespace
+      - Edit the live object
+    answer: Revert the commit
+
+  - id: ex-prin-ver-rollout-undo
+    type: multiple_choice
+    prompt: With self-heal on, someone runs kubectl rollout undo. What happens next?
+    options:
+      - The undo persists
+      - Git updates itself
+      - The agent restores Git state
+      - The agent stops
+    answer: The agent restores Git state
+
+  - id: ex-prin-ver-bad-store
+    type: multiple_choice
+    prompt: Which would NOT be an acceptable state store?
+    options:
+      - A Git repository
+      - An OCI registry
+      - A versioned, audited bucket
+      - A shared drive edited in place
+    answer: A shared drive edited in place
+
+  - id: ex-prin-ver-store-reqs
+    type: multiple_choice
+    prompt: Besides immutable versions, what should a state store provide?
+    options:
+      - Access control and auditing
+      - High CPU
+      - Public write access
+      - Built-in CI
+    answer: Access control and auditing
+
+  - id: ex-prin-ver-semver
+    type: multiple_choice
+    prompt: In semantic versioning, which part increments for backward-compatible bug fixes?
+    options:
+      - MAJOR
+      - PATCH
+      - MINOR
+      - BUILD
+    answer: PATCH
+
+  - id: ex-prin-ver-force-push-lost
+    type: multiple_choice
+    prompt: An engineer force-pushes main to erase a bad commit. What is lost?
+    options:
+      - Declarative format
+      - Pull direction
+      - Complete version history
+      - Agent health
+    answer: Complete version history
+
+  - id: ex-prin-ver-history-builtin
+    type: multiple_choice
+    prompt: Which store gives a complete version history out of the box?
+    options:
+      - A ConfigMap
+      - A tmp directory
+      - An environment variable
+      - Git
+    answer: Git
+
+  - id: ex-prin-ver-latest-gitops
+    type: multiple_choice
+    prompt: 'Git is protected and an agent self-heals, but manifests use app:latest. Which principle fails?'
+    options:
+      - Versioned and Immutable
+      - Declarative
+      - Pulled Automatically
+      - Continuously Reconciled
+    answer: Versioned and Immutable
+
+  - id: ex-prin-ver-new-version-add
+    type: multiple_choice
+    prompt: How is desired state changed under the Versioned and Immutable principle?
+    options:
+      - Edit the old version
+      - Add a new version
+      - Delete prior versions
+      - Patch the live system
+    answer: Add a new version
+
+  - id: ex-prin-ver-gitless
+    type: multiple_choice
+    prompt: What is Gitless GitOps?
+    options:
+      - GitOps without agents
+      - Push-based GitOps
+      - Desired state in OCI registries
+      - GitOps without versioning
+    answer: Desired state in OCI registries
+
+  - id: ex-prin-pull-push-example
+    type: multiple_choice
+    prompt: Which delivery approach is push-based?
+    options:
+      - Agent polls Git
+      - Agent fetches an OCI artifact
+      - Agent pulls after a webhook
+      - CI runs kubectl apply
+    answer: CI runs kubectl apply
+
+  - id: ex-prin-pull-creds
+    type: multiple_choice
+    prompt: In a pull model, where do cluster credentials stay?
+    options:
+      - Inside the cluster
+      - In the CI system
+      - In the Git repo
+      - On developer laptops
+    answer: Inside the cluster
+
+  - id: ex-prin-pull-network
+    type: multiple_choice
+    prompt: What network access does an in-cluster pull agent need?
+    options:
+      - Inbound from CI
+      - Outbound to the state store
+      - Inbound from the internet
+      - None at all
+    answer: Outbound to the state store
+
+  - id: ex-prin-pull-argocd-default
+    type: multiple_choice
+    prompt: 'What is Argo CD''s default Git polling interval?'
+    options:
+      - 30 seconds
+      - 10 minutes
+      - 3 minutes
+      - 1 hour
+    answer: 3 minutes
+
+  - id: ex-prin-pull-argocd-key
+    type: multiple_choice
+    prompt: Which argocd-cm key changes the Git polling interval?
+    options:
+      - sync.interval
+      - poll.period
+      - repo.refresh
+      - timeout.reconciliation
+    answer: timeout.reconciliation
+
+  - id: ex-prin-pull-flux-receiver
+    type: multiple_choice
+    prompt: Which Flux resource kind receives webhooks to trigger a fetch?
+    options:
+      - Receiver
+      - Alert
+      - Provider
+      - Kustomization
+    answer: Receiver
+
+  - id: ex-prin-pull-flux-fetcher
+    type: multiple_choice
+    prompt: Which Flux component fetches artifacts from sources?
+    options:
+      - kustomize-controller
+      - source-controller
+      - notification-controller
+      - helm-controller
+    answer: source-controller
+
+  - id: ex-prin-pull-argocd-fetcher
+    type: multiple_choice
+    prompt: Which Argo CD component clones repos and renders manifests?
+    options:
+      - application-controller
+      - dex-server
+      - repo-server
+      - redis
+    answer: repo-server
+
+  - id: ex-prin-pull-ssh
+    type: multiple_choice
+    prompt: A pipeline SSHs into hosts and runs docker compose up after each build. Which principle is missed?
+    options:
+      - Declarative
+      - Versioned and Immutable
+      - Continuously Reconciled
+      - Pulled Automatically
+    answer: Pulled Automatically
+
+  - id: ex-prin-pull-nat
+    type: multiple_choice
+    prompt: Thousands of clusters sit behind NAT. Which delivery model fits best?
+    options:
+      - In-cluster pull agents
+      - Push from CI over VPN
+      - Manual kubectl
+      - Inbound deploy webhooks
+    answer: In-cluster pull agents
+
+  - id: ex-prin-pull-security
+    type: multiple_choice
+    prompt: What is a main security benefit of the pull model?
+    options:
+      - Builds run faster
+      - CI holds no cluster credentials
+      - No RBAC is needed
+      - Images are smaller
+    answer: CI holds no cluster credentials
+
+  - id: ex-prin-pull-ci-last-step
+    type: multiple_choice
+    prompt: 'In a pull model, what is CI''s usual last step?'
+    options:
+      - kubectl apply
+      - helm upgrade
+      - Update the config repo
+      - SSH deploy
+    answer: Update the config repo
+
+  - id: ex-prin-pull-manual-fetch
+    type: multiple_choice
+    prompt: Every change reaches the cluster only after an operator runs a fetch by hand. Which principle is weakened?
+    options:
+      - Declarative
+      - Versioned and Immutable
+      - Continuously Reconciled
+      - Pulled Automatically
+    answer: Pulled Automatically
+
+  - id: ex-prin-pull-polling-drawback
+    type: multiple_choice
+    prompt: What is the main drawback of polling alone?
+    options:
+      - Detection delay
+      - Needs inbound access
+      - Breaks immutability
+      - Needs CI credentials
+    answer: Detection delay
+
+  - id: ex-prin-pull-keep-polling
+    type: multiple_choice
+    prompt: Why keep periodic polling even when webhooks are configured?
+    options:
+      - Webhooks break pull
+      - Missed webhooks still get caught
+      - Polling is faster
+      - Webhooks need CI creds
+    answer: Missed webhooks still get caught
+
+  - id: ex-prin-pull-jenkins-helm
+    type: multiple_choice
+    prompt: Jenkins runs helm upgrade --install against production on every merge. Which principle is violated?
+    options:
+      - Declarative
+      - Versioned and Immutable
+      - Pulled Automatically
+      - Continuously Reconciled
+    answer: Pulled Automatically
+
+  - id: ex-prin-pull-terraform-ci
+    type: multiple_choice
+    prompt: Terraform is in Git, but CI runs terraform apply on merge. Which principle does that step miss?
+    options:
+      - Declarative
+      - Versioned and Immutable
+      - Continuously Reconciled
+      - Pulled Automatically
+    answer: Pulled Automatically
+
+  - id: ex-prin-pull-image-updater
+    type: multiple_choice
+    prompt: What does Argo CD Image Updater do?
+    options:
+      - Detects new image versions
+      - Encrypts secrets
+      - Renders Helm charts
+      - Runs unit tests
+    answer: Detects new image versions
+
+  - id: ex-prin-pull-flux-now
+    type: multiple_choice
+    prompt: Which command asks Flux to reconcile immediately?
+    options:
+      - flux suspend
+      - flux reconcile
+      - flux export
+      - flux push
+    answer: flux reconcile
+
+  - id: ex-prin-pull-argocd-sync
+    type: multiple_choice
+    prompt: Which argocd CLI command triggers a sync of an application?
+    options:
+      - argocd app get
+      - argocd app diff
+      - argocd app sync
+      - argocd login
+    answer: argocd app sync
+
+  - id: ex-prin-pull-automatically
+    type: multiple_choice
+    prompt: 'What does "automatically" mean in principle 3?'
+    options:
+      - Fetch only at install
+      - CI fetches on build
+      - Fetch on each login
+      - No human must trigger the fetch
+    answer: No human must trigger the fetch
+
+  - id: ex-prin-pull-ci-compromise
+    type: multiple_choice
+    prompt: In a pull model, CI is compromised. What can the attacker NOT do directly?
+    options:
+      - Apply to the cluster
+      - Change build scripts
+      - Read CI logs
+      - Modify pipeline config
+    answer: Apply to the cluster
+
+  - id: ex-prin-rec-selfheal
+    type: multiple_choice
+    prompt: Which Argo CD automated sync option reverts live edits?
+    options:
+      - prune
+      - selfHeal
+      - allowEmpty
+      - CreateNamespace
+    answer: selfHeal
+
+  - id: ex-prin-rec-prune
+    type: multiple_choice
+    prompt: Which Argo CD option deletes resources that were removed from Git?
+    options:
+      - selfHeal
+      - Replace
+      - prune
+      - retry
+    answer: prune
+
+  - id: ex-prin-rec-outofsync
+    type: multiple_choice
+    prompt: Which Argo CD sync status shows that live state differs from Git?
+    options:
+      - Synced
+      - Healthy
+      - Progressing
+      - OutOfSync
+    answer: OutOfSync
+
+  - id: ex-prin-rec-flux-ready
+    type: multiple_choice
+    prompt: Which condition does Flux set to True after a successful reconcile?
+    options:
+      - Ready
+      - Available
+      - Synced
+      - Complete
+    answer: Ready
+
+  - id: ex-prin-rec-flux-suspend
+    type: multiple_choice
+    prompt: What does flux suspend do to a resource?
+    options:
+      - Deletes it
+      - Pauses reconciliation
+      - Rolls it back
+      - Forces a sync
+    answer: Pauses reconciliation
+
+  - id: ex-prin-rec-ten-minutes
+    type: multiple_choice
+    prompt: An agent reconciles every 10 minutes. Is that continuous?
+    options:
+      - No, it must be instant
+      - No, it must be event-driven
+      - Yes, not instantaneous
+      - Only with webhooks
+    answer: Yes, not instantaneous
+
+  - id: ex-prin-rec-hpa
+    type: multiple_choice
+    prompt: An HPA and Git keep fighting over replica count. What is the usual fix?
+    options:
+      - Disable the HPA
+      - Disable reconciliation
+      - Set replicas to 0
+      - Drop replicas from the manifest
+    answer: Drop replicas from the manifest
+
+  - id: ex-prin-rec-ignore
+    type: multiple_choice
+    prompt: Which Argo CD field ignores fields managed by another controller during diffing?
+    options:
+      - ignoreDifferences
+      - syncOptions
+      - revisionHistoryLimit
+      - finalizers
+    answer: ignoreDifferences
+
+  - id: ex-prin-rec-bad-config
+    type: multiple_choice
+    prompt: A reconcile fails on invalid config. What should the agent keep doing?
+    options:
+      - Delete everything
+      - Retry with backoff
+      - Stop permanently
+      - Rewrite Git
+    answer: Retry with backoff
+
+  - id: ex-prin-rec-trigger
+    type: multiple_choice
+    prompt: In GitOps, what triggers reconciliation?
+    options:
+      - Only pipeline completion
+      - Only manual approval
+      - Any divergence
+      - Only cluster restarts
+    answer: Any divergence
+
+  - id: ex-prin-rec-which-drift
+    type: multiple_choice
+    prompt: Which event is drift?
+    options:
+      - A merged commit
+      - A chart bump in Git
+      - A new release tag
+      - A manual kubectl edit
+    answer: A manual kubectl edit
+
+  - id: ex-prin-rec-feedback
+    type: multiple_choice
+    prompt: In the feedback loop, what do reconcile results inform?
+    options:
+      - Later reconcile attempts
+      - Image build steps
+      - Git branch names
+      - RBAC role names
+    answer: Later reconcile attempts
+
+  - id: ex-prin-rec-loop-type
+    type: multiple_choice
+    prompt: What kind of control process is GitOps reconciliation?
+    options:
+      - Open-loop
+      - Closed-loop
+      - One-shot
+      - Batch
+    answer: Closed-loop
+
+  - id: ex-prin-rec-self-healing
+    type: multiple_choice
+    prompt: Which principle gives a GitOps system self-healing?
+    options:
+      - Declarative
+      - Versioned and Immutable
+      - Continuously Reconciled
+      - Pulled Automatically
+    answer: Continuously Reconciled
+
+  - id: ex-prin-rec-install-once
+    type: multiple_choice
+    prompt: An agent applies desired state at install and never checks again. Which principle is missing?
+    options:
+      - Declarative
+      - Versioned and Immutable
+      - Pulled Automatically
+      - Continuously Reconciled
+    answer: Continuously Reconciled
+
+  - id: ex-prin-rec-manual-outofsync
+    type: multiple_choice
+    prompt: Argo CD uses manual sync and shows OutOfSync. What is happening?
+    options:
+      - Drift detected, not corrected
+      - Git is unreachable
+      - A rollback is running
+      - The app is converged
+    answer: Drift detected, not corrected
+
+  - id: ex-prin-rec-model
+    type: multiple_choice
+    prompt: Which Kubernetes concept is the model for GitOps reconciliation?
+    options:
+      - Job
+      - Controller
+      - CronJob
+      - Init container
+    answer: Controller
+
+  - id: ex-prin-rec-degraded
+    type: multiple_choice
+    prompt: What does the Argo CD health status Degraded indicate?
+    options:
+      - Git differs from live
+      - Auto-sync is disabled
+      - A resource failed health checks
+      - Pruning is pending
+    answer: A resource failed health checks
+
+  - id: ex-prin-rec-observe-what
+    type: multiple_choice
+    prompt: What must agents observe under principle 4?
+    options:
+      - CI logs
+      - Commit messages
+      - Ticket queues
+      - Actual system state
+    answer: Actual system state
+
+  - id: ex-prin-rec-make-stick
+    type: multiple_choice
+    prompt: A dashboard edit keeps being reverted. How do you make the change stick?
+    options:
+      - Commit it to the state store
+      - Disable the agent
+      - Edit it faster
+      - Restart the pod
+    answer: Commit it to the state store
+
+  - id: ex-prin-rec-emergency
+    type: multiple_choice
+    prompt: During an incident you need a temporary manual change that Flux will not revert. Which command?
+    options:
+      - flux uninstall
+      - flux suspend
+      - flux export
+      - flux push
+    answer: flux suspend
+
+  - id: ex-prin-rec-resume
+    type: multiple_choice
+    prompt: After the incident, which command restarts reconciliation of the paused Flux resource?
+    options:
+      - flux reconcile
+      - flux install
+      - flux resume
+      - flux bootstrap
+    answer: flux resume
+
+  - id: ex-prin-rec-monthly-vs-continuous
+    type: multiple_choice
+    prompt: What separates principle 4 from a scheduled monthly sync?
+    options:
+      - Use of YAML
+      - Use of Git
+      - Human approval
+      - Ongoing observation
+    answer: Ongoing observation
+
+  - id: ex-prin-map-attack-surface
+    type: multiple_choice
+    prompt: 'Which principle most reduces the cluster''s external attack surface?'
+    options:
+      - Pulled Automatically
+      - Declarative
+      - Versioned and Immutable
+      - Continuously Reconciled
+    answer: Pulled Automatically
+
+  - id: ex-prin-map-runbooks
+    type: multiple_choice
+    prompt: Which principle lets environments be rebuilt without step-by-step runbooks?
+    options:
+      - Versioned and Immutable
+      - Declarative
+      - Pulled Automatically
+      - Continuously Reconciled
+    answer: Declarative
+
+  - id: ex-prin-map-diffable
+    type: multiple_choice
+    prompt: Which principle makes desired state machine-comparable with actual state?
+    options:
+      - Versioned and Immutable
+      - Pulled Automatically
+      - Declarative
+      - Continuously Reconciled
+    answer: Declarative
+
+  - id: ex-prin-map-ci-also-applies
+    type: multiple_choice
+    prompt: Git, digests, Argo CD auto-sync and self-heal are in place, but CI also runs kubectl apply. Which principle is violated?
+    options:
+      - Declarative
+      - Versioned and Immutable
+      - Continuously Reconciled
+      - Pulled Automatically
+    answer: Pulled Automatically
+
+  - id: ex-prin-map-sot
+    type: multiple_choice
+    prompt: What is the single source of truth for desired state in GitOps?
+    options:
+      - The state store
+      - The live cluster
+      - The CI server
+      - The team wiki
+    answer: The state store
+
+  - id: ex-prin-map-flow
+    type: multiple_choice
+    prompt: In a GitOps flow, what follows a merge to the main branch?
+    options:
+      - CI applies to the cluster
+      - The agent pulls the change
+      - Ops runs kubectl
+      - The agent rewrites history
+    answer: The agent pulls the change
+
+  - id: ex-prin-map-system
+    type: multiple_choice
+    prompt: What does a GitOps managed software system include?
+    options:
+      - Only Git repositories
+      - Only CI pipelines
+      - Runtimes, agents and policies
+      - Only cluster nodes
+    answer: Runtimes, agents and policies
+
+  - id: ex-prin-map-pr-workflow
+    type: multiple_choice
+    prompt: How is a production change normally proposed in GitOps?
+    options:
+      - A kubectl command
+      - A chat message
+      - A console click
+      - A pull request
+    answer: A pull request
+
+  - id: ex-prin-map-hotfix-lost
+    type: multiple_choice
+    prompt: A kubectl hotfix vanished after minutes, and Git never had it. Which principle explains this?
+    options:
+      - Continuously Reconciled
+      - Declarative
+      - Versioned and Immutable
+      - Pulled Automatically
+    answer: Continuously Reconciled
+
+  - id: ex-prin-map-wiki
+    type: multiple_choice
+    prompt: Ops notes in a wiki describe the commands to set up each server. Which principle does this fail?
+    options:
+      - Versioned and Immutable
+      - Declarative
+      - Pulled Automatically
+      - Continuously Reconciled
+    answer: Declarative
+
+  - id: ex-prin-map-mttr
+    type: multiple_choice
+    prompt: Which GitOps benefit comes from reverting to a known-good version?
+    options:
+      - Smaller images
+      - Fewer nodes
+      - Lower MTTR
+      - Faster compiles
+    answer: Lower MTTR
+
+  - id: ex-prin-map-consistency
+    type: multiple_choice
+    prompt: Applying the same versioned declarations to every cluster mainly improves what?
+    options:
+      - Build speed
+      - Image size
+      - Network latency
+      - Environment consistency
+    answer: Environment consistency
+
+  - id: ex-prin-map-misconception-pull
+    type: multiple_choice
+    prompt: Which statement about pull-based GitOps is a misconception?
+    options:
+      - Webhooks make it push-based
+      - Agents fetch desired state
+      - CI needs no cluster creds
+      - Polling may be used
+    answer: Webhooks make it push-based
+
+  - id: ex-prin-map-misconception-reconcile
+    type: multiple_choice
+    prompt: Which statement about principle 4 is a misconception?
+    options:
+      - Agents keep observing
+      - It guarantees convergence
+      - Attempts may fail
+      - Drift triggers action
+    answer: It guarantees convergence

@@ -138,3 +138,603 @@ cards:
       - "kubectl top pod"
       - "kubectl exec"
     answer: "kubectl describe pod"
+
+  - id: "x-logs-previous"
+    type: multiple_choice
+    prompt: "A container crashed and was restarted. Which command shows the crashed instance's output?"
+    options:
+      - "kubectl logs web --follow"
+      - "kubectl describe pod web"
+      - "kubectl logs web --previous"
+      - "kubectl logs web --tail=50"
+    answer: "kubectl logs web --previous"
+
+  - id: "x-logs-tail"
+    type: multiple_choice
+    prompt: "A container log is huge and you only want the last 100 lines. Which flag do you add?"
+    options:
+      - "--lines=100"
+      - "--since=100"
+      - "--limit=100"
+      - "--tail=100"
+    answer: "--tail=100"
+
+  - id: "x-logs-since"
+    type: multiple_choice
+    prompt: "You only need log lines from the last 15 minutes. Which flag do you add to kubectl logs?"
+    options:
+      - "--from=15m"
+      - "--tail=15m"
+      - "--previous=15m"
+      - "--since=15m"
+    answer: "--since=15m"
+
+  - id: "x-logs-all-containers"
+    type: multiple_choice
+    prompt: "A Pod runs three containers and you want all their logs in one command. Which flag?"
+    options:
+      - "-A"
+      - "--containers=*"
+      - "--all-containers"
+      - "--every"
+    answer: "--all-containers"
+
+  - id: "x-get-wide"
+    type: multiple_choice
+    prompt: "Which command shows the node each Pod is running on?"
+    options:
+      - "kubectl get pods -o wide"
+      - "kubectl top pods"
+      - "kubectl get pods --show-labels"
+      - "kubectl get pods -o name"
+    answer: "kubectl get pods -o wide"
+
+  - id: "x-explain"
+    type: multiple_choice
+    prompt: "You forgot the exact field names of a container's livenessProbe. Which command documents them?"
+    options:
+      - "kubectl api-resources"
+      - "kubectl explain"
+      - "kubectl get --raw"
+      - "kubectl describe"
+    answer: "kubectl explain"
+
+  - id: "x-auth-can-i"
+    type: multiple_choice
+    prompt: "A developer gets Forbidden. Which command checks whether an identity may list Secrets?"
+    options:
+      - "kubectl describe role"
+      - "kubectl auth can-i"
+      - "kubectl get rolebindings"
+      - "kubectl auth whoami"
+    answer: "kubectl auth can-i"
+
+  - id: "x-events-for"
+    type: multiple_choice
+    prompt: "Which command uses the newer events subcommand to list events for one Pod?"
+    options:
+      - "kubectl get events pod/web"
+      - "kubectl logs --events web"
+      - "kubectl events --for pod/web"
+      - "kubectl describe events web"
+    answer: "kubectl events --for pod/web"
+
+  - id: "x-event-ttl"
+    type: multiple_choice
+    prompt: "Events from yesterday's incident no longer appear. What is the most likely reason?"
+    options:
+      - "Rollouts delete all events"
+      - "kubectl hides old events"
+      - "Events are stored only in memory"
+      - "Events expire after 1h by default"
+    answer: "Events expire after 1h by default"
+
+  - id: "x-warning-events"
+    type: multiple_choice
+    prompt: "Which Event type should you filter on to find problems quickly?"
+    options:
+      - "Warning"
+      - "Error"
+      - "Normal"
+      - "Critical"
+    answer: "Warning"
+
+  - id: "x-ephemeral-container"
+    type: multiple_choice
+    prompt: "A distroless container has no shell. What is the best way to inspect it in place?"
+    options:
+      - "Rebuild with a shell"
+      - "kubectl cp a shell in"
+      - "Ephemeral debug container"
+      - "kubectl exec with sh"
+    answer: "Ephemeral debug container"
+
+  - id: "x-debug-target"
+    type: multiple_choice
+    prompt: "Which kubectl debug flag lets the debug container see the app container's processes?"
+    options:
+      - "--attach"
+      - "--share"
+      - "--copy-to"
+      - "--target"
+    answer: "--target"
+
+  - id: "x-debug-copy-to"
+    type: multiple_choice
+    prompt: "You must debug without modifying the production Pod. Which kubectl debug option fits?"
+    options:
+      - "--copy-to"
+      - "--stdin"
+      - "--target"
+      - "--profile"
+    answer: "--copy-to"
+
+  - id: "x-debug-node-host"
+    type: multiple_choice
+    prompt: "In a Pod started with kubectl debug node/worker-1, where is the node's root filesystem mounted?"
+    options:
+      - "/node"
+      - "/host"
+      - "/mnt/node"
+      - "/rootfs"
+    answer: "/host"
+
+  - id: "x-ephemeral-facts"
+    type: multiple_choice
+    prompt: "Which statement about ephemeral containers is true?"
+    options:
+      - "Can expose ports"
+      - "Cannot be removed once added"
+      - "Support readiness probes"
+      - "Restart automatically"
+    answer: "Cannot be removed once added"
+
+  - id: "x-run-temp-pod"
+    type: multiple_choice
+    prompt: "You want a throwaway shell Pod that is deleted when you exit. Which kubectl run flag?"
+    options:
+      - "--dry-run"
+      - "--overrides"
+      - "--rm"
+      - "--restart=Always"
+    answer: "--rm"
+
+  - id: "x-dns-tool"
+    type: multiple_choice
+    prompt: "Which tool in a busybox Pod checks whether a Service name resolves?"
+    options:
+      - "nslookup"
+      - "netstat"
+      - "top"
+      - "traceroute"
+    answer: "nslookup"
+
+  - id: "x-service-no-endpoints"
+    type: multiple_choice
+    prompt: "A Service has no endpoints but its Pods are Running and Ready. What is the most likely cause?"
+    options:
+      - "Wrong ClusterIP"
+      - "Missing Ingress"
+      - "Too many replicas"
+      - "Selector does not match labels"
+    answer: "Selector does not match labels"
+
+  - id: "x-targetport"
+    type: multiple_choice
+    prompt: "A Service has endpoints but connections are refused. The app listens on 8080. Which field should you check?"
+    options:
+      - "sessionAffinity"
+      - "clusterIP"
+      - "nodePort"
+      - "targetPort"
+    answer: "targetPort"
+
+  - id: "x-kubectl-proxy"
+    type: multiple_choice
+    prompt: "Which command exposes the Kubernetes API on localhost:8001?"
+    options:
+      - "kubectl proxy"
+      - "kubectl port-forward"
+      - "kubectl expose"
+      - "kubectl cluster-info"
+    answer: "kubectl proxy"
+
+  - id: "x-create-container-config"
+    type: multiple_choice
+    prompt: "A Pod shows CreateContainerConfigError. What is a likely cause?"
+    options:
+      - "Image tag not found"
+      - "Failing liveness probe"
+      - "Missing ConfigMap or Secret"
+      - "Node out of disk"
+    answer: "Missing ConfigMap or Secret"
+
+  - id: "x-invalid-image-name"
+    type: multiple_choice
+    prompt: "Which status indicates a malformed image reference?"
+    options:
+      - "ErrImagePull"
+      - "InvalidImageName"
+      - "CrashLoopBackOff"
+      - "ImagePullBackOff"
+    answer: "InvalidImageName"
+
+  - id: "x-private-registry"
+    type: multiple_choice
+    prompt: "Image pulls from a private registry fail with unauthorized. What fixes it?"
+    options:
+      - "Raise the memory limit"
+      - "Set imagePullPolicy: Never"
+      - "Add a readiness probe"
+      - "Add imagePullSecrets"
+    answer: "Add imagePullSecrets"
+
+  - id: "x-exit-127"
+    type: multiple_choice
+    prompt: "A container exits immediately with code 127. What is the most likely cause?"
+    options:
+      - "Command not found"
+      - "Probe failure"
+      - "SIGTERM received"
+      - "Out of memory"
+    answer: "Command not found"
+
+  - id: "x-exit-137"
+    type: multiple_choice
+    prompt: "What does container exit code 137 most often indicate?"
+    options:
+      - "Permission denied"
+      - "Killed by SIGKILL"
+      - "Command not found"
+      - "Clean exit"
+    answer: "Killed by SIGKILL"
+
+  - id: "x-phase-succeeded"
+    type: multiple_choice
+    prompt: "A Job's Pod finished with exit code 0 in every container. Which Pod phase is reported?"
+    options:
+      - "Completed"
+      - "Terminated"
+      - "Succeeded"
+      - "Done"
+    answer: "Succeeded"
+
+  - id: "x-phase-pending"
+    type: multiple_choice
+    prompt: "A Pod was accepted but its image is still being pulled. Which Pod phase is reported?"
+    options:
+      - "Pending"
+      - "Running"
+      - "Unknown"
+      - "Waiting"
+    answer: "Pending"
+
+  - id: "x-phase-unknown"
+    type: multiple_choice
+    prompt: "A node lost contact and the Pod's state cannot be obtained. Which phase is reported?"
+    options:
+      - "Failed"
+      - "Evicted"
+      - "Pending"
+      - "Unknown"
+    answer: "Unknown"
+
+  - id: "x-termination-message"
+    type: multiple_choice
+    prompt: "Which terminationMessagePolicy shows the last log lines when the app writes no termination message?"
+    options:
+      - "File"
+      - "OnFailure"
+      - "FallbackToLogsOnError"
+      - "LogsOnly"
+    answer: "FallbackToLogsOnError"
+
+  - id: "x-init-crash"
+    type: multiple_choice
+    prompt: "kubectl get pods shows Init:CrashLoopBackOff. What should you inspect first?"
+    options:
+      - "HPA status"
+      - "Init container logs"
+      - "Ingress rules"
+      - "Service endpoints"
+    answer: "Init container logs"
+
+  - id: "x-stuck-terminating-ns"
+    type: multiple_choice
+    prompt: "A namespace has been stuck in Terminating for an hour. What commonly blocks it?"
+    options:
+      - "Finalizers"
+      - "Labels"
+      - "NetworkPolicies"
+      - "ResourceQuotas"
+    answer: "Finalizers"
+
+  - id: "x-grace-default"
+    type: multiple_choice
+    prompt: "How long does Kubernetes wait by default after SIGTERM before sending SIGKILL?"
+    options:
+      - "60 seconds"
+      - "5 seconds"
+      - "30 seconds"
+      - "10 seconds"
+    answer: "30 seconds"
+
+  - id: "x-failed-scheduling"
+    type: multiple_choice
+    prompt: "A Pod is Pending. Which event reason does describe show when no node fits?"
+    options:
+      - "Unhealthy"
+      - "FailedScheduling"
+      - "FailedMount"
+      - "BackOff"
+    answer: "FailedScheduling"
+
+  - id: "x-unhealthy-event"
+    type: multiple_choice
+    prompt: "Which event reason appears when a container probe fails?"
+    options:
+      - "FailedScheduling"
+      - "Created"
+      - "Pulled"
+      - "Unhealthy"
+    answer: "Unhealthy"
+
+  - id: "x-failed-mount"
+    type: multiple_choice
+    prompt: "A Pod is stuck ContainerCreating and describe shows a volume error. Which event reason is it?"
+    options:
+      - "Unhealthy"
+      - "FailedScheduling"
+      - "Evicted"
+      - "FailedMount"
+    answer: "FailedMount"
+
+  - id: "x-rollout-undo-revision"
+    type: multiple_choice
+    prompt: "Which kubectl rollout undo flag returns a Deployment to revision 3?"
+    options:
+      - "--to-revision=3"
+      - "--rollback=3"
+      - "--undo=3"
+      - "--revision=3"
+    answer: "--to-revision=3"
+
+  - id: "x-rollout-pause"
+    type: multiple_choice
+    prompt: "You will make several Deployment edits and want only one rollout. What do you run first?"
+    options:
+      - "kubectl rollout undo"
+      - "kubectl rollout history"
+      - "kubectl rollout pause"
+      - "kubectl rollout status"
+    answer: "kubectl rollout pause"
+
+  - id: "x-rollout-restart"
+    type: multiple_choice
+    prompt: "Which command recreates all Pods of a Deployment with a rolling update without editing the manifest?"
+    options:
+      - "kubectl rollout status"
+      - "kubectl rollout restart"
+      - "kubectl rollout resume"
+      - "kubectl apply --force"
+    answer: "kubectl rollout restart"
+
+  - id: "x-progress-deadline"
+    type: multiple_choice
+    prompt: "A rollout made no progress within its deadline. Which condition reason appears?"
+    options:
+      - "ReplicaFailure"
+      - "MinimumReplicasUnavailable"
+      - "ProgressDeadlineExceeded"
+      - "RolloutPaused"
+    answer: "ProgressDeadlineExceeded"
+
+  - id: "x-progress-deadline-default"
+    type: multiple_choice
+    prompt: "What is the default progressDeadlineSeconds of a Deployment?"
+    options:
+      - "600"
+      - "3600"
+      - "300"
+      - "60"
+    answer: "600"
+
+  - id: "x-change-cause"
+    type: multiple_choice
+    prompt: "Which annotation fills the CHANGE-CAUSE column in rollout history?"
+    options:
+      - "app.kubernetes.io/version"
+      - "kubernetes.io/change-cause"
+      - "deployment.kubernetes.io/revision"
+      - "kubectl.kubernetes.io/restartedAt"
+    answer: "kubernetes.io/change-cause"
+
+  - id: "x-min-ready"
+    type: multiple_choice
+    prompt: "Which field requires a new Pod to stay ready for some seconds before it counts as available?"
+    options:
+      - "progressDeadlineSeconds"
+      - "initialDelaySeconds"
+      - "periodSeconds"
+      - "minReadySeconds"
+    answer: "minReadySeconds"
+
+  - id: "x-helm-template"
+    type: multiple_choice
+    prompt: "You want to inspect a chart's rendered YAML locally without installing it. Which command?"
+    options:
+      - "helm install"
+      - "helm template"
+      - "helm status"
+      - "helm upgrade"
+    answer: "helm template"
+
+  - id: "x-helm-lint"
+    type: multiple_choice
+    prompt: "Which command catches chart problems before you install it?"
+    options:
+      - "helm lint"
+      - "helm get"
+      - "helm test"
+      - "helm verify"
+    answer: "helm lint"
+
+  - id: "x-helm-rollback"
+    type: multiple_choice
+    prompt: "A helm upgrade broke the app. Which command returns the release to its previous revision?"
+    options:
+      - "helm history"
+      - "helm status"
+      - "helm uninstall"
+      - "helm rollback"
+    answer: "helm rollback"
+
+  - id: "x-helm-get-values"
+    type: multiple_choice
+    prompt: "Which command shows the values a deployed release was installed with?"
+    options:
+      - "helm list"
+      - "helm template"
+      - "helm get values"
+      - "helm show values"
+    answer: "helm get values"
+
+  - id: "x-kubectl-kustomize"
+    type: multiple_choice
+    prompt: "Which command previews rendered Kustomize output without applying it?"
+    options:
+      - "kubectl apply -k"
+      - "kubectl replace"
+      - "kubectl edit"
+      - "kubectl kustomize"
+    answer: "kubectl kustomize"
+
+  - id: "x-client-dry-run"
+    type: multiple_choice
+    prompt: "Which check cannot catch a rejection from an admission webhook?"
+    options:
+      - "kubectl apply"
+      - "--dry-run=client"
+      - "kubectl diff"
+      - "--dry-run=server"
+    answer: "--dry-run=client"
+
+  - id: "x-argocd-degraded"
+    type: multiple_choice
+    prompt: "Argo CD shows an app as Synced but Degraded. What does that mean?"
+    options:
+      - "Matches Git but is unhealthy"
+      - "Sync is in progress"
+      - "Git and cluster differ"
+      - "App removed from Git"
+    answer: "Matches Git but is unhealthy"
+
+  - id: "x-argocd-app-diff"
+    type: multiple_choice
+    prompt: "Which argocd CLI command previews what a sync would change?"
+    options:
+      - "argocd app history"
+      - "argocd app get"
+      - "argocd app diff"
+      - "argocd app list"
+    answer: "argocd app diff"
+
+  - id: "x-argocd-presync"
+    type: multiple_choice
+    prompt: "In Argo CD, a migration Job must run before the new manifests are applied. What do you use?"
+    options:
+      - "PreSync hook"
+      - "PostSync hook"
+      - "Prune option"
+      - "SyncFail hook"
+    answer: "PreSync hook"
+
+  - id: "x-argocd-ignore-diff"
+    type: multiple_choice
+    prompt: "An HPA changes replicas and Argo CD keeps reporting OutOfSync. Which setting addresses it?"
+    options:
+      - "syncWave"
+      - "prune"
+      - "selfHeal"
+      - "ignoreDifferences"
+    answer: "ignoreDifferences"
+
+  - id: "x-flux-reconcile"
+    type: multiple_choice
+    prompt: "You pushed a fix and want Flux to apply it now instead of waiting. Which command?"
+    options:
+      - "flux resume"
+      - "flux bootstrap"
+      - "flux reconcile"
+      - "flux export"
+    answer: "flux reconcile"
+
+  - id: "x-flux-suspend"
+    type: multiple_choice
+    prompt: "During an incident you must stop Flux from reverting a manual hotfix. Which command?"
+    options:
+      - "flux delete"
+      - "flux suspend"
+      - "flux reconcile"
+      - "flux uninstall"
+    answer: "flux suspend"
+
+  - id: "x-gitops-rollback"
+    type: multiple_choice
+    prompt: "In a GitOps workflow, what is the preferred way to roll back a bad release?"
+    options:
+      - "Revert the Git commit"
+      - "Edit live objects"
+      - "kubectl rollout undo"
+      - "Delete the Pods"
+    answer: "Revert the Git commit"
+
+  - id: "x-readyz"
+    type: multiple_choice
+    prompt: "Which API server endpoint reports whether it is ready to serve traffic?"
+    options:
+      - "/version"
+      - "/readyz"
+      - "/metrics"
+      - "/livez"
+    answer: "/readyz"
+
+  - id: "x-verbosity"
+    type: multiple_choice
+    prompt: "Which kubectl flag shows HTTP request contents while debugging?"
+    options:
+      - "--debug"
+      - "--trace"
+      - "-v=8"
+      - "-v=2"
+    answer: "-v=8"
+
+  - id: "x-top-node"
+    type: multiple_choice
+    prompt: "Which command shows current CPU and memory usage per node?"
+    options:
+      - "kubectl cluster-info"
+      - "kubectl get node -o wide"
+      - "kubectl describe node"
+      - "kubectl top node"
+    answer: "kubectl top node"
+
+  - id: "x-latest-pull-policy"
+    type: multiple_choice
+    prompt: "An image uses :latest and imagePullPolicy is unset. Which policy applies?"
+    options:
+      - "IfNotPresent"
+      - "OnFailure"
+      - "Always"
+      - "Never"
+    answer: "Always"
+
+  - id: "x-share-process-ns"
+    type: multiple_choice
+    prompt: "Which Pod field lets a sidecar see the main container's processes?"
+    options:
+      - "shareProcessNamespace"
+      - "hostIPC"
+      - "hostPID"
+      - "privileged"
+    answer: "shareProcessNamespace"

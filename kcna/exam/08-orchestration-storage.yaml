@@ -128,3 +128,623 @@ cards:
       - "StorageClass"
       - "CSI driver"
     answer: "VolumeSnapshot"
+
+  - id: "x-emptydir-memory"
+    type: multiple_choice
+    prompt: "A team wants fast scratch space held in RAM. Which emptyDir setting?"
+    options:
+      - "sizeLimit: 0"
+      - "medium: Memory"
+      - "type: tmpfs"
+      - "readOnly: true"
+    answer: "medium: Memory"
+
+  - id: "x-emptydir-share"
+    type: multiple_choice
+    prompt: "Two containers in one Pod must share temporary files. Which volume type fits best?"
+    options:
+      - "hostPath"
+      - "nfs"
+      - "emptyDir"
+      - "local"
+    answer: "emptyDir"
+
+  - id: "x-emptydir-pod-delete"
+    type: multiple_choice
+    prompt: "A Pod using emptyDir is deleted and recreated by its Deployment. What happens to the emptyDir data?"
+    options:
+      - "It is kept"
+      - "It is snapshotted"
+      - "It moves to a PV"
+      - "It is lost"
+    answer: "It is lost"
+
+  - id: "x-pv-scope"
+    type: multiple_choice
+    prompt: "Which storage object is cluster-scoped?"
+    options:
+      - "PersistentVolume"
+      - "PersistentVolumeClaim"
+      - "VolumeSnapshot"
+      - "ConfigMap"
+    answer: "PersistentVolume"
+
+  - id: "x-pvc-scope"
+    type: multiple_choice
+    prompt: "Which storage object is namespaced?"
+    options:
+      - "PersistentVolume"
+      - "PersistentVolumeClaim"
+      - "StorageClass"
+      - "CSIDriver"
+    answer: "PersistentVolumeClaim"
+
+  - id: "x-released-phase"
+    type: multiple_choice
+    prompt: "The PVC bound to a Retain PV is deleted. Which phase is the PV in now?"
+    options:
+      - "Available"
+      - "Bound"
+      - "Released"
+      - "Lost"
+    answer: "Released"
+
+  - id: "x-reuse-retained"
+    type: multiple_choice
+    prompt: "How can an admin make a Released PV bindable to a new claim?"
+    options:
+      - "Delete the StorageClass"
+      - "Restart the kubelet"
+      - "Set binding to Immediate"
+      - "Remove its claimRef"
+    answer: "Remove its claimRef"
+
+  - id: "x-lost-phase"
+    type: multiple_choice
+    prompt: "Which PVC phase means its bound PV no longer exists?"
+    options:
+      - "Lost"
+      - "Released"
+      - "Failed"
+      - "Pending"
+    answer: "Lost"
+
+  - id: "x-pv-available"
+    type: multiple_choice
+    prompt: "An admin creates a PV that no claim has bound yet. Which phase does it show?"
+    options:
+      - "Pending"
+      - "Available"
+      - "Released"
+      - "Bound"
+    answer: "Available"
+
+  - id: "x-default-binding"
+    type: multiple_choice
+    prompt: "What is a StorageClass's default volumeBindingMode?"
+    options:
+      - "WaitForFirstConsumer"
+      - "Lazy"
+      - "Immediate"
+      - "OnDemand"
+    answer: "Immediate"
+
+  - id: "x-zonal-wffc"
+    type: multiple_choice
+    prompt: "A disk was provisioned in zone A, but the Pod can only run in zone B. Which setting prevents this?"
+    options:
+      - "allowVolumeExpansion"
+      - "reclaimPolicy: Retain"
+      - "volumeMode: Block"
+      - "WaitForFirstConsumer"
+    answer: "WaitForFirstConsumer"
+
+  - id: "x-wffc-pending"
+    type: multiple_choice
+    prompt: "A WaitForFirstConsumer PVC is Pending and no Pod uses it yet. What does this mean?"
+    options:
+      - "Expected behavior"
+      - "Provisioner failure"
+      - "Quota exceeded"
+      - "Missing CSI driver"
+    answer: "Expected behavior"
+
+  - id: "x-dynamic-reclaim"
+    type: multiple_choice
+    prompt: "A StorageClass omits reclaimPolicy. Which policy do its PVs get?"
+    options:
+      - "Retain"
+      - "Delete"
+      - "Recycle"
+      - "Archive"
+    answer: "Delete"
+
+  - id: "x-recycle"
+    type: multiple_choice
+    prompt: "Which reclaim policy is deprecated?"
+    options:
+      - "Retain"
+      - "Delete"
+      - "Recycle"
+      - "Immediate"
+    answer: "Recycle"
+
+  - id: "x-block-mode"
+    type: multiple_choice
+    prompt: "A database needs a raw block device instead of a filesystem. Which PVC setting?"
+    options:
+      - "accessModes: Block"
+      - "medium: Block"
+      - "volumeMode: Raw"
+      - "volumeMode: Block"
+    answer: "volumeMode: Block"
+
+  - id: "x-volumedevices"
+    type: multiple_choice
+    prompt: "With a Block-mode volume, which container field replaces volumeMounts?"
+    options:
+      - "volumeDevices"
+      - "volumeBlocks"
+      - "devices"
+      - "blockMounts"
+    answer: "volumeDevices"
+
+  - id: "x-rwx-use"
+    type: multiple_choice
+    prompt: "Pods on many nodes must all write to shared storage. Which access mode?"
+    options:
+      - "ReadWriteOnce"
+      - "ReadWriteMany"
+      - "ReadOnlyMany"
+      - "ReadWriteOncePod"
+    answer: "ReadWriteMany"
+
+  - id: "x-rox-use"
+    type: multiple_choice
+    prompt: "Many Pods across nodes only need to read the same dataset. Which access mode is enough?"
+    options:
+      - "ReadWriteOnce"
+      - "ReadWriteOncePod"
+      - "ReadOnlyMany"
+      - "ReadWriteMany"
+    answer: "ReadOnlyMany"
+
+  - id: "x-rwo-same-node"
+    type: multiple_choice
+    prompt: "Two Pods on the same node mount one ReadWriteOnce volume. What happens?"
+    options:
+      - "Second Pod fails"
+      - "Volume becomes read-only"
+      - "Volume is cloned"
+      - "Both can mount it"
+    answer: "Both can mount it"
+
+  - id: "x-rwop-enforce"
+    type: multiple_choice
+    prompt: "Only one Pod in the whole cluster may ever write to a volume. Which access mode enforces that?"
+    options:
+      - "ReadWriteOncePod"
+      - "ReadWriteOnce"
+      - "ReadWriteMany"
+      - "ReadOnlyMany"
+    answer: "ReadWriteOncePod"
+
+  - id: "x-multi-attach"
+    type: multiple_choice
+    prompt: "A rescheduled Pod on a new node reports a Multi-Attach error. Which access mode is the volume most likely using?"
+    options:
+      - "ReadWriteMany"
+      - "ReadWriteOnce"
+      - "ReadOnlyMany"
+      - "Filesystem"
+    answer: "ReadWriteOnce"
+
+  - id: "x-shrink"
+    type: multiple_choice
+    prompt: "A user lowers a bound PVC's storage request. What happens?"
+    options:
+      - "The volume shrinks"
+      - "Data is truncated"
+      - "The change is rejected"
+      - "The PV is recreated"
+    answer: "The change is rejected"
+
+  - id: "x-expand-howto"
+    type: multiple_choice
+    prompt: "allowVolumeExpansion is true. How do you grow a dynamically provisioned volume?"
+    options:
+      - "Edit the PV capacity"
+      - "Create a new StorageClass"
+      - "Scale the StatefulSet"
+      - "Increase the PVC request"
+    answer: "Increase the PVC request"
+
+  - id: "x-pvc-protection"
+    type: multiple_choice
+    prompt: "A PVC used by a running Pod is deleted and stays Terminating. Why?"
+    options:
+      - "pvc-protection finalizer"
+      - "Retain reclaim policy"
+      - "Missing StorageClass"
+      - "WaitForFirstConsumer"
+    answer: "pvc-protection finalizer"
+
+  - id: "x-csi-expansion"
+    type: multiple_choice
+    prompt: "What does CSI stand for?"
+    options:
+      - "Cloud Storage Integration"
+      - "Container Storage Interface"
+      - "Container Service Interface"
+      - "Cluster Storage Implementation"
+    answer: "Container Storage Interface"
+
+  - id: "x-csi-node-ds"
+    type: multiple_choice
+    prompt: "How is a CSI driver's node plugin typically deployed?"
+    options:
+      - "Job"
+      - "StatefulSet"
+      - "DaemonSet"
+      - "CronJob"
+    answer: "DaemonSet"
+
+  - id: "x-csi-out-of-tree"
+    type: multiple_choice
+    prompt: "What is a key advantage of CSI over in-tree volume plugins?"
+    options:
+      - "No kubelet needed"
+      - "Only supports NFS"
+      - "Removes the need for PVs"
+      - "Drivers ship outside Kubernetes"
+    answer: "Drivers ship outside Kubernetes"
+
+  - id: "x-external-provisioner"
+    type: multiple_choice
+    prompt: "Which CSI sidecar creates volumes for new PVCs?"
+    options:
+      - "external-provisioner"
+      - "external-attacher"
+      - "node-driver-registrar"
+      - "external-resizer"
+    answer: "external-provisioner"
+
+  - id: "x-external-resizer"
+    type: multiple_choice
+    prompt: "Which CSI sidecar handles volume expansion?"
+    options:
+      - "external-provisioner"
+      - "external-resizer"
+      - "csi-snapshotter"
+      - "external-attacher"
+    answer: "external-resizer"
+
+  - id: "x-node-driver-registrar"
+    type: multiple_choice
+    prompt: "Which CSI sidecar registers the driver with the kubelet?"
+    options:
+      - "external-provisioner"
+      - "external-attacher"
+      - "node-driver-registrar"
+      - "livenessprobe"
+    answer: "node-driver-registrar"
+
+  - id: "x-volumeattachment"
+    type: multiple_choice
+    prompt: "Which object records that a CSI volume is attached to a node?"
+    options:
+      - "CSINode"
+      - "CSIDriver"
+      - "PersistentVolume"
+      - "VolumeAttachment"
+    answer: "VolumeAttachment"
+
+  - id: "x-storage-api-group"
+    type: multiple_choice
+    prompt: "Which API group contains StorageClass?"
+    options:
+      - "storage.k8s.io"
+      - "core"
+      - "apps"
+      - "snapshot.storage.k8s.io"
+    answer: "storage.k8s.io"
+
+  - id: "x-csi-migration"
+    type: multiple_choice
+    prompt: "In-tree awsElasticBlockStore volumes are now served by a CSI driver. Which feature does this?"
+    options:
+      - "FlexVolume"
+      - "CSI migration"
+      - "Volume populators"
+      - "Storage capacity tracking"
+    answer: "CSI migration"
+
+  - id: "x-flexvolume"
+    type: multiple_choice
+    prompt: "Which deprecated out-of-tree plugin mechanism did CSI replace?"
+    options:
+      - "CNI"
+      - "CRI"
+      - "FlexVolume"
+      - "Device plugins"
+    answer: "FlexVolume"
+
+  - id: "x-csistoragecapacity"
+    type: multiple_choice
+    prompt: "Which object lets the scheduler account for remaining CSI capacity per topology segment?"
+    options:
+      - "ResourceQuota"
+      - "CSINode"
+      - "LimitRange"
+      - "CSIStorageCapacity"
+    answer: "CSIStorageCapacity"
+
+  - id: "x-restore-snapshot"
+    type: multiple_choice
+    prompt: "How do you restore data from a VolumeSnapshot?"
+    options:
+      - "New PVC with dataSource"
+      - "kubectl rollout undo"
+      - "Edit the PV"
+      - "Patch the StorageClass"
+    answer: "New PVC with dataSource"
+
+  - id: "x-clone"
+    type: multiple_choice
+    prompt: "A team wants a copy of an existing PVC's data in a new PVC. What do they set?"
+    options:
+      - "volumeMode: Clone"
+      - "dataSource to the PVC"
+      - "reclaimPolicy: Copy"
+      - "claimRef to the PVC"
+    answer: "dataSource to the PVC"
+
+  - id: "x-snapshotclass"
+    type: multiple_choice
+    prompt: "Which object defines the driver and deletionPolicy for snapshots?"
+    options:
+      - "StorageClass"
+      - "VolumeSnapshotContent"
+      - "VolumeSnapshotClass"
+      - "CSIDriver"
+    answer: "VolumeSnapshotClass"
+
+  - id: "x-snapshotcontent-scope"
+    type: multiple_choice
+    prompt: "Which snapshot object is cluster-scoped?"
+    options:
+      - "VolumeSnapshot"
+      - "PersistentVolumeClaim"
+      - "Pod"
+      - "VolumeSnapshotContent"
+    answer: "VolumeSnapshotContent"
+
+  - id: "x-sts-pvc-name"
+    type: multiple_choice
+    prompt: "StatefulSet db has a claim template named data. What is replica 2's PVC name?"
+    options:
+      - "data-db-2"
+      - "db-data-2"
+      - "db-2-data"
+      - "data-2"
+    answer: "data-db-2"
+
+  - id: "x-sts-scale-down"
+    type: multiple_choice
+    prompt: "A StatefulSet scales from 3 to 1 with default settings. What happens to the extra PVCs?"
+    options:
+      - "They are deleted"
+      - "They are retained"
+      - "They are resized"
+      - "They are snapshotted"
+    answer: "They are retained"
+
+  - id: "x-sts-retention-field"
+    type: multiple_choice
+    prompt: "Which StatefulSet field can delete PVCs automatically on scale-down?"
+    options:
+      - "reclaimPolicy"
+      - "podManagementPolicy"
+      - "persistentVolumeClaimRetentionPolicy"
+      - "updateStrategy"
+    answer: "persistentVolumeClaimRetentionPolicy"
+
+  - id: "x-generic-ephemeral"
+    type: multiple_choice
+    prompt: "Each Pod needs StorageClass-provisioned scratch space that is deleted with the Pod. Which volume type?"
+    options:
+      - "hostPath"
+      - "Local PersistentVolume"
+      - "configMap"
+      - "Generic ephemeral volume"
+    answer: "Generic ephemeral volume"
+
+  - id: "x-local-pv"
+    type: multiple_choice
+    prompt: "Which field must every local PersistentVolume set?"
+    options:
+      - "nodeAffinity"
+      - "claimRef"
+      - "mountOptions"
+      - "dataSource"
+    answer: "nodeAffinity"
+
+  - id: "x-local-provisioner"
+    type: multiple_choice
+    prompt: "Which provisioner do StorageClasses for static local PVs use?"
+    options:
+      - "kubernetes.io/host-path"
+      - "kubernetes.io/no-provisioner"
+      - "kubernetes.io/static"
+      - "kubernetes.io/local"
+    answer: "kubernetes.io/no-provisioner"
+
+  - id: "x-hostpath-risk"
+    type: multiple_choice
+    prompt: "Why is hostPath discouraged in multi-tenant clusters?"
+    options:
+      - "Requires a CSI driver"
+      - "Data lost on restart"
+      - "Exposes the node filesystem"
+      - "Only supports RWX"
+    answer: "Exposes the node filesystem"
+
+  - id: "x-hostpath-type"
+    type: multiple_choice
+    prompt: "Which hostPath type creates the directory when it is missing?"
+    options:
+      - "Directory"
+      - "FileOrCreate"
+      - "Socket"
+      - "DirectoryOrCreate"
+    answer: "DirectoryOrCreate"
+
+  - id: "x-subpath-updates"
+    type: multiple_choice
+    prompt: "A ConfigMap is mounted with subPath. After the ConfigMap is updated, the file in the container is unchanged. Why?"
+    options:
+      - "subPath mounts don't update"
+      - "ConfigMaps are immutable"
+      - "The kubelet never syncs"
+      - "The Pod lacks RBAC"
+    answer: "subPath mounts don't update"
+
+  - id: "x-projected"
+    type: multiple_choice
+    prompt: "One directory must contain a Secret, a ConfigMap and a ServiceAccount token. Which volume type?"
+    options:
+      - "downwardAPI"
+      - "projected"
+      - "emptyDir"
+      - "hostPath"
+    answer: "projected"
+
+  - id: "x-downwardapi"
+    type: multiple_choice
+    prompt: "An app needs its own Pod labels as a file. Which volume type?"
+    options:
+      - "projected-labels"
+      - "configMap"
+      - "downwardAPI"
+      - "emptyDir"
+    answer: "downwardAPI"
+
+  - id: "x-secret-tmpfs"
+    type: multiple_choice
+    prompt: "Where does the kubelet store Secret volume files on the node?"
+    options:
+      - "etcd on the node"
+      - "/var/log/pods"
+      - "The image layer"
+      - "tmpfs in memory"
+    answer: "tmpfs in memory"
+
+  - id: "x-configmap-size"
+    type: multiple_choice
+    prompt: "What is the size limit for a ConfigMap's data?"
+    options:
+      - "1 MiB"
+      - "64 KiB"
+      - "10 MiB"
+      - "1 GiB"
+    answer: "1 MiB"
+
+  - id: "x-fsgroup"
+    type: multiple_choice
+    prompt: "A non-root container cannot write to its mounted volume. Which Pod securityContext field helps?"
+    options:
+      - "runAsNonRoot"
+      - "fsGroup"
+      - "privileged"
+      - "readOnlyRootFilesystem"
+    answer: "fsGroup"
+
+  - id: "x-ephemeral-storage"
+    type: multiple_choice
+    prompt: "Which resource name limits a container's local scratch disk usage?"
+    options:
+      - "storage"
+      - "local-disk"
+      - "ephemeral-storage"
+      - "scratch"
+    answer: "ephemeral-storage"
+
+  - id: "x-quota-storage"
+    type: multiple_choice
+    prompt: "Which ResourceQuota key caps the total storage requested by PVCs in a namespace?"
+    options:
+      - "limits.storage"
+      - "storage.capacity"
+      - "persistentvolumes"
+      - "requests.storage"
+    answer: "requests.storage"
+
+  - id: "x-default-sc-admission"
+    type: multiple_choice
+    prompt: "A PVC omits storageClassName but still gets a class. What assigned it?"
+    options:
+      - "DefaultStorageClass admission"
+      - "kube-scheduler"
+      - "CSI node plugin"
+      - "kubelet"
+    answer: "DefaultStorageClass admission"
+
+  - id: "x-empty-class"
+    type: multiple_choice
+    prompt: "A PVC must bind only to a pre-created PV with no class. What storageClassName should it set?"
+    options:
+      - "default"
+      - "Empty string"
+      - "none"
+      - "static"
+    answer: "Empty string"
+
+  - id: "x-rook-maturity"
+    type: multiple_choice
+    prompt: "What is Rook's CNCF maturity level?"
+    options:
+      - "Sandbox"
+      - "Incubating"
+      - "Graduated"
+      - "Archived"
+    answer: "Graduated"
+
+  - id: "x-vitess"
+    type: multiple_choice
+    prompt: "Which CNCF graduated project shards MySQL for horizontal scaling?"
+    options:
+      - "TiKV"
+      - "Rook"
+      - "etcd"
+      - "Vitess"
+    answer: "Vitess"
+
+  - id: "x-tikv"
+    type: multiple_choice
+    prompt: "Which CNCF graduated project is a distributed transactional key-value store?"
+    options:
+      - "TiKV"
+      - "Vitess"
+      - "Longhorn"
+      - "Harbor"
+    answer: "TiKV"
+
+  - id: "x-velero"
+    type: multiple_choice
+    prompt: "A team needs to back up cluster resources and PV data for disaster recovery. Which tool fits?"
+    options:
+      - "Harbor"
+      - "Velero"
+      - "Flux"
+      - "Falco"
+    answer: "Velero"
+
+  - id: "x-volumeattributesclass"
+    type: multiple_choice
+    prompt: "A team wants to raise IOPS on an existing PVC without recreating it. Which object describes the new attributes?"
+    options:
+      - "StorageClass"
+      - "VolumeSnapshotClass"
+      - "VolumeAttributesClass"
+      - "PriorityClass"
+    answer: "VolumeAttributesClass"

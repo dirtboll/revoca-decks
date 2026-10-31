@@ -188,3 +188,957 @@ cards:
   - Same name
   - Same module
   answer: Same type
+- id: mc-res-local-name
+  type: multiple_choice
+  prompt: In resource "aws_s3_bucket" "logs", what is logs?
+  options:
+  - Resource type
+  - Provider alias
+  - Local name
+  - Bucket ID
+  answer: Local name
+- id: mc-res-type-provider
+  type: multiple_choice
+  prompt: Which provider does the resource type azurerm_resource_group use by default?
+  options:
+  - azure
+  - hashicorp
+  - resource
+  - azurerm
+  answer: azurerm
+- id: mc-module-resource-address
+  type: multiple_choice
+  prompt: Which is the address of aws_vpc.main inside the module call network?
+  options:
+  - module.network.aws_vpc.main
+  - network.aws_vpc.main
+  - aws_vpc.network.main
+  - module.aws_vpc.main
+  answer: module.network.aws_vpc.main
+- id: mc-module-output-ref
+  type: multiple_choice
+  prompt: The root module needs output vpc_id from module "network". Which reference?
+  options:
+  - network.vpc_id
+  - module.network.vpc_id
+  - output.network.vpc_id
+  - var.network.vpc_id
+  answer: module.network.vpc_id
+- id: mc-local-ref
+  type: multiple_choice
+  prompt: Which expression reads the local value env_name?
+  options:
+  - locals.env_name
+  - var.env_name
+  - local.env_name
+  - env_name
+  answer: local.env_name
+- id: mc-path-root
+  type: multiple_choice
+  prompt: Which value returns the root module's directory?
+  options:
+  - path.module
+  - path.cwd
+  - terraform.root
+  - path.root
+  answer: path.root
+- id: mc-path-module-file
+  type: multiple_choice
+  prompt: A module reads a file stored next to its own .tf files. Which path prefix should it use?
+  options:
+  - path.module
+  - path.root
+  - path.cwd
+  - terraform.workspace
+  answer: path.module
+- id: mc-data-scenario
+  type: multiple_choice
+  prompt: A team needs the latest vendor AMI ID without managing the image. What should they use?
+  options:
+  - A resource block
+  - A data source
+  - A local value
+  - An output block
+  answer: A data source
+- id: mc-data-deferred
+  type: multiple_choice
+  prompt: A data source argument depends on a value shown as (known after apply). When is it read?
+  options:
+  - During init
+  - During validate
+  - During apply
+  - Never
+  answer: During apply
+- id: mc-data-meta
+  type: multiple_choice
+  prompt: Which meta-argument can a data block use?
+  options:
+  - provisioner
+  - backend
+  - required_providers
+  - count
+  answer: count
+- id: mc-data-in-state
+  type: multiple_choice
+  prompt: Where does Terraform record the results of data sources?
+  options:
+  - In state
+  - Nowhere
+  - In the lock file
+  - In .terraform
+  answer: In state
+- id: mc-foreach-list
+  type: multiple_choice
+  prompt: Variable names is list(string). How do you pass it to for_each?
+  options:
+  - tolist(var.names)
+  - toset(var.names)
+  - var.names[*]
+  - keys(var.names)
+  answer: toset(var.names)
+- id: mc-count-churn
+  type: multiple_choice
+  prompt: Instances come from a list with count. An item in the middle is removed. What happens?
+  options:
+  - Only that one is removed
+  - Nothing changes
+  - Later instances shift
+  - Plan fails
+  answer: Later instances shift
+- id: mc-foreach-stable
+  type: multiple_choice
+  prompt: Which meta-argument keeps instance addresses stable when items are removed?
+  options:
+  - count
+  - depends_on
+  - provider
+  - for_each
+  answer: for_each
+- id: mc-count-and-foreach
+  type: multiple_choice
+  prompt: A resource block sets both count and for_each. What happens?
+  options:
+  - Configuration error
+  - count wins
+  - for_each wins
+  - Both apply
+  answer: Configuration error
+- id: mc-count-conditional
+  type: multiple_choice
+  prompt: Which creates a resource only when var.enabled is true?
+  options:
+  - count = var.enabled
+  - 'count = var.enabled ? 1 : 0'
+  - for_each = var.enabled
+  - enabled = var.enabled
+  answer: 'count = var.enabled ? 1 : 0'
+- id: mc-each-value
+  type: multiple_choice
+  prompt: In for_each over a map, which expression is the current element's value?
+  options:
+  - each.key
+  - count.index
+  - each.value
+  - self.value
+  answer: each.value
+- id: mc-foreach-address
+  type: multiple_choice
+  prompt: Which address refers to the "prod" instance of a for_each resource?
+  options:
+  - aws_instance.app[0]
+  - aws_instance.app.prod
+  - aws_instance.app[*].prod
+  - aws_instance.app["prod"]
+  answer: aws_instance.app["prod"]
+- id: mc-splat-ids
+  type: multiple_choice
+  prompt: Which returns all IDs of aws_instance.web, which uses count?
+  options:
+  - aws_instance.web[*].id
+  - aws_instance.web.id
+  - aws_instance.web[id]
+  - aws_instance.web.*
+  answer: aws_instance.web[*].id
+- id: mc-foreach-values
+  type: multiple_choice
+  prompt: aws_instance.app uses for_each. Which returns a list of all its IDs?
+  options:
+  - aws_instance.app[*].id
+  - values(aws_instance.app)[*].id
+  - keys(aws_instance.app)
+  - aws_instance.app.id
+  answer: values(aws_instance.app)[*].id
+- id: mc-implicit-dep
+  type: multiple_choice
+  prompt: A subnet argument references aws_vpc.main.id. What does Terraform infer?
+  options:
+  - An explicit dependency
+  - A data source
+  - An implicit dependency
+  - A cycle
+  answer: An implicit dependency
+- id: mc-count-name
+  type: multiple_choice
+  prompt: Which name gives instances web-0 and web-1 with count = 2?
+  options:
+  - '"web-${each.key}"'
+  - '"web-${self.index}"'
+  - '"web-${count}"'
+  - '"web-${count.index}"'
+  answer: '"web-${count.index}"'
+- id: mc-provider-meta
+  type: multiple_choice
+  prompt: Which argument makes a resource use the aws.west provider configuration?
+  options:
+  - provider = aws.west
+  - alias = west
+  - region = west
+  - providers = aws.west
+  answer: provider = aws.west
+- id: mc-identifier
+  type: multiple_choice
+  prompt: Which is NOT a valid resource local name?
+  options:
+  - web_1
+  - 1web
+  - web-1
+  - _web
+  answer: 1web
+- id: mc-timeouts
+  type: multiple_choice
+  prompt: Which nested block customizes create and delete time limits for supported resources?
+  options:
+  - lifecycle
+  - provisioner
+  - timeouts
+  - retry
+  answer: timeouts
+- id: mc-in-place
+  type: multiple_choice
+  prompt: Changing only a tag on an existing VM usually plans which action?
+  options:
+  - Replace
+  - No-op
+  - Destroy only
+  - Update in-place
+  answer: Update in-place
+- id: mc-force-new
+  type: multiple_choice
+  prompt: An argument that cannot be updated in place changes. What does the plan show?
+  options:
+  - Replacement
+  - Update in-place
+  - No-op
+  - Import
+  answer: Replacement
+- id: mc-var-no-default
+  type: multiple_choice
+  prompt: A root variable has no default, no value is supplied, and -input=false is set. Result?
+  options:
+  - Uses null
+  - Error
+  - Uses empty string
+  - Prompts anyway
+  answer: Error
+- id: mc-var-default-literal
+  type: multiple_choice
+  prompt: Which is a valid default for a variable?
+  options:
+  - var.region
+  - local.region
+  - '"us-east-1"'
+  - aws_vpc.main.id
+  answer: '"us-east-1"'
+- id: mc-var-reserved
+  type: multiple_choice
+  prompt: Which name cannot be used for an input variable?
+  options:
+  - region
+  - size
+  - tags
+  - count
+  answer: count
+- id: mc-var-precedence-lowest
+  type: multiple_choice
+  prompt: Which variable source has the lowest precedence?
+  options:
+  - Environment variables
+  - terraform.tfvars
+  - '*.auto.tfvars'
+  - -var
+  answer: Environment variables
+- id: mc-tfvars-json
+  type: multiple_choice
+  prompt: Which file loads automatically without -var-file?
+  options:
+  - vars.tfvars
+  - terraform.tfvars.json
+  - prod.tfvars
+  - terraform.vars
+  answer: terraform.tfvars.json
+- id: mc-env-var-name
+  type: multiple_choice
+  prompt: Which environment variable sets input variable db_name?
+  options:
+  - TF_db_name
+  - TERRAFORM_db_name
+  - TF_VAR_db_name
+  - VAR_db_name
+  answer: TF_VAR_db_name
+- id: mc-var-file-order
+  type: multiple_choice
+  prompt: plan -var-file=a.tfvars -var-file=b.tfvars; both set region. Which wins?
+  options:
+  - a.tfvars
+  - Neither
+  - Error
+  - b.tfvars
+  answer: b.tfvars
+- id: mc-undeclared-tfvars
+  type: multiple_choice
+  prompt: terraform.tfvars sets a variable not declared in configuration. Result?
+  options:
+  - Warning
+  - Error
+  - Silently used
+  - Variable created
+  answer: Warning
+- id: mc-undeclared-cli
+  type: multiple_choice
+  prompt: -var sets a variable not declared in configuration. Result?
+  options:
+  - Warning
+  - Error
+  - Ignored
+  - Variable created
+  answer: Error
+- id: mc-input-false
+  type: multiple_choice
+  prompt: Which flag makes Terraform fail instead of prompting for unset variables?
+  options:
+  - -auto-approve
+  - -no-prompt
+  - -input=false
+  - -compact-warnings
+  answer: -input=false
+- id: mc-var-type-omitted
+  type: multiple_choice
+  prompt: A variable block has no type argument. Which type constraint applies?
+  options:
+  - string
+  - map
+  - object
+  - any
+  answer: any
+- id: mc-output-required
+  type: multiple_choice
+  prompt: Which output argument is required?
+  options:
+  - value
+  - description
+  - sensitive
+  - depends_on
+  answer: value
+- id: mc-output-sensitive-error
+  type: multiple_choice
+  prompt: A root output references a sensitive variable without sensitive = true. Result?
+  options:
+  - Redacted automatically
+  - Error
+  - Warning only
+  - Output omitted
+  answer: Error
+- id: mc-output-json
+  type: multiple_choice
+  prompt: A CI script needs all outputs as JSON. Which command?
+  options:
+  - terraform show -outputs
+  - terraform output -raw
+  - terraform output -json
+  - terraform state list
+  answer: terraform output -json
+- id: mc-output-raw
+  type: multiple_choice
+  prompt: A shell script needs one string output without quotes. Which flag?
+  options:
+  - -json
+  - -no-color
+  - -plain
+  - -raw
+  answer: -raw
+- id: mc-child-outputs
+  type: multiple_choice
+  prompt: A child module defines output ip. When is it shown after apply?
+  options:
+  - If the root re-exports it
+  - Always
+  - Only with -json
+  - Never stored
+  answer: If the root re-exports it
+- id: mc-output-sensitive-display
+  type: multiple_choice
+  prompt: How does terraform output show a sensitive value when listing all outputs?
+  options:
+  - '***'
+  - <sensitive>
+  - (hidden)
+  - In plaintext
+  answer: <sensitive>
+- id: mc-output-json-plain
+  type: multiple_choice
+  prompt: Which shows sensitive output values in plain text?
+  options:
+  - terraform plan
+  - terraform apply
+  - terraform output -json
+  - terraform output
+  answer: terraform output -json
+- id: mc-locals-purpose
+  type: multiple_choice
+  prompt: A long tag map is repeated in 10 resources in one module. Best approach?
+  options:
+  - Use an output
+  - Use a data source
+  - Use a provider alias
+  - Define it in locals
+  answer: Define it in locals
+- id: mc-locals-override
+  type: multiple_choice
+  prompt: How can a local value be set from the command line?
+  options:
+  - It cannot
+  - -var
+  - TF_LOCAL_name
+  - -local
+  answer: It cannot
+- id: mc-locals-keyword
+  type: multiple_choice
+  prompt: Which block declares local values?
+  options:
+  - local
+  - locals
+  - variable
+  - values
+  answer: locals
+- id: mc-locals-scope
+  type: multiple_choice
+  prompt: Module A declares local.prefix. Where can it be referenced?
+  options:
+  - Any module
+  - Only the root
+  - Only in module A
+  - Only in outputs
+  answer: Only in module A
+- id: mc-primitive
+  type: multiple_choice
+  prompt: Which is a primitive type?
+  options:
+  - list
+  - object
+  - map
+  - bool
+  answer: bool
+- id: mc-structural
+  type: multiple_choice
+  prompt: Which is a structural type?
+  options:
+  - object
+  - map
+  - set
+  - list
+  answer: object
+- id: mc-map-keys
+  type: multiple_choice
+  prompt: What type are map keys?
+  options:
+  - number
+  - string
+  - any
+  - bool
+  answer: string
+- id: mc-object-type
+  type: multiple_choice
+  prompt: A variable needs name (a string) and port (a number). Which type?
+  options:
+  - map
+  - list
+  - object
+  - set
+  answer: object
+- id: mc-optional-default
+  type: multiple_choice
+  prompt: In object({size = optional(number, 10)}), what is size when omitted?
+  options:
+  - 'null'
+  - '0'
+  - Error
+  - '10'
+  answer: '10'
+- id: mc-set-index
+  type: multiple_choice
+  prompt: Why does var.zones[0] fail when var.zones is set(string)?
+  options:
+  - Sets are unordered
+  - Sets need keys
+  - Index must be a string
+  - Sets are empty
+  answer: Sets are unordered
+- id: mc-number-type
+  type: multiple_choice
+  prompt: Which type keyword covers both 3 and 3.14?
+  options:
+  - float
+  - number
+  - int
+  - decimal
+  answer: number
+- id: mc-null-arg
+  type: multiple_choice
+  prompt: Setting an optional resource argument to null does what?
+  options:
+  - Sets an empty string
+  - Causes an error
+  - Treats it as omitted
+  - Sets it to 0
+  answer: Treats it as omitted
+- id: mc-list-string
+  type: multiple_choice
+  prompt: Which type constraint is a list of strings?
+  options:
+  - list[string]
+  - '[]string'
+  - string[]
+  - list(string)
+  answer: list(string)
+- id: mc-string-concat
+  type: multiple_choice
+  prompt: Which builds "web-1" when var.n is 1?
+  options:
+  - '"web-${var.n}"'
+  - '"web-" + var.n'
+  - concat("web-", var.n)
+  - '"web-%{var.n}"'
+  answer: '"web-${var.n}"'
+- id: mc-for-list
+  type: multiple_choice
+  prompt: Which returns a list of uppercased names?
+  options:
+  - '{for n in var.names : upper(n)}'
+  - '[for n in var.names : upper(n)]'
+  - for(var.names, upper)
+  - upper(var.names)
+  answer: '[for n in var.names : upper(n)]'
+- id: mc-for-map
+  type: multiple_choice
+  prompt: Which for expression produces a map?
+  options:
+  - '[for k, v in var.m : v]'
+  - '[for k in var.m : k]'
+  - '{for k, v in var.m : k => v}'
+  - var.m[*]
+  answer: '{for k, v in var.m : k => v}'
+- id: mc-for-filter
+  type: multiple_choice
+  prompt: Which keyword filters elements in a for expression?
+  options:
+  - where
+  - when
+  - filter
+  - if
+  answer: if
+- id: mc-for-grouping
+  type: multiple_choice
+  prompt: Which symbol groups duplicate keys in a map for expression?
+  options:
+  - '...'
+  - =>
+  - '[*]'
+  - '?'
+  answer: '...'
+- id: mc-for-index
+  type: multiple_choice
+  prompt: 'In [for i, v in var.list : v], what is i?'
+  options:
+  - The value
+  - The index
+  - The key
+  - The length
+  answer: The index
+- id: mc-splat-null
+  type: multiple_choice
+  prompt: What does a [*] splat return when applied to null?
+  options:
+  - 'null'
+  - An error
+  - An empty list
+  - A list with null
+  answer: An empty list
+- id: mc-dynamic-content
+  type: multiple_choice
+  prompt: Inside a dynamic block, where do the generated block's arguments go?
+  options:
+  - body
+  - block
+  - values
+  - content
+  answer: content
+- id: mc-dynamic-iterator
+  type: multiple_choice
+  prompt: In dynamic "setting" with iterator = s, which is the current value?
+  options:
+  - s.value
+  - setting.value
+  - each.value
+  - iterator.value
+  answer: s.value
+- id: mc-dynamic-lifecycle
+  type: multiple_choice
+  prompt: Which nested block can a dynamic block NOT generate?
+  options:
+  - ingress
+  - lifecycle
+  - ebs_block_device
+  - setting
+  answer: lifecycle
+- id: mc-modulo
+  type: multiple_choice
+  prompt: What does 7 % 3 evaluate to?
+  options:
+  - '2'
+  - '0'
+  - '1'
+  - '2.33'
+  answer: '1'
+- id: mc-logical-or
+  type: multiple_choice
+  prompt: Which operator is logical OR?
+  options:
+  - or
+  - '|'
+  - ??
+  - '||'
+  answer: '||'
+- id: mc-heredoc-indent
+  type: multiple_choice
+  prompt: Which heredoc form strips leading indentation?
+  options:
+  - <<-EOT
+  - <<EOT
+  - <<~EOT
+  - <<<EOT
+  answer: <<-EOT
+- id: mc-escape
+  type: multiple_choice
+  prompt: How do you write a literal ${ in a Terraform string?
+  options:
+  - \${
+  - $${
+  - ${{
+  - '%{'
+  answer: $${
+- id: mc-template-directive
+  type: multiple_choice
+  prompt: Which sequence starts a template directive?
+  options:
+  - ${
+  - '{{'
+  - '%{'
+  - <%
+  answer: '%{'
+- id: mc-ellipsis-args
+  type: multiple_choice
+  prompt: Which call returns the largest number in the list var.nums?
+  options:
+  - max(var.nums)
+  - max[var.nums]
+  - max(var.nums[*])
+  - max(var.nums...)
+  answer: max(var.nums...)
+- id: mc-element-wrap
+  type: multiple_choice
+  prompt: What does element(["a","b","c"], 4) return?
+  options:
+  - b
+  - c
+  - a
+  - Error
+  answer: b
+- id: mc-coalesce
+  type: multiple_choice
+  prompt: What does coalesce("", "x", "y") return?
+  options:
+  - y
+  - x
+  - 'null'
+  - Error
+  answer: x
+- id: mc-merge-dup
+  type: multiple_choice
+  prompt: merge({a = 1}, {a = 2}) returns what?
+  options:
+  - '{a = 1}'
+  - Error
+  - '{a = 2}'
+  - '{a = [1, 2]}'
+  answer: '{a = 2}'
+- id: mc-lookup-default
+  type: multiple_choice
+  prompt: lookup({env = "dev"}, "team", "ops") returns what?
+  options:
+  - dev
+  - 'null'
+  - Error
+  - ops
+  answer: ops
+- id: mc-flatten
+  type: multiple_choice
+  prompt: flatten([[1, 2], [3]]) returns what?
+  options:
+  - '[1, 2, 3]'
+  - '[[1, 2], [3]]'
+  - '[1, 2]'
+  - '3'
+  answer: '[1, 2, 3]'
+- id: mc-cidrhost
+  type: multiple_choice
+  prompt: What does cidrhost("10.0.1.0/24", 10) return?
+  options:
+  - 10.0.10.0
+  - 10.0.1.10
+  - 10.0.1.0/10
+  - 10.10.1.0
+  answer: 10.0.1.10
+- id: mc-cidrsubnet
+  type: multiple_choice
+  prompt: What does cidrsubnet("10.0.0.0/16", 8, 1) return?
+  options:
+  - 10.1.0.0/24
+  - 10.0.0.1/16
+  - 10.0.1.0/24
+  - 10.0.8.0/24
+  answer: 10.0.1.0/24
+- id: mc-file-func
+  type: multiple_choice
+  prompt: Which function reads an SSH public key file into a string?
+  options:
+  - templatefile
+  - filebase64
+  - fileexists
+  - file
+  answer: file
+- id: mc-templatefile
+  type: multiple_choice
+  prompt: user_data needs a script file with variables substituted. Which function?
+  options:
+  - templatefile
+  - file
+  - format
+  - jsonencode
+  answer: templatefile
+- id: mc-jsonencode-policy
+  type: multiple_choice
+  prompt: Which function turns an HCL map into a JSON policy string?
+  options:
+  - jsondecode
+  - jsonencode
+  - tostring
+  - yamlencode
+  answer: jsonencode
+- id: mc-yamldecode
+  type: multiple_choice
+  prompt: Which function parses a YAML string into a Terraform value?
+  options:
+  - yamlencode
+  - jsondecode
+  - yamldecode
+  - file
+  answer: yamldecode
+- id: mc-timestamp-diff
+  type: multiple_choice
+  prompt: Why does timestamp() in a tag cause a change on every plan?
+  options:
+  - It is sensitive
+  - It is never known
+  - It reads state
+  - It changes every run
+  answer: It changes every run
+- id: mc-zipmap
+  type: multiple_choice
+  prompt: Which function builds a map from separate key and value lists?
+  options:
+  - zipmap
+  - merge
+  - tomap
+  - transpose
+  answer: zipmap
+- id: mc-toset-dedup
+  type: multiple_choice
+  prompt: What does length(toset(["a","b","a"])) return?
+  options:
+  - '3'
+  - '2'
+  - '1'
+  - Error
+  answer: '2'
+- id: mc-compact
+  type: multiple_choice
+  prompt: Which function removes empty strings from a list of strings?
+  options:
+  - distinct
+  - trimspace
+  - compact
+  - flatten
+  answer: compact
+- id: mc-distinct
+  type: multiple_choice
+  prompt: Which function removes duplicates and still returns a list in original order?
+  options:
+  - compact
+  - toset
+  - sort
+  - distinct
+  answer: distinct
+- id: mc-file-runtime
+  type: multiple_choice
+  prompt: A resource writes out.txt during apply. Can file("out.txt") read it in the same run?
+  options:
+  - 'No'
+  - 'Yes'
+  - Only with depends_on
+  - Only in outputs
+  answer: 'No'
+- id: mc-provider-function
+  type: multiple_choice
+  prompt: Which syntax calls a provider-defined function?
+  options:
+  - NAME.FUNC()
+  - provider::NAME::FUNC()
+  - provider.NAME.FUNC()
+  - func::NAME()
+  answer: provider::NAME::FUNC()
+- id: mc-regexall
+  type: multiple_choice
+  prompt: Which function returns every regex match as a list?
+  options:
+  - regex
+  - split
+  - regexall
+  - replace
+  answer: regexall
+- id: mc-sum
+  type: multiple_choice
+  prompt: What does sum([2, 3, 5]) return?
+  options:
+  - '235'
+  - '5'
+  - Error
+  - '10'
+  answer: '10'
+- id: mc-one-empty
+  type: multiple_choice
+  prompt: What does one([]) return?
+  options:
+  - 'null'
+  - Error
+  - '0'
+  - '[]'
+  answer: 'null'
+- id: mc-keys-order
+  type: multiple_choice
+  prompt: What does keys({b = 1, a = 2}) return?
+  options:
+  - '["b", "a"]'
+  - '["a", "b"]'
+  - '[1, 2]'
+  - '[2, 1]'
+  answer: '["a", "b"]'
+- id: mc-can-vs-try
+  type: multiple_choice
+  prompt: Which function returns a bool rather than a fallback value?
+  options:
+  - try
+  - coalesce
+  - can
+  - lookup
+  answer: can
+- id: mc-filebase64sha256
+  type: multiple_choice
+  prompt: Which function produces a Lambda source_code_hash from a zip file?
+  options:
+  - filemd5
+  - base64encode
+  - sha256
+  - filebase64sha256
+  answer: filebase64sha256
+- id: mc-override-file
+  type: multiple_choice
+  prompt: Which file is merged on top of the rest of the configuration?
+  options:
+  - override.tf
+  - main.tf
+  - variables.tf
+  - terraform.tf
+  answer: override.tf
+- id: mc-file-order
+  type: multiple_choice
+  prompt: Does the order of blocks across .tf files change the result?
+  options:
+  - 'Yes'
+  - 'No'
+  - Only for resources
+  - Only for variables
+  answer: 'No'
+- id: mc-workspace-name
+  type: multiple_choice
+  prompt: Which expression gives the current CLI workspace name?
+  options:
+  - var.workspace
+  - path.workspace
+  - terraform.workspace
+  - local.workspace
+  answer: terraform.workspace
+- id: mc-provisioner-last
+  type: multiple_choice
+  prompt: How does HashiCorp position provisioners?
+  options:
+  - As the preferred method
+  - As required for VMs
+  - As removed in 1.x
+  - As a last resort
+  answer: As a last resort
+- id: mc-local-exec
+  type: multiple_choice
+  prompt: Which provisioner runs a script on the machine running Terraform?
+  options:
+  - local-exec
+  - remote-exec
+  - file
+  - connection
+  answer: local-exec
+- id: mc-provisioner-fail
+  type: multiple_choice
+  prompt: A creation-time provisioner fails. What happens to the resource?
+  options:
+  - Deleted silently
+  - Marked tainted
+  - Ignored
+  - Imported
+  answer: Marked tainted
+- id: mc-tfdata-triggers
+  type: multiple_choice
+  prompt: Which terraform_data argument forces replacement when its value changes?
+  options:
+  - input
+  - triggers
+  - triggers_replace
+  - keepers
+  answer: triggers_replace
+- id: mc-tfdata-null
+  type: multiple_choice
+  prompt: Which built-in resource replaces null_resource without needing a provider?
+  options:
+  - local_file
+  - random_id
+  - time_sleep
+  - terraform_data
+  answer: terraform_data

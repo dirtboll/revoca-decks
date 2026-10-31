@@ -218,3 +218,983 @@ cards:
       - Management agents
       - Access policies
     answer: The CI pipeline
+
+  - id: ex-term-continuous-poll
+    type: multiple_choice
+    prompt: An agent polls Git every 3 minutes and reconciles any difference. How does this relate to "continuous"?
+    options:
+      - It is not continuous
+      - It must be instantaneous
+      - It is continuous
+      - It needs a webhook
+    answer: It is continuous
+
+  - id: ex-term-continuous-not-implied
+    type: multiple_choice
+    prompt: Which property is NOT implied by "continuous" in OpenGitOps?
+    options:
+      - Ongoing
+      - Repeated
+      - Recurring
+      - Instantaneous
+    answer: Instantaneous
+
+  - id: ex-term-continuous-argocd-default
+    type: multiple_choice
+    prompt: What is Argo CD's default Git polling interval?
+    options:
+      - 3 minutes
+      - 30 seconds
+      - 10 minutes
+      - 1 hour
+    answer: 3 minutes
+
+  - id: ex-term-continuous-flux-field
+    type: multiple_choice
+    prompt: Which Flux field sets how often an object is reconciled?
+    options:
+      - spec.schedule
+      - spec.interval
+      - spec.cron
+      - spec.period
+    answer: spec.interval
+
+  - id: ex-term-continuous-oneshot
+    type: multiple_choice
+    prompt: A pipeline runs kubectl apply once per release and never rechecks. What does it lack?
+    options:
+      - A declarative format
+      - Version history
+      - Continuous reconciliation
+      - Access control
+    answer: Continuous reconciliation
+
+  - id: ex-term-continuous-loop-name
+    type: multiple_choice
+    prompt: What is the repeating observe, compare and act cycle called?
+    options:
+      - Release train
+      - Pipeline stage
+      - Batch job
+      - Control loop
+    answer: Control loop
+
+  - id: ex-term-continuous-level
+    type: multiple_choice
+    prompt: Kubernetes controllers act on current state differences, not single events. What is this called?
+    options:
+      - Level-triggered
+      - Edge-triggered
+      - Event-sourced
+      - Cron-driven
+    answer: Level-triggered
+
+  - id: ex-term-imperative-kubectl
+    type: multiple_choice
+    prompt: Which kubectl subcommand is imperative?
+    options:
+      - kubectl apply
+      - kubectl scale
+      - kubectl diff
+      - kubectl explain
+    answer: kubectl scale
+
+  - id: ex-term-declarative-terraform
+    type: multiple_choice
+    prompt: How are Terraform HCL resource blocks best described?
+    options:
+      - Imperative
+      - Procedural
+      - Declarative
+      - Event-driven
+    answer: Declarative
+
+  - id: ex-term-declarative-principle
+    type: multiple_choice
+    prompt: Which principle requires desired state to be expressed declaratively?
+    options:
+      - Versioned and Immutable
+      - Pulled Automatically
+      - Continuously Reconciled
+      - Declarative
+    answer: Declarative
+
+  - id: ex-term-implementation-example
+    type: multiple_choice
+    prompt: Which item is implementation rather than configuration?
+    options:
+      - An API call
+      - A replica count
+      - An image reference
+      - A port number
+    answer: An API call
+
+  - id: ex-term-idempotent
+    type: multiple_choice
+    prompt: Re-applying the same manifest changes nothing. Which property is this?
+    options:
+      - Immutability
+      - Idempotence
+      - Atomicity
+      - Elasticity
+    answer: Idempotence
+
+  - id: ex-term-declarative-omits
+    type: multiple_choice
+    prompt: What does a declarative description leave out?
+    options:
+      - The desired state
+      - Resource names
+      - Procedures to reach the state
+      - Configuration values
+    answer: Procedures to reach the state
+
+  - id: ex-term-desired-indistinguishable
+    type: multiple_choice
+    prompt: Systems recreated from desired state should be what?
+    options:
+      - Byte-for-byte identical
+      - Data-identical
+      - Independently versioned
+      - Behaviourally indistinguishable
+    answer: Behaviourally indistinguishable
+
+  - id: ex-term-desired-recovery
+    type: multiple_choice
+    prompt: Which item can belong to desired state?
+    options:
+      - Backup tool configuration
+      - Database rows
+      - Uploaded user files
+      - Queued messages
+    answer: Backup tool configuration
+
+  - id: ex-term-desired-not-pods
+    type: multiple_choice
+    prompt: Which item is NOT part of desired state?
+    options:
+      - Replica count
+      - Generated pod names
+      - Container image
+      - Resource limits
+    answer: Generated pod names
+
+  - id: ex-term-argocd-target
+    type: multiple_choice
+    prompt: What does Argo CD call the desired state stored in Git?
+    options:
+      - Live state
+      - Sync state
+      - Target state
+      - Health state
+    answer: Target state
+
+  - id: ex-term-argocd-live
+    type: multiple_choice
+    prompt: What does Argo CD call the actual state in the cluster?
+    options:
+      - Target state
+      - Desired state
+      - Rendered state
+      - Live state
+    answer: Live state
+
+  - id: ex-term-desired-secrets
+    type: multiple_choice
+    prompt: Credentials must be in desired state without plaintext in Git. Which tool fits?
+    options:
+      - Sealed Secrets
+      - Plain Secret YAML
+      - Hardcoded env vars
+      - Image labels
+    answer: Sealed Secrets
+
+  - id: ex-term-k8s-spec
+    type: multiple_choice
+    prompt: Which Kubernetes object field holds desired state?
+    options:
+      - status
+      - spec
+      - metadata.uid
+      - kind
+    answer: spec
+
+  - id: ex-term-k8s-status
+    type: multiple_choice
+    prompt: Which Kubernetes object field reports observed state?
+    options:
+      - spec
+      - data
+      - status
+      - apiVersion
+    answer: status
+
+  - id: ex-term-generation
+    type: multiple_choice
+    prompt: Which field increments when an object's spec changes?
+    options:
+      - status.phase
+      - metadata.uid
+      - spec.replicas
+      - metadata.generation
+    answer: metadata.generation
+
+  - id: ex-term-observed-generation
+    type: multiple_choice
+    prompt: Which field shows the spec generation a controller last processed?
+    options:
+      - status.observedGeneration
+      - metadata.resourceVersion
+      - status.conditions
+      - spec.paused
+    answer: status.observedGeneration
+
+  - id: ex-term-drift-outofsync
+    type: multiple_choice
+    prompt: Which Argo CD sync status signals drift?
+    options:
+      - Degraded
+      - OutOfSync
+      - Progressing
+      - Suspended
+    answer: OutOfSync
+
+  - id: ex-term-drift-selfheal
+    type: multiple_choice
+    prompt: Which Argo CD setting automatically reverts drift?
+    options:
+      - prune
+      - allowEmpty
+      - selfHeal
+      - Replace
+    answer: selfHeal
+
+  - id: ex-term-drift-hpa
+    type: multiple_choice
+    prompt: Which Argo CD Application field ignores replica changes made by an HPA?
+    options:
+      - syncOptions
+      - revisionHistoryLimit
+      - destination
+      - ignoreDifferences
+    answer: ignoreDifferences
+
+  - id: ex-term-drift-terraform
+    type: multiple_choice
+    prompt: Which Terraform command reveals drift without changing infrastructure?
+    options:
+      - terraform plan
+      - terraform apply
+      - terraform init
+      - terraform fmt
+    answer: terraform plan
+
+  - id: ex-term-drift-snowflake
+    type: multiple_choice
+    prompt: A server is hand-patched until nobody can reproduce it. What is it called?
+    options:
+      - Golden image
+      - Snowflake server
+      - Phoenix server
+      - Immutable server
+    answer: Snowflake server
+
+  - id: ex-term-drift-not-cause
+    type: multiple_choice
+    prompt: Which action changes desired state rather than causing drift?
+    options:
+      - kubectl edit in prod
+      - A console click change
+      - Merging a reviewed commit
+      - kubectl rollout undo
+    answer: Merging a reviewed commit
+
+  - id: ex-term-drift-in-progress
+    type: multiple_choice
+    prompt: A live resource is still moving away from desired state. Is this drift?
+    options:
+      - Only once it stops
+      - Only if caused manually
+      - Only in production
+      - Yes, drift includes this
+    answer: Yes, drift includes this
+
+  - id: ex-term-drift-compare
+    type: multiple_choice
+    prompt: To detect drift, an agent compares actual state with what?
+    options:
+      - Desired state
+      - Pod logs
+      - CI output
+      - Image registry
+    answer: Desired state
+
+  - id: ex-term-drift-unknown
+    type: multiple_choice
+    prompt: Argo CD cannot compare Git and live state. Which sync status shows?
+    options:
+      - OutOfSync
+      - Unknown
+      - Degraded
+      - Missing
+    answer: Unknown
+
+  - id: ex-term-flux-reconcile-cmd
+    type: multiple_choice
+    prompt: Which command makes Flux reconcile immediately?
+    options:
+      - flux sync
+      - flux apply
+      - flux reconcile
+      - flux refresh
+    answer: flux reconcile
+
+  - id: ex-term-argocd-sync-def
+    type: multiple_choice
+    prompt: In Argo CD terminology, what is a sync?
+    options:
+      - Comparing Git to live state
+      - Pulling images
+      - Merging a pull request
+      - Moving an app to its target state
+    answer: Moving an app to its target state
+
+  - id: ex-term-argocd-refresh-def
+    type: multiple_choice
+    prompt: In Argo CD terminology, what does a refresh do?
+    options:
+      - Compares Git with live state
+      - Applies manifests
+      - Deletes orphans
+      - Rolls back
+    answer: Compares Git with live state
+
+  - id: ex-term-argocd-controller
+    type: multiple_choice
+    prompt: Which Argo CD component compares live and target state?
+    options:
+      - Repo server
+      - Application controller
+      - API server
+      - Dex
+    answer: Application controller
+
+  - id: ex-term-flux-kustomize-controller
+    type: multiple_choice
+    prompt: Which Flux controller applies Kustomization resources?
+    options:
+      - source-controller
+      - helm-controller
+      - kustomize-controller
+      - image-reflector-controller
+    answer: kustomize-controller
+
+  - id: ex-term-reconciliation-intentional
+    type: multiple_choice
+    prompt: A developer merges a new image tag. What triggers reconciliation?
+    options:
+      - Drift from a manual edit
+      - A nightly cron job
+      - A change ticket
+      - Divergence from the new desired state
+    answer: Divergence from the new desired state
+
+  - id: ex-term-prune
+    type: multiple_choice
+    prompt: Which Argo CD option deletes resources removed from Git?
+    options:
+      - prune
+      - selfHeal
+      - allowEmpty
+      - Validate=false
+    answer: prune
+
+  - id: ex-term-flux-suspend
+    type: multiple_choice
+    prompt: Which command pauses Flux reconciliation for maintenance?
+    options:
+      - flux stop
+      - flux suspend
+      - flux pause
+      - flux disable
+    answer: flux suspend
+
+  - id: ex-term-flux-wait
+    type: multiple_choice
+    prompt: Which Flux Kustomization field waits for all applied resources to be ready?
+    options:
+      - prune
+      - force
+      - wait
+      - suspend
+    answer: wait
+
+  - id: ex-term-flux-retry
+    type: multiple_choice
+    prompt: Which Flux field sets the delay before retrying a failed reconcile?
+    options:
+      - interval
+      - timeout
+      - backoff
+      - retryInterval
+    answer: retryInterval
+
+  - id: ex-term-reconciliation-basis
+    type: multiple_choice
+    prompt: Reconciliation actions are based on policies around what?
+    options:
+      - Feedback and prior attempts
+      - Ticket priority
+      - Commit authorship
+      - Image size
+    answer: Feedback and prior attempts
+
+  - id: ex-term-operator
+    type: multiple_choice
+    prompt: A custom resource plus a controller encoding operational knowledge is called what?
+    options:
+      - Admission webhook
+      - Operator
+      - Sidecar
+      - Init container
+    answer: Operator
+
+  - id: ex-term-ssa
+    type: multiple_choice
+    prompt: Which apply method tracks field managers on the API server?
+    options:
+      - Client-side apply
+      - kubectl create
+      - Server-side apply
+      - kubectl replace
+    answer: Server-side apply
+
+  - id: ex-term-runtime-consists
+    type: multiple_choice
+    prompt: What do runtime environments consist of?
+    options:
+      - Git repositories
+      - CI runners
+      - Developer laptops
+      - Resources under management
+    answer: Resources under management
+
+  - id: ex-term-agents-role
+    type: multiple_choice
+    prompt: In a GitOps managed system, what role do Argo CD and Flux play?
+    options:
+      - Management agents
+      - State stores
+      - Access policies
+      - CI systems
+    answer: Management agents
+
+  - id: ex-term-policy-scope
+    type: multiple_choice
+    prompt: Software system policies govern access and management of what?
+    options:
+      - Only Git repositories
+      - Repositories, deployments, runtimes
+      - Only CI jobs
+      - Only container images
+    answer: Repositories, deployments, runtimes
+
+  - id: ex-term-runtime-count
+    type: multiple_choice
+    prompt: How many runtime environments can a GitOps managed system include?
+    options:
+      - Exactly one
+      - At most two
+      - One or more
+      - Zero or one
+    answer: One or more
+
+  - id: ex-term-argocd-app-kind
+    type: multiple_choice
+    prompt: Which Argo CD kind pairs a manifest source with a destination?
+    options:
+      - AppProject
+      - Kustomization
+      - HelmRelease
+      - Application
+    answer: Application
+
+  - id: ex-term-appproject
+    type: multiple_choice
+    prompt: Which Argo CD kind restricts allowed repositories and destinations?
+    options:
+      - AppProject
+      - Application
+      - ConfigMap
+      - ClusterRole
+    answer: AppProject
+
+  - id: ex-term-state-store-def
+    type: multiple_choice
+    prompt: Which system stores immutable versions of desired state?
+    options:
+      - Runtime environment
+      - State store
+      - Management agent
+      - Container runtime
+    answer: State store
+
+  - id: ex-term-state-store-oci
+    type: multiple_choice
+    prompt: Which Flux source kind uses a container registry as the state store?
+    options:
+      - GitRepository
+      - HelmRelease
+      - OCIRepository
+      - Kustomization
+    answer: OCIRepository
+
+  - id: ex-term-state-store-bucket
+    type: multiple_choice
+    prompt: Which Flux source kind reads from S3-compatible storage?
+    options:
+      - OCIRepository
+      - GitRepository
+      - HelmRelease
+      - Bucket
+    answer: Bucket
+
+  - id: ex-term-state-store-helmrepo
+    type: multiple_choice
+    prompt: Which Flux source kind points at a Helm chart repository?
+    options:
+      - HelmRepository
+      - HelmRelease
+      - Kustomization
+      - GitRepository
+    answer: HelmRepository
+
+  - id: ex-term-state-store-alternative
+    type: multiple_choice
+    prompt: Which systems may replace Git as a state store?
+    options:
+      - Only GitHub
+      - Any that meet the criteria
+      - Only Subversion
+      - None, Git is required
+    answer: Any that meet the criteria
+
+  - id: ex-term-state-store-unsuitable
+    type: multiple_choice
+    prompt: Which is least suitable as a GitOps state store?
+    options:
+      - A Git repository
+      - An OCI registry
+      - A mutable shared folder
+      - A versioned object bucket
+    answer: A mutable shared folder
+
+  - id: ex-term-branch-protection
+    type: multiple_choice
+    prompt: Which Git feature enforces review before changes land on main?
+    options:
+      - Local Git hooks
+      - Shallow clones
+      - Submodules
+      - Branch protection
+    answer: Branch protection
+
+  - id: ex-term-force-push
+    type: multiple_choice
+    prompt: Which action breaks complete version history?
+    options:
+      - Force-pushing rewritten history
+      - git revert
+      - Merging a pull request
+      - Tagging a release
+    answer: Force-pushing rewritten history
+
+  - id: ex-term-flux-verify
+    type: multiple_choice
+    prompt: Which Flux GitRepository field checks commit signatures?
+    options:
+      - secretRef
+      - verify
+      - ref
+      - ignore
+    answer: verify
+
+  - id: ex-term-audit-trail
+    type: multiple_choice
+    prompt: What gives a Git state store its audit trail?
+    options:
+      - Image layers
+      - Pod logs
+      - Commit history
+      - Node labels
+    answer: Commit history
+
+  - id: ex-term-commit-sha
+    type: multiple_choice
+    prompt: What immutably identifies a desired-state version in Git?
+    options:
+      - Branch name
+      - Tag name
+      - Repository URL
+      - Commit SHA
+    answer: Commit SHA
+
+  - id: ex-term-name-origin
+    type: multiple_choice
+    prompt: Where does the name GitOps come from?
+    options:
+      - The Git state store
+      - The GitHub company
+      - Git hooks
+      - Gitea
+    answer: The Git state store
+
+  - id: ex-term-audit-scenario
+    type: multiple_choice
+    prompt: An auditor asks who changed production config last month. What answers this?
+    options:
+      - Pod logs
+      - State store version history
+      - Node metrics
+      - Image cache
+    answer: State store version history
+
+  - id: ex-term-monorepo
+    type: multiple_choice
+    prompt: One repository holds manifests for all apps and environments. What is this?
+    options:
+      - Polyrepo
+      - Fork
+      - Monorepo
+      - Submodule
+    answer: Monorepo
+
+  - id: ex-term-merge-request
+    type: multiple_choice
+    prompt: What is GitLab's equivalent of a pull request?
+    options:
+      - Patch set
+      - Change list
+      - Push request
+      - Merge request
+    answer: Merge request
+
+  - id: ex-term-multi-source
+    type: multiple_choice
+    prompt: Which Argo CD Application field combines several repositories?
+    options:
+      - sources
+      - destinations
+      - sourceRepos
+      - targets
+    answer: sources
+
+  - id: ex-term-control-theory
+    type: multiple_choice
+    prompt: GitOps feedback follows which discipline?
+    options:
+      - Game theory
+      - Control theory
+      - Queueing theory
+      - Graph theory
+    answer: Control theory
+
+  - id: ex-term-closed-loop
+    type: multiple_choice
+    prompt: In which kind of loop does GitOps operate?
+    options:
+      - Open loop
+      - Infinite loop
+      - Closed loop
+      - Event loop
+    answer: Closed loop
+
+  - id: ex-term-open-loop
+    type: multiple_choice
+    prompt: Which is an open-loop process?
+    options:
+      - Argo CD self-heal
+      - Flux reconciliation
+      - A Kubernetes controller
+      - A fire-and-forget deploy script
+    answer: A fire-and-forget deploy script
+
+  - id: ex-term-feedback-actions
+    type: multiple_choice
+    prompt: Besides alerts and adding resources, which feedback action does the glossary list?
+    options:
+      - Automatic rollback
+      - Rewriting history
+      - Disabling RBAC
+      - Deleting logs
+    answer: Automatic rollback
+
+  - id: ex-term-degraded
+    type: multiple_choice
+    prompt: Which Argo CD health status means a resource has failed?
+    options:
+      - Progressing
+      - Degraded
+      - Suspended
+      - OutOfSync
+    answer: Degraded
+
+  - id: ex-term-progressing
+    type: multiple_choice
+    prompt: A Deployment is still rolling out. Which Argo CD health status appears?
+    options:
+      - Degraded
+      - Missing
+      - Progressing
+      - Healthy
+    answer: Progressing
+
+  - id: ex-term-missing
+    type: multiple_choice
+    prompt: A resource in Git does not exist in the cluster. Which Argo CD health status appears?
+    options:
+      - Suspended
+      - Degraded
+      - Progressing
+      - Missing
+    answer: Missing
+
+  - id: ex-term-suspended
+    type: multiple_choice
+    prompt: A CronJob is paused. Which Argo CD health status appears?
+    options:
+      - Suspended
+      - Missing
+      - Degraded
+      - Progressing
+    answer: Suspended
+
+  - id: ex-term-flux-notif
+    type: multiple_choice
+    prompt: Which Flux controller forwards events to Slack?
+    options:
+      - source-controller
+      - notification-controller
+      - kustomize-controller
+      - helm-controller
+    answer: notification-controller
+
+  - id: ex-term-flux-ready
+    type: multiple_choice
+    prompt: Which Flux condition type reports a successful reconcile?
+    options:
+      - Synced
+      - Healthy
+      - Ready
+      - Available
+    answer: Ready
+
+  - id: ex-term-prometheus
+    type: multiple_choice
+    prompt: Which tool typically scrapes GitOps controller metrics?
+    options:
+      - Fluentd
+      - Jaeger
+      - Vault
+      - Prometheus
+    answer: Prometheus
+
+  - id: ex-term-lua
+    type: multiple_choice
+    prompt: In what language are Argo CD custom health checks written?
+    options:
+      - Lua
+      - Rego
+      - CEL
+      - Bash
+    answer: Lua
+
+  - id: ex-term-allowempty
+    type: multiple_choice
+    prompt: Which Argo CD field permits pruning all resources when the source is empty?
+    options:
+      - prune
+      - allowEmpty
+      - selfHeal
+      - PruneLast
+    answer: allowEmpty
+
+  - id: ex-term-rollback-undo-selfheal
+    type: multiple_choice
+    prompt: Someone runs kubectl rollout undo on an Argo CD app with selfHeal. What follows?
+    options:
+      - Git is updated automatically
+      - The app is deleted
+      - Argo CD reapplies the Git version
+      - Argo CD disables sync
+    answer: Argo CD reapplies the Git version
+
+  - id: ex-term-rollback-auto-blocked
+    type: multiple_choice
+    prompt: Why would argocd app rollback be refused?
+    options:
+      - The repo is public
+      - The app is Healthy
+      - The app has labels
+      - Automated sync is enabled
+    answer: Automated sync is enabled
+
+  - id: ex-term-rollback-shared-branch
+    type: multiple_choice
+    prompt: Which rollback approach suits a shared state store branch?
+    options:
+      - git revert
+      - git reset --hard
+      - git rebase -i
+      - git commit --amend
+    answer: git revert
+
+  - id: ex-term-rollback-latest
+    type: multiple_choice
+    prompt: Why does the latest tag hinder rollback?
+    options:
+      - It is too long
+      - It is mutable
+      - It is signed
+      - It is immutable
+    answer: It is mutable
+
+  - id: ex-term-rollback-digest
+    type: multiple_choice
+    prompt: Which reference guarantees a rollback restores the exact image?
+    options:
+      - latest tag
+      - Branch name
+      - Image digest
+      - Chart name
+    answer: Image digest
+
+  - id: ex-term-rollback-helm
+    type: multiple_choice
+    prompt: Which HelmRelease remediation strategy reverts a failed upgrade?
+    options:
+      - uninstall
+      - retry
+      - ignore
+      - rollback
+    answer: rollback
+
+  - id: ex-term-rollback-history-cmd
+    type: multiple_choice
+    prompt: Which command lists an Argo CD application's deployment history?
+    options:
+      - argocd app history
+      - argocd app logs
+      - argocd app list
+      - argocd app wait
+    answer: argocd app history
+
+  - id: ex-term-rollback-converge
+    type: multiple_choice
+    prompt: After a git revert, what returns the cluster to the old version?
+    options:
+      - A manual kubectl apply
+      - Reconciliation
+      - A CI push
+      - A node restart
+    answer: Reconciliation
+
+  - id: ex-term-coined
+    type: multiple_choice
+    prompt: Who coined the term GitOps?
+    options:
+      - Google
+      - Red Hat
+      - Weaveworks
+      - Docker
+    answer: Weaveworks
+
+  - id: ex-term-opengitops
+    type: multiple_choice
+    prompt: Which project defines the GitOps principles?
+    options:
+      - Argo
+      - Flux
+      - Tekton
+      - OpenGitOps
+    answer: OpenGitOps
+
+  - id: ex-term-principle-count
+    type: multiple_choice
+    prompt: How many principles does OpenGitOps v1.0.0 define?
+    options:
+      - Four
+      - Three
+      - Five
+      - Six
+    answer: Four
+
+  - id: ex-term-pull-agent-location
+    type: multiple_choice
+    prompt: Where does the agent run in pull-based GitOps?
+    options:
+      - In the CI runner
+      - Inside the target environment
+      - On a developer laptop
+      - On the Git server
+    answer: Inside the target environment
+
+  - id: ex-term-ci-no-creds
+    type: multiple_choice
+    prompt: In pull-based GitOps, which system needs no cluster credentials?
+    options:
+      - Argo CD
+      - Flux
+      - The CI pipeline
+      - The reconciliation agent
+    answer: The CI pipeline
+
+  - id: ex-term-webhook-pull
+    type: multiple_choice
+    prompt: Flux gets a Git webhook and then fetches the repo itself. Which model is this?
+    options:
+      - Pure push
+      - Manual deployment
+      - Imperative push
+      - Pull, triggered by an event
+    answer: Pull, triggered by an event
+
+  - id: ex-term-iac
+    type: multiple_choice
+    prompt: What does IaC stand for?
+    options:
+      - Infrastructure as Code
+      - Integration as Code
+      - Images as Containers
+      - Infrastructure and Config
+    answer: Infrastructure as Code
+
+  - id: ex-term-cac
+    type: multiple_choice
+    prompt: In the CGOA curriculum, what does CaC stand for?
+    options:
+      - Compliance as Code
+      - Configuration as Code
+      - Containers as Code
+      - Clusters as Code
+    answer: Configuration as Code
+
+  - id: ex-term-oci
+    type: multiple_choice
+    prompt: What does OCI stand for?
+    options:
+      - Open Cloud Interface
+      - Open Compute Index
+      - Open Container Initiative
+      - Open Cluster Image
+    answer: Open Container Initiative
+
+  - id: ex-term-immutable-infra
+    type: multiple_choice
+    prompt: Replacing servers instead of patching them is called what?
+    options:
+      - Mutable infrastructure
+      - Snowflake infrastructure
+      - Pet infrastructure
+      - Immutable infrastructure
+    answer: Immutable infrastructure

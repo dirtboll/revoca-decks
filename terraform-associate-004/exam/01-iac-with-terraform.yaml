@@ -116,3 +116,543 @@ cards:
   - Snowflake servers
   - Manual runbooks
   answer: Infrastructure as Code
+- id: mc-imperative-script
+  type: multiple_choice
+  prompt: A script runs create-VM commands in a fixed order. Which model is this?
+  options:
+  - Declarative
+  - Imperative
+  - Idempotent
+  - Immutable
+  answer: Imperative
+- id: mc-aws-only-iac
+  type: multiple_choice
+  prompt: Which IaC tool manages only AWS resources?
+  options:
+  - Terraform
+  - Packer
+  - CloudFormation
+  - Ansible
+  answer: CloudFormation
+- id: mc-image-builder
+  type: multiple_choice
+  prompt: Which HashiCorp tool builds golden machine images?
+  options:
+  - Vault
+  - Consul
+  - Nomad
+  - Packer
+  answer: Packer
+- id: mc-config-mgmt-tool
+  type: multiple_choice
+  prompt: Which is primarily a configuration management tool?
+  options:
+  - Ansible
+  - Terraform
+  - CloudFormation
+  - Packer
+  answer: Ansible
+- id: mc-native-language
+  type: multiple_choice
+  prompt: Which language is native Terraform configuration written in?
+  options:
+  - YAML
+  - HCL
+  - XML
+  - TOML
+  answer: HCL
+- id: mc-alt-syntax
+  type: multiple_choice
+  prompt: Which alternative syntax can Terraform configuration files use?
+  options:
+  - YAML
+  - INI
+  - JSON
+  - XML
+  answer: JSON
+- id: mc-json-extension
+  type: multiple_choice
+  prompt: Which extension marks a JSON-syntax configuration file?
+  options:
+  - .json.tf
+  - .tfvars
+  - .hcl
+  - .tf.json
+  answer: .tf.json
+- id: mc-outage-strategy
+  type: multiple_choice
+  prompt: A team must keep serving users if one cloud provider has a full outage. Which strategy helps?
+  options:
+  - Multi-cloud deployment
+  - Single-region deployment
+  - Larger instance sizes
+  - Manual failover runbooks
+  answer: Multi-cloud deployment
+- id: mc-console-edit
+  type: multiple_choice
+  prompt: An engineer edits a managed security group in the console. What has occurred?
+  options:
+  - State locking
+  - Drift
+  - Refresh
+  - Provider aliasing
+  answer: Drift
+- id: mc-next-plan-after-edit
+  type: multiple_choice
+  prompt: After that console edit, what will the next normal plan propose?
+  options:
+  - Keep the console change
+  - Delete the state file
+  - Revert to configuration
+  - Lock the workspace
+  answer: Revert to configuration
+- id: mc-detect-drift-only
+  type: multiple_choice
+  prompt: Which command shows drift without proposing infrastructure changes?
+  options:
+  - terraform apply -auto-approve
+  - terraform fmt -check
+  - terraform init -upgrade
+  - terraform plan -refresh-only
+  answer: terraform plan -refresh-only
+- id: mc-block-order
+  type: multiple_choice
+  prompt: Resource blocks are written in a different order than they must be created. What happens?
+  options:
+  - The graph sets the order
+  - File order is used
+  - Terraform errors out
+  - Alphabetical order is used
+  answer: The graph sets the order
+- id: mc-immutable-def
+  type: multiple_choice
+  prompt: Which describes immutable infrastructure?
+  options:
+  - Patch servers in place
+  - Replace instead of modify
+  - Fix servers over SSH
+  - Upgrade by hand
+  answer: Replace instead of modify
+- id: mc-count-decrease
+  type: multiple_choice
+  prompt: A resource's count changes from 5 to 3. What does the plan propose?
+  options:
+  - Destroy 5, create 3
+  - Create 3 instances
+  - Destroy 2 instances
+  - No changes
+  answer: Destroy 2 instances
+- id: mc-count-reapply
+  type: multiple_choice
+  prompt: A configuration with count = 3 is applied twice unchanged. How many instances exist?
+  options:
+  - '6'
+  - '9'
+  - '0'
+  - '3'
+  answer: '3'
+- id: mc-multi-cloud-value
+  type: multiple_choice
+  prompt: What does Terraform give a multi-cloud team?
+  options:
+  - One workflow for all clouds
+  - Auto-translated resources
+  - A universal VM type
+  - Built-in cloud failover
+  answer: One workflow for all clouds
+- id: mc-not-multicloud-reason
+  type: multiple_choice
+  prompt: Which is NOT a real reason to use Terraform for multi-cloud?
+  options:
+  - One consistent workflow
+  - Automatic resource translation
+  - Cross-cloud dependencies
+  - Many available providers
+  answer: Automatic resource translation
+- id: mc-hybrid-vsphere
+  type: multiple_choice
+  prompt: How does Terraform manage on-premises vSphere in a hybrid setup?
+  options:
+  - SSH agent
+  - Local backend
+  - vSphere provider
+  - Sentinel policy
+  answer: vSphere provider
+- id: mc-self-hosted-hcp
+  type: multiple_choice
+  prompt: Which product is the self-hosted distribution of HCP Terraform?
+  options:
+  - Terraform CLI
+  - Terraform Registry
+  - HCP Vault
+  - Terraform Enterprise
+  answer: Terraform Enterprise
+- id: mc-former-name
+  type: multiple_choice
+  prompt: What was HCP Terraform formerly called?
+  options:
+  - Terraform Cloud
+  - Terraform Online
+  - Terraform Hub
+  - Terraform Portal
+  answer: Terraform Cloud
+- id: mc-hashicorp-policy
+  type: multiple_choice
+  prompt: Which policy-as-code framework is made by HashiCorp?
+  options:
+  - Open Policy Agent
+  - Sentinel
+  - Kyverno
+  - Checkov
+  answer: Sentinel
+- id: mc-config-home
+  type: multiple_choice
+  prompt: Where should team Terraform configuration live?
+  options:
+  - Shared drive
+  - Email threads
+  - Version control
+  - One laptop
+  answer: Version control
+- id: mc-after-write
+  type: multiple_choice
+  prompt: Which core workflow stage follows Write?
+  options:
+  - Apply
+  - Destroy
+  - Import
+  - Plan
+  answer: Plan
+- id: mc-initialize-step
+  type: multiple_choice
+  prompt: Which deployment step installs the plugins Terraform needs?
+  options:
+  - Initialize
+  - Author
+  - Scope
+  - Apply
+  answer: Initialize
+- id: mc-scope-step
+  type: multiple_choice
+  prompt: Which deployment step identifies the infrastructure a project needs?
+  options:
+  - Author
+  - Scope
+  - Plan
+  - Apply
+  answer: Scope
+- id: mc-author-step
+  type: multiple_choice
+  prompt: Which deployment step comes right after Scope?
+  options:
+  - Initialize
+  - Plan
+  - Author
+  - Apply
+  answer: Author
+- id: mc-declarative-advantage
+  type: multiple_choice
+  prompt: Why is declarative configuration safer to rerun than a create script?
+  options:
+  - It needs strict ordering
+  - It requires host agents
+  - It runs only once
+  - It accounts for current state
+  answer: It accounts for current state
+- id: mc-install-packages
+  type: multiple_choice
+  prompt: Which tool category best installs packages inside existing servers?
+  options:
+  - Configuration management
+  - Infrastructure provisioning
+  - Image building
+  - Policy as code
+  answer: Configuration management
+- id: mc-provisioners
+  type: multiple_choice
+  prompt: How does HashiCorp recommend treating provisioners?
+  options:
+  - As the default choice
+  - As a last resort
+  - As required for VMs
+  - As a module replacement
+  answer: As a last resort
+- id: mc-puppet-model
+  type: multiple_choice
+  prompt: Which model do Chef and Puppet traditionally use?
+  options:
+  - Agentless push
+  - API-only calls
+  - Agent-based pull
+  - Serverless events
+  answer: Agent-based pull
+- id: mc-state-role
+  type: multiple_choice
+  prompt: What does Terraform state primarily let Terraform do?
+  options:
+  - Store cloud credentials
+  - Run host agents
+  - Format code
+  - Map config to real objects
+  answer: Map config to real objects
+- id: mc-automation-env
+  type: multiple_choice
+  prompt: Which environment variable adjusts Terraform output for CI pipelines?
+  options:
+  - TF_IN_AUTOMATION
+  - TF_LOG
+  - TF_INPUT
+  - TF_CLI_ARGS
+  answer: TF_IN_AUTOMATION
+- id: mc-snowflake
+  type: multiple_choice
+  prompt: What is a snowflake server?
+  options:
+  - Auto-scaled node
+  - Unique hand-built server
+  - Container image
+  - Serverless function
+  answer: Unique hand-built server
+- id: mc-cattle
+  type: multiple_choice
+  prompt: In pets vs cattle, what happens to cattle servers when they fail?
+  options:
+  - They are nursed back
+  - They are renamed
+  - They are replaced
+  - They are snapshotted
+  answer: They are replaced
+- id: mc-exam-version
+  type: multiple_choice
+  prompt: Which Terraform version does the Associate 004 exam test?
+  options:
+  - '1.3'
+  - '1.5'
+  - '1.10'
+  - '1.12'
+  answer: '1.12'
+- id: mc-003-version
+  type: multiple_choice
+  prompt: Which Terraform version did the Associate 003 exam test?
+  options:
+  - '1.3'
+  - '1.12'
+  - '0.15'
+  - '1.0'
+  answer: '1.3'
+- id: mc-new-004-topic
+  type: multiple_choice
+  prompt: Which topic is new in the 004 exam objectives?
+  options:
+  - Provider aliases
+  - Ephemeral values
+  - terraform fmt
+  - Local backend
+  answer: Ephemeral values
+- id: mc-new-004-hcp
+  type: multiple_choice
+  prompt: Which HCP Terraform objective was added in 004?
+  options:
+  - Sentinel mocks
+  - Enterprise installs
+  - Workspaces and projects
+  - Agent pools
+  answer: Workspaces and projects
+- id: mc-new-004-lifecycle
+  type: multiple_choice
+  prompt: Which lifecycle rule joined depends_on in the new 004 objective 4f?
+  options:
+  - prevent_destroy
+  - ignore_changes
+  - replace_triggered_by
+  - create_before_destroy
+  answer: create_before_destroy
+- id: mc-new-004-validation
+  type: multiple_choice
+  prompt: Which skill does new 004 objective 4g cover?
+  options:
+  - Custom conditions
+  - Provider caching
+  - State encryption
+  - Module publishing
+  answer: Custom conditions
+- id: mc-credential-validity
+  type: multiple_choice
+  prompt: How long is the Terraform Associate credential valid?
+  options:
+  - 1 year
+  - 2 years
+  - 3 years
+  - Lifetime
+  answer: 2 years
+- id: mc-exam-length
+  type: multiple_choice
+  prompt: How long is the Terraform Associate 004 exam?
+  options:
+  - 30 minutes
+  - 2 hours
+  - 1 hour
+  - 90 minutes
+  answer: 1 hour
+- id: mc-scope-of-terraform
+  type: multiple_choice
+  prompt: Which statement about Terraform's scope is true?
+  options:
+  - Only manages VMs
+  - Only manages AWS
+  - Only manages containers
+  - Manages IaaS, PaaS, and SaaS
+  answer: Manages IaaS, PaaS, and SaaS
+- id: mc-self-documenting
+  type: multiple_choice
+  prompt: What makes IaC self-documenting?
+  options:
+  - Config describes resources
+  - Auto-generated wikis
+  - Console screenshots
+  - Change tickets
+  answer: Config describes resources
+- id: mc-reuse-pattern
+  type: multiple_choice
+  prompt: A team reuses one VPC pattern across ten projects. What should it package the pattern as?
+  options:
+  - Workspace
+  - Module
+  - Provisioner
+  - Backend
+  answer: Module
+- id: mc-env-sizes
+  type: multiple_choice
+  prompt: One configuration deploys small dev and large prod instances. What supplies the sizes?
+  options:
+  - Provider aliases
+  - Provisioners
+  - Input variables
+  - The lock file
+  answer: Input variables
+- id: mc-approval-practice
+  type: multiple_choice
+  prompt: A team wants every infrastructure change approved before it runs. Which practice fits?
+  options:
+  - Use apply -auto-approve
+  - Edit in the console
+  - Disable state
+  - Review plans in pull requests
+  answer: Review plans in pull requests
+- id: mc-distribution
+  type: multiple_choice
+  prompt: How is the Terraform CLI distributed?
+  options:
+  - Single binary
+  - JVM application
+  - Python package
+  - Docker image only
+  answer: Single binary
+- id: mc-written-in
+  type: multiple_choice
+  prompt: In which language is Terraform written?
+  options:
+  - Python
+  - Go
+  - Java
+  - Ruby
+  answer: Go
+- id: mc-hcp-acronym
+  type: multiple_choice
+  prompt: What does HCP stand for?
+  options:
+  - Hybrid Cloud Provider
+  - Hosted Config Plane
+  - HashiCorp Cloud Platform
+  - HashiCorp Control Panel
+  answer: HashiCorp Cloud Platform
+- id: mc-bicep
+  type: multiple_choice
+  prompt: Which Azure-native IaC language compiles to ARM templates?
+  options:
+  - Rego
+  - Sentinel
+  - HCL
+  - Bicep
+  answer: Bicep
+- id: mc-no-changes-msg
+  type: multiple_choice
+  prompt: What does plan report first when infrastructure matches configuration?
+  options:
+  - No changes
+  - Apply complete
+  - Plan failed
+  - Refresh only
+  answer: No changes
+- id: mc-error-prone
+  type: multiple_choice
+  prompt: Which approach is MOST error-prone?
+  options:
+  - Versioned modules
+  - Manual console clicks
+  - Reviewed plans
+  - Automated pipelines
+  answer: Manual console clicks
+- id: mc-cross-cloud-ref
+  type: multiple_choice
+  prompt: An Azure DNS record references an AWS load balancer attribute. What does Terraform do?
+  options:
+  - Creates both in parallel
+  - Fails on cross-provider use
+  - Creates the load balancer first
+  - Requires two configurations
+  answer: Creates the load balancer first
+- id: mc-vendor-lockin
+  type: multiple_choice
+  prompt: Which statement about Terraform and vendor lock-in is true?
+  options:
+  - It requires AWS
+  - It requires HCP Terraform
+  - It requires host agents
+  - It works across many vendors
+  answer: It works across many vendors
+- id: mc-read-existing
+  type: multiple_choice
+  prompt: Which block reads existing infrastructure that Terraform does not manage?
+  options:
+  - data
+  - resource
+  - output
+  - locals
+  answer: data
+- id: mc-secrets-product
+  type: multiple_choice
+  prompt: Which HashiCorp product supplies secrets to Terraform through a provider?
+  options:
+  - Consul
+  - Vault
+  - Nomad
+  - Packer
+  answer: Vault
+- id: mc-root-module-files
+  type: multiple_choice
+  prompt: Which files make up the root module?
+  options:
+  - All files recursively
+  - Only main.tf
+  - .tf files in the working directory
+  - Only the modules folder
+  answer: .tf files in the working directory
+- id: mc-main-tf-required
+  type: multiple_choice
+  prompt: Must the primary configuration file be named main.tf?
+  options:
+  - Yes, always
+  - Only with modules
+  - Only in HCP Terraform
+  - No, any .tf name works
+  answer: No, any .tf name works
+- id: mc-speed-benefit
+  type: multiple_choice
+  prompt: Why does IaC speed up provisioning?
+  options:
+  - Automated, repeatable runs
+  - Faster cloud APIs
+  - Bigger instances
+  - Fewer providers
+  answer: Automated, repeatable runs

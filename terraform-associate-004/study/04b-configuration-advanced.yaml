@@ -119,3 +119,531 @@ cards:
   type: qa
   prompt: Which Vault provider data source reads a KV v2 secret?
   answer: vault_kv_secret_v2
+- id: implicit-dependency-source
+  type: fill_blank
+  prompt: When one resource's argument references another resource's attribute, Terraform creates an _____ dependency.
+  answer: implicit
+- id: explicit-dependency-term
+  type: fill_blank
+  prompt: The depends_on meta-argument declares an _____ dependency.
+  answer: explicit
+- id: depends-on-type-blank
+  type: fill_blank
+  prompt: The depends_on meta-argument takes a _____ of references to other resources or modules.
+  answer: list
+- id: depends-on-arbitrary-expr
+  type: fill_blank
+  prompt: depends_on elements must be references to resources or modules, not arbitrary _____.
+  answer: expressions
+- id: depends-on-module-block
+  type: qa
+  prompt: Besides resource blocks, which block type that calls a child module accepts depends_on?
+  answer: module
+- id: depends-on-last-resort
+  type: fill_blank
+  prompt: HashiCorp recommends depends_on only as a last _____ when no attribute reference expresses the dependency.
+  answer: resort
+- id: depends-on-hidden-example
+  type: qa
+  prompt: An instance needs an IAM policy to exist before its software starts, but no argument references the policy. Which meta-argument expresses this?
+  answer: depends_on
+- id: depends-on-data-defer
+  type: qa
+  prompt: A data source has depends_on pointing to a resource with pending changes. Until which phase is the data read deferred?
+  answer: Apply
+- id: depends-on-unknowns
+  type: qa
+  prompt: 'Overusing depends_on makes more values unknown in the plan. What word describes the resulting plans: more conservative or more precise?'
+  answer: More conservative
+- id: dependency-graph-structure
+  type: qa
+  prompt: Terraform orders operations with a DAG. What does DAG stand for?
+  answer: Directed acyclic graph
+- id: graph-command
+  type: fill_blank
+  prompt: The terraform subcommand _____ visualizes resource dependencies as DOT output.
+  answer: graph
+- id: graph-format-blank
+  type: fill_blank
+  prompt: terraform graph produces output in the _____ language used by Graphviz.
+  answer: DOT
+- id: dependency-cycle
+  type: fill_blank
+  prompt: Two resources that reference each other's attributes cause a dependency _____ error.
+  answer: cycle
+- id: destroy-order
+  type: qa
+  prompt: During terraform destroy, are dependent resources destroyed before or after the resources they depend on?
+  answer: Before
+- id: meta-args-list
+  type: qa
+  prompt: Name the meta-argument, besides count and for_each, that selects a non-default provider configuration for a resource.
+  answer: provider
+- id: count-foreach-exclusive
+  type: fill_blank
+  prompt: A resource block cannot use both count and _____.
+  answer: for_each
+- id: lifecycle-meta
+  type: qa
+  prompt: What category of argument, defined by Terraform rather than by providers, is the lifecycle block?
+  answer: Meta-argument
+- id: default-replace-order
+  type: qa
+  prompt: 'When an argument change forces replacement, what does Terraform do first by default: destroy or create?'
+  answer: Destroy
+- id: plan-symbol-destroy-first
+  type: fill_blank
+  prompt: In plan output, the symbol _____ means destroy and then create a replacement.
+  answer: -/+
+- id: plan-symbol-create-first
+  type: fill_blank
+  prompt: In plan output, the symbol _____ means create a replacement and then destroy the old object.
+  answer: +/-
+- id: forces-replacement-note
+  type: fill_blank
+  prompt: 'Plan output flags the attribute that requires a new object with the comment # _____.'
+  answer: forces replacement
+- id: cbd-default
+  type: fill_blank
+  prompt: If omitted, create_before_destroy defaults to _____.
+  answer: 'false'
+- id: cbd-name-conflict
+  type: qa
+  prompt: create_before_destroy fails because the new and old objects need the same unique name. What naming argument pattern do many providers offer to avoid this?
+  answer: name_prefix
+- id: cbd-downtime
+  type: qa
+  prompt: Which lifecycle rule is typically used to reduce downtime when replacing a resource?
+  answer: create_before_destroy
+- id: cbd-override-false
+  type: qa
+  prompt: Resource A sets create_before_destroy = true and depends on B, which does not set it. What value of create_before_destroy does B effectively get?
+  answer: 'true'
+- id: deposed-object
+  type: fill_blank
+  prompt: With create_before_destroy, an old object that failed to be destroyed is recorded in state as _____.
+  answer: deposed
+- id: prevent-destroy-value
+  type: fill_blank
+  prompt: A resource is protected from destruction by setting prevent_destroy = _____.
+  answer: 'true'
+- id: prevent-destroy-destroy-cmd
+  type: qa
+  prompt: 'A resource has prevent_destroy = true. What happens when you run terraform destroy against it: an error or a warning?'
+  answer: An error
+- id: prevent-destroy-use
+  type: qa
+  prompt: A production database must never be replaced by accident. Which lifecycle argument guards it?
+  answer: prevent_destroy
+- id: ignore-changes-list
+  type: fill_blank
+  prompt: ignore_changes takes a _____ of attribute names, or a special keyword.
+  answer: list
+- id: ignore-changes-all
+  type: fill_blank
+  prompt: Setting ignore_changes = _____ makes Terraform ignore every attribute.
+  answer: all
+- id: ignore-changes-tags
+  type: qa
+  prompt: An external tool adds tags that Terraform keeps trying to remove. Which lifecycle argument stops the churn?
+  answer: ignore_changes
+- id: ignore-changes-map-key
+  type: qa
+  prompt: Write the ignore_changes element that ignores only the Name key of the tags map.
+  answer: tags["Name"]
+- id: replace-triggered-by-version
+  type: qa
+  prompt: In which Terraform version was replace_triggered_by introduced?
+  answer: '1.2'
+- id: rtb-terraform-data
+  type: fill_blank
+  prompt: To trigger replacement from an input variable, wrap it in a _____ resource and reference that resource in replace_triggered_by.
+  answer: terraform_data
+- id: rtb-list
+  type: qa
+  prompt: 'What type of value does replace_triggered_by accept: a single reference or a list of references?'
+  answer: A list of references
+- id: replace-flag
+  type: fill_blank
+  prompt: The command terraform apply _____=aws_instance.web forces replacement of that instance. Give the option with its leading dash.
+  answer: -replace
+- id: taint-deprecated
+  type: qa
+  prompt: Which deprecated command marked a resource for replacement on the next apply?
+  answer: terraform taint
+- id: untaint-command
+  type: qa
+  prompt: Which command removes the tainted mark from a resource in state?
+  answer: terraform untaint
+- id: tainted-cause
+  type: fill_blank
+  prompt: An object whose creation-time provisioner failed is marked _____ in state.
+  answer: tainted
+- id: lifecycle-literal-blank
+  type: fill_blank
+  prompt: Most lifecycle arguments accept only _____ values because they are processed before arbitrary expressions are evaluated.
+  answer: literal
+- id: lifecycle-conditions-inside
+  type: qa
+  prompt: Inside which nested block of a resource are precondition and postcondition declared?
+  answer: lifecycle
+- id: validation-block-parent
+  type: qa
+  prompt: In which block type is a validation block nested?
+  answer: variable
+- id: validation-condition-arg
+  type: fill_blank
+  prompt: Each validation block has an error_message and a _____ argument.
+  answer: condition
+- id: validation-condition-type
+  type: fill_blank
+  prompt: A condition expression must return a value of type _____.
+  answer: bool
+- id: validation-multiple
+  type: qa
+  prompt: 'How many validation blocks may a single variable declare: exactly one, or one or more?'
+  answer: One or more
+- id: validation-cross-ref
+  type: qa
+  prompt: Since which Terraform version can variable validation conditions refer to other objects such as other variables?
+  answer: '1.9'
+- id: validation-failure-effect
+  type: qa
+  prompt: A variable validation fails. Does Terraform stop with an error or continue with a warning?
+  answer: Stop with an error
+- id: validation-min-version
+  type: qa
+  prompt: Variable validation became generally available in which Terraform version?
+  answer: '0.13'
+- id: can-function-validation
+  type: qa
+  prompt: Which function is commonly wrapped around regex() in a validation so a non-match returns false instead of an error?
+  answer: can
+- id: contains-validation
+  type: fill_blank
+  prompt: In a validation condition, _____(["dev", "prod"], var.env) checks for an allowed value.
+  answer: contains
+- id: regex-function
+  type: qa
+  prompt: Which function tests a string against a regular expression and errors if there is no match?
+  answer: regex
+- id: alltrue-function
+  type: fill_blank
+  prompt: The function _____ returns true only if every element in a list of bools is true.
+  answer: alltrue
+- id: anytrue-function
+  type: qa
+  prompt: Which function returns true if at least one element of a list of bools is true?
+  answer: anytrue
+- id: length-validation
+  type: qa
+  prompt: Which function would a validation use to require a list variable to have at least two elements?
+  answer: length
+- id: type-before-validation
+  type: qa
+  prompt: 'Which is checked first: a variable''s type constraint or its validation conditions?'
+  answer: Type constraint
+- id: precondition-version
+  type: fill_blank
+  prompt: Preconditions and postconditions were introduced in Terraform _____.
+  answer: '1.2'
+- id: precondition-where
+  type: qa
+  prompt: Besides resources and data sources, which block type supports a precondition directly (not inside lifecycle)?
+  answer: output
+- id: self-postcondition
+  type: qa
+  prompt: Which object lets a postcondition refer to the resource's own attributes?
+  answer: self
+- id: self-only-postcondition
+  type: fill_blank
+  prompt: The self object is available in _____ blocks but not in preconditions.
+  answer: postcondition
+- id: precondition-purpose
+  type: qa
+  prompt: Which custom condition is best for checking an assumption, such as an AMI's architecture, before creating a resource?
+  answer: precondition
+- id: postcondition-purpose
+  type: qa
+  prompt: Which custom condition is best for guaranteeing a property of the object after Terraform creates or reads it?
+  answer: postcondition
+- id: postcondition-rollback
+  type: qa
+  prompt: A postcondition fails after Terraform creates a resource. Is the created resource destroyed or left in place?
+  answer: Left in place
+- id: postcondition-downstream
+  type: qa
+  prompt: 'A postcondition fails. What happens to downstream actions that depend on that object: halted or skipped-with-warning?'
+  answer: Halted
+- id: condition-unknown-values
+  type: qa
+  prompt: A precondition depends on a value known only after apply. When does Terraform evaluate it?
+  answer: During apply
+- id: precondition-vs-provider
+  type: qa
+  prompt: 'Both fail on the same resource. Which error takes precedence: the precondition or the provider''s argument error?'
+  answer: The precondition
+- id: precondition-plan-time
+  type: qa
+  prompt: 'When does Terraform evaluate preconditions whose values are known: at plan time or after apply?'
+  answer: At plan time
+- id: check-block-version
+  type: qa
+  prompt: In which Terraform version were check blocks introduced?
+  answer: '1.5'
+- id: assert-block
+  type: fill_blank
+  prompt: Inside a check block, each condition lives in an _____ block.
+  answer: assert
+- id: check-scoped-data
+  type: qa
+  prompt: What is a data block declared inside a check block called?
+  answer: Scoped data source
+- id: check-scoped-data-error
+  type: qa
+  prompt: A scoped data source inside a check block fails to read. Does Terraform raise an error or a warning?
+  answer: A warning
+- id: check-scoped-data-outside
+  type: fill_blank
+  prompt: A scoped data source can be referenced only inside its enclosing _____ block.
+  answer: check
+- id: check-run-time
+  type: qa
+  prompt: Do check blocks run as the first or the last step of a plan or apply?
+  answer: Last
+- id: check-label
+  type: qa
+  prompt: How many labels does a check block take?
+  answer: '1'
+- id: check-health
+  type: qa
+  prompt: Which HCP Terraform feature re-evaluates check blocks on a schedule after deployment?
+  answer: Continuous validation
+- id: check-use-case
+  type: qa
+  prompt: A team wants to verify that a website returns HTTP 200 after deployment without blocking applies. Which block fits?
+  answer: check
+- id: http-data-check
+  type: qa
+  prompt: Which provider's data source is commonly used inside a check block to call a URL?
+  answer: http
+- id: error-message-expr
+  type: fill_blank
+  prompt: The error_message argument accepts any expression that evaluates to a _____.
+  answer: string
+- id: condition-failure-severity
+  type: qa
+  prompt: 'Which of these produces only a warning when it fails: validation, precondition, postcondition, or check?'
+  answer: check
+- id: validation-timing-plan
+  type: qa
+  prompt: Do input variable validations run before or after Terraform generates the plan?
+  answer: Before
+- id: terraform-test-file-ext
+  type: qa
+  prompt: Which file extension is used for terraform test files written in HCL?
+  answer: .tftest.hcl
+- id: sensitive-arg
+  type: fill_blank
+  prompt: Setting _____ = true on a variable or output redacts it from plan and apply output.
+  answer: sensitive
+- id: sensitive-redacted-text
+  type: qa
+  prompt: What text does Terraform show in place of a sensitive value in plan output?
+  answer: (sensitive value)
+- id: sensitive-output-required
+  type: qa
+  prompt: 'An output references a sensitive variable but is not marked sensitive. What happens: error or warning?'
+  answer: Error
+- id: sensitive-propagation
+  type: qa
+  prompt: Terraform propagates the redaction marking of a secret input variable to every value derived from it. What is that marking called?
+  answer: sensitive
+- id: sensitive-function
+  type: qa
+  prompt: Which function marks an arbitrary value as sensitive?
+  answer: sensitive
+- id: issensitive-function
+  type: qa
+  prompt: Which function returns true if a value is marked sensitive?
+  answer: issensitive
+- id: output-json-reveals
+  type: qa
+  prompt: Which terraform output flag shows a sensitive output in plain text as machine-readable data? Include the leading dash.
+  answer: -json
+- id: output-raw-reveals
+  type: qa
+  prompt: Which terraform output flag prints a single string output, even a sensitive one, without quotes? Include the leading dash.
+  answer: -raw
+- id: local-state-format
+  type: fill_blank
+  prompt: Local state stores attribute values, including secrets, as plain-text _____.
+  answer: JSON
+- id: state-is-sensitive
+  type: fill_blank
+  prompt: Because it can contain secrets in plain text, the _____ file should be treated as sensitive data.
+  answer: state
+- id: plan-file-secrets
+  type: qa
+  prompt: Which artifact written by terraform plan -out should be protected because it can contain secrets in plain text?
+  answer: Plan file
+- id: encrypt-at-rest
+  type: fill_blank
+  prompt: To protect secrets in state, a remote backend should encrypt state at _____.
+  answer: rest
+- id: gitignore-state
+  type: qa
+  prompt: Which file should you add to .gitignore so local state with secrets is never committed? Give the default filename.
+  answer: terraform.tfstate
+- id: tfvars-secrets
+  type: qa
+  prompt: Which variable definitions file is loaded automatically and should not hold committed secrets? Give the exact filename.
+  answer: terraform.tfvars
+- id: tf-var-secret
+  type: fill_blank
+  prompt: CI can inject a secret input variable through an environment variable whose name starts with _____.
+  answer: TF_VAR_
+- id: hcp-sensitive-var
+  type: qa
+  prompt: In HCP Terraform, a workspace variable marked sensitive becomes read-only or write-only?
+  answer: Write-only
+- id: ephemeral-version
+  type: fill_blank
+  prompt: Ephemeral variables, outputs, and resources became available in Terraform _____.
+  answer: '1.10'
+- id: write-only-version-blank
+  type: fill_blank
+  prompt: Write-only arguments require Terraform _____ or later.
+  answer: '1.11'
+- id: ephemeral-output-child
+  type: qa
+  prompt: 'Which module type can declare ephemeral outputs: root or child?'
+  answer: Child
+- id: ephemeral-resource-ref
+  type: qa
+  prompt: Write the reference to the result attribute of the ephemeral resource random_password.db.
+  answer: ephemeral.random_password.db.result
+- id: ephemeral-lifecycle-open
+  type: qa
+  prompt: Which ephemeral resource lifecycle step happens when Terraform first needs the resource's result?
+  answer: Open
+- id: ephemeral-lifecycle-renew
+  type: fill_blank
+  prompt: Terraform asks the provider to _____ an ephemeral resource when a run outlasts the remote system's expiration.
+  answer: renew
+- id: ephemeral-lifecycle-close
+  type: qa
+  prompt: Which ephemeral resource lifecycle step ends access after dependent providers finish the run phase?
+  answer: Close
+- id: ephemeral-in-provider
+  type: qa
+  prompt: Which block that configures authentication for a provider counts as an ephemeral context?
+  answer: provider
+- id: ephemeral-in-normal-arg
+  type: qa
+  prompt: Which kind of managed resource argument can receive an ephemeral value?
+  answer: Write-only argument
+- id: ephemeral-locals
+  type: qa
+  prompt: Which block can hold a value derived from an ephemeral value, making it ephemeral too?
+  answer: locals
+- id: ephemeral-provisioner
+  type: qa
+  prompt: Besides provider blocks, which resource sub-blocks for running scripts can reference ephemeral values?
+  answer: Provisioners
+- id: ephemeralasnull
+  type: fill_blank
+  prompt: The _____ function returns null in place of an ephemeral value.
+  answer: ephemeralasnull
+- id: terraform-applying
+  type: fill_blank
+  prompt: The built-in symbol terraform._____ is true only during the apply phase.
+  answer: applying
+- id: write-only-state
+  type: qa
+  prompt: 'What does Terraform do with a write-only argument''s value after sending it to the provider: store it or discard it?'
+  answer: Discard it
+- id: write-only-accepts
+  type: fill_blank
+  prompt: Write-only arguments accept both ephemeral and _____ values.
+  answer: non-ephemeral
+- id: write-only-diff
+  type: fill_blank
+  prompt: Terraform cannot show a plan diff for a write-only argument because the value is kept out of the plan and the _____.
+  answer: state
+- id: write-only-version-stored
+  type: fill_blank
+  prompt: The companion _wo_version argument IS stored in _____, so changing it can trigger an update.
+  answer: state
+- id: write-only-example
+  type: fill_blank
+  prompt: On aws_db_instance, the write-only master password argument is named _____.
+  answer: password_wo
+- id: write-only-registry
+  type: qa
+  prompt: Where do providers document whether an argument is write-only?
+  answer: Terraform Registry
+- id: data-source-secret-state
+  type: qa
+  prompt: A Vault secret is read with a regular data source. In which Terraform artifact is its value persisted in plain text?
+  answer: State
+- id: ephemeral-vault
+  type: qa
+  prompt: Which block type reads a Vault secret without persisting it in state or plan?
+  answer: ephemeral
+- id: vault-addr-env
+  type: fill_blank
+  prompt: The _____ environment variable tells the Vault provider the server URL.
+  answer: VAULT_ADDR
+- id: vault-provider-name
+  type: qa
+  prompt: Which provider lets Terraform read secrets from and configure Vault?
+  answer: vault
+- id: vault-generic-secret
+  type: qa
+  prompt: Which Vault provider data source reads a secret from a generic (KV v1) path?
+  answer: vault_generic_secret
+- id: vault-aws-creds
+  type: qa
+  prompt: Which Vault provider data source requests short-lived AWS credentials from the AWS secrets engine?
+  answer: vault_aws_access_credentials
+- id: vault-lease
+  type: fill_blank
+  prompt: Vault dynamic secrets are issued with a _____ that controls when they expire.
+  answer: lease
+- id: vault-benefit
+  type: qa
+  prompt: Short-lived dynamic credentials limit the damage if a secret leaks. What term describes how long a dynamic secret stays valid?
+  answer: TTL
+- id: secret-hardcode
+  type: qa
+  prompt: 'Where should secrets never be hard-coded: in .tf configuration files or in environment variables?'
+  answer: Configuration files
+- id: depends-on-output
+  type: qa
+  prompt: Which block that exposes module values also accepts depends_on?
+  answer: output
+- id: cbd-propagation-blank
+  type: fill_blank
+  prompt: Terraform propagates create_before_destroy implicitly to a resource's _____.
+  answer: dependencies
+- id: ignore-changes-provider-defaults
+  type: qa
+  prompt: Which lifecycle argument helps when a provider or external process changes an attribute after creation and you want Terraform to keep the drifted value?
+  answer: ignore_changes
+- id: rtb-scenario
+  type: qa
+  prompt: An app server must be rebuilt whenever its launch template's id changes, even though no argument references it. Which lifecycle argument fits?
+  answer: replace_triggered_by
+- id: condition-ref-self-name
+  type: qa
+  prompt: Inside a resource postcondition, write the expression for the resource's own id attribute.
+  answer: self.id
+- id: validation-var-ref
+  type: qa
+  prompt: Inside the validation for variable image_id, write the reference to the variable's value.
+  answer: var.image_id
+- id: startswith-function
+  type: qa
+  prompt: Which function checks whether a string begins with a given prefix, e.g. ami-?
+  answer: startswith

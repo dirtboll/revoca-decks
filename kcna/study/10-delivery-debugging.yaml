@@ -56,13 +56,13 @@ cards:
 
   - id: "imagepull-debug-first"
     type: qa
-    prompt: "A new ReplicaSet shows ImagePullBackOff. What should you verify first?"
-    answer: "image name and tag"
+    prompt: "A new ReplicaSet shows ImagePullBackOff. Besides registry access, verify the image name and which other part of the image reference? (one word)"
+    answer: "tag"
 
   - id: "rollback-migration-risk"
     type: qa
-    prompt: "Which database change can make rolling back application code unsafe?"
-    answer: "irreversible migration"
+    prompt: "A database migration that cannot be undone can make rolling back application code unsafe. What one-word adjective describes such a migration?"
+    answer: "irreversible"
 
   - id: "argocd-sync-command"
     type: qa
@@ -93,3 +93,503 @@ cards:
     type: qa
     prompt: "Which command shows a node's conditions and allocated resources?"
     answer: "kubectl describe node"
+
+  - id: "logs-tail-flag"
+    type: fill_blank
+    prompt: "The kubectl logs flag that limits output to the last N lines is _____. Give the flag including the leading dashes."
+    answer: "--tail"
+
+  - id: "logs-since-flag"
+    type: qa
+    prompt: "Which kubectl logs flag shows only log lines newer than a relative duration such as 1h? Give the flag including the leading dashes."
+    answer: "--since"
+
+  - id: "logs-timestamps-flag"
+    type: fill_blank
+    prompt: "The kubectl logs flag _____ prefixes each line with its timestamp. Give the flag including the leading dashes."
+    answer: "--timestamps"
+
+  - id: "logs-all-containers"
+    type: fill_blank
+    prompt: "To print logs from every container in a Pod at once, add the kubectl logs flag _____. Give the flag including the leading dashes."
+    answer: "--all-containers"
+
+  - id: "logs-previous-crash"
+    type: qa
+    prompt: "A container keeps restarting. Which kubectl logs flag shows output from the instance that ran before the current one? Give the flag including the leading dashes."
+    answer: "--previous"
+
+  - id: "logs-label-selector"
+    type: qa
+    prompt: "Which short kubectl logs flag selects Pods by label instead of by Pod name?"
+    answer: "-l"
+
+  - id: "logs-stream-source"
+    type: qa
+    prompt: "kubectl logs returns what a container writes to stdout and to which other output stream?"
+    answer: "stderr"
+
+  - id: "logs-deployment-target"
+    type: fill_blank
+    prompt: "kubectl logs _____/web prints logs from one Pod of the workload named web, which manages ReplicaSets. Answer with the resource type in lowercase singular."
+    answer: "deployment"
+
+  - id: "get-wide-output"
+    type: qa
+    prompt: "Which kubectl get output format adds node name and Pod IP columns? Give the value passed to -o."
+    answer: "wide"
+
+  - id: "get-watch-flag"
+    type: fill_blank
+    prompt: "The kubectl get flag that keeps streaming changes after the first listing is _____. Give the long flag including the leading dashes."
+    answer: "--watch"
+
+  - id: "get-all-namespaces-short"
+    type: qa
+    prompt: "Which short kubectl flag lists resources across all namespaces?"
+    answer: "-A"
+
+  - id: "get-show-labels"
+    type: qa
+    prompt: "Which kubectl get flag adds a column listing each object's labels? Give the flag including the leading dashes."
+    answer: "--show-labels"
+
+  - id: "get-yaml-output"
+    type: qa
+    prompt: "Which -o value prints the full live object, including its status, in YAML?"
+    answer: "yaml"
+
+  - id: "jsonpath-output"
+    type: fill_blank
+    prompt: "kubectl get pod web -o _____='{.status.phase}' prints only the Pod's phase."
+    answer: "jsonpath"
+
+  - id: "explain-command"
+    type: fill_blank
+    prompt: "kubectl _____ pod.spec.containers documents the fields of that part of the schema."
+    answer: "explain"
+
+  - id: "api-resources-command"
+    type: qa
+    prompt: "Which kubectl command lists every resource type the API server serves, with short names and API groups?"
+    answer: "kubectl api-resources"
+
+  - id: "auth-can-i"
+    type: qa
+    prompt: "Which kubectl command checks whether the current identity is allowed to perform a given verb on a resource?"
+    answer: "kubectl auth can-i"
+
+  - id: "auth-whoami"
+    type: qa
+    prompt: "Which kubectl auth subcommand shows the username and groups of the current credentials?"
+    answer: "whoami"
+
+  - id: "verbosity-http-bodies"
+    type: qa
+    prompt: "Which kubectl -v verbosity level is the lowest that displays HTTP request contents? Answer with the number."
+    answer: "8"
+
+  - id: "top-pod-command"
+    type: qa
+    prompt: "Which kubectl command shows current CPU and memory usage of Pods?"
+    answer: "kubectl top pod"
+
+  - id: "cluster-info-dump"
+    type: qa
+    prompt: "Which kubectl command writes a large dump of cluster state and logs for offline debugging?"
+    answer: "kubectl cluster-info dump"
+
+  - id: "api-readyz"
+    type: qa
+    prompt: "Which API server health endpoint reports whether it is ready to serve requests? Give the path including the leading slash."
+    answer: "/readyz"
+
+  - id: "api-livez"
+    type: fill_blank
+    prompt: "The API server's liveness health endpoint is _____. Give the path including the leading slash."
+    answer: "/livez"
+
+  - id: "get-raw-flag"
+    type: qa
+    prompt: "Which kubectl get flag sends a request to an arbitrary API path such as /readyz? Give the flag including the leading dashes."
+    answer: "--raw"
+
+  - id: "kubectl-events-command"
+    type: fill_blank
+    prompt: "The newer kubectl subcommand that lists occurrences such as FailedScheduling and supports a --for flag is kubectl _____."
+    answer: "events"
+
+  - id: "events-warning-filter"
+    type: fill_blank
+    prompt: "kubectl events --types=_____ shows only events that report problems."
+    answer: "Warning"
+
+  - id: "event-type-normal"
+    type: qa
+    prompt: "Besides Warning, what is the other Kubernetes Event type?"
+    answer: "Normal"
+
+  - id: "event-ttl-default"
+    type: qa
+    prompt: "By default, how long does the API server keep Events before they expire? Answer with a duration such as 2h."
+    answer: "1h"
+
+  - id: "events-field-selector"
+    type: fill_blank
+    prompt: "kubectl get events --field-selector _____=web filters events about the object named web. Give the full field path."
+    answer: "involvedObject.name"
+
+  - id: "ephemeral-container-term"
+    type: qa
+    prompt: "What kind of temporary container does kubectl debug add to an existing running Pod? Answer with two words."
+    answer: "ephemeral container"
+
+  - id: "ephemeral-spec-field"
+    type: fill_blank
+    prompt: "Ephemeral containers are recorded in the Pod field spec._____."
+    answer: "ephemeralContainers"
+
+  - id: "ephemeral-removal"
+    type: qa
+    prompt: "Can an ephemeral container be removed from a Pod after it has been added? Answer Yes or No."
+    answer: "No"
+
+  - id: "debug-target-flag"
+    type: qa
+    prompt: "Which kubectl debug flag makes the ephemeral container join the process namespace of a named container? Give the flag including the leading dashes."
+    answer: "--target"
+
+  - id: "debug-copy-to"
+    type: qa
+    prompt: "Which kubectl debug flag creates a modified copy of the Pod instead of changing the original? Give the flag including the leading dashes."
+    answer: "--copy-to"
+
+  - id: "debug-share-processes"
+    type: fill_blank
+    prompt: "With --copy-to, the kubectl debug flag _____ lets containers in the copy see each other's processes. Give the flag including the leading dashes."
+    answer: "--share-processes"
+
+  - id: "debug-node-host-mount"
+    type: qa
+    prompt: "When you run kubectl debug node/<name>, at which path is the node's root filesystem mounted in the debug container?"
+    answer: "/host"
+
+  - id: "debug-profile-flag"
+    type: qa
+    prompt: "Which kubectl debug flag selects a predefined security profile such as netadmin or sysadmin? Give the flag including the leading dashes."
+    answer: "--profile"
+
+  - id: "debug-distroless"
+    type: qa
+    prompt: "An image has no shell, so kubectl exec into it fails. Which kubectl command lets you attach tools from another image?"
+    answer: "kubectl debug"
+
+  - id: "debug-set-image"
+    type: qa
+    prompt: "Which kubectl debug flag, used with --copy-to, swaps a container's image in the copy? Give the flag including the leading dashes."
+    answer: "--set-image"
+
+  - id: "share-process-namespace"
+    type: qa
+    prompt: "Which Pod spec field lets all containers in a Pod see each other's processes?"
+    answer: "shareProcessNamespace"
+
+  - id: "run-rm-flag"
+    type: fill_blank
+    prompt: "kubectl run tmp -it _____ --image=busybox --restart=Never -- sh deletes the Pod when the shell exits. Give the flag including the leading dashes."
+    answer: "--rm"
+
+  - id: "run-restart-never"
+    type: fill_blank
+    prompt: "kubectl run with --restart=_____ creates a bare Pod whose containers are not restarted."
+    answer: "Never"
+
+  - id: "exec-separator"
+    type: fill_blank
+    prompt: "In kubectl exec -it web _____ sh, the blank is the token that separates kubectl's arguments from the container command."
+    answer: "--"
+
+  - id: "dns-test-tool"
+    type: qa
+    prompt: "Which command-line tool in a busybox Pod is commonly used to test Service DNS resolution?"
+    answer: "nslookup"
+
+  - id: "resolv-conf-path"
+    type: qa
+    prompt: "Which file inside a container shows the nameserver and search domains set by the kubelet? Give the full path."
+    answer: "/etc/resolv.conf"
+
+  - id: "port-forward-service"
+    type: qa
+    prompt: "kubectl port-forward svc/web 8080:80 forwards through which resource kind? Answer with the kind."
+    answer: "Service"
+
+  - id: "kubectl-proxy-port"
+    type: fill_blank
+    prompt: "kubectl proxy listens on local port _____ by default."
+    answer: "8001"
+
+  - id: "endpointslice-check"
+    type: fill_blank
+    prompt: "The resource kind _____ lists the Pod IPs currently backing a Service in modern Kubernetes."
+    answer: "EndpointSlice"
+
+  - id: "service-targetport-mismatch"
+    type: qa
+    prompt: "A Service has endpoints, but connections are refused. Which Service port field may not match the container's listening port?"
+    answer: "targetPort"
+
+  - id: "service-selector-mismatch"
+    type: qa
+    prompt: "A Service has no endpoints even though its Pods are Running and Ready. Which Service field most likely fails to match the Pod labels?"
+    answer: "selector"
+
+  - id: "pod-phase-unknown"
+    type: fill_blank
+    prompt: "The Pod phase reported when the Pod's state cannot be obtained, often because its node is unreachable, is _____."
+    answer: "Unknown"
+
+  - id: "pod-phase-succeeded"
+    type: qa
+    prompt: "Which Pod phase means all containers terminated successfully and will not be restarted?"
+    answer: "Succeeded"
+
+  - id: "container-state-waiting"
+    type: fill_blank
+    prompt: "While its image is still being pulled, a container is in the _____ state."
+    answer: "Waiting"
+
+  - id: "create-container-config-error"
+    type: qa
+    prompt: "A Pod references a ConfigMap key that does not exist. Which waiting reason appears?"
+    answer: "CreateContainerConfigError"
+
+  - id: "invalid-image-name"
+    type: qa
+    prompt: "Which waiting reason appears when the image reference cannot be parsed?"
+    answer: "InvalidImageName"
+
+  - id: "errimagepull-first"
+    type: qa
+    prompt: "Which reason is shown for a failed image pull before the kubelet starts backing off to ImagePullBackOff?"
+    answer: "ErrImagePull"
+
+  - id: "imagepullsecrets-field"
+    type: qa
+    prompt: "A private registry returns unauthorized. Which Pod spec field supplies registry credentials?"
+    answer: "imagePullSecrets"
+
+  - id: "image-pull-policy-latest"
+    type: qa
+    prompt: "An image uses the :latest tag and imagePullPolicy is not set. Which pull policy applies?"
+    answer: "Always"
+
+  - id: "exit-code-127"
+    type: fill_blank
+    prompt: "A container exit code of _____ usually means the command was not found."
+    answer: "127"
+
+  - id: "exit-code-126"
+    type: qa
+    prompt: "Which exit code usually means the command was found but could not be executed, for example due to permissions?"
+    answer: "126"
+
+  - id: "termination-log-path"
+    type: fill_blank
+    prompt: "By default, a container writes its termination message to the file _____. Give the full path."
+    answer: "/dev/termination-log"
+
+  - id: "termination-message-policy"
+    type: qa
+    prompt: "Which terminationMessagePolicy value uses the end of the container log when the termination message file is empty?"
+    answer: "FallbackToLogsOnError"
+
+  - id: "restart-policy-default"
+    type: fill_blank
+    prompt: "If restartPolicy is not set, a Pod's restartPolicy is _____."
+    answer: "Always"
+
+  - id: "init-crash-status"
+    type: qa
+    prompt: "kubectl get pods shows Init:CrashLoopBackOff. Which kind of container is failing? Answer with two words."
+    answer: "init container"
+
+  - id: "probe-failure-event"
+    type: qa
+    prompt: "Which event reason does the kubelet record when a liveness or readiness probe fails?"
+    answer: "Unhealthy"
+
+  - id: "failedscheduling-event"
+    type: fill_blank
+    prompt: "When no node can fit a Pod, kubectl describe pod shows an event with reason _____."
+    answer: "FailedScheduling"
+
+  - id: "failedmount-event"
+    type: qa
+    prompt: "Which event reason indicates that a volume could not be mounted for a Pod?"
+    answer: "FailedMount"
+
+  - id: "stuck-terminating-finalizer"
+    type: qa
+    prompt: "A namespace stays in Terminating. Which metadata field most commonly blocks its deletion?"
+    answer: "finalizers"
+
+  - id: "grace-period-default"
+    type: fill_blank
+    prompt: "The default terminationGracePeriodSeconds is _____ seconds."
+    answer: "30"
+
+  - id: "force-delete-flag"
+    type: qa
+    prompt: "With kubectl delete pod web --grace-period=0, which flag skips waiting for the kubelet to confirm termination? Give the flag including the leading dashes."
+    answer: "--force"
+
+  - id: "rollout-undo-to-revision"
+    type: qa
+    prompt: "Which kubectl rollout undo flag rolls back to a specific revision number? Give the flag including the leading dashes."
+    answer: "--to-revision"
+
+  - id: "rollout-pause"
+    type: fill_blank
+    prompt: "kubectl rollout _____ stops a Deployment from rolling out so you can batch several spec changes."
+    answer: "pause"
+
+  - id: "rollout-resume"
+    type: fill_blank
+    prompt: "kubectl rollout _____ continues a paused Deployment."
+    answer: "resume"
+
+  - id: "rollout-restart"
+    type: qa
+    prompt: "Which kubectl rollout subcommand replaces all Pods of a Deployment without changing the manifest you applied?"
+    answer: "restart"
+
+  - id: "progress-deadline-default"
+    type: fill_blank
+    prompt: "A Deployment's progressDeadlineSeconds defaults to _____ seconds."
+    answer: "600"
+
+  - id: "progress-deadline-reason"
+    type: qa
+    prompt: "Which Progressing condition reason is set when a Deployment fails to progress within its deadline?"
+    answer: "ProgressDeadlineExceeded"
+
+  - id: "change-cause-annotation"
+    type: qa
+    prompt: "Which annotation fills the CHANGE-CAUSE column of kubectl rollout history?"
+    answer: "kubernetes.io/change-cause"
+
+  - id: "rollout-history-revision-flag"
+    type: qa
+    prompt: "Which kubectl rollout history flag shows the Pod template of one revision? Give the flag including the leading dashes."
+    answer: "--revision"
+
+  - id: "min-ready-seconds"
+    type: fill_blank
+    prompt: "The Deployment field _____ sets how long a new Pod must stay ready before it counts as available."
+    answer: "minReadySeconds"
+
+  - id: "revision-history-default"
+    type: qa
+    prompt: "How many old ReplicaSets does a Deployment keep for rollback by default? Answer with the number."
+    answer: "10"
+
+  - id: "helm-template"
+    type: qa
+    prompt: "Which Helm command renders chart templates locally without installing anything?"
+    answer: "helm template"
+
+  - id: "helm-lint"
+    type: fill_blank
+    prompt: "The Helm command that checks a chart for possible issues is helm _____."
+    answer: "lint"
+
+  - id: "helm-get-manifest"
+    type: qa
+    prompt: "Which helm get subcommand shows the Kubernetes manifests a release installed?"
+    answer: "manifest"
+
+  - id: "helm-get-values"
+    type: qa
+    prompt: "Which helm get subcommand shows the user-supplied values of a release?"
+    answer: "values"
+
+  - id: "helm-history"
+    type: qa
+    prompt: "Which Helm command lists a release's revisions?"
+    answer: "helm history"
+
+  - id: "helm-rollback"
+    type: qa
+    prompt: "Which Helm command returns a release to an earlier revision?"
+    answer: "helm rollback"
+
+  - id: "helm-debug-flag"
+    type: fill_blank
+    prompt: "Add _____ to helm install --dry-run for verbose output while rendering. Give the flag including the leading dashes."
+    answer: "--debug"
+
+  - id: "kustomize-render"
+    type: fill_blank
+    prompt: "kubectl _____ renders a kustomization directory to standard output without applying it."
+    answer: "kustomize"
+
+  - id: "apply-kustomize-flag"
+    type: qa
+    prompt: "Which short kubectl apply flag applies a kustomization directory?"
+    answer: "-k"
+
+  - id: "client-dry-run-limit"
+    type: qa
+    prompt: "Which dry-run mode cannot catch an admission webhook rejection? Give the full flag."
+    answer: "--dry-run=client"
+
+  - id: "argocd-degraded"
+    type: qa
+    prompt: "Which Argo CD health status means a resource has failed, for example a Deployment that exceeded its progress deadline?"
+    answer: "Degraded"
+
+  - id: "argocd-synced"
+    type: fill_blank
+    prompt: "The Argo CD sync status shown when live state matches Git is _____."
+    answer: "Synced"
+
+  - id: "argocd-app-diff"
+    type: qa
+    prompt: "Which argocd CLI command shows differences between Git and the live cluster for an application?"
+    answer: "argocd app diff"
+
+  - id: "argocd-sync-wave"
+    type: qa
+    prompt: "Which Argo CD annotation orders resources into phases during a sync?"
+    answer: "argocd.argoproj.io/sync-wave"
+
+  - id: "argocd-presync-hook"
+    type: qa
+    prompt: "Which Argo CD hook phase runs before the manifests are applied, for example a database migration Job?"
+    answer: "PreSync"
+
+  - id: "argocd-ignore-differences"
+    type: qa
+    prompt: "Which Argo CD Application field keeps expected drift, such as HPA-managed replicas, from showing OutOfSync?"
+    answer: "ignoreDifferences"
+
+  - id: "flux-reconcile"
+    type: qa
+    prompt: "Which flux CLI subcommand triggers reconciliation immediately instead of waiting for the interval?"
+    answer: "reconcile"
+
+  - id: "flux-suspend"
+    type: fill_blank
+    prompt: "To stop Flux from reconciling a resource during an incident, run flux _____."
+    answer: "suspend"
+
+  - id: "flux-ready-condition"
+    type: qa
+    prompt: "Which status condition do Flux objects set to True when reconciliation succeeds?"
+    answer: "Ready"
+
+  - id: "gitops-rollback"
+    type: qa
+    prompt: "In a GitOps workflow, what Git operation is the preferred way to roll back a bad change? Answer with one word."
+    answer: "revert"

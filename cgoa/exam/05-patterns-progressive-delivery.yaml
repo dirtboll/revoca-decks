@@ -118,3 +118,553 @@ cards:
       - A repo per environment
       - Manual approval
     answer: Meaningful metrics
+
+  - id: ex-pd-coined
+    type: multiple_choice
+    prompt: Who popularized the term progressive delivery?
+    options:
+      - Martin Fowler
+      - Jez Humble
+      - James Governor
+      - Kelsey Hightower
+    answer: James Governor
+
+  - id: ex-pd-blast
+    type: multiple_choice
+    prompt: What does progressive delivery mainly reduce?
+    options:
+      - Image size
+      - Build time
+      - Git storage
+      - Blast radius
+    answer: Blast radius
+
+  - id: ex-pd-mirror
+    type: multiple_choice
+    prompt: A team wants to test v2 on real traffic without affecting any user responses. Which technique fits?
+    options:
+      - Recreate
+      - Traffic mirroring
+      - A/B testing
+      - Canary release
+    answer: Traffic mirroring
+
+  - id: ex-pd-dark-launch
+    type: multiple_choice
+    prompt: Code is deployed to production but hidden behind a disabled flag. What is this?
+    options:
+      - Dark launch
+      - Hotfix
+      - Rollback
+      - Blue-green
+    answer: Dark launch
+
+  - id: ex-pd-ring
+    type: multiple_choice
+    prompt: Releasing to employees, then beta users, then everyone is which pattern?
+    options:
+      - Big bang release
+      - Shadow deployment
+      - Recreate deployment
+      - Ring deployment
+    answer: Ring deployment
+
+  - id: ex-pd-openfeature
+    type: multiple_choice
+    prompt: Which project standardizes feature flag APIs?
+    options:
+      - OpenCost
+      - OpenTofu
+      - OpenFeature
+      - OpenTelemetry
+    answer: OpenFeature
+
+  - id: ex-pd-kayenta
+    type: multiple_choice
+    prompt: Which tool performs automated canary analysis for Spinnaker?
+    options:
+      - Kayenta
+      - Keptn
+      - Flagger
+      - Jaeger
+    answer: Kayenta
+
+  - id: ex-pd-k8s-deployment
+    type: multiple_choice
+    prompt: What does a plain Deployment rolling update lack for progressive delivery?
+    options:
+      - Readiness probes
+      - Metric-based analysis
+      - Replica scaling
+      - Pod templates
+    answer: Metric-based analysis
+
+  - id: ex-pd-gateway-api
+    type: multiple_choice
+    prompt: Which Gateway API resource splits traffic by weight?
+    options:
+      - GatewayClass
+      - ReferenceGrant
+      - Gateway
+      - HTTPRoute
+    answer: HTTPRoute
+
+  - id: ex-pd-istio
+    type: multiple_choice
+    prompt: Which Istio resource holds canary traffic weights?
+    options:
+      - VirtualService
+      - Gateway
+      - PeerAuthentication
+      - Sidecar
+    answer: VirtualService
+
+  - id: ex-pd-cookie
+    type: multiple_choice
+    prompt: Users with a beta cookie must reach v2. Which strategy is this?
+    options:
+      - Blue-green
+      - A/B testing
+      - Recreate
+      - Weighted canary
+    answer: A/B testing
+
+  - id: ex-pd-fail-action
+    type: multiple_choice
+    prompt: The canary error rate exceeds its threshold. What does the controller do?
+    options:
+      - Delete the namespace
+      - Pause Git polling
+      - Roll back automatically
+      - Promote anyway
+    answer: Roll back automatically
+
+  - id: ex-pd-signals
+    type: multiple_choice
+    prompt: Which signals best drive canary analysis?
+    options:
+      - Replica names
+      - Error rate and latency
+      - Image size
+      - Commit count
+    answer: Error rate and latency
+
+  - id: ex-pd-ro-kind
+    type: multiple_choice
+    prompt: Which kind replaces a Deployment when using Argo Rollouts?
+    options:
+      - Release
+      - Experiment
+      - Rollout
+      - Canary
+    answer: Rollout
+
+  - id: ex-pd-ro-setweight
+    type: multiple_choice
+    prompt: Which Argo Rollouts step sends 20% of traffic to the canary?
+    options:
+      - "setWeight: 20"
+      - "pause: 20"
+      - "maxSurge: 20"
+      - "replicas: 20"
+    answer: "setWeight: 20"
+
+  - id: ex-pd-ro-pause
+    type: multiple_choice
+    prompt: "An Argo Rollouts step reads 'pause: {}'. What happens?"
+    options:
+      - Skips analysis
+      - Pauses for one minute
+      - Aborts the rollout
+      - Waits for manual promotion
+    answer: Waits for manual promotion
+
+  - id: ex-pd-ro-pause-duration
+    type: multiple_choice
+    prompt: "What does the Argo Rollouts step 'pause: {duration: 10m}' do?"
+    options:
+      - Sets 10% weight
+      - Waits forever
+      - Waits ten minutes
+      - Retries ten times
+    answer: Waits ten minutes
+
+  - id: ex-pd-ro-analysistemplate
+    type: multiple_choice
+    prompt: Where are reusable Argo Rollouts metrics defined within a namespace?
+    options:
+      - AnalysisTemplate
+      - ConfigMap
+      - AnalysisRun
+      - Experiment
+    answer: AnalysisTemplate
+
+  - id: ex-pd-ro-cluster-template
+    type: multiple_choice
+    prompt: A platform team wants analysis templates shared across all namespaces. Which kind?
+    options:
+      - ClusterRole
+      - AnalysisTemplate
+      - AnalysisRun
+      - ClusterAnalysisTemplate
+    answer: ClusterAnalysisTemplate
+
+  - id: ex-pd-ro-analysisrun
+    type: multiple_choice
+    prompt: Which Argo Rollouts resource records the results of one analysis?
+    options:
+      - ReplicaSet
+      - AnalysisRun
+      - Rollout
+      - AnalysisTemplate
+    answer: AnalysisRun
+
+  - id: ex-pd-ro-experiment
+    type: multiple_choice
+    prompt: Which Argo Rollouts resource runs temporary ReplicaSets to compare versions?
+    options:
+      - AnalysisRun
+      - Canary
+      - Experiment
+      - Job
+    answer: Experiment
+
+  - id: ex-pd-ro-job-provider
+    type: multiple_choice
+    prompt: Which Argo Rollouts metric provider judges success by a workload completing?
+    options:
+      - Datadog
+      - Prometheus
+      - Web
+      - Job
+    answer: Job
+
+  - id: ex-pd-ro-failurelimit
+    type: multiple_choice
+    prompt: Which metric field tolerates a few failed measurements?
+    options:
+      - count
+      - failureLimit
+      - successCondition
+      - interval
+    answer: failureLimit
+
+  - id: ex-pd-ro-successcondition
+    type: multiple_choice
+    prompt: Where does the expression 'result[0] >= 0.95' belong in an Argo Rollouts metric?
+    options:
+      - successCondition
+      - interval
+      - failureLimit
+      - provider
+    answer: successCondition
+
+  - id: ex-pd-ro-preview
+    type: multiple_choice
+    prompt: In an Argo Rollouts blue-green, which service sees the new version before promotion?
+    options:
+      - canaryService
+      - activeService
+      - previewService
+      - stableService
+    answer: previewService
+
+  - id: ex-pd-ro-active
+    type: multiple_choice
+    prompt: Which Argo Rollouts blue-green service carries production traffic?
+    options:
+      - previewService
+      - headlessService
+      - canaryService
+      - activeService
+    answer: activeService
+
+  - id: ex-pd-ro-scaledown
+    type: multiple_choice
+    prompt: What is the default of scaleDownDelaySeconds in Argo Rollouts blue-green, in seconds?
+    options:
+      - "60"
+      - "30"
+      - "0"
+      - "300"
+    answer: "30"
+
+  - id: ex-pd-ro-prepromotion
+    type: multiple_choice
+    prompt: Run smoke tests against the preview stack before switching traffic. Which field?
+    options:
+      - prePromotionAnalysis
+      - autoPromotionSeconds
+      - previewReplicaCount
+      - postPromotionAnalysis
+    answer: prePromotionAnalysis
+
+  - id: ex-pd-ro-postpromotion
+    type: multiple_choice
+    prompt: Verify the new version after switching but before old pods scale down. Which field?
+    options:
+      - scaleDownDelaySeconds
+      - postPromotionAnalysis
+      - autoPromotionSeconds
+      - prePromotionAnalysis
+    answer: postPromotionAnalysis
+
+  - id: ex-pd-ro-abort
+    type: multiple_choice
+    prompt: Which command immediately returns a Rollout's traffic to stable?
+    options:
+      - kubectl argo rollouts promote
+      - argocd app sync
+      - kubectl argo rollouts abort
+      - kubectl rollout restart
+    answer: kubectl argo rollouts abort
+
+  - id: ex-pd-ro-full
+    type: multiple_choice
+    prompt: Which promote flag skips all remaining Rollout steps?
+    options:
+      - --all
+      - --force
+      - --skip
+      - --full
+    answer: --full
+
+  - id: ex-pd-ro-degraded
+    type: multiple_choice
+    prompt: Which health status does an aborted Rollout show?
+    options:
+      - Degraded
+      - Missing
+      - Healthy
+      - Suspended
+    answer: Degraded
+
+  - id: ex-pd-ro-gitops-abort
+    type: multiple_choice
+    prompt: A Rollout aborted, but Git still names the bad image. What restores consistency?
+    options:
+      - Disable auto-sync forever
+      - Edit the ReplicaSet
+      - Delete the Rollout
+      - git revert the change
+    answer: git revert the change
+
+  - id: ex-pd-ro-workloadref
+    type: multiple_choice
+    prompt: A Rollout should reuse an existing Deployment's pod template. Which field?
+    options:
+      - templateRef
+      - workloadRef
+      - deploymentRef
+      - targetRef
+    answer: workloadRef
+
+  - id: ex-pd-ro-header-route
+    type: multiple_choice
+    prompt: Only requests with header X-Canary should reach the canary. Which step?
+    options:
+      - setHeaderRoute
+      - setWeight
+      - setMirrorRoute
+      - setCanaryScale
+    answer: setHeaderRoute
+
+  - id: ex-pd-ro-mirror
+    type: multiple_choice
+    prompt: Copy 10% of traffic to the canary without serving its responses. Which step?
+    options:
+      - setHeaderRoute
+      - setCanaryScale
+      - setMirrorRoute
+      - setWeight
+    answer: setMirrorRoute
+
+  - id: ex-pd-ro-dashboard
+    type: multiple_choice
+    prompt: Which local port serves the Argo Rollouts dashboard by default?
+    options:
+      - "9090"
+      - "3000"
+      - "3100"
+      - "8080"
+    answer: "3100"
+
+  - id: ex-pd-ro-hash
+    type: multiple_choice
+    prompt: Which label do Argo Rollouts Services use to select the right pods?
+    options:
+      - argocd.argoproj.io/instance
+      - pod-template-generation
+      - app.kubernetes.io/name
+      - rollouts-pod-template-hash
+    answer: rollouts-pod-template-hash
+
+  - id: ex-pd-ro-argocd-actions
+    type: multiple_choice
+    prompt: How can Argo CD users promote a paused Rollout from the UI?
+    options:
+      - Sync windows
+      - Resource actions
+      - ApplicationSets
+      - Sync waves
+    answer: Resource actions
+
+  - id: ex-pd-ro-background
+    type: multiple_choice
+    prompt: How does Argo Rollouts analysis run when defined outside the steps list?
+    options:
+      - In the background
+      - Only at the end
+      - Before the first step
+      - Never
+    answer: In the background
+
+  - id: ex-pd-fl-family
+    type: multiple_choice
+    prompt: Flagger belongs to which project?
+    options:
+      - Flux
+      - Linkerd
+      - Istio
+      - Argo
+    answer: Flux
+
+  - id: ex-pd-fl-kind
+    type: multiple_choice
+    prompt: Which custom resource kind configures Flagger?
+    options:
+      - Rollout
+      - Kustomization
+      - Canary
+      - Release
+    answer: Canary
+
+  - id: ex-pd-fl-primary
+    type: multiple_choice
+    prompt: What does Flagger create from the target Deployment?
+    options:
+      - A StatefulSet
+      - A primary copy
+      - A HelmRelease
+      - A Rollout
+    answer: A primary copy
+
+  - id: ex-pd-fl-stepweight
+    type: multiple_choice
+    prompt: Flagger canary traffic should rise 10% per interval. Which field?
+    options:
+      - iterations
+      - maxWeight
+      - threshold
+      - stepWeight
+    answer: stepWeight
+
+  - id: ex-pd-fl-maxweight
+    type: multiple_choice
+    prompt: Flagger canary traffic should stop at 50% before promotion. Which field?
+    options:
+      - threshold
+      - maxWeight
+      - stepWeight
+      - interval
+    answer: maxWeight
+
+  - id: ex-pd-fl-iterations
+    type: multiple_choice
+    prompt: Which field sets the number of checks in a Flagger blue-green?
+    options:
+      - replicas
+      - stepWeight
+      - maxWeight
+      - iterations
+    answer: iterations
+
+  - id: ex-pd-fl-match
+    type: multiple_choice
+    prompt: Where are A/B header rules defined in a Flagger Canary?
+    options:
+      - analysis.match
+      - analysis.metrics
+      - targetRef
+      - service.port
+    answer: analysis.match
+
+  - id: ex-pd-fl-builtin
+    type: multiple_choice
+    prompt: Which is a Flagger built-in metric?
+    options:
+      - git-commit-rate
+      - pod-restart-count
+      - request-success-rate
+      - cpu-throttle-ratio
+    answer: request-success-rate
+
+  - id: ex-pd-fl-metrictemplate
+    type: multiple_choice
+    prompt: A custom Prometheus query for Flagger analysis is defined in which kind?
+    options:
+      - PrometheusRule
+      - AlertProvider
+      - MetricTemplate
+      - AnalysisTemplate
+    answer: MetricTemplate
+
+  - id: ex-pd-fl-alertprovider
+    type: multiple_choice
+    prompt: Send Flagger canary events to Slack. Which Flagger kind?
+    options:
+      - Alert
+      - Receiver
+      - MetricTemplate
+      - AlertProvider
+    answer: AlertProvider
+
+  - id: ex-pd-fl-loadtester
+    type: multiple_choice
+    prompt: No traffic reaches a staging canary, so metrics are empty. What helps?
+    options:
+      - Raising the threshold
+      - flagger-loadtester
+      - Disabling analysis
+      - Adding replicas
+    answer: flagger-loadtester
+
+  - id: ex-pd-fl-confirm
+    type: multiple_choice
+    prompt: Hold Flagger promotion until an approval API says yes. Which webhook type?
+    options:
+      - confirm-promotion
+      - pre-rollout
+      - rollback
+      - post-rollout
+    answer: confirm-promotion
+
+  - id: ex-pd-fl-pre-rollout
+    type: multiple_choice
+    prompt: Run acceptance tests before any traffic shifts. Which Flagger webhook type?
+    options:
+      - event
+      - confirm-promotion
+      - post-rollout
+      - pre-rollout
+    answer: pre-rollout
+
+  - id: ex-pd-fl-configmap
+    type: multiple_choice
+    prompt: Which change can trigger a new Flagger analysis?
+    options:
+      - A referenced ConfigMap edit
+      - A namespace label
+      - A Git tag push
+      - A node reboot
+    answer: A referenced ConfigMap edit
+
+  - id: ex-pd-fl-failed
+    type: multiple_choice
+    prompt: Which phase does a Flagger Canary enter after a rollback?
+    options:
+      - Initialized
+      - Succeeded
+      - Failed
+      - Promoting
+    answer: Failed

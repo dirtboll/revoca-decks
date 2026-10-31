@@ -148,3 +148,683 @@ cards:
       - "Trivy"
       - "Kyverno"
     answer: "cert-manager"
+
+  - id: "x-defense-depth"
+    type: multiple_choice
+    prompt: "A team adds NetworkPolicy, RBAC, and image scanning so one failure is not fatal. Which principle?"
+    options:
+      - "Least privilege"
+      - "Shift left"
+      - "Immutability"
+      - "Defense in depth"
+    answer: "Defense in depth"
+
+  - id: "x-shift-left"
+    type: multiple_choice
+    prompt: "Running image scans in CI before deploy is an example of what?"
+    options:
+      - "Defense in depth"
+      - "Shifting left"
+      - "Zero downtime"
+      - "Blue-green"
+    answer: "Shifting left"
+
+  - id: "x-zero-trust"
+    type: multiple_choice
+    prompt: "Which model treats every request as untrusted regardless of network location?"
+    options:
+      - "Perimeter security"
+      - "Least privilege"
+      - "Defense in depth"
+      - "Zero trust"
+    answer: "Zero trust"
+
+  - id: "x-api-flow-order"
+    type: multiple_choice
+    prompt: "In which order does the API server process a request?"
+    options:
+      - "Authorization, authentication, admission"
+      - "Admission, authentication, authorization"
+      - "Authentication, authorization, admission"
+      - "Authentication, admission, authorization"
+    answer: "Authentication, authorization, admission"
+
+  - id: "x-mutating-first"
+    type: multiple_choice
+    prompt: "Which admission step runs before validating admission?"
+    options:
+      - "Mutating admission"
+      - "Authentication"
+      - "etcd write"
+      - "Scheduling"
+    answer: "Mutating admission"
+
+  - id: "x-no-user-object"
+    type: multiple_choice
+    prompt: "How are normal human users managed in Kubernetes?"
+    options:
+      - "With the User resource"
+      - "By an external identity source"
+      - "With ServiceAccounts only"
+      - "With a ConfigMap of users"
+    answer: "By an external identity source"
+
+  - id: "x-oidc"
+    type: multiple_choice
+    prompt: "A company wants kubectl logins via its corporate identity provider. Which method?"
+    options:
+      - "OIDC tokens"
+      - "Static Pod tokens"
+      - "ServiceAccount per user"
+      - "NodePort login page"
+    answer: "OIDC tokens"
+
+  - id: "x-system-masters"
+    type: multiple_choice
+    prompt: "A client certificate has organization system:masters. What is the effect?"
+    options:
+      - "It is read-only"
+      - "It is denied"
+      - "It can only manage nodes"
+      - "It bypasses RBAC"
+    answer: "It bypasses RBAC"
+
+  - id: "x-sa-identity"
+    type: multiple_choice
+    prompt: "What identity does a Pod use to call the Kubernetes API?"
+    options:
+      - "The node's kubeconfig"
+      - "The cluster-admin user"
+      - "Its ServiceAccount"
+      - "The image's root user"
+    answer: "Its ServiceAccount"
+
+  - id: "x-sa-default"
+    type: multiple_choice
+    prompt: "A Pod omits serviceAccountName. Which ServiceAccount does it use?"
+    options:
+      - "kube-system"
+      - "default"
+      - "admin"
+      - "None"
+    answer: "default"
+
+  - id: "x-sa-username"
+    type: multiple_choice
+    prompt: "Which username does ServiceAccount app in namespace shop authenticate as?"
+    options:
+      - "shop:app"
+      - "serviceaccount/app"
+      - "system:serviceaccount:shop:app"
+      - "system:sa:app:shop"
+    answer: "system:serviceaccount:shop:app"
+
+  - id: "x-sa-bound-tokens"
+    type: multiple_choice
+    prompt: "Which kind of ServiceAccount token is time-limited and audience-bound?"
+    options:
+      - "Legacy token Secret"
+      - "Static token file"
+      - "Bootstrap token"
+      - "Bound token via TokenRequest"
+    answer: "Bound token via TokenRequest"
+
+  - id: "x-sa-create-token"
+    type: multiple_choice
+    prompt: "Which command gets a short-lived token for ServiceAccount ci?"
+    options:
+      - "kubectl create token ci"
+      - "kubectl get secret ci"
+      - "kubectl auth token ci"
+      - "kubectl describe sa ci"
+    answer: "kubectl create token ci"
+
+  - id: "x-authz-node"
+    type: multiple_choice
+    prompt: "Which authorization mode is designed specifically for kubelet requests?"
+    options:
+      - "RBAC"
+      - "Node"
+      - "ABAC"
+      - "AlwaysAllow"
+    answer: "Node"
+
+  - id: "x-role-vs-clusterrole"
+    type: multiple_choice
+    prompt: "A developer needs to read Pods only in namespace dev. What is the least-privilege setup?"
+    options:
+      - "ClusterRole and ClusterRoleBinding"
+      - "Add to system:masters"
+      - "Bind cluster-admin in dev"
+      - "Role and RoleBinding in dev"
+    answer: "Role and RoleBinding in dev"
+
+  - id: "x-rb-clusterrole"
+    type: multiple_choice
+    prompt: "You want to reuse the built-in view ClusterRole for one namespace only. What do you create?"
+    options:
+      - "ClusterRoleBinding to view"
+      - "A copy as a Role"
+      - "RoleBinding to the ClusterRole"
+      - "A new ServiceAccount"
+    answer: "RoleBinding to the ClusterRole"
+
+  - id: "x-crb-nodes"
+    type: multiple_choice
+    prompt: "A monitoring agent must list Nodes. What must grant this?"
+    options:
+      - "ClusterRole with a ClusterRoleBinding"
+      - "Role in kube-system"
+      - "RoleBinding to a Role"
+      - "A NetworkPolicy"
+    answer: "ClusterRole with a ClusterRoleBinding"
+
+  - id: "x-rbac-deny"
+    type: multiple_choice
+    prompt: "How do you deny one verb that another binding allows in RBAC?"
+    options:
+      - "Add a deny rule"
+      - "Remove or narrow the grant"
+      - "Set verbs to none"
+      - "Use a negative Role"
+    answer: "Remove or narrow the grant"
+
+  - id: "x-rbac-verbs-readonly"
+    type: multiple_choice
+    prompt: "Which verb set is read-only?"
+    options:
+      - "get, list, watch"
+      - "get, create, delete"
+      - "list, patch, update"
+      - "watch, bind, escalate"
+    answer: "get, list, watch"
+
+  - id: "x-rbac-logs"
+    type: multiple_choice
+    prompt: "A user can get Pods but kubectl logs is forbidden. What permission is missing?"
+    options:
+      - "list on pods"
+      - "create on pods/exec"
+      - "watch on events"
+      - "get on pods/log"
+    answer: "get on pods/log"
+
+  - id: "x-rbac-exec"
+    type: multiple_choice
+    prompt: "Which permission lets a user run kubectl exec into Pods?"
+    options:
+      - "get on pods/log"
+      - "update on pods"
+      - "create on pods/exec"
+      - "list on pods/attach"
+    answer: "create on pods/exec"
+
+  - id: "x-rbac-resourcenames"
+    type: multiple_choice
+    prompt: "A ServiceAccount must read only the ConfigMap app-config. Which rule field limits this?"
+    options:
+      - "apiGroups"
+      - "resourceNames"
+      - "nonResourceURLs"
+      - "namespaceSelector"
+    answer: "resourceNames"
+
+  - id: "x-clusterrole-view"
+    type: multiple_choice
+    prompt: "Which default ClusterRole is read-only and cannot read Secrets?"
+    options:
+      - "edit"
+      - "admin"
+      - "view"
+      - "cluster-admin"
+    answer: "view"
+
+  - id: "x-clusterrole-admin-ns"
+    type: multiple_choice
+    prompt: "A team lead must manage everything in one namespace, including RoleBindings. Which ClusterRole to bind there?"
+    options:
+      - "view"
+      - "edit"
+      - "cluster-admin"
+      - "admin"
+    answer: "admin"
+
+  - id: "x-escalate-verb"
+    type: multiple_choice
+    prompt: "Which verb lets a user create Roles with permissions they do not themselves have?"
+    options:
+      - "escalate"
+      - "bind"
+      - "impersonate"
+      - "patch"
+    answer: "escalate"
+
+  - id: "x-impersonate"
+    type: multiple_choice
+    prompt: "Which RBAC verb is needed to run kubectl --as=jane?"
+    options:
+      - "escalate"
+      - "impersonate"
+      - "bind"
+      - "proxy"
+    answer: "impersonate"
+
+  - id: "x-can-i"
+    type: multiple_choice
+    prompt: "Which flag makes kubectl auth can-i create deployments -n build check as ServiceAccount ci in namespace build?"
+    options:
+      - "--as=ci"
+      - "--sa=build/ci"
+      - "--user=build:ci"
+      - "--as=system:serviceaccount:build:ci"
+    answer: "--as=system:serviceaccount:build:ci"
+
+  - id: "x-roleref"
+    type: multiple_choice
+    prompt: "You need a RoleBinding to point to a different Role. What must you do?"
+    options:
+      - "Edit roleRef in place"
+      - "Patch subjects"
+      - "Delete and recreate it"
+      - "Annotate the binding"
+    answer: "Delete and recreate it"
+
+  - id: "x-secret-base64"
+    type: multiple_choice
+    prompt: "A teammate says Secrets are safe because they look scrambled. What is true by default?"
+    options:
+      - "They are only base64-encoded"
+      - "They use AES-GCM"
+      - "They are hashed"
+      - "They are stored in Vault"
+    answer: "They are only base64-encoded"
+
+  - id: "x-secret-tls-type"
+    type: multiple_choice
+    prompt: "Which Secret type should store an Ingress certificate and key?"
+    options:
+      - "Opaque"
+      - "kubernetes.io/tls"
+      - "kubernetes.io/basic-auth"
+      - "kubernetes.io/ssh-auth"
+    answer: "kubernetes.io/tls"
+
+  - id: "x-image-pull-secret"
+    type: multiple_choice
+    prompt: "Pods fail to pull from a private registry with an auth error. What should the Pod reference?"
+    options:
+      - "imagePullSecrets"
+      - "serviceAccountToken"
+      - "hostAliases"
+      - "securityContext"
+    answer: "imagePullSecrets"
+
+  - id: "x-encryption-config"
+    type: multiple_choice
+    prompt: "Which file kind configures encryption of Secrets at rest in etcd?"
+    options:
+      - "KubeletConfiguration"
+      - "AuditPolicy"
+      - "AdmissionConfiguration"
+      - "EncryptionConfiguration"
+    answer: "EncryptionConfiguration"
+
+  - id: "x-encryption-identity"
+    type: multiple_choice
+    prompt: "An EncryptionConfiguration lists only the identity provider. What happens?"
+    options:
+      - "Data is AES encrypted"
+      - "Writes are rejected"
+      - "Data stays unencrypted"
+      - "Data goes to KMS"
+    answer: "Data stays unencrypted"
+
+  - id: "x-sealed-secrets"
+    type: multiple_choice
+    prompt: "A GitOps team must store Secrets in Git safely. Which tool encrypts them for the cluster only?"
+    options:
+      - "ConfigMap"
+      - "Sealed Secrets"
+      - "Kustomize"
+      - "kube-bench"
+    answer: "Sealed Secrets"
+
+  - id: "x-secret-immutable"
+    type: multiple_choice
+    prompt: "Which Secret setting prevents accidental updates and reduces API server watch load?"
+    options:
+      - "readOnly: true"
+      - "type: Opaque"
+      - "immutable: true"
+      - "stringData"
+    answer: "immutable: true"
+
+  - id: "x-pss-baseline"
+    type: multiple_choice
+    prompt: "Which PSS level blocks known privilege escalations but allows default Pods to run?"
+    options:
+      - "Restricted"
+      - "Privileged"
+      - "Hardened"
+      - "Baseline"
+    answer: "Baseline"
+
+  - id: "x-pss-privileged-use"
+    type: multiple_choice
+    prompt: "Which PSS level suits a system namespace running trusted CNI agents?"
+    options:
+      - "Privileged"
+      - "Restricted"
+      - "Baseline"
+      - "Default"
+    answer: "Privileged"
+
+  - id: "x-psa-warn"
+    type: multiple_choice
+    prompt: "You want users to see violations before enforcing. Which PSA mode?"
+    options:
+      - "enforce"
+      - "warn"
+      - "deny"
+      - "block"
+    answer: "warn"
+
+  - id: "x-psa-audit"
+    type: multiple_choice
+    prompt: "Which PSA mode only adds an annotation to audit events for violating Pods?"
+    options:
+      - "warn"
+      - "enforce"
+      - "dryrun"
+      - "audit"
+    answer: "audit"
+
+  - id: "x-psp-replaced"
+    type: multiple_choice
+    prompt: "Which mechanism replaced PodSecurityPolicy?"
+    options:
+      - "NetworkPolicy"
+      - "RuntimeClass"
+      - "Pod Security Admission"
+      - "LimitRange"
+    answer: "Pod Security Admission"
+
+  - id: "x-psa-scope"
+    type: multiple_choice
+    prompt: "How is Pod Security Admission applied?"
+    options:
+      - "Labels on a namespace"
+      - "Annotations on each Pod"
+      - "A ClusterRole"
+      - "A kubelet flag"
+    answer: "Labels on a namespace"
+
+  - id: "x-drop-all"
+    type: multiple_choice
+    prompt: "Which capabilities setting is required by the Restricted level?"
+    options:
+      - "add: [\"ALL\"]"
+      - "drop: [\"ALL\"]"
+      - "drop: [\"NET_RAW\"]"
+      - "add: [\"SYS_ADMIN\"]"
+    answer: "drop: [\"ALL\"]"
+
+  - id: "x-allow-priv-esc"
+    type: multiple_choice
+    prompt: "Which setting stops setuid binaries from gaining extra privileges?"
+    options:
+      - "allowPrivilegeEscalation: false"
+      - "privileged: true"
+      - "runAsUser: 0"
+      - "hostPID: true"
+    answer: "allowPrivilegeEscalation: false"
+
+  - id: "x-privileged-risk"
+    type: multiple_choice
+    prompt: "Which securityContext setting is most dangerous?"
+    options:
+      - "runAsNonRoot: true"
+      - "readOnlyRootFilesystem: true"
+      - "allowPrivilegeEscalation: false"
+      - "privileged: true"
+    answer: "privileged: true"
+
+  - id: "x-net-bind"
+    type: multiple_choice
+    prompt: "A non-root web server must listen on port 80. Which capability allows it?"
+    options:
+      - "SYS_ADMIN"
+      - "NET_ADMIN"
+      - "NET_BIND_SERVICE"
+      - "CHOWN"
+    answer: "NET_BIND_SERVICE"
+
+  - id: "x-seccomp-default"
+    type: multiple_choice
+    prompt: "Which seccompProfile type satisfies Restricted without a custom file?"
+    options:
+      - "Unconfined"
+      - "RuntimeDefault"
+      - "Localhost"
+      - "Disabled"
+    answer: "RuntimeDefault"
+
+  - id: "x-fsgroup"
+    type: multiple_choice
+    prompt: "A non-root container cannot write to its mounted volume. Which Pod field helps?"
+    options:
+      - "runAsNonRoot"
+      - "hostUsers"
+      - "fsGroup"
+      - "procMount"
+    answer: "fsGroup"
+
+  - id: "x-hostpath-risk"
+    type: multiple_choice
+    prompt: "Which volume type most risks exposing the node filesystem?"
+    options:
+      - "emptyDir"
+      - "configMap"
+      - "projected"
+      - "hostPath"
+    answer: "hostPath"
+
+  - id: "x-host-ns-baseline"
+    type: multiple_choice
+    prompt: "Which Pod setting does the Baseline level disallow?"
+    options:
+      - "hostNetwork: true"
+      - "runAsNonRoot: true"
+      - "readOnlyRootFilesystem: true"
+      - "seccompProfile RuntimeDefault"
+    answer: "hostNetwork: true"
+
+  - id: "x-vap"
+    type: multiple_choice
+    prompt: "A team wants in-process admission rules in CEL without running a webhook server. Which feature?"
+    options:
+      - "MutatingWebhookConfiguration"
+      - "ValidatingAdmissionPolicy"
+      - "PodSecurityPolicy"
+      - "NetworkPolicy"
+    answer: "ValidatingAdmissionPolicy"
+
+  - id: "x-webhook-failure"
+    type: multiple_choice
+    prompt: "A validating webhook is down and all deployments are rejected. Which setting caused this?"
+    options:
+      - "failurePolicy: Ignore"
+      - "sideEffects: None"
+      - "timeoutSeconds: 30"
+      - "failurePolicy: Fail"
+    answer: "failurePolicy: Fail"
+
+  - id: "x-mutating-webhook"
+    type: multiple_choice
+    prompt: "Which mechanism can inject a sidecar container into Pods at creation?"
+    options:
+      - "Validating admission webhook"
+      - "NetworkPolicy"
+      - "Mutating admission webhook"
+      - "RoleBinding"
+    answer: "Mutating admission webhook"
+
+  - id: "x-opa-rego"
+    type: multiple_choice
+    prompt: "Which language does OPA Gatekeeper use for policies?"
+    options:
+      - "Rego"
+      - "CEL"
+      - "HCL"
+      - "Lua"
+    answer: "Rego"
+
+  - id: "x-kyverno"
+    type: multiple_choice
+    prompt: "Which policy engine writes policies as plain Kubernetes YAML without a new language?"
+    options:
+      - "OPA Gatekeeper"
+      - "Kyverno"
+      - "Falco"
+      - "Trivy"
+    answer: "Kyverno"
+
+  - id: "x-sbom"
+    type: multiple_choice
+    prompt: "Which artifact lists every component and dependency inside an image?"
+    options:
+      - "SBOM"
+      - "SLSA"
+      - "CVE"
+      - "CIS"
+    answer: "SBOM"
+
+  - id: "x-rekor"
+    type: multiple_choice
+    prompt: "Which Sigstore component records signatures in a public transparency log?"
+    options:
+      - "Fulcio"
+      - "cosign"
+      - "Notary"
+      - "Rekor"
+    answer: "Rekor"
+
+  - id: "x-digest-pin"
+    type: multiple_choice
+    prompt: "How do you guarantee a Pod always runs the exact image that was scanned?"
+    options:
+      - "Use the latest tag"
+      - "Set imagePullPolicy Never"
+      - "Reference the image digest"
+      - "Use a NodePort"
+    answer: "Reference the image digest"
+
+  - id: "x-distroless"
+    type: multiple_choice
+    prompt: "Which base image choice reduces attack surface the most?"
+    options:
+      - "Full Ubuntu image"
+      - "Distroless image"
+      - "Image with a shell and curl"
+      - "Image with build tools"
+    answer: "Distroless image"
+
+  - id: "x-trivy"
+    type: multiple_choice
+    prompt: "Which open source tool scans images for CVEs and IaC misconfigurations?"
+    options:
+      - "Falco"
+      - "cert-manager"
+      - "Trivy"
+      - "CoreDNS"
+    answer: "Trivy"
+
+  - id: "x-runtimeclass"
+    type: multiple_choice
+    prompt: "Untrusted workloads must run under gVisor. Which resource selects that runtime?"
+    options:
+      - "PriorityClass"
+      - "StorageClass"
+      - "IngressClass"
+      - "RuntimeClass"
+    answer: "RuntimeClass"
+
+  - id: "x-kata"
+    type: multiple_choice
+    prompt: "Which runtime gives each Pod its own lightweight VM?"
+    options:
+      - "Kata Containers"
+      - "runc"
+      - "gVisor"
+      - "crun"
+    answer: "Kata Containers"
+
+  - id: "x-falco-alert"
+    type: multiple_choice
+    prompt: "Alert when a shell is spawned inside a running container. Which tool?"
+    options:
+      - "Trivy"
+      - "Falco"
+      - "kube-bench"
+      - "Kyverno"
+    answer: "Falco"
+
+  - id: "x-audit-level"
+    type: multiple_choice
+    prompt: "Which audit level logs who did what without request bodies?"
+    options:
+      - "RequestResponse"
+      - "Request"
+      - "None"
+      - "Metadata"
+    answer: "Metadata"
+
+  - id: "x-audit-flag"
+    type: multiple_choice
+    prompt: "Which kube-apiserver flag enables an audit policy?"
+    options:
+      - "--audit-level"
+      - "--enable-audit"
+      - "--audit-policy-file"
+      - "--authorization-mode"
+    answer: "--audit-policy-file"
+
+  - id: "x-kube-bench"
+    type: multiple_choice
+    prompt: "Which tool checks nodes against the CIS Kubernetes Benchmark?"
+    options:
+      - "kube-bench"
+      - "kube-proxy"
+      - "kubeadm"
+      - "Falco"
+    answer: "kube-bench"
+
+  - id: "x-spiffe"
+    type: multiple_choice
+    prompt: "Which standard gives workloads cryptographic identities like spiffe://example.org/web?"
+    options:
+      - "SLSA"
+      - "SPIFFE"
+      - "OIDC"
+      - "SBOM"
+    answer: "SPIFFE"
+
+  - id: "x-csr"
+    type: multiple_choice
+    prompt: "How can a new user's client certificate be signed by the cluster CA through the API?"
+    options:
+      - "CertificateSigningRequest"
+      - "ServiceAccount"
+      - "TokenReview"
+      - "ConfigMap"
+    answer: "CertificateSigningRequest"
+
+  - id: "x-clusterissuer"
+    type: multiple_choice
+    prompt: "One cert-manager issuer must serve all namespaces. Which kind?"
+    options:
+      - "Issuer"
+      - "Certificate"
+      - "IngressClass"
+      - "ClusterIssuer"
+    answer: "ClusterIssuer"

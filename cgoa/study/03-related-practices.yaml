@@ -108,3 +108,483 @@ cards:
     type: qa
     prompt: Does enabling Argo CD automated sync by itself equal continuous deployment?
     answer: "No"
+
+  - id: cac-acronym
+    type: qa
+    prompt: What does the acronym CaC stand for?
+    answer: Configuration as Code
+
+  - id: cac-machine-readable
+    type: fill_blank
+    prompt: Configuration as Code stores settings in _____-readable files instead of applying them through manual consoles.
+    answer: machine
+
+  - id: cac-review-workflow
+    type: qa
+    prompt: In Configuration as Code, configuration changes are reviewed before merge through which GitHub workflow? Answer with the two-word term.
+    answer: pull request
+
+  - id: cac-configmap-manual
+    type: qa
+    prompt: A team commits its application's ConfigMap YAML to Git but applies it by hand. Which related practice are they following? Give the full name.
+    answer: Configuration as Code
+
+  - id: cac-cm-tools
+    type: fill_blank
+    prompt: Ansible, Chef and Puppet are traditional _____ management tools.
+    answer: configuration
+
+  - id: ansible-format
+    type: qa
+    prompt: In which file format are Ansible playbooks written?
+    answer: YAML
+
+  - id: ansible-agentless
+    type: qa
+    prompt: "Which configuration management tool is agentless and connects to managed hosts over SSH: Ansible or Puppet?"
+    answer: Ansible
+
+  - id: puppet-agent-pull
+    type: qa
+    prompt: "Which configuration management tool traditionally runs an agent on each node that pulls its catalog from a central server: Puppet or Ansible?"
+    answer: Puppet
+
+  - id: chef-recipe
+    type: qa
+    prompt: In Chef, what is the unit of configuration that is grouped into cookbooks?
+    answer: recipe
+
+  - id: config-drift-term
+    type: qa
+    prompt: What two-word term describes servers whose real configuration has gradually diverged from the documented configuration?
+    answer: configuration drift
+
+  - id: snowflake-server
+    type: qa
+    prompt: What is the two-word name for a hand-tuned server that is unique and hard to reproduce?
+    answer: snowflake server
+
+  - id: iac-acronym
+    type: qa
+    prompt: What does the acronym IaC stand for?
+    answer: Infrastructure as Code
+
+  - id: iac-declarative-style
+    type: fill_blank
+    prompt: Declarative IaC describes the desired end _____ rather than the steps to reach it.
+    answer: state
+
+  - id: iac-imperative-style
+    type: qa
+    prompt: Which IaC style lists the ordered commands needed to reach a configuration?
+    answer: imperative
+
+  - id: iac-idempotent
+    type: fill_blank
+    prompt: An IaC operation that produces the same result no matter how many times it is applied is _____.
+    answer: idempotent
+
+  - id: terraform-language
+    type: qa
+    prompt: What is the name of Terraform's configuration language? Answer with its acronym.
+    answer: HCL
+
+  - id: hcl-expansion
+    type: qa
+    prompt: What does HCL stand for?
+    answer: HashiCorp Configuration Language
+
+  - id: terraform-plan-cmd
+    type: qa
+    prompt: Which Terraform command previews changes without applying them? Give the full command.
+    answer: terraform plan
+
+  - id: terraform-apply-cmd
+    type: qa
+    prompt: Which Terraform command makes real infrastructure match the configuration? Give the full command.
+    answer: terraform apply
+
+  - id: terraform-state-file
+    type: fill_blank
+    prompt: By default, Terraform records local state in a file named _____.
+    answer: terraform.tfstate
+
+  - id: terraform-state-purpose
+    type: fill_blank
+    prompt: Terraform maps configuration to real-world resources using its _____ file.
+    answer: state
+
+  - id: opentofu-fork
+    type: qa
+    prompt: Which open-source fork of Terraform is hosted by the Linux Foundation?
+    answer: OpenTofu
+
+  - id: cloudformation-service
+    type: qa
+    prompt: What is AWS's native IaC service that provisions resources from JSON or YAML templates? Answer without the AWS prefix.
+    answer: CloudFormation
+
+  - id: cloudformation-stack
+    type: qa
+    prompt: In AWS CloudFormation, what is the unit of resources created and managed together from one template?
+    answer: stack
+
+  - id: crossplane-def
+    type: qa
+    prompt: Which CNCF project extends Kubernetes to provision cloud infrastructure such as databases and buckets through custom resources?
+    answer: Crossplane
+
+  - id: crossplane-reconcile
+    type: fill_blank
+    prompt: Because Crossplane runs as Kubernetes controllers, it continuously _____ cloud resources toward their declared state.
+    answer: reconciles
+
+  - id: crossplane-composition
+    type: fill_blank
+    prompt: In Crossplane, a _____ defines how a composite resource is assembled from managed resources.
+    answer: Composition
+
+  - id: immutable-infra
+    type: fill_blank
+    prompt: _____ infrastructure replaces servers with new ones built from a template instead of patching them in place.
+    answer: Immutable
+
+  - id: pets-cattle
+    type: fill_blank
+    prompt: In the pets versus _____ analogy, servers are treated as interchangeable and replaceable.
+    answer: cattle
+
+  - id: terraform-no-autocorrect
+    type: qa
+    prompt: Terraform shows drift in a plan that nobody committed. Does the Terraform CLI correct that drift without someone running apply? Answer Yes or No.
+    answer: "No"
+
+  - id: manual-apply-principle
+    type: qa
+    prompt: "Which GitOps principle does a manually run terraform apply violate: Pulled Automatically or Declarative?"
+    answer: Pulled Automatically
+
+  - id: iac-version-control
+    type: fill_blank
+    prompt: With IaC, infrastructure changes gain the same review, testing and _____ control used for application code.
+    answer: version
+
+  - id: cluster-api
+    type: qa
+    prompt: Which Kubernetes sub-project manages the lifecycle of Kubernetes clusters declaratively with custom resources? Give the two-word name.
+    answer: Cluster API
+
+  - id: devops-coined
+    type: qa
+    prompt: Who coined the term DevOps and organized the first DevOpsDays in 2009?
+    answer: Patrick Debois
+
+  - id: calms-c
+    type: qa
+    prompt: What does the C in the DevOps CALMS framework stand for?
+    answer: Culture
+
+  - id: calms-a
+    type: qa
+    prompt: What does the A in the DevOps CALMS framework stand for?
+    answer: Automation
+
+  - id: calms-l
+    type: qa
+    prompt: What does the L in the DevOps CALMS framework stand for?
+    answer: Lean
+
+  - id: calms-m
+    type: fill_blank
+    prompt: The DevOps CALMS framework stands for Culture, Automation, Lean, _____ and Sharing.
+    answer: Measurement
+
+  - id: calms-s
+    type: qa
+    prompt: What does the S in the DevOps CALMS framework stand for?
+    answer: Sharing
+
+  - id: three-ways-first
+    type: fill_blank
+    prompt: The First Way of DevOps emphasizes the fast _____ of work from development to operations.
+    answer: flow
+
+  - id: three-ways-second
+    type: fill_blank
+    prompt: The Second Way of DevOps amplifies _____ loops from operations back to development.
+    answer: feedback
+
+  - id: three-ways-third
+    type: qa
+    prompt: Which of the Three Ways of DevOps focuses on continual experimentation and learning? Answer First, Second or Third.
+    answer: Third
+
+  - id: dora-deploy-frequency
+    type: qa
+    prompt: Which DORA metric measures how often an organization deploys to production?
+    answer: deployment frequency
+
+  - id: dora-lead-time
+    type: qa
+    prompt: Which DORA metric measures the time from code commit to that code running in production?
+    answer: lead time for changes
+
+  - id: dora-cfr
+    type: qa
+    prompt: Which DORA metric measures the percentage of deployments that cause a failure in production?
+    answer: change failure rate
+
+  - id: dora-acronym
+    type: qa
+    prompt: What does DORA stand for in the DORA metrics?
+    answer: DevOps Research and Assessment
+
+  - id: dora-four-keys
+    type: fill_blank
+    prompt: The original DORA software delivery metrics are commonly called the _____ keys. Answer with a word.
+    answer: four
+
+  - id: devops-silos
+    type: fill_blank
+    prompt: DevOps aims to break down _____ between development and operations teams.
+    answer: silos
+
+  - id: sre-origin
+    type: fill_blank
+    prompt: Site Reliability Engineering originated at _____.
+    answer: Google
+
+  - id: sre-acronym
+    type: qa
+    prompt: What does SRE stand for?
+    answer: Site Reliability Engineering
+
+  - id: slo-acronym
+    type: qa
+    prompt: What does SLO stand for?
+    answer: service level objective
+
+  - id: sli-acronym
+    type: qa
+    prompt: What does SLI stand for?
+    answer: service level indicator
+
+  - id: sla-contract
+    type: qa
+    prompt: Which service-level term is an agreement with customers that carries consequences if missed? Answer with the acronym.
+    answer: SLA
+
+  - id: error-budget-def
+    type: fill_blank
+    prompt: An error budget equals 100% minus the _____. Give the acronym.
+    answer: SLO
+
+  - id: error-budget-calc
+    type: qa
+    prompt: A service has a 99.9% availability SLO. What is its error budget? Answer as a percentage like 0.5%.
+    answer: 0.1%
+
+  - id: toil-def
+    type: fill_blank
+    prompt: In SRE, manual, repetitive, automatable work with no enduring value is called _____.
+    answer: toil
+
+  - id: blameless-postmortem
+    type: fill_blank
+    prompt: DevOps and SRE favor _____ postmortems that focus on systems rather than individuals.
+    answer: blameless
+
+  - id: shift-left
+    type: fill_blank
+    prompt: Moving testing and security earlier in the development lifecycle is called shifting _____.
+    answer: left
+
+  - id: platform-engineering
+    type: fill_blank
+    prompt: Building an internal developer platform with self-service golden paths is the discipline of platform _____.
+    answer: engineering
+
+  - id: idp-acronym
+    type: qa
+    prompt: In platform engineering, what does IDP stand for?
+    answer: internal developer platform
+
+  - id: you-build-it
+    type: fill_blank
+    prompt: "A DevOps ownership maxim says: you build it, you _____ it."
+    answer: run
+
+  - id: sast-acronym
+    type: qa
+    prompt: What does SAST stand for?
+    answer: static application security testing
+
+  - id: dast-acronym
+    type: qa
+    prompt: What does DAST stand for?
+    answer: dynamic application security testing
+
+  - id: sast-vs-dast
+    type: qa
+    prompt: "Which security testing type probes a running application from the outside: SAST or DAST?"
+    answer: DAST
+
+  - id: sca-acronym
+    type: qa
+    prompt: What does SCA stand for in dependency vulnerability scanning?
+    answer: software composition analysis
+
+  - id: sbom-acronym
+    type: qa
+    prompt: What does SBOM stand for?
+    answer: software bill of materials
+
+  - id: sbom-spdx
+    type: qa
+    prompt: Besides CycloneDX, which SBOM standard is maintained by the Linux Foundation? Answer with the acronym.
+    answer: SPDX
+
+  - id: cosign-tool
+    type: qa
+    prompt: Which Sigstore tool signs and verifies container images?
+    answer: cosign
+
+  - id: slsa-acronym
+    type: qa
+    prompt: What does SLSA stand for?
+    answer: Supply-chain Levels for Software Artifacts
+
+  - id: policy-as-code
+    type: qa
+    prompt: What practice expresses security and compliance rules as versioned, machine-enforced code? Answer with three words.
+    answer: policy as code
+
+  - id: opa-rego
+    type: fill_blank
+    prompt: Open Policy Agent policies are written in the _____ language.
+    answer: Rego
+
+  - id: gatekeeper
+    type: qa
+    prompt: Which project runs Open Policy Agent as a Kubernetes admission controller? Give the name without the OPA prefix.
+    answer: Gatekeeper
+
+  - id: kyverno
+    type: qa
+    prompt: Which Kubernetes-native policy engine writes policies as YAML resources instead of Rego?
+    answer: Kyverno
+
+  - id: secret-scanning
+    type: qa
+    prompt: Which DevSecOps practice detects credentials accidentally committed to a repository? Answer with two words.
+    answer: secret scanning
+
+  - id: least-privilege
+    type: fill_blank
+    prompt: GitOps agents and pipelines should follow the principle of least _____.
+    answer: privilege
+
+  - id: argocd-signature-keys
+    type: qa
+    prompt: Which Argo CD AppProject field lists the GPG key IDs that commits must be signed with before syncing?
+    answer: signatureKeys
+
+  - id: flux-verify-field
+    type: qa
+    prompt: Which field under spec in a Flux GitRepository enables commit signature verification? Give the field name.
+    answer: verify
+
+  - id: separation-of-duties
+    type: fill_blank
+    prompt: Requiring a second person to approve pull requests to the production config repository enforces separation of _____.
+    answer: duties
+
+  - id: codeowners
+    type: qa
+    prompt: Which GitHub file assigns required reviewers for paths in a repository?
+    answer: CODEOWNERS
+
+  - id: trivy
+    type: qa
+    prompt: Which open-source scanner from Aqua Security finds vulnerabilities in container images and misconfigurations in IaC files?
+    answer: Trivy
+
+  - id: trunk-based
+    type: fill_blank
+    prompt: In _____-based development, developers merge small changes into a single main branch at least daily.
+    answer: trunk
+
+  - id: build-once
+    type: fill_blank
+    prompt: A CI best practice is to build an artifact _____ and promote that same artifact through every environment.
+    answer: once
+
+  - id: ci-artifact
+    type: qa
+    prompt: In a container-based GitOps flow, what artifact does CI push to a registry? Answer with two words.
+    answer: container image
+
+  - id: ci-fast-feedback
+    type: fill_blank
+    prompt: Continuous integration gives developers fast _____ on whether a change broke the build.
+    answer: feedback
+
+  - id: jenkinsfile
+    type: fill_blank
+    prompt: A Jenkins pipeline is defined as code in a file named _____.
+    answer: Jenkinsfile
+
+  - id: gh-actions-dir
+    type: qa
+    prompt: In which repository directory are GitHub Actions workflow files stored? Give the path.
+    answer: .github/workflows
+
+  - id: gitlab-ci-file
+    type: qa
+    prompt: What is the default file name of a GitLab CI/CD pipeline definition?
+    answer: .gitlab-ci.yml
+
+  - id: tekton
+    type: qa
+    prompt: Which Kubernetes-native CI/CD framework defines Task and Pipeline custom resources?
+    answer: Tekton
+
+  - id: cd-foundation
+    type: qa
+    prompt: Which Linux Foundation project foundation hosts Jenkins, Tekton and Spinnaker? Give the full name.
+    answer: Continuous Delivery Foundation
+
+  - id: image-digest
+    type: fill_blank
+    prompt: To pin an exact container image, CI should reference its immutable _____ rather than the latest tag.
+    answer: digest
+
+  - id: flux-image-reflector
+    type: qa
+    prompt: Which Flux controller scans container registries for new image tags?
+    answer: image-reflector-controller
+
+  - id: flux-image-automation
+    type: qa
+    prompt: Which Flux controller commits updated image tags back to Git?
+    answer: image-automation-controller
+
+  - id: argocd-image-updater
+    type: qa
+    prompt: Which Argo project tool automatically updates the container image versions used by Argo CD Applications?
+    answer: Argo CD Image Updater
+
+  - id: ci-output-commit
+    type: fill_blank
+    prompt: In GitOps, CI hands off a release by making a _____ to the config repository instead of running kubectl apply.
+    answer: commit
+
+  - id: pipeline-as-code
+    type: qa
+    prompt: What term describes defining CI/CD pipelines in versioned files inside the repository? Answer with three words.
+    answer: pipeline as code
+
+  - id: cd-releasable
+    type: fill_blank
+    prompt: Continuous delivery keeps software in an always-_____ state.
+    answer: releasable

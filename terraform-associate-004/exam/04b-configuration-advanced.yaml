@@ -125,3 +125,615 @@ cards:
   - Root token
   - Dynamic secret
   answer: Dynamic secret
+- id: mc-implicit-dep
+  type: multiple_choice
+  prompt: aws_eip.ip sets instance = aws_instance.web.id. What dependency exists?
+  options:
+  - Implicit dependency
+  - Explicit dependency
+  - No dependency
+  - Circular dependency
+  answer: Implicit dependency
+- id: mc-hidden-dep
+  type: multiple_choice
+  prompt: An app needs an S3 bucket policy in place first, but no argument references it. What should you add?
+  options:
+  - create_before_destroy
+  - depends_on
+  - replace_triggered_by
+  - ignore_changes
+  answer: depends_on
+- id: mc-depends-on-value
+  type: multiple_choice
+  prompt: Which depends_on value is valid?
+  options:
+  - '"aws_iam_role_policy.p"'
+  - aws_iam_role_policy.p.id
+  - '[aws_iam_role_policy.p]'
+  - '[var.policy_name]'
+  answer: '[aws_iam_role_policy.p]'
+- id: mc-depends-on-modules
+  type: multiple_choice
+  prompt: Which block types accept depends_on?
+  options:
+  - Resources only
+  - Resources and providers
+  - Variables and outputs
+  - Resources, data, modules, outputs
+  answer: Resources, data, modules, outputs
+- id: mc-depends-on-data
+  type: multiple_choice
+  prompt: A data source depends_on a resource with pending changes. What happens?
+  options:
+  - Read deferred to apply
+  - Read skipped
+  - Plan fails
+  - Read uses stale state
+  answer: Read deferred to apply
+- id: mc-depends-on-cost
+  type: multiple_choice
+  prompt: What is a drawback of overusing depends_on?
+  options:
+  - Slower provider downloads
+  - More conservative plans
+  - Larger lock file
+  - State locking disabled
+  answer: More conservative plans
+- id: mc-cycle-error
+  type: multiple_choice
+  prompt: Two resources reference each other's attributes. What does Terraform report?
+  options:
+  - Drift warning
+  - Lock error
+  - Cycle error
+  - Taint warning
+  answer: Cycle error
+- id: mc-graph-cmd
+  type: multiple_choice
+  prompt: Which command visualizes the dependency graph?
+  options:
+  - terraform show
+  - terraform providers
+  - terraform state list
+  - terraform graph
+  answer: terraform graph
+- id: mc-parallel-graph
+  type: multiple_choice
+  prompt: How does Terraform handle resources with no dependency between them?
+  options:
+  - Creates them in parallel
+  - Creates them alphabetically
+  - Requires depends_on
+  - Creates them one at a time
+  answer: Creates them in parallel
+- id: mc-destroy-order
+  type: multiple_choice
+  prompt: A subnet depends on a VPC. In what order does destroy proceed?
+  options:
+  - VPC, then subnet
+  - Subnet, then VPC
+  - Both at once
+  - Order is random
+  answer: Subnet, then VPC
+- id: mc-default-replacement
+  type: multiple_choice
+  prompt: Without lifecycle settings, how does Terraform replace an object?
+  options:
+  - Create, then destroy
+  - Update in place
+  - Destroy, then create
+  - Import, then destroy
+  answer: Destroy, then create
+- id: mc-plan-symbol-cbd
+  type: multiple_choice
+  prompt: Which plan symbol means create replacement, then destroy?
+  options:
+  - -/+
+  - '~'
+  - <=
+  - +/-
+  answer: +/-
+- id: mc-cbd-scenario
+  type: multiple_choice
+  prompt: A load balancer must keep serving while its certificate resource is replaced. Which rule fits?
+  options:
+  - create_before_destroy
+  - prevent_destroy
+  - ignore_changes
+  - depends_on
+  answer: create_before_destroy
+- id: mc-cbd-unique-name
+  type: multiple_choice
+  prompt: create_before_destroy fails with a duplicate name error. What usually helps?
+  options:
+  - Add depends_on
+  - Use name_prefix
+  - Set prevent_destroy
+  - Run terraform refresh
+  answer: Use name_prefix
+- id: mc-deposed
+  type: multiple_choice
+  prompt: With create_before_destroy, the old object fails to delete. What is it called in state?
+  options:
+  - Tainted
+  - Orphaned
+  - Deposed
+  - Drifted
+  answer: Deposed
+- id: mc-prevent-destroy-scenario
+  type: multiple_choice
+  prompt: A team wants plans that would delete the production database to fail. Which rule?
+  options:
+  - create_before_destroy
+  - ignore_changes
+  - replace_triggered_by
+  - prevent_destroy
+  answer: prevent_destroy
+- id: mc-prevent-destroy-removed
+  type: multiple_choice
+  prompt: A resource with prevent_destroy = true has its block deleted. What happens on apply?
+  options:
+  - It is destroyed
+  - Apply errors
+  - It is ignored
+  - It is moved
+  answer: It is destroyed
+- id: mc-ignore-changes-tags
+  type: multiple_choice
+  prompt: Autoscaling software edits tags that Terraform keeps reverting. What stops it?
+  options:
+  - prevent_destroy = true
+  - ignore_changes = [tags]
+  - depends_on = [tags]
+  - sensitive = true
+  answer: ignore_changes = [tags]
+- id: mc-ignore-changes-all
+  type: multiple_choice
+  prompt: Which value ignores every attribute after creation?
+  options:
+  - '*'
+  - 'true'
+  - all
+  - every
+  answer: all
+- id: mc-rtb-scenario
+  type: multiple_choice
+  prompt: Instances must be replaced whenever a launch template version changes. Which rule?
+  options:
+  - create_before_destroy
+  - ignore_changes
+  - depends_on
+  - replace_triggered_by
+  answer: replace_triggered_by
+- id: mc-rtb-variable
+  type: multiple_choice
+  prompt: replace_triggered_by must react to a variable. What do you reference?
+  options:
+  - terraform_data resource
+  - The variable directly
+  - A local value
+  - An output
+  answer: terraform_data resource
+- id: mc-replace-flag
+  type: multiple_choice
+  prompt: How do you force replacement of one resource without editing config?
+  options:
+  - -target=ADDRESS
+  - -replace=ADDRESS
+  - -refresh=false
+  - -destroy
+  answer: -replace=ADDRESS
+- id: mc-taint-status
+  type: multiple_choice
+  prompt: Which command is deprecated in favor of -replace?
+  options:
+  - terraform untaint
+  - terraform state rm
+  - terraform taint
+  - terraform import
+  answer: terraform taint
+- id: mc-tainted-cause
+  type: multiple_choice
+  prompt: What makes Terraform mark a new object tainted?
+  options:
+  - Manual console edit
+  - prevent_destroy
+  - Drift detected
+  - Failed creation provisioner
+  answer: Failed creation provisioner
+- id: mc-lifecycle-literals
+  type: multiple_choice
+  prompt: Why can most lifecycle arguments not use variables?
+  options:
+  - Processed before evaluation
+  - Providers forbid it
+  - They are sensitive
+  - They are ephemeral
+  answer: Processed before evaluation
+- id: mc-lifecycle-where
+  type: multiple_choice
+  prompt: Where are precondition and postcondition placed in a resource?
+  options:
+  - provisioner block
+  - lifecycle block
+  - provider block
+  - terraform block
+  answer: lifecycle block
+- id: mc-var-validation-scenario
+  type: multiple_choice
+  prompt: An input must be an AMI ID starting with ami-. Which feature rejects bad values earliest?
+  options:
+  - Postcondition
+  - Check block
+  - Variable validation
+  - Sentinel policy
+  answer: Variable validation
+- id: mc-can-regex
+  type: multiple_choice
+  prompt: Which condition safely checks a regex match without raising an error?
+  options:
+  - regex("^ami-", var.id)
+  - try(var.id)
+  - var.id == "ami-"
+  - can(regex("^ami-", var.id))
+  answer: can(regex("^ami-", var.id))
+- id: mc-validation-cross
+  type: multiple_choice
+  prompt: Since 1.9, what may a variable validation condition reference?
+  options:
+  - Other variables and objects
+  - Only its own variable
+  - Only literals
+  - Only locals
+  answer: Other variables and objects
+- id: mc-validation-multi
+  type: multiple_choice
+  prompt: How many validation blocks can one variable have?
+  options:
+  - Exactly one
+  - One or more
+  - At most two
+  - None in root modules
+  answer: One or more
+- id: mc-type-first
+  type: multiple_choice
+  prompt: A variable has a type constraint and a validation. Which is checked first?
+  options:
+  - Validation
+  - Precondition
+  - Type constraint
+  - Check block
+  answer: Type constraint
+- id: mc-precondition-scenario
+  type: multiple_choice
+  prompt: Before creating an instance, confirm the chosen AMI is x86_64. Which block?
+  options:
+  - postcondition
+  - check
+  - validation
+  - precondition
+  answer: precondition
+- id: mc-postcondition-scenario
+  type: multiple_choice
+  prompt: After reading a data source, guarantee it returned a public subnet. Which block?
+  options:
+  - postcondition
+  - precondition
+  - validation
+  - depends_on
+  answer: postcondition
+- id: mc-self-object
+  type: multiple_choice
+  prompt: Which object refers to the current resource inside a postcondition?
+  options:
+  - this
+  - self
+  - each
+  - count
+  answer: self
+- id: mc-output-condition
+  type: multiple_choice
+  prompt: Which custom condition can an output block declare?
+  options:
+  - postcondition
+  - validation
+  - precondition
+  - assert
+  answer: precondition
+- id: mc-postcondition-fail
+  type: multiple_choice
+  prompt: A postcondition fails after creation. What happens?
+  options:
+  - Resource is rolled back
+  - Warning only
+  - State is deleted
+  - Downstream actions halt
+  answer: Downstream actions halt
+- id: mc-unknown-condition
+  type: multiple_choice
+  prompt: A precondition depends on a value unknown until apply. When is it checked?
+  options:
+  - During apply
+  - During init
+  - It is skipped
+  - During validate
+  answer: During apply
+- id: mc-check-scenario
+  type: multiple_choice
+  prompt: Verify a health endpoint returns 200 after every apply without blocking runs. Which feature?
+  options:
+  - precondition
+  - check block
+  - postcondition
+  - variable validation
+  answer: check block
+- id: mc-check-assert
+  type: multiple_choice
+  prompt: Which nested block holds conditions inside a check block?
+  options:
+  - condition
+  - validation
+  - assert
+  - require
+  answer: assert
+- id: mc-scoped-data
+  type: multiple_choice
+  prompt: A data block inside a check block is called what?
+  options:
+  - Ephemeral resource
+  - Nested provider
+  - Local data
+  - Scoped data source
+  answer: Scoped data source
+- id: mc-scoped-data-fail
+  type: multiple_choice
+  prompt: A scoped data source in a check fails to read. What does Terraform report?
+  options:
+  - Warning
+  - Error
+  - Panic
+  - Nothing
+  answer: Warning
+- id: mc-check-when
+  type: multiple_choice
+  prompt: When do check blocks run?
+  options:
+  - Before init
+  - Last step of plan/apply
+  - Before validation
+  - Only on destroy
+  answer: Last step of plan/apply
+- id: mc-check-version
+  type: multiple_choice
+  prompt: Which Terraform version introduced check blocks?
+  options:
+  - '1.2'
+  - '1.9'
+  - '1.5'
+  - '0.13'
+  answer: '1.5'
+- id: mc-cond-version
+  type: multiple_choice
+  prompt: Which version introduced preconditions and postconditions?
+  options:
+  - '1.5'
+  - '0.13'
+  - '1.10'
+  - '1.2'
+  answer: '1.2'
+- id: mc-continuous-validation
+  type: multiple_choice
+  prompt: Which HCP Terraform feature re-runs check blocks on a schedule?
+  options:
+  - Continuous validation
+  - Run triggers
+  - Sentinel
+  - Speculative plans
+  answer: Continuous validation
+- id: mc-error-message-type
+  type: multiple_choice
+  prompt: What must error_message evaluate to?
+  options:
+  - A bool
+  - A string
+  - A list
+  - A map
+  answer: A string
+- id: mc-sensitive-display
+  type: multiple_choice
+  prompt: How does plan output show a sensitive variable's value?
+  options:
+  - '*****'
+  - <redacted>
+  - (sensitive value)
+  - 'null'
+  answer: (sensitive value)
+- id: mc-sensitive-output-err
+  type: multiple_choice
+  prompt: An output uses a sensitive variable without sensitive = true. Result?
+  options:
+  - Warning
+  - Value printed
+  - Value omitted
+  - Error
+  answer: Error
+- id: mc-output-reveal
+  type: multiple_choice
+  prompt: Which command shows a sensitive output in plain text?
+  options:
+  - terraform output -json
+  - terraform plan
+  - terraform apply
+  - terraform validate
+  answer: terraform output -json
+- id: mc-state-protect
+  type: multiple_choice
+  prompt: Secrets end up in state. What is the best protection?
+  options:
+  - Commit state to Git
+  - Encrypted remote backend
+  - Mark state sensitive
+  - Delete state after apply
+  answer: Encrypted remote backend
+- id: mc-state-gitignore
+  type: multiple_choice
+  prompt: Which file should never be committed to version control?
+  options:
+  - main.tf
+  - versions.tf
+  - terraform.tfstate
+  - .terraform.lock.hcl
+  answer: terraform.tfstate
+- id: mc-ci-secret
+  type: multiple_choice
+  prompt: CI must pass a DB password to Terraform without writing files. What should it use?
+  options:
+  - terraform.tfvars
+  - A default value
+  - A locals block
+  - TF_VAR_db_password
+  answer: TF_VAR_db_password
+- id: mc-ephemeral-scenario
+  type: multiple_choice
+  prompt: A token must reach a provider block but never be stored in state or plan. Which variable setting?
+  options:
+  - ephemeral = true
+  - sensitive = true
+  - nullable = false
+  - default = null
+  answer: ephemeral = true
+- id: mc-ephemeral-root-output
+  type: multiple_choice
+  prompt: Where may an output set ephemeral = true?
+  options:
+  - Root module only
+  - Child modules only
+  - Any module
+  - Nowhere
+  answer: Child modules only
+- id: mc-ephemeral-context
+  type: multiple_choice
+  prompt: Which is NOT an ephemeral context?
+  options:
+  - provider block
+  - locals block
+  - Normal resource argument
+  - Write-only argument
+  answer: Normal resource argument
+- id: mc-ephemeral-block-ref
+  type: multiple_choice
+  prompt: How do you reference an ephemeral resource?
+  options:
+  - data.TYPE.NAME
+  - TYPE.NAME
+  - local.TYPE.NAME
+  - ephemeral.TYPE.NAME
+  answer: ephemeral.TYPE.NAME
+- id: mc-ephemeral-lifecycle
+  type: multiple_choice
+  prompt: Which is NOT an ephemeral resource lifecycle step?
+  options:
+  - Refresh
+  - Open
+  - Renew
+  - Close
+  answer: Refresh
+- id: mc-ephemeral-version
+  type: multiple_choice
+  prompt: Which Terraform version introduced ephemeral resources?
+  options:
+  - '1.5'
+  - '1.10'
+  - '1.11'
+  - '1.2'
+  answer: '1.10'
+- id: mc-write-only-version
+  type: multiple_choice
+  prompt: Which version introduced write-only arguments?
+  options:
+  - '1.10'
+  - '1.9'
+  - '1.11'
+  - '1.5'
+  answer: '1.11'
+- id: mc-write-only-stored
+  type: multiple_choice
+  prompt: Which is stored in state for a write-only pair?
+  options:
+  - The _wo value
+  - Both values
+  - Neither value
+  - The _wo_version value
+  answer: The _wo_version value
+- id: mc-write-only-diff
+  type: multiple_choice
+  prompt: Why does plan show no diff for a write-only argument?
+  options:
+  - Value is not stored
+  - Provider hides it
+  - It is sensitive
+  - It is computed
+  answer: Value is not stored
+- id: mc-ephemeralasnull
+  type: multiple_choice
+  prompt: Which function replaces ephemeral values with null?
+  options:
+  - nonsensitive
+  - ephemeralasnull
+  - coalesce
+  - try
+  answer: ephemeralasnull
+- id: mc-vault-data-state
+  type: multiple_choice
+  prompt: A secret read with a Vault data source is stored where?
+  options:
+  - Nowhere
+  - Only in Vault
+  - In state
+  - In the lock file
+  answer: In state
+- id: mc-vault-ephemeral
+  type: multiple_choice
+  prompt: Which approach reads a Vault secret without storing it in state?
+  options:
+  - Data source
+  - Output value
+  - Local value
+  - Ephemeral resource
+  answer: Ephemeral resource
+- id: mc-vault-addr
+  type: multiple_choice
+  prompt: Which environment variable sets the Vault server address?
+  options:
+  - VAULT_ADDR
+  - VAULT_TOKEN
+  - TF_VAR_vault
+  - VAULT_URL
+  answer: VAULT_ADDR
+- id: mc-vault-dynamic-aws
+  type: multiple_choice
+  prompt: Which Vault provider data source issues short-lived AWS keys?
+  options:
+  - vault_kv_secret_v2
+  - vault_aws_access_credentials
+  - vault_generic_secret
+  - vault_token
+  answer: vault_aws_access_credentials
+- id: mc-vault-why
+  type: multiple_choice
+  prompt: Why use Vault dynamic secrets with Terraform?
+  options:
+  - Faster plans
+  - Smaller state
+  - Short-lived credentials
+  - No provider needed
+  answer: Short-lived credentials
+- id: mc-hcp-sensitive-var
+  type: multiple_choice
+  prompt: An HCP Terraform workspace variable is marked sensitive. What changes?
+  options:
+  - It is deleted after a run
+  - It is encrypted in Git
+  - It becomes ephemeral
+  - It becomes write-only
+  answer: It becomes write-only

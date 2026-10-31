@@ -21,7 +21,7 @@ cards:
 
   - id: tool-argocd-helm-lifecycle
     type: qa
-    prompt: Does Argo CD manage the Helm release lifecycle?
+    prompt: Does Argo CD manage the Helm release lifecycle? Answer Yes or No.
     answer: "No"
 
   - id: tool-flux-helmrelease
@@ -66,15 +66,535 @@ cards:
 
   - id: tool-bucket-versioning
     type: qa
-    prompt: What must be enabled on an object storage bucket to satisfy the versioned principle?
+    prompt: Which bucket feature (two words) must be enabled on object storage to satisfy the versioned principle?
     answer: object versioning
 
   - id: tool-helm-values
     type: qa
-    prompt: Which Helm file supplies environment-specific settings?
+    prompt: Which kind of Helm file supplies environment-specific settings? Answer with two words.
     answer: values file
 
   - id: tool-kustomize-overlay
     type: qa
     prompt: Which Kustomize layer customizes a base for one environment?
     answer: overlay
+
+  - id: tool-kustomization-file
+    type: qa
+    prompt: What file name must a directory contain for Kustomize to build it?
+    answer: kustomization.yaml
+
+  - id: tool-kubectl-k-flag
+    type: qa
+    prompt: Which kubectl apply flag builds and applies a Kustomize directory? Give the flag with its leading dash.
+    answer: "-k"
+
+  - id: tool-kustomize-build
+    type: fill_blank
+    prompt: The command `kustomize _____ overlays/prod` renders an overlay to standard output.
+    answer: build
+
+  - id: tool-kubectl-kustomize
+    type: qa
+    prompt: Which kubectl command renders a Kustomize directory to standard output without applying it? Give the command without arguments.
+    answer: kubectl kustomize
+
+  - id: tool-kustomize-template-free
+    type: fill_blank
+    prompt: Kustomize customizes plain YAML without a _____ language, which keeps every file a valid manifest.
+    answer: templating
+
+  - id: tool-kustomize-resources-field
+    type: qa
+    prompt: Which kustomization.yaml field lists the manifest files and directories to include?
+    answer: resources
+
+  - id: tool-kustomize-patches-field
+    type: qa
+    prompt: In current Kustomize, which single kustomization.yaml field holds both strategic merge and JSON 6902 patches?
+    answer: patches
+
+  - id: tool-kustomize-images-field
+    type: qa
+    prompt: Which kustomization.yaml field overrides container image names, tags or digests without writing a patch?
+    answer: images
+
+  - id: tool-kustomize-edit-set-image
+    type: fill_blank
+    prompt: CI can bump the tag in an overlay with `kustomize edit set _____ app=registry.example.com/app:1.2.3`.
+    answer: image
+
+  - id: tool-kustomize-nameprefix
+    type: qa
+    prompt: Which kustomization.yaml field prepends a string to the name of every resource?
+    answer: namePrefix
+
+  - id: tool-kustomize-namespace-field
+    type: qa
+    prompt: Which kustomization.yaml field sets the same namespace on every resource?
+    answer: namespace
+
+  - id: tool-kustomize-cmgen
+    type: qa
+    prompt: Which kustomization.yaml field generates a ConfigMap from files or literals?
+    answer: configMapGenerator
+
+  - id: tool-kustomize-hash-suffix
+    type: fill_blank
+    prompt: Kustomize generators append a content _____ suffix to generated ConfigMap names so that a data change triggers a rollout.
+    answer: hash
+
+  - id: tool-kustomize-disable-hash
+    type: qa
+    prompt: Which generatorOptions field turns off the suffix that Kustomize appends to generated names?
+    answer: disableNameSuffixHash
+
+  - id: tool-kustomize-component
+    type: qa
+    prompt: Which Kustomize kind packages a reusable optional feature that several overlays can include? Answer with the kind.
+    answer: Component
+
+  - id: tool-kustomize-base
+    type: fill_blank
+    prompt: A Kustomize overlay references a shared _____ and applies environment-specific changes on top of it.
+    answer: base
+
+  - id: tool-kustomize-enable-helm
+    type: qa
+    prompt: Kustomize inflates charts listed under helmCharts only when which build flag is passed? Give the flag with its leading dashes.
+    answer: "--enable-helm"
+
+  - id: tool-helm-chart-yaml
+    type: qa
+    prompt: Which file in a Helm chart holds metadata such as the chart name and version?
+    answer: Chart.yaml
+
+  - id: tool-helm-values-yaml
+    type: qa
+    prompt: What is the file name of a Helm chart's default configuration values?
+    answer: values.yaml
+
+  - id: tool-helm-templates-dir
+    type: fill_blank
+    prompt: A Helm chart keeps its templated manifests in the _____/ directory.
+    answer: templates
+
+  - id: tool-helm-go-templates
+    type: qa
+    prompt: Helm templates use the template syntax of which programming language?
+    answer: Go
+
+  - id: tool-helm-appversion
+    type: qa
+    prompt: Which Chart.yaml field records the version of the packaged application, as distinct from the chart's own version?
+    answer: appVersion
+
+  - id: tool-helm-apiversion-v2
+    type: fill_blank
+    prompt: "Helm 3 charts declare `apiVersion: _____` in Chart.yaml."
+    answer: v2
+
+  - id: tool-helm-set-flag
+    type: qa
+    prompt: Which helm flag overrides a single value on the command line? Give the flag with its leading dashes.
+    answer: "--set"
+
+  - id: tool-helm-package
+    type: qa
+    prompt: Which helm command bundles a chart directory into a versioned .tgz archive?
+    answer: helm package
+
+  - id: tool-helm-oci-scheme
+    type: fill_blank
+    prompt: Helm addresses charts stored in container registries with the _____:// URL scheme.
+    answer: oci
+
+  - id: tool-helm-index
+    type: qa
+    prompt: What file name does a classic HTTP Helm chart repository serve as its catalog of charts?
+    answer: index.yaml
+
+  - id: tool-helm-tiller
+    type: qa
+    prompt: Which in-cluster Helm 2 server component did Helm 3 remove?
+    answer: Tiller
+
+  - id: tool-helm-release-storage
+    type: qa
+    prompt: Helm 3 stores release records by default as which Kubernetes resource kind?
+    answer: Secret
+
+  - id: tool-helm-values-schema
+    type: qa
+    prompt: Which optional chart file validates supplied values against a JSON Schema?
+    answer: values.schema.json
+
+  - id: tool-helm-charts-dir
+    type: fill_blank
+    prompt: Helm places downloaded subchart dependencies in the chart's _____/ directory.
+    answer: charts
+
+  - id: tool-helm-dependency-update
+    type: qa
+    prompt: Which helm command downloads the dependencies declared in Chart.yaml? Give the full command without abbreviations.
+    answer: helm dependency update
+
+  - id: tool-helm-lookup
+    type: fill_blank
+    prompt: Because Argo CD renders charts with helm template, the Helm _____ function cannot query the cluster and returns empty results.
+    answer: lookup
+
+  - id: tool-argocd-helm-list
+    type: qa
+    prompt: Will `helm list` show an application that Argo CD deployed from a Helm chart? Answer Yes or No.
+    answer: "No"
+
+  - id: tool-flux-helm-sdk
+    type: fill_blank
+    prompt: Flux helm-controller performs real Helm install and upgrade actions through the Helm _____, so releases appear in helm list.
+    answer: SDK
+
+  - id: tool-argocd-helm-releasename
+    type: qa
+    prompt: By default, Argo CD uses the name of which resource as the Helm release name? Answer with the kind.
+    answer: Application
+
+  - id: tool-argocd-valuefiles
+    type: qa
+    prompt: Which Argo CD Helm source field lists the values files to apply?
+    answer: valueFiles
+
+  - id: tool-argocd-helm-preinstall
+    type: qa
+    prompt: Argo CD maps the Helm pre-install hook onto which Argo CD hook?
+    answer: PreSync
+
+  - id: tool-jsonnet
+    type: qa
+    prompt: Which data templating language, a superset of JSON, can an Argo CD directory source render?
+    answer: Jsonnet
+
+  - id: tool-libsonnet
+    type: fill_blank
+    prompt: Jsonnet library files conventionally use the ._____ file extension.
+    answer: libsonnet
+
+  - id: tool-jsonnet-tlas
+    type: qa
+    prompt: In Argo CD Jsonnet settings, what does tlas stand for?
+    answer: top-level arguments
+
+  - id: tool-jsonnet-extvars
+    type: qa
+    prompt: Which Argo CD Jsonnet field passes external variables to the Jsonnet program?
+    answer: extVars
+
+  - id: tool-tanka
+    type: qa
+    prompt: Which Grafana Labs tool deploys Kubernetes configuration written in Jsonnet?
+    answer: Tanka
+
+  - id: tool-cdk8s
+    type: qa
+    prompt: Which tool synthesizes Kubernetes YAML from code written in general-purpose languages such as TypeScript or Python?
+    answer: cdk8s
+
+  - id: tool-timoni-cue
+    type: qa
+    prompt: Timoni packages Kubernetes modules written in which configuration language?
+    answer: CUE
+
+  - id: tool-ytt
+    type: qa
+    prompt: Which Carvel tool templates YAML by working on its structure instead of on raw text?
+    answer: ytt
+
+  - id: tool-manifest-json
+    type: qa
+    prompt: Besides YAML, which data format can Kubernetes manifests be written in?
+    answer: JSON
+
+  - id: tool-krm
+    type: qa
+    prompt: What does KRM stand for in Kubernetes configuration tooling?
+    answer: Kubernetes Resource Model
+
+  - id: tool-rendered-manifests
+    type: fill_blank
+    prompt: The _____ manifests pattern commits the final, fully expanded YAML to Git so reviewers see exactly what will be applied.
+    answer: rendered
+
+  - id: tool-argocd-cmp
+    type: qa
+    prompt: What does CMP stand for in Argo CD?
+    answer: Config Management Plugin
+
+  - id: tool-argocd-cmp-sidecar
+    type: fill_blank
+    prompt: An Argo CD config management plugin runs as a _____ container next to the repo server.
+    answer: sidecar
+
+  - id: tool-argocd-plugin-source
+    type: qa
+    prompt: Which Argo CD source type handles manifest formats other than Helm, Kustomize and plain directories?
+    answer: Plugin
+
+  - id: tool-argocd-directory-recurse
+    type: qa
+    prompt: Which Argo CD directory source field makes it also read manifests in subdirectories?
+    answer: recurse
+
+  - id: tool-argocd-sources-field
+    type: qa
+    prompt: Which Application spec field lists more than one source, for example a chart plus a separate values repository?
+    answer: sources
+
+  - id: tool-flux-source-controller
+    type: qa
+    prompt: Which Flux controller fetches content from Git, OCI, Helm and bucket sources?
+    answer: source-controller
+
+  - id: tool-flux-gitrepository
+    type: qa
+    prompt: Which Flux source kind tracks a Git repository?
+    answer: GitRepository
+
+  - id: tool-flux-helmrepository
+    type: qa
+    prompt: Which Flux source kind points at a Helm chart repository?
+    answer: HelmRepository
+
+  - id: tool-flux-helmrepo-oci
+    type: fill_blank
+    prompt: "A Flux HelmRepository that points at a container registry sets `spec.type: _____`."
+    answer: oci
+
+  - id: tool-flux-helmchart
+    type: qa
+    prompt: Which Flux kind represents one chart pulled from a source and is usually created for you by a HelmRelease?
+    answer: HelmChart
+
+  - id: tool-flux-artifact
+    type: fill_blank
+    prompt: source-controller makes each fetched revision available to other controllers as an _____, a tarball served over HTTP.
+    answer: artifact
+
+  - id: tool-flux-push-artifact
+    type: qa
+    prompt: Which flux CLI command packages a local directory of manifests and pushes it to a registry? Give the command without arguments.
+    answer: flux push artifact
+
+  - id: tool-flux-gitrepo-ref
+    type: fill_blank
+    prompt: A Flux GitRepository selects a branch, tag, semver range or commit under `spec._____`.
+    answer: ref
+
+  - id: tool-flux-oci-digest-ref
+    type: fill_blank
+    prompt: A Flux OCIRepository pins content immutably with `spec.ref._____`.
+    answer: digest
+
+  - id: tool-flux-verify
+    type: qa
+    prompt: Which spec field on a Flux GitRepository or OCIRepository turns on signature verification?
+    answer: verify
+
+  - id: tool-cosign
+    type: qa
+    prompt: Which Sigstore tool signs OCI artifacts so that Flux can verify them?
+    answer: cosign
+
+  - id: tool-flux-bucket-provider
+    type: fill_blank
+    prompt: A Flux Bucket sets `spec._____` to a value such as generic, aws, gcp or azure.
+    answer: provider
+
+  - id: tool-flux-no-kustomization-file
+    type: qa
+    prompt: Must the path of a Flux Kustomization contain a kustomization.yaml file? Answer Yes or No.
+    answer: "No"
+
+  - id: tool-flux-postbuild
+    type: qa
+    prompt: Which Flux Kustomization field performs variable substitution on the built manifests?
+    answer: postBuild
+
+  - id: tool-flux-sops-provider
+    type: qa
+    prompt: Which value of spec.decryption.provider makes a Flux Kustomization decrypt encrypted Secrets?
+    answer: sops
+
+  - id: tool-sops-values-only
+    type: qa
+    prompt: Which tool encrypts only the values in a YAML file and leaves the keys readable?
+    answer: SOPS
+
+  - id: tool-age
+    type: qa
+    prompt: Which small modern file encryption tool is commonly used as a SOPS key backend?
+    answer: age
+
+  - id: tool-sealedsecret-kind
+    type: qa
+    prompt: Which custom resource kind does Bitnami Sealed Secrets store in Git?
+    answer: SealedSecret
+
+  - id: tool-kubeseal
+    type: qa
+    prompt: Which CLI encrypts a Kubernetes Secret into a SealedSecret?
+    answer: kubeseal
+
+  - id: tool-eso
+    type: qa
+    prompt: Which operator copies secrets from external stores such as Vault into Kubernetes Secrets, so Git only holds references?
+    answer: External Secrets Operator
+
+  - id: tool-secret-base64
+    type: fill_blank
+    prompt: Kubernetes Secret data is base64 _____, not encrypted, so plain Secrets must not be committed.
+    answer: encoded
+
+  - id: tool-state-store-def
+    type: fill_blank
+    prompt: The OpenGitOps glossary defines a state store as a system for storing _____ versions of desired state declarations.
+    answer: immutable
+
+  - id: tool-git-canonical
+    type: fill_blank
+    prompt: Git, from which GitOps derives its _____, is the canonical example of a state store.
+    answer: name
+
+  - id: tool-store-auditing
+    type: qa
+    prompt: Besides access control, what must a state store provide on changes to desired state? Give the glossary's single word.
+    answer: auditing
+
+  - id: tool-git-sha-only-immutable
+    type: qa
+    prompt: Git branches and tags can both be moved or re-created. Which two-word Git identifier, ending in SHA, is truly immutable?
+    answer: commit SHA
+
+  - id: tool-force-push
+    type: qa
+    prompt: Which Git operation (two words) rewrites published history and should be blocked on state store branches?
+    answer: force push
+
+  - id: tool-git-revert
+    type: qa
+    prompt: Which git command undoes a commit by adding a new commit, keeping history intact?
+    answer: git revert
+
+  - id: tool-signed-commits
+    type: fill_blank
+    prompt: Requiring _____ commits lets a reconciler verify who authored a change to desired state.
+    answer: signed
+
+  - id: tool-gitsign
+    type: qa
+    prompt: Which Sigstore tool provides keyless signing of Git commits?
+    answer: gitsign
+
+  - id: tool-argocd-signaturekeys
+    type: qa
+    prompt: Which AppProject field lists the GnuPG key IDs that commits must be signed with before Argo CD syncs them?
+    answer: signatureKeys
+
+  - id: tool-branch-protection
+    type: fill_blank
+    prompt: Branch _____ rules require reviews and passing checks before changes reach the state store's main branch.
+    answer: protection
+
+  - id: tool-oci-acronym
+    type: qa
+    prompt: What does OCI stand for?
+    answer: Open Container Initiative
+
+  - id: tool-oras
+    type: qa
+    prompt: Which tool's name stands for OCI Registry As Storage?
+    answer: ORAS
+
+  - id: tool-oci-tag-mutable
+    type: fill_blank
+    prompt: An OCI tag is _____ and can be repointed to different content, while a digest cannot.
+    answer: mutable
+
+  - id: tool-oci-digest-algo
+    type: fill_blank
+    prompt: OCI digests usually take the form `_____:` followed by a hexadecimal hash.
+    answer: sha256
+
+  - id: tool-argocd-repo-secret
+    type: qa
+    prompt: Argo CD treats a Secret as repository credentials when its argocd.argoproj.io/secret-type label has which value?
+    answer: repository
+
+  - id: tool-argocd-repo-creds
+    type: fill_blank
+    prompt: An Argo CD credential template, labeled with secret-type `_____`, applies to every repository whose URL starts with its URL.
+    answer: repo-creds
+
+  - id: tool-argocd-targetrevision
+    type: qa
+    prompt: Which Application source field selects the branch, tag or commit to deploy?
+    answer: targetRevision
+
+  - id: tool-argocd-head
+    type: qa
+    prompt: Which targetRevision value makes Argo CD track the repository's default branch?
+    answer: HEAD
+
+  - id: tool-monorepo
+    type: qa
+    prompt: What is a single repository that holds configuration for many applications or environments called?
+    answer: monorepo
+
+  - id: tool-kustomize-overlays-dir
+    type: fill_blank
+    prompt: A common Kustomize layout keeps a base/ directory next to an _____/ directory with one subfolder per environment.
+    answer: overlays
+
+  - id: tool-kustomize-secretgen
+    type: fill_blank
+    prompt: The kustomization.yaml field _____ creates a Secret from files or literals.
+    answer: secretGenerator
+
+  - id: tool-kustomize-apiversion
+    type: fill_blank
+    prompt: "A kustomization.yaml declares `apiVersion: kustomize.config.k8s.io/_____`."
+    answer: v1beta1
+
+  - id: tool-helm-template-cmd
+    type: fill_blank
+    prompt: "`helm _____ myrelease ./chart` renders manifests locally without installing anything."
+    answer: template
+
+  - id: tool-helm-f-flag
+    type: fill_blank
+    prompt: "`helm install app ./chart _____ prod.yaml` passes an extra values file using the short flag."
+    answer: "-f"
+
+  - id: tool-helm-helpers
+    type: fill_blank
+    prompt: Reusable named templates in a Helm chart conventionally live in templates/_____.tpl.
+    answer: _helpers
+
+  - id: tool-flux-oci-url
+    type: fill_blank
+    prompt: A Flux OCIRepository URL begins with the _____:// scheme.
+    answer: oci
+
+  - id: tool-flux-substitutefrom
+    type: fill_blank
+    prompt: Flux `postBuild._____` loads substitution variables from ConfigMaps or Secrets.
+    answer: substituteFrom
+
+  - id: tool-flux-gitrepo-secretref
+    type: fill_blank
+    prompt: A Flux GitRepository references its Git credentials through `spec._____`.
+    answer: secretRef
+
+  - id: tool-argocd-repo-add
+    type: fill_blank
+    prompt: "`argocd repo _____ https://github.com/org/config.git` registers a repository with Argo CD."
+    answer: add

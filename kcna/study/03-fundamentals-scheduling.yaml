@@ -36,7 +36,7 @@ cards:
 
   - id: "node-affinity-modes"
     type: qa
-    prompt: "Which scheduling rule supports both required and preferred node label matching?"
+    prompt: "Which scheduling rule supports both required and preferred node label matching? Answer in two words."
     answer: "node affinity"
 
   - id: "taint-noschedule"
@@ -56,7 +56,7 @@ cards:
 
   - id: "toleration-not-guarantee"
     type: qa
-    prompt: "Does a toleration guarantee that a Pod schedules on a tainted node?"
+    prompt: "Does a toleration guarantee that a Pod schedules on a tainted node? Answer Yes or No."
     answer: "No"
 
   - id: "pod-antiaffinity-role"
@@ -86,12 +86,12 @@ cards:
 
   - id: "vpa-adjusts-requests"
     type: qa
-    prompt: "Which autoscaler adjusts container requests and limits instead of replica count?"
+    prompt: "Which autoscaler adjusts container requests and limits instead of replica count? Give the resource kind."
     answer: "VerticalPodAutoscaler"
 
   - id: "pending-resource-requests"
     type: qa
-    prompt: "A Pod stays Pending and no node has enough allocatable CPU. Which Pod field should you review first?"
+    prompt: "A Pod stays Pending and no node has enough allocatable CPU. Which container setting should you review first? Answer in two words."
     answer: "resource requests"
 
   - id: "static-pods-bypass-scheduler"
@@ -106,20 +106,674 @@ cards:
 
   - id: "daemonset-default-scheduler"
     type: qa
-    prompt: "Are DaemonSet Pods normally placed by the default scheduler?"
+    prompt: "Are DaemonSet Pods normally placed by the default scheduler? Answer Yes or No."
     answer: "Yes"
 
   - id: "pending-taint-scenario"
     type: qa
-    prompt: "A Pod is Pending while nodes have free CPU. Which condition could cause this?"
+    prompt: "A Pod is Pending while nodes have free CPU. Which taint-related condition could cause this? Answer in two words."
     answer: "untolerated taint"
 
   - id: "replicaset-replacement"
     type: qa
-    prompt: "A ReplicaSet-managed Pod is deleted. What does the ReplicaSet controller do?"
+    prompt: "A ReplicaSet-managed Pod is deleted. What does the ReplicaSet controller do? Answer in three words, starting with a verb."
     answer: "creates a replacement"
 
   - id: "priorityclass-scenario"
     type: qa
     prompt: "A high-priority Pod is Pending and the scheduler evicts a lower-priority Pod. What feature enabled this?"
     answer: "preemption"
+
+  # --- kube-scheduler basics ---
+  - id: "scheduler-binary-name"
+    type: qa
+    prompt: "What is the name of the default Kubernetes scheduler component binary?"
+    answer: "kube-scheduler"
+
+  - id: "scheduler-watches-unassigned"
+    type: fill_blank
+    prompt: "The scheduler watches for newly created Pods whose spec._____ field is empty."
+    answer: "nodeName"
+
+  - id: "scheduler-binding-result"
+    type: qa
+    prompt: "Which Pod spec field is set when a Pod is bound to a node?"
+    answer: "spec.nodeName"
+
+  - id: "scheduler-runs-on-control-plane"
+    type: qa
+    prompt: "On which kind of node does kube-scheduler normally run: control plane or worker?"
+    answer: "control plane"
+
+  - id: "scheduler-filter-old-name"
+    type: qa
+    prompt: "In older scheduler documentation, what were the filtering rules called?"
+    answer: "predicates"
+
+  - id: "scheduler-score-old-name"
+    type: qa
+    prompt: "In older scheduler documentation, what were the scoring functions called?"
+    answer: "priorities"
+
+  - id: "scheduler-feasible-blank"
+    type: fill_blank
+    prompt: "Nodes that pass every filter for a Pod are called _____ nodes."
+    answer: "feasible"
+
+  - id: "scheduler-no-feasible-node"
+    type: qa
+    prompt: "If no node is feasible for a Pod, which phase does the Pod stay in?"
+    answer: "Pending"
+
+  - id: "scheduler-failed-event-reason"
+    type: qa
+    prompt: "Which Event reason does the scheduler record when it cannot place a Pod?"
+    answer: "FailedScheduling"
+
+  - id: "podscheduled-condition"
+    type: qa
+    prompt: "Which Pod condition type reports whether the Pod has been bound to a node?"
+    answer: "PodScheduled"
+
+  - id: "unschedulable-condition-reason"
+    type: fill_blank
+    prompt: "When no node fits, the PodScheduled condition is False with reason _____."
+    answer: "Unschedulable"
+
+  - id: "default-scheduler-name"
+    type: qa
+    prompt: "What is the schedulerName value used when a Pod does not set one?"
+    answer: "default-scheduler"
+
+  - id: "schedulername-field"
+    type: fill_blank
+    prompt: "A Pod selects a non-default scheduler by setting spec._____."
+    answer: "schedulerName"
+
+  - id: "nodename-bypasses-scheduler"
+    type: qa
+    prompt: "Setting which Pod spec field directly places the Pod on a node without the scheduler?"
+    answer: "nodeName"
+
+  - id: "scheduler-config-kind"
+    type: qa
+    prompt: "Which configuration kind is passed to kube-scheduler with --config to define profiles and plugins?"
+    answer: "KubeSchedulerConfiguration"
+
+  - id: "scheduling-framework-term"
+    type: fill_blank
+    prompt: "The pluggable scheduler architecture with extension points such as Filter and Score is called the scheduling _____."
+    answer: "framework"
+
+  - id: "scheduler-postfilter-preemption"
+    type: qa
+    prompt: "At which scheduling framework extension point does preemption run after filtering finds no node?"
+    answer: "PostFilter"
+
+  - id: "scheduler-two-cycles"
+    type: fill_blank
+    prompt: "Scheduling a Pod has two phases: the scheduling cycle and the _____ cycle."
+    answer: "binding"
+
+  - id: "scheduler-cycle-serial"
+    type: qa
+    prompt: "Which of the two scheduler cycles runs serially, one Pod at a time: scheduling or binding?"
+    answer: "scheduling"
+
+  - id: "scheduler-imagelocality"
+    type: qa
+    prompt: "Which default scheduler plugin favors nodes that already have the Pod's container images?"
+    answer: "ImageLocality"
+
+  - id: "scheduler-noderesourcesfit"
+    type: qa
+    prompt: "Which default scheduler plugin checks that a node has enough resources for the Pod's requests?"
+    answer: "NodeResourcesFit"
+
+  - id: "scheduler-tainttoleration-plugin"
+    type: qa
+    prompt: "Which default scheduler plugin filters and scores nodes based on taints and tolerations?"
+    answer: "TaintToleration"
+
+  - id: "scheduler-leastallocated"
+    type: fill_blank
+    prompt: "The default NodeResourcesFit scoring strategy, which favors nodes with more free resources, is _____."
+    answer: "LeastAllocated"
+
+  - id: "scheduler-mostallocated"
+    type: qa
+    prompt: "Which NodeResourcesFit scoring strategy bin-packs Pods onto the most utilized nodes?"
+    answer: "MostAllocated"
+
+  - id: "scheduler-secure-port"
+    type: qa
+    prompt: "What is the default secure port of kube-scheduler?"
+    answer: "10259"
+
+  - id: "scheduler-leader-election"
+    type: qa
+    prompt: "In an HA control plane, which mechanism ensures only one kube-scheduler instance actively schedules?"
+    answer: "leader election"
+
+  - id: "scheduler-uses-requests-not-usage"
+    type: qa
+    prompt: "Does the scheduler place Pods based on actual node usage or on the sum of resource requests? Answer usage or requests."
+    answer: "requests"
+
+  - id: "allocatable-blank"
+    type: fill_blank
+    prompt: "The scheduler compares Pod requests against a node's _____ resources, which exclude system and kube reservations."
+    answer: "allocatable"
+
+  - id: "scheduling-gates-field"
+    type: qa
+    prompt: "Which Pod spec field holds named gates that keep a Pod from being considered for scheduling?"
+    answer: "schedulingGates"
+
+  - id: "scheduling-gated-status"
+    type: qa
+    prompt: "Which status does kubectl show for a Pod that is blocked by scheduling gates?"
+    answer: "SchedulingGated"
+
+  - id: "volume-binding-wffc"
+    type: fill_blank
+    prompt: "The StorageClass volumeBindingMode _____ delays PV binding until a Pod using the PVC is scheduled."
+    answer: "WaitForFirstConsumer"
+
+  # --- resources and units ---
+  - id: "cpu-millicore-unit"
+    type: qa
+    prompt: "What does the CPU quantity 500m mean in CPU cores? Give a decimal number."
+    answer: "0.5"
+
+  - id: "cpu-one-core-millis"
+    type: fill_blank
+    prompt: "One CPU core equals _____ millicores."
+    answer: "1000"
+
+  - id: "memory-mi-suffix"
+    type: qa
+    prompt: "Which memory suffix means 2 to the power of 20 bytes?"
+    answer: "Mi"
+
+  - id: "request-defaults-to-limit"
+    type: qa
+    prompt: "A container sets a memory limit but no memory request. The request defaults to the value of which setting? Answer in one word."
+    answer: "limit"
+
+  - id: "cpu-limit-throttle"
+    type: fill_blank
+    prompt: "A container that tries to use more CPU than its limit is _____."
+    answer: "throttled"
+
+  - id: "memory-limit-oomkilled"
+    type: qa
+    prompt: "Which termination reason appears when a container exceeds its memory limit?"
+    answer: "OOMKilled"
+
+  - id: "cpu-compressible"
+    type: qa
+    prompt: "Which resource is called compressible because overuse is throttled rather than killed: CPU or memory?"
+    answer: "CPU"
+
+  - id: "qos-status-field"
+    type: qa
+    prompt: "Which Pod status field shows the assigned QoS class?"
+    answer: "qosClass"
+
+  - id: "qos-highest-oom-score"
+    type: qa
+    prompt: "Which QoS class gets the highest oom_score_adj, making it the first to be OOM-killed?"
+    answer: "BestEffort"
+
+  - id: "qos-evicted-last"
+    type: fill_blank
+    prompt: "Under node pressure, _____ Pods are the last QoS class the kubelet evicts."
+    answer: "Guaranteed"
+
+  - id: "eviction-component"
+    type: qa
+    prompt: "Which component performs node-pressure eviction of Pods?"
+    answer: "kubelet"
+
+  - id: "eviction-signal-memory"
+    type: qa
+    prompt: "Which kubelet eviction signal tracks free memory on the node?"
+    answer: "memory.available"
+
+  - id: "eviction-default-memory-threshold"
+    type: fill_blank
+    prompt: "On Linux, the default hard eviction threshold is memory.available < _____."
+    answer: "100Mi"
+
+  - id: "node-condition-memory"
+    type: qa
+    prompt: "Which node condition becomes True when available memory crosses the eviction threshold?"
+    answer: "MemoryPressure"
+
+  - id: "node-condition-disk"
+    type: qa
+    prompt: "Which node condition becomes True when node or image filesystem space is low?"
+    answer: "DiskPressure"
+
+  - id: "node-condition-pid"
+    type: qa
+    prompt: "Which node condition reports that too many processes are running on the node?"
+    answer: "PIDPressure"
+
+  - id: "extended-resource-gpu"
+    type: qa
+    prompt: "Which extended resource name requests an NVIDIA GPU in a container spec?"
+    answer: "nvidia.com/gpu"
+
+  - id: "device-plugin-advertise"
+    type: fill_blank
+    prompt: "Hardware such as GPUs is advertised to the kubelet by a _____ plugin."
+    answer: "device"
+
+  - id: "gpu-no-overcommit"
+    type: qa
+    prompt: "Can extended resources such as GPUs be overcommitted on a node? Answer Yes or No."
+    answer: "No"
+
+  - id: "dra-resourceclaim"
+    type: qa
+    prompt: "In Dynamic Resource Allocation, which object kind does a Pod reference to request a device?"
+    answer: "ResourceClaim"
+
+  # --- node selection and affinity ---
+  - id: "label-hostname"
+    type: fill_blank
+    prompt: "The well-known node label that holds the node's name is kubernetes.io/_____."
+    answer: "hostname"
+
+  - id: "label-zone"
+    type: qa
+    prompt: "Which well-known node label key identifies a node's availability zone?"
+    answer: "topology.kubernetes.io/zone"
+
+  - id: "label-arch"
+    type: fill_blank
+    prompt: "To schedule only onto ARM64 nodes, a nodeSelector can match the label kubernetes.io/_____ with value arm64."
+    answer: "arch"
+
+  - id: "kubectl-label-node"
+    type: qa
+    prompt: "Which kubectl subcommand adds a label such as disktype=ssd to a node?"
+    answer: "kubectl label"
+
+  - id: "affinity-required-field"
+    type: fill_blank
+    prompt: "A hard node affinity rule is written under requiredDuringScheduling_____."
+    answer: "IgnoredDuringExecution"
+
+  - id: "affinity-preferred-field"
+    type: qa
+    prompt: "Which node affinity field expresses a soft, weighted preference? Give the full field name."
+    answer: "preferredDuringSchedulingIgnoredDuringExecution"
+
+  - id: "ignored-during-execution-meaning"
+    type: qa
+    prompt: "If a node's labels change after a Pod is scheduled so a required node affinity rule no longer matches, is the Pod evicted? Answer Yes or No."
+    answer: "No"
+
+  - id: "affinity-weight-max"
+    type: fill_blank
+    prompt: "A preferred affinity term has a weight from 1 to _____."
+    answer: "100"
+
+  - id: "affinity-terms-or"
+    type: qa
+    prompt: "Multiple nodeSelectorTerms in required node affinity are combined with which logical operator?"
+    answer: "OR"
+
+  - id: "affinity-expressions-and"
+    type: qa
+    prompt: "Multiple matchExpressions inside one nodeSelectorTerm are combined with which logical operator?"
+    answer: "AND"
+
+  - id: "affinity-operator-gt"
+    type: qa
+    prompt: "Which node affinity operator matches a label whose integer value is greater than a given number?"
+    answer: "Gt"
+
+  - id: "affinity-operator-notin"
+    type: fill_blank
+    prompt: "The node affinity operators NotIn and _____ can be used to express node anti-affinity."
+    answer: "DoesNotExist"
+
+  - id: "nodeselector-plus-affinity"
+    type: qa
+    prompt: "A Pod sets both nodeSelector and required node affinity. Must the node satisfy both? Answer Yes or No."
+    answer: "Yes"
+
+  - id: "pod-affinity-role"
+    type: qa
+    prompt: "Which rule co-locates a Pod with Pods that carry certain labels, such as a cache next to its web frontend?"
+    answer: "pod affinity"
+
+  - id: "topologykey-field"
+    type: fill_blank
+    prompt: "Pod affinity and anti-affinity rules use a _____ to define the domain, such as a node or zone."
+    answer: "topologyKey"
+
+  - id: "antiaffinity-one-per-node"
+    type: qa
+    prompt: "Required pod anti-affinity against its own labels with topologyKey kubernetes.io/hostname gives at most how many replicas per node?"
+    answer: "1"
+
+  # --- topology spread ---
+  - id: "topology-maxskew"
+    type: fill_blank
+    prompt: "In a topology spread constraint, _____ is the maximum allowed difference in matching Pod counts between domains."
+    answer: "maxSkew"
+
+  - id: "topology-whenunsatisfiable-default"
+    type: qa
+    prompt: "Which whenUnsatisfiable value keeps a Pod Pending if the spread constraint cannot be met?"
+    answer: "DoNotSchedule"
+
+  - id: "topology-scheduleanyway"
+    type: fill_blank
+    prompt: "Setting whenUnsatisfiable to _____ makes a topology spread constraint a soft preference."
+    answer: "ScheduleAnyway"
+
+  # --- taints and tolerations ---
+  - id: "taint-applied-to"
+    type: qa
+    prompt: "Are taints applied to nodes or to Pods?"
+    answer: "nodes"
+
+  - id: "toleration-applied-to"
+    type: fill_blank
+    prompt: "Taints go on nodes, and tolerations go on _____."
+    answer: "Pods"
+
+  - id: "taint-command"
+    type: qa
+    prompt: "Which kubectl subcommand adds a taint to a node?"
+    answer: "kubectl taint"
+
+  - id: "taint-remove-suffix"
+    type: qa
+    prompt: "Which character appended to a taint in kubectl taint removes that taint?"
+    answer: "-"
+
+  - id: "toleration-operator-default"
+    type: qa
+    prompt: "What is the default toleration operator when none is specified?"
+    answer: "Equal"
+
+  - id: "toleration-operator-exists"
+    type: fill_blank
+    prompt: "A toleration with operator _____ and no key tolerates every taint."
+    answer: "Exists"
+
+  - id: "toleration-seconds-field"
+    type: qa
+    prompt: "Which toleration field limits how long a Pod stays bound after a matching NoExecute taint appears?"
+    answer: "tolerationSeconds"
+
+  - id: "default-toleration-seconds"
+    type: fill_blank
+    prompt: "By default, Pods tolerate the not-ready and unreachable NoExecute taints for _____ seconds."
+    answer: "300"
+
+  - id: "control-plane-taint"
+    type: qa
+    prompt: "Which taint key keeps ordinary workloads off kubeadm control plane nodes?"
+    answer: "node-role.kubernetes.io/control-plane"
+
+  - id: "unreachable-taint"
+    type: qa
+    prompt: "Which taint key does the node controller add when it loses contact with a node's kubelet?"
+    answer: "node.kubernetes.io/unreachable"
+
+  - id: "cordon-taint"
+    type: fill_blank
+    prompt: "Cordoning a node adds the NoSchedule taint with key node.kubernetes.io/_____."
+    answer: "unschedulable"
+
+  - id: "taint-dedicated-nodes"
+    type: qa
+    prompt: "A team wants GPU nodes to repel all Pods except those that explicitly opt in. Which node feature should they apply?"
+    answer: "taint"
+
+  - id: "daemonset-tolerates-unschedulable"
+    type: qa
+    prompt: "Do DaemonSet Pods still get placed on a cordoned node? Answer Yes or No."
+    answer: "Yes"
+
+  # --- priority and preemption ---
+  - id: "priorityclass-scope"
+    type: qa
+    prompt: "Is a PriorityClass a namespaced or cluster-scoped object?"
+    answer: "cluster-scoped"
+
+  - id: "priorityclass-api-group"
+    type: qa
+    prompt: "Which API group contains the PriorityClass resource?"
+    answer: "scheduling.k8s.io"
+
+  - id: "priorityclassname-field"
+    type: fill_blank
+    prompt: "A Pod references a PriorityClass with the spec._____ field."
+    answer: "priorityClassName"
+
+  - id: "priority-higher-wins"
+    type: qa
+    prompt: "Does a higher or lower PriorityClass value mean higher priority?"
+    answer: "higher"
+
+  - id: "priority-globaldefault"
+    type: qa
+    prompt: "Which PriorityClass field makes it apply to Pods that do not name a class?"
+    answer: "globalDefault"
+
+  - id: "priority-default-zero"
+    type: qa
+    prompt: "With no globalDefault PriorityClass, what priority value does a Pod without priorityClassName get?"
+    answer: "0"
+
+  - id: "preemption-policy-never"
+    type: fill_blank
+    prompt: "A PriorityClass with preemptionPolicy _____ queues ahead of lower-priority Pods without evicting any of them."
+    answer: "Never"
+
+  - id: "system-node-critical"
+    type: qa
+    prompt: "Which built-in PriorityClass has the highest value: system-cluster-critical or system-node-critical?"
+    answer: "system-node-critical"
+
+  - id: "nominated-node-name"
+    type: qa
+    prompt: "Which Pod status field records the node a preempting Pod is expected to land on?"
+    answer: "nominatedNodeName"
+
+  # --- disruptions ---
+  - id: "pdb-fields"
+    type: fill_blank
+    prompt: "A PodDisruptionBudget sets either minAvailable or _____."
+    answer: "maxUnavailable"
+
+  - id: "pdb-api-group"
+    type: qa
+    prompt: "Which API group and version serves PodDisruptionBudget? Answer in group/version form."
+    answer: "policy/v1"
+
+  - id: "drain-uses-eviction-api"
+    type: qa
+    prompt: "kubectl drain removes Pods through which API so that PodDisruptionBudgets are respected?"
+    answer: "Eviction API"
+
+  - id: "involuntary-disruption-example"
+    type: qa
+    prompt: "Is a node kernel panic a voluntary or involuntary disruption?"
+    answer: "involuntary"
+
+  - id: "drain-ignore-daemonsets"
+    type: qa
+    prompt: "Which kubectl drain flag lets the drain proceed when DaemonSet-managed Pods are present? Include the leading dashes."
+    answer: "--ignore-daemonsets"
+
+  - id: "descheduler-purpose"
+    type: qa
+    prompt: "Which kubernetes-sigs project evicts running Pods so they can be rescheduled onto better-fitting nodes?"
+    answer: "descheduler"
+
+  # --- autoscaling ---
+  - id: "hpa-api-group"
+    type: fill_blank
+    prompt: "The stable HorizontalPodAutoscaler API version that supports multiple and custom metrics is autoscaling/_____."
+    answer: "v2"
+
+  - id: "hpa-controller-location"
+    type: qa
+    prompt: "Which control plane component runs the HorizontalPodAutoscaler controller loop?"
+    answer: "kube-controller-manager"
+
+  - id: "hpa-sync-period"
+    type: fill_blank
+    prompt: "By default, the HPA controller checks metrics every _____ seconds."
+    answer: "15"
+
+  - id: "hpa-utilization-needs-requests"
+    type: qa
+    prompt: "HPA CPU utilization is calculated as a percentage of which container setting?"
+    answer: "requests"
+
+  - id: "hpa-kubectl-autoscale"
+    type: qa
+    prompt: "Which kubectl subcommand creates an HPA for an existing Deployment?"
+    answer: "kubectl autoscale"
+
+  - id: "hpa-cpu-percent-flag"
+    type: fill_blank
+    prompt: "kubectl autoscale sets the target CPU utilization with the --_____ flag."
+    answer: "cpu-percent"
+
+  - id: "hpa-scale-subresource"
+    type: fill_blank
+    prompt: "The HPA changes replica counts through a workload's _____ subresource."
+    answer: "scale"
+
+  - id: "hpa-not-daemonset"
+    type: qa
+    prompt: "Which workload controller cannot be scaled by an HPA because it runs one Pod per eligible node?"
+    answer: "DaemonSet"
+
+  - id: "hpa-stabilization-window"
+    type: fill_blank
+    prompt: "The default HPA scale-down stabilization window is _____ seconds."
+    answer: "300"
+
+  - id: "hpa-desired-replicas"
+    type: qa
+    prompt: "An HPA targets 50% CPU. Four replicas average 100% CPU. How many replicas does it want?"
+    answer: "8"
+
+  - id: "resource-metrics-api"
+    type: qa
+    prompt: "Which API group does metrics-server serve for CPU and memory metrics?"
+    answer: "metrics.k8s.io"
+
+  - id: "custom-metrics-api"
+    type: fill_blank
+    prompt: "HPA reads application metrics such as requests per second from the _____.metrics.k8s.io API."
+    answer: "custom"
+
+  - id: "kubectl-top-needs"
+    type: qa
+    prompt: "Which kubectl subcommand shows current Pod and node CPU and memory usage from metrics-server?"
+    answer: "kubectl top"
+
+  - id: "vpa-update-mode-off"
+    type: fill_blank
+    prompt: "A VPA with updateMode _____ only produces recommendations and never changes Pods."
+    answer: "Off"
+
+  - id: "vpa-initial-mode"
+    type: qa
+    prompt: "Which VPA updateMode applies recommendations only when Pods are created?"
+    answer: "Initial"
+
+  - id: "vpa-recommender"
+    type: qa
+    prompt: "Which VPA component calculates the recommended requests?"
+    answer: "Recommender"
+
+  - id: "vpa-hpa-conflict"
+    type: qa
+    prompt: "Should VPA and HPA both act on the same CPU or memory metric for one workload? Answer Yes or No."
+    answer: "No"
+
+  - id: "cluster-autoscaler-trigger"
+    type: fill_blank
+    prompt: "Cluster Autoscaler adds nodes when Pods are _____ because of insufficient resources."
+    answer: "unschedulable"
+
+  - id: "cluster-autoscaler-scale-down"
+    type: fill_blank
+    prompt: "Cluster Autoscaler can also scale _____ by removing underutilized nodes whose Pods fit elsewhere."
+    answer: "down"
+
+  - id: "karpenter-role"
+    type: qa
+    prompt: "Which open source node autoscaler provisions right-sized nodes directly for pending Pods instead of resizing node groups?"
+    answer: "Karpenter"
+
+  - id: "keda-role"
+    type: qa
+    prompt: "Which CNCF project provides event-driven autoscaling, including scaling Deployments to zero?"
+    answer: "KEDA"
+
+  - id: "keda-scaledobject"
+    type: fill_blank
+    prompt: "KEDA scales a Deployment based on event sources defined in a _____ custom resource."
+    answer: "ScaledObject"
+
+  - id: "keda-expansion"
+    type: qa
+    prompt: "What does KEDA stand for?"
+    answer: "Kubernetes Event-driven Autoscaling"
+
+  - id: "hpa-min-replicas-flag"
+    type: fill_blank
+    prompt: "In an HPA spec, the lower bound on replicas is minReplicas and the upper bound is _____."
+    answer: "maxReplicas"
+
+  # --- static Pods and controllers ---
+  - id: "static-pod-path"
+    type: qa
+    prompt: "In kubeadm clusters, which directory does the kubelet watch for static Pod manifests?"
+    answer: "/etc/kubernetes/manifests"
+
+  - id: "mirror-pod"
+    type: fill_blank
+    prompt: "The read-only API object the kubelet creates to represent a static Pod is called a _____ Pod."
+    answer: "mirror"
+
+  - id: "scheduler-is-static-pod"
+    type: qa
+    prompt: "In a kubeadm cluster, how is kube-scheduler itself usually run? Answer in two words."
+    answer: "static Pod"
+
+  - id: "statefulset-ordered-policy"
+    type: fill_blank
+    prompt: "The default StatefulSet podManagementPolicy, which creates Pods one at a time in ordinal order, is _____."
+    answer: "OrderedReady"
+
+  - id: "pending-pvc-unbound"
+    type: qa
+    prompt: "A Pod is Pending and its Events say it has unbound immediate claims for storage. Which object kind should you inspect next?"
+    answer: "PersistentVolumeClaim"
+
+  - id: "pending-insufficient-memory-msg"
+    type: fill_blank
+    prompt: "A FailedScheduling event that reads '0/3 nodes are available: 3 _____ memory' means no node has enough allocatable memory for the requests."
+    answer: "Insufficient"
+
+  - id: "describe-node-allocated"
+    type: qa
+    prompt: "Which kubectl command shows a node's allocatable resources and the requests already allocated on it? Give the command without the node name."
+    answer: "kubectl describe node"

@@ -83,3 +83,363 @@ cards:
     type: qa
     prompt: Which mechanism lets one build be released to different cohorts at different times?
     answer: feature flags
+
+  - id: pat-push-cluster-creds
+    type: qa
+    prompt: In push-based delivery, which system must hold credentials for the target cluster? Answer with the acronym.
+    answer: CI
+
+  - id: pat-pull-outbound
+    type: fill_blank
+    prompt: In pull-based GitOps, the in-cluster agent only opens _____ connections to the state store.
+    answer: outbound
+
+  - id: pat-pull-firewall
+    type: qa
+    prompt: "Which delivery model suits a cluster behind a firewall that accepts no inbound connections: push or pull?"
+    answer: pull
+
+  - id: pat-pull-drift
+    type: fill_blank
+    prompt: Unlike a one-shot push, a pull-based agent continuously detects and corrects _____.
+    answer: drift
+
+  - id: pat-push-drift
+    type: qa
+    prompt: Does a push-based pipeline notice drift that happens between its runs? Answer Yes or No.
+    answer: "No"
+
+  - id: pat-argocd-default-poll
+    type: qa
+    prompt: What is Argo CD's default reconciliation (Git polling) interval? Answer with a number of seconds.
+    answer: "180"
+
+  - id: pat-argocd-timeout-key
+    type: fill_blank
+    prompt: Argo CD's polling interval is set by the timeout._____ key in the argocd-cm ConfigMap.
+    answer: reconciliation
+
+  - id: pat-argocd-webhook-path
+    type: qa
+    prompt: Which Argo CD API path receives Git provider webhooks?
+    answer: /api/webhook
+
+  - id: pat-flux-receiver-kind
+    type: qa
+    prompt: Which Flux custom resource kind exposes a webhook endpoint that triggers reconciliation?
+    answer: Receiver
+
+  - id: pat-flux-receiver-path
+    type: fill_blank
+    prompt: A Flux Receiver's webhook URL path begins with _____. Include both slashes.
+    answer: /hook/
+
+  - id: pat-flux-interval-field
+    type: qa
+    prompt: Which spec field in a Flux GitRepository sets how often the source is checked for new commits?
+    answer: interval
+
+  - id: pat-flux-reconcile-cmd
+    type: qa
+    prompt: Which one-word flux CLI subcommand forces an immediate reconciliation instead of waiting for the interval?
+    answer: reconcile
+
+  - id: pat-flux-requestedat
+    type: fill_blank
+    prompt: Flux reconciles on demand when the reconcile.fluxcd.io/_____ annotation changes.
+    answer: requestedAt
+
+  - id: pat-argocd-hard-refresh
+    type: qa
+    prompt: Which Argo CD refresh type also invalidates the cached rendered manifests? Answer with two words.
+    answer: hard refresh
+
+  - id: pat-argocd-app-controller
+    type: qa
+    prompt: Which Argo CD component compares live state with desired state and performs syncs? Give the name with the argocd- prefix.
+    answer: argocd-application-controller
+
+  - id: pat-argocd-repo-server
+    type: qa
+    prompt: Which Argo CD component clones Git repositories and renders manifests? Give the name with the argocd- prefix.
+    answer: argocd-repo-server
+
+  - id: pat-argocd-server
+    type: qa
+    prompt: Which Argo CD component serves the API and the web UI? Give the name with the argocd- prefix.
+    answer: argocd-server
+
+  - id: pat-flux-source-controller
+    type: fill_blank
+    prompt: In Flux, the _____-controller fetches artifacts from Git, OCI and Helm repositories.
+    answer: source
+
+  - id: pat-flux-kustomize-controller
+    type: fill_blank
+    prompt: In Flux, the _____-controller applies manifests from sources to the cluster.
+    answer: kustomize
+
+  - id: pat-flux-helm-controller
+    type: qa
+    prompt: Which Flux controller reconciles HelmRelease resources?
+    answer: helm-controller
+
+  - id: pat-flux-bootstrap
+    type: qa
+    prompt: Which flux CLI command installs Flux and commits its own manifests to a Git repository so Flux manages itself? Give the first two words.
+    answer: flux bootstrap
+
+  - id: pat-flux-system-ns
+    type: fill_blank
+    prompt: Flux installs its controllers into the _____ namespace by default.
+    answer: flux-system
+
+  - id: pat-argocd-namespace
+    type: qa
+    prompt: Into which namespace is Argo CD conventionally installed?
+    answer: argocd
+
+  - id: pat-hub-and-spoke
+    type: qa
+    prompt: What hyphenated term describes one central Argo CD instance managing many clusters?
+    answer: hub-and-spoke
+
+  - id: pat-per-cluster-spof
+    type: fill_blank
+    prompt: When each cluster runs its own reconciler, there is no single point of _____ for reconciliation.
+    answer: failure
+
+  - id: pat-hub-pane
+    type: qa
+    prompt: "Which architecture gives one pane of glass across all clusters: hub or per-cluster?"
+    answer: hub
+
+  - id: pat-argocd-cluster-add
+    type: qa
+    prompt: Which argocd CLI command registers an external cluster? Give the first three words.
+    answer: argocd cluster add
+
+  - id: pat-argocd-cluster-secret
+    type: fill_blank
+    prompt: "Argo CD stores the connection details of each external Kubernetes target as a Secret labeled argocd.argoproj.io/secret-type: _____."
+    answer: cluster
+
+  - id: pat-argocd-in-cluster-url
+    type: qa
+    prompt: Which server URL does Argo CD use for the cluster it runs in?
+    answer: https://kubernetes.default.svc
+
+  - id: pat-flux-kubeconfig
+    type: qa
+    prompt: Which Flux Kustomization spec field points reconciliation at a remote cluster? Give the field name.
+    answer: kubeConfig
+
+  - id: pat-hub-network-direction
+    type: qa
+    prompt: Which network direction must be allowed for a hub reconciler? Answer hub-to-spoke or spoke-to-hub.
+    answer: hub-to-spoke
+
+  - id: pat-hub-blast
+    type: fill_blank
+    prompt: A compromised hub reconciler has a large blast _____ because it holds credentials for every cluster.
+    answer: radius
+
+  - id: pat-incluster-location
+    type: fill_blank
+    prompt: In the in-cluster reconciler pattern, the GitOps agent runs _____ the cluster it manages.
+    answer: inside
+
+  - id: pat-external-location
+    type: qa
+    prompt: In the external reconciler pattern, does the agent run inside or outside the target cluster?
+    answer: outside
+
+  - id: pat-argocd-application
+    type: qa
+    prompt: Which Argo CD custom resource kind maps a source in Git to a destination cluster and namespace?
+    answer: Application
+
+  - id: pat-appproject
+    type: qa
+    prompt: Which Argo CD resource restricts which repositories, destinations and resource kinds Applications may use?
+    answer: AppProject
+
+  - id: pat-default-project
+    type: fill_blank
+    prompt: Every Argo CD installation starts with a project named _____.
+    answer: default
+
+  - id: pat-appset-cluster
+    type: qa
+    prompt: Which ApplicationSet generator creates one Application per cluster registered in Argo CD?
+    answer: Cluster
+
+  - id: pat-appset-git
+    type: qa
+    prompt: Which ApplicationSet generator creates Applications from directories or files in a repository?
+    answer: Git
+
+  - id: pat-appset-matrix
+    type: qa
+    prompt: Which ApplicationSet generator combines the parameters of two child generators as a Cartesian product?
+    answer: Matrix
+
+  - id: pat-appset-pr
+    type: qa
+    prompt: Which ApplicationSet generator creates preview environments for open pull requests? Give the two-word name.
+    answer: Pull Request
+
+  - id: pat-appset-scm
+    type: qa
+    prompt: Which ApplicationSet generator discovers repositories in a GitHub or GitLab organization? Give the name as Argo CD writes it.
+    answer: SCM Provider
+
+  - id: pat-appset-list
+    type: fill_blank
+    prompt: The ApplicationSet _____ generator uses a fixed set of literal key/value elements.
+    answer: List
+
+  - id: pat-appofapps-bootstrap
+    type: fill_blank
+    prompt: App-of-apps is commonly used to _____ a new cluster with all its applications from a single root Application.
+    answer: bootstrap
+
+  - id: pat-argocd-prune
+    type: qa
+    prompt: Which Argo CD automated sync option deletes resources that were removed from Git?
+    answer: prune
+
+  - id: pat-argocd-selfheal
+    type: qa
+    prompt: Which Argo CD automated sync option reverts manual changes made directly in the cluster?
+    answer: selfHeal
+
+  - id: pat-flux-prune
+    type: fill_blank
+    prompt: A Flux Kustomization garbage-collects objects removed from the source when spec._____ is true.
+    answer: prune
+
+  - id: pat-monorepo
+    type: qa
+    prompt: Which repository strategy keeps all applications and environments in a single repository?
+    answer: monorepo
+
+  - id: pat-polyrepo
+    type: fill_blank
+    prompt: Splitting configuration across many repositories, for example one per team, is called a _____ strategy.
+    answer: polyrepo
+
+  - id: pat-kustomize-overlays
+    type: qa
+    prompt: In a Kustomize directory-per-environment layout, what are the environment directories conventionally called?
+    answer: overlays
+
+  - id: pat-kustomize-base
+    type: fill_blank
+    prompt: Kustomize overlays patch a shared _____ directory.
+    answer: base
+
+  - id: pat-rendered-manifests
+    type: qa
+    prompt: Which pattern commits fully rendered plain YAML so the reviewed diff equals what is applied? Give the two-word name without 'pattern'.
+    answer: rendered manifests
+
+  - id: pat-flux-ocirepository
+    type: qa
+    prompt: Which Flux source kind pulls manifests packaged as an OCI artifact from a container registry?
+    answer: OCIRepository
+
+  - id: pat-flux-bucket
+    type: qa
+    prompt: Which Flux source kind fetches manifests from S3-compatible object storage?
+    answer: Bucket
+
+  - id: pat-flux-push-artifact
+    type: fill_blank
+    prompt: The command flux push _____ packages local manifests in OCI format and uploads them to a container registry.
+    answer: artifact
+
+  - id: pat-oci-state-store
+    type: qa
+    prompt: Besides Git, which kind of registry can serve as a GitOps state store for packaged manifests? Answer with the acronym.
+    answer: OCI
+
+  - id: pat-airgap-mirror
+    type: fill_blank
+    prompt: Air-gapped clusters can still use pull-based GitOps by pointing the agent at an internal Git _____.
+    answer: mirror
+
+  - id: pat-flux-oci-verify
+    type: fill_blank
+    prompt: Flux OCIRepository can verify artifact signatures with the provider cosign or _____.
+    answer: notation
+
+  - id: pat-flux-gitrepo-ref
+    type: fill_blank
+    prompt: A Flux GitRepository selects a branch, tag or semver range under spec._____.
+    answer: ref
+
+  - id: pat-kubeseal
+    type: qa
+    prompt: Which CLI encrypts a Kubernetes Secret into a SealedSecret?
+    answer: kubeseal
+
+  - id: pat-sealedsecret-kind
+    type: qa
+    prompt: Which custom resource kind holds an encrypted secret that only the in-cluster controller can decrypt?
+    answer: SealedSecret
+
+  - id: pat-eso
+    type: qa
+    prompt: Which operator syncs secrets from external stores such as Vault into Kubernetes Secrets? Give the full name.
+    answer: External Secrets Operator
+
+  - id: pat-eso-kind
+    type: qa
+    prompt: Which External Secrets Operator kind declares which remote secret to fetch?
+    answer: ExternalSecret
+
+  - id: pat-flux-sops
+    type: fill_blank
+    prompt: A Flux Kustomization decrypts encrypted manifests from its source when spec.decryption.provider is set to _____.
+    answer: sops
+
+  - id: pat-sops-age
+    type: fill_blank
+    prompt: Besides cloud KMS and PGP, SOPS can encrypt with the simple modern tool _____.
+    answer: age
+
+  - id: pat-plain-secret
+    type: qa
+    prompt: Should plaintext Kubernetes Secrets be committed to a GitOps repository? Answer Yes or No.
+    answer: "No"
+
+  - id: pat-flux-serviceaccount
+    type: qa
+    prompt: Which Flux Kustomization spec field makes the controller impersonate a tenant's service account?
+    answer: serviceAccountName
+
+  - id: pat-commit-status
+    type: qa
+    prompt: Which two-word feedback lets developers see sync results on the commit in their Git provider?
+    answer: commit status
+
+  - id: pat-argocd-notifications
+    type: qa
+    prompt: Which Argo CD component sends sync and health events to Slack or webhooks? Give the name with the argocd- prefix.
+    answer: argocd-notifications-controller
+
+  - id: pat-flux-alert
+    type: qa
+    prompt: Which Flux notification kind selects events and forwards them to a Provider?
+    answer: Alert
+
+  - id: pat-flux-provider
+    type: qa
+    prompt: Which Flux notification kind defines a destination such as Slack or a GitHub commit status?
+    answer: Provider
+
+  - id: pat-git-revert
+    type: qa
+    prompt: Which git command creates a new commit that undoes an earlier one, the usual GitOps rollback? Give the full command without arguments.
+    answer: git revert

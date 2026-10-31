@@ -158,3 +158,684 @@ cards:
       - "IfNotPresent"
       - "Always"
     answer: "Always"
+
+
+  - id: "x-container-vs-vm"
+    type: multiple_choice
+    prompt: "What is the main reason containers start faster than virtual machines?"
+    options:
+      - "Smaller disks"
+      - "Faster hypervisors"
+      - "Pre-allocated memory"
+      - "No guest kernel to boot"
+    answer: "No guest kernel to boot"
+
+  - id: "x-image-vs-container"
+    type: multiple_choice
+    prompt: "How does a container relate to an image?"
+    options:
+      - "It is a compressed image"
+      - "It is an image registry"
+      - "It is a running instance of the image"
+      - "It is an image tag"
+    answer: "It is a running instance of the image"
+
+  - id: "x-uts-namespace"
+    type: multiple_choice
+    prompt: "Which namespace lets a container have its own hostname?"
+    options:
+      - "pid"
+      - "uts"
+      - "ipc"
+      - "mnt"
+    answer: "uts"
+
+  - id: "x-user-namespace"
+    type: multiple_choice
+    prompt: "A team wants root inside the container to map to an unprivileged host UID. Which namespace provides this?"
+    options:
+      - "user"
+      - "net"
+      - "pid"
+      - "cgroup"
+    answer: "user"
+
+  - id: "x-cgroup-driver"
+    type: multiple_choice
+    prompt: "The kubelet and containerd use different cgroup drivers on a systemd host. What is the recommended fix?"
+    options:
+      - "Use cgroupfs for both"
+      - "Disable cgroups"
+      - "Switch to cgroup v1"
+      - "Use systemd for both"
+    answer: "Use systemd for both"
+
+  - id: "x-pause-container"
+    type: multiple_choice
+    prompt: "What does the pause container in a Pod do?"
+    options:
+      - "Holds the shared namespaces"
+      - "Runs health checks"
+      - "Pulls images"
+      - "Collects logs"
+    answer: "Holds the shared namespaces"
+
+  - id: "x-pod-localhost"
+    type: multiple_choice
+    prompt: "Two containers in one Pod need to talk over the network. What address can they use?"
+    options:
+      - "The node IP"
+      - "The Service ClusterIP only"
+      - "localhost"
+      - "The registry host"
+    answer: "localhost"
+
+  - id: "x-share-process-ns"
+    type: multiple_choice
+    prompt: "A debugging sidecar must see the main container's processes. Which Pod field enables this?"
+    options:
+      - "hostNetwork"
+      - "shareProcessNamespace"
+      - "hostIPC"
+      - "privileged"
+    answer: "shareProcessNamespace"
+
+  - id: "x-emptydir-share"
+    type: multiple_choice
+    prompt: "Two containers in a Pod must share scratch files for the Pod's lifetime. Which volume fits?"
+    options:
+      - "emptyDir"
+      - "hostPath"
+      - "PersistentVolume"
+      - "ConfigMap"
+    answer: "emptyDir"
+
+  - id: "x-hostnetwork-risk"
+    type: multiple_choice
+    prompt: "Which Pod field gives a Pod direct use of the node's network stack?"
+    options:
+      - "hostPID"
+      - "hostNetwork"
+      - "dnsPolicy"
+      - "hostAliases"
+    answer: "hostNetwork"
+
+  - id: "x-default-registry"
+    type: multiple_choice
+    prompt: "An image is written as redis:7. Which registry is it pulled from by default?"
+    options:
+      - "registry.k8s.io"
+      - "ghcr.io"
+      - "quay.io"
+      - "docker.io"
+    answer: "docker.io"
+
+  - id: "x-omitted-tag"
+    type: multiple_choice
+    prompt: "An image is written as nginx with no tag. Which tag is used?"
+    options:
+      - "stable"
+      - "main"
+      - "latest"
+      - "v1"
+    answer: "latest"
+
+  - id: "x-tag-vs-digest"
+    type: multiple_choice
+    prompt: "Why pin an image by digest instead of a tag?"
+    options:
+      - "Digests pull faster"
+      - "Digests are immutable"
+      - "Tags cannot be pushed"
+      - "Digests skip registries"
+    answer: "Digests are immutable"
+
+  - id: "x-digest-pull-policy"
+    type: multiple_choice
+    prompt: "An image is referenced by digest and imagePullPolicy is unset. What is the default policy?"
+    options:
+      - "IfNotPresent"
+      - "Always"
+      - "Never"
+      - "OnFailure"
+    answer: "IfNotPresent"
+
+  - id: "x-version-tag-policy"
+    type: multiple_choice
+    prompt: "An image uses tag 1.25.3 and imagePullPolicy is unset. What is the default policy?"
+    options:
+      - "Always"
+      - "Never"
+      - "IfNotPresent"
+      - "OnFailure"
+    answer: "IfNotPresent"
+
+  - id: "x-never-policy"
+    type: multiple_choice
+    prompt: "A node is air-gapped and images are preloaded. Which imagePullPolicy uses only local images?"
+    options:
+      - "IfNotPresent"
+      - "Always"
+      - "Local"
+      - "Never"
+    answer: "Never"
+
+  - id: "x-image-index"
+    type: multiple_choice
+    prompt: "One image tag must run on amd64 and arm64 nodes. What makes this possible?"
+    options:
+      - "An image index"
+      - "A RuntimeClass"
+      - "A nodeSelector"
+      - "A larger base image"
+    answer: "An image index"
+
+  - id: "x-writable-layer"
+    type: multiple_choice
+    prompt: "Where do a running container's file changes go?"
+    options:
+      - "The read-only base layer"
+      - "A writable layer on top"
+      - "The registry"
+      - "The image manifest"
+    answer: "A writable layer on top"
+
+  - id: "x-copy-on-write"
+    type: multiple_choice
+    prompt: "A container modifies a file that came from an image layer. Which mechanism handles this?"
+    options:
+      - "Layer squashing"
+      - "Image signing"
+      - "Garbage collection"
+      - "Copy-on-write"
+    answer: "Copy-on-write"
+
+  - id: "x-overlay2"
+    type: multiple_choice
+    prompt: "Which storage driver commonly implements image layers on Linux?"
+    options:
+      - "ext4"
+      - "tmpfs"
+      - "overlay2"
+      - "NFS"
+    answer: "overlay2"
+
+  - id: "x-container-data-loss"
+    type: multiple_choice
+    prompt: "A container writes logs to its own filesystem and is then deleted. What happens to the files?"
+    options:
+      - "They move to etcd"
+      - "They upload to the registry"
+      - "They stay in the image"
+      - "They are lost"
+    answer: "They are lost"
+
+  - id: "x-scratch"
+    type: multiple_choice
+    prompt: "Which base image starts from an empty filesystem for a static binary?"
+    options:
+      - "alpine"
+      - "busybox"
+      - "scratch"
+      - "ubuntu"
+    answer: "scratch"
+
+  - id: "x-distroless-benefit"
+    type: multiple_choice
+    prompt: "Why choose a distroless base image?"
+    options:
+      - "Smaller attack surface"
+      - "Built-in debugging shell"
+      - "Faster package installs"
+      - "Automatic TLS"
+    answer: "Smaller attack surface"
+
+  - id: "x-dockerfile-run"
+    type: multiple_choice
+    prompt: "Which Dockerfile instruction installs packages at build time?"
+    options:
+      - "CMD"
+      - "RUN"
+      - "ENTRYPOINT"
+      - "EXPOSE"
+    answer: "RUN"
+
+  - id: "x-copy-vs-add"
+    type: multiple_choice
+    prompt: "Which instruction is preferred for simply copying local files into an image?"
+    options:
+      - "ADD"
+      - "COPY"
+      - "RUN"
+      - "VOLUME"
+    answer: "COPY"
+
+  - id: "x-arg-vs-env"
+    type: multiple_choice
+    prompt: "Which Dockerfile instruction defines a value available only during the build?"
+    options:
+      - "ENV"
+      - "LABEL"
+      - "ARG"
+      - "USER"
+    answer: "ARG"
+
+  - id: "x-expose"
+    type: multiple_choice
+    prompt: "What does the EXPOSE instruction do?"
+    options:
+      - "Documents a port"
+      - "Publishes a port on the host"
+      - "Opens a firewall rule"
+      - "Creates a Service"
+    answer: "Documents a port"
+
+  - id: "x-user-instruction"
+    type: multiple_choice
+    prompt: "A Dockerfile should make the app run as a non-root user. Which instruction fits?"
+    options:
+      - "WORKDIR"
+      - "SHELL"
+      - "ONBUILD"
+      - "USER"
+    answer: "USER"
+
+  - id: "x-dockerignore"
+    type: multiple_choice
+    prompt: "A build context accidentally includes .git and node_modules. Which file excludes them?"
+    options:
+      - ".gitignore"
+      - "Dockerfile"
+      - ".buildignore"
+      - ".dockerignore"
+    answer: ".dockerignore"
+
+  - id: "x-layer-cache"
+    type: multiple_choice
+    prompt: "Dependency installation reruns on every code change. What is the usual Dockerfile fix?"
+    options:
+      - "Copy dependency files before source code"
+      - "Use ADD instead of COPY"
+      - "Add more RUN lines"
+      - "Use the latest tag"
+    answer: "Copy dependency files before source code"
+
+  - id: "x-exec-form"
+    type: multiple_choice
+    prompt: "An app ignores SIGTERM because /bin/sh is PID 1. Which change usually fixes it?"
+    options:
+      - "Use shell form for CMD"
+      - "Use exec form for ENTRYPOINT"
+      - "Add EXPOSE"
+      - "Add a LABEL"
+    answer: "Use exec form for ENTRYPOINT"
+
+  - id: "x-multistage-copy"
+    type: multiple_choice
+    prompt: "How does a final stage take a compiled binary from an earlier build stage?"
+    options:
+      - "ADD --stage"
+      - "RUN --copy"
+      - "COPY --from"
+      - "FROM --artifact"
+    answer: "COPY --from"
+
+  - id: "x-k8s-command"
+    type: multiple_choice
+    prompt: "A Pod spec sets command but not args. What does command replace in the image?"
+    options:
+      - "CMD"
+      - "ENTRYPOINT"
+      - "WORKDIR"
+      - "USER"
+    answer: "ENTRYPOINT"
+
+  - id: "x-k8s-args"
+    type: multiple_choice
+    prompt: "A Pod spec sets args but not command. What runs?"
+    options:
+      - "Only the args as a command"
+      - "The image CMD unchanged"
+      - "The image ENTRYPOINT with the new args"
+      - "A shell"
+    answer: "The image ENTRYPOINT with the new args"
+
+  - id: "x-healthcheck"
+    type: multiple_choice
+    prompt: "How does Kubernetes treat a Dockerfile HEALTHCHECK?"
+    options:
+      - "It ignores it and uses probes"
+      - "It maps it to a liveness probe"
+      - "It maps it to a readiness probe"
+      - "It fails the Pod"
+    answer: "It ignores it and uses probes"
+
+  - id: "x-buildpacks"
+    type: multiple_choice
+    prompt: "A team wants images built from source with no Dockerfile. Which CNCF project fits?"
+    options:
+      - "Harbor"
+      - "containerd"
+      - "Falco"
+      - "Cloud Native Buildpacks"
+    answer: "Cloud Native Buildpacks"
+
+  - id: "x-oci-specs"
+    type: multiple_choice
+    prompt: "Which is NOT an OCI specification?"
+    options:
+      - "Runtime specification"
+      - "Network specification"
+      - "Image specification"
+      - "Distribution specification"
+    answer: "Network specification"
+
+  - id: "x-runc"
+    type: multiple_choice
+    prompt: "Which component actually creates the container process from an OCI bundle?"
+    options:
+      - "kubelet"
+      - "kube-scheduler"
+      - "etcd"
+      - "runc"
+    answer: "runc"
+
+  - id: "x-low-vs-high"
+    type: multiple_choice
+    prompt: "Which is a high-level container runtime?"
+    options:
+      - "runc"
+      - "crun"
+      - "containerd"
+      - "runsc"
+    answer: "containerd"
+
+  - id: "x-cri-transport"
+    type: multiple_choice
+    prompt: "What protocol does the kubelet use to talk to a CRI runtime?"
+    options:
+      - "gRPC"
+      - "REST over HTTP/1.1"
+      - "SSH"
+      - "SNMP"
+    answer: "gRPC"
+
+  - id: "x-cri-o"
+    type: multiple_choice
+    prompt: "Which runtime implements CRI and was built exclusively for Kubernetes?"
+    options:
+      - "CRI-O"
+      - "Docker Engine"
+      - "LXC"
+      - "Firecracker"
+    answer: "CRI-O"
+
+  - id: "x-dockershim-impact"
+    type: multiple_choice
+    prompt: "A cluster upgrades past dockershim's removal. What still works unchanged?"
+    options:
+      - "Mounting the Docker socket"
+      - "Docker Engine as runtime without an adapter"
+      - "Images built with Docker"
+      - "docker ps on nodes for Pod containers"
+    answer: "Images built with Docker"
+
+  - id: "x-cri-dockerd"
+    type: multiple_choice
+    prompt: "A team must keep Docker Engine as the node runtime on a modern cluster. What do they need?"
+    options:
+      - "dockershim"
+      - "cri-dockerd"
+      - "runc only"
+      - "kube-proxy"
+    answer: "cri-dockerd"
+
+  - id: "x-crictl"
+    type: multiple_choice
+    prompt: "Which tool lists containers on a node through the CRI?"
+    options:
+      - "kubeadm"
+      - "kubectl top"
+      - "helm"
+      - "crictl"
+    answer: "crictl"
+
+  - id: "x-ctr-namespace"
+    type: multiple_choice
+    prompt: "In ctr, which namespace shows containers created by Kubernetes?"
+    options:
+      - "k8s.io"
+      - "default"
+      - "kube-system"
+      - "moby"
+    answer: "k8s.io"
+
+  - id: "x-podman"
+    type: multiple_choice
+    prompt: "Which tool runs containers without a long-running daemon?"
+    options:
+      - "Docker Engine"
+      - "containerd"
+      - "dockerd"
+      - "Podman"
+    answer: "Podman"
+
+  - id: "x-skopeo"
+    type: multiple_choice
+    prompt: "A pipeline must copy an image between registries without pulling it locally. Which tool fits?"
+    options:
+      - "Buildah"
+      - "Skopeo"
+      - "crictl"
+      - "kubectl"
+    answer: "Skopeo"
+
+  - id: "x-gvisor"
+    type: multiple_choice
+    prompt: "A team needs stronger isolation via a user-space kernel that intercepts syscalls. Which runtime fits?"
+    options:
+      - "runc"
+      - "crun"
+      - "gVisor"
+      - "cri-dockerd"
+    answer: "gVisor"
+
+  - id: "x-kata"
+    type: multiple_choice
+    prompt: "A team wants each Pod in its own lightweight VM. Which project fits?"
+    options:
+      - "Kata Containers"
+      - "Podman"
+      - "Buildah"
+      - "CoreDNS"
+    answer: "Kata Containers"
+
+  - id: "x-runtimeclass"
+    type: multiple_choice
+    prompt: "How does a Pod request the gVisor runtime configured on nodes?"
+    options:
+      - "schedulerName"
+      - "imagePullPolicy"
+      - "runtimeClassName"
+      - "priorityClassName"
+    answer: "runtimeClassName"
+
+  - id: "x-runtimeclass-overhead"
+    type: multiple_choice
+    prompt: "How can a sandboxed runtime's extra memory be counted during scheduling?"
+    options:
+      - "A larger limit only"
+      - "A PriorityClass"
+      - "A LimitRange"
+      - "RuntimeClass overhead"
+    answer: "RuntimeClass overhead"
+
+  - id: "x-harbor"
+    type: multiple_choice
+    prompt: "Which CNCF-graduated project is a self-hosted container registry?"
+    options:
+      - "Argo CD"
+      - "Harbor"
+      - "Envoy"
+      - "Jaeger"
+    answer: "Harbor"
+
+  - id: "x-pull-secret"
+    type: multiple_choice
+    prompt: "A Pod fails to pull from a private registry with an authorization error. What is the likely missing piece?"
+    options:
+      - "A readiness probe"
+      - "A RuntimeClass"
+      - "A PriorityClass"
+      - "imagePullSecrets"
+    answer: "imagePullSecrets"
+
+  - id: "x-imagepullbackoff"
+    type: multiple_choice
+    prompt: "A Pod shows ImagePullBackOff. Which cause is most likely?"
+    options:
+      - "Memory limit too low"
+      - "Failing liveness probe"
+      - "Wrong image tag"
+      - "Missing PDB"
+    answer: "Wrong image tag"
+
+  - id: "x-image-gc"
+    type: multiple_choice
+    prompt: "A node's disk fills with old images. Which component removes unused images automatically?"
+    options:
+      - "kube-scheduler"
+      - "kubelet"
+      - "etcd"
+      - "kube-proxy"
+    answer: "kubelet"
+
+  - id: "x-crashloop"
+    type: multiple_choice
+    prompt: "A container exits immediately on every start. Which status will the Pod show?"
+    options:
+      - "CrashLoopBackOff"
+      - "ImagePullBackOff"
+      - "Pending"
+      - "ContainerCreating"
+    answer: "CrashLoopBackOff"
+
+  - id: "x-exit-137"
+    type: multiple_choice
+    prompt: "A container shows exit code 137 and reason OOMKilled. What happened?"
+    options:
+      - "Its image was missing"
+      - "It exceeded its memory limit"
+      - "It failed a readiness probe"
+      - "It received SIGTERM"
+    answer: "It exceeded its memory limit"
+
+  - id: "x-graceful-order"
+    type: multiple_choice
+    prompt: "In what order does the kubelet stop a container?"
+    options:
+      - "preStop, SIGTERM, then SIGKILL"
+      - "SIGKILL, then SIGTERM"
+      - "SIGTERM, then preStop"
+      - "SIGKILL only"
+    answer: "preStop, SIGTERM, then SIGKILL"
+
+  - id: "x-grace-default"
+    type: multiple_choice
+    prompt: "How long does the kubelet wait after SIGTERM before SIGKILL by default?"
+    options:
+      - "10 seconds"
+      - "60 seconds"
+      - "30 seconds"
+      - "5 minutes"
+    answer: "30 seconds"
+
+  - id: "x-liveness"
+    type: multiple_choice
+    prompt: "A web app deadlocks but its process stays alive. Which probe lets Kubernetes restart it?"
+    options:
+      - "Readiness probe"
+      - "Startup probe"
+      - "preStop hook"
+      - "Liveness probe"
+    answer: "Liveness probe"
+
+  - id: "x-readiness"
+    type: multiple_choice
+    prompt: "A Pod should stop receiving traffic while its cache warms. Which probe fits?"
+    options:
+      - "Readiness probe"
+      - "Liveness probe"
+      - "Startup probe"
+      - "postStart hook"
+    answer: "Readiness probe"
+
+  - id: "x-startup"
+    type: multiple_choice
+    prompt: "A legacy app takes three minutes to boot and liveness kills it early. Which probe fits?"
+    options:
+      - "Readiness probe"
+      - "preStop hook"
+      - "Startup probe"
+      - "Exec liveness probe with lower timeout"
+    answer: "Startup probe"
+
+  - id: "x-init-use"
+    type: multiple_choice
+    prompt: "A Pod must wait for a database to be reachable before the app starts. Which pattern fits?"
+    options:
+      - "Ephemeral container"
+      - "Init container"
+      - "preStop hook"
+      - "Static Pod"
+    answer: "Init container"
+
+  - id: "x-sidecar-log"
+    type: multiple_choice
+    prompt: "A log shipper must start before the app and run for the Pod's lifetime. Which pattern fits best?"
+    options:
+      - "Ephemeral container"
+      - "Init container that exits"
+      - "Static Pod"
+      - "Native sidecar container"
+    answer: "Native sidecar container"
+
+  - id: "x-kubectl-debug"
+    type: multiple_choice
+    prompt: "A distroless container has no shell. How can you get one inside the running Pod?"
+    options:
+      - "kubectl debug"
+      - "kubectl exec"
+      - "kubectl attach"
+      - "kubectl cp"
+    answer: "kubectl debug"
+
+  - id: "x-logs-previous"
+    type: multiple_choice
+    prompt: "A container restarted after a crash. Which command shows the crashed instance's logs?"
+    options:
+      - "kubectl logs --tail"
+      - "kubectl logs --follow"
+      - "kubectl logs --previous"
+      - "kubectl logs --since"
+    answer: "kubectl logs --previous"
+
+  - id: "x-runasnonroot"
+    type: multiple_choice
+    prompt: "Which securityContext setting blocks a container from starting as root?"
+    options:
+      - "privileged: false"
+      - "runAsNonRoot: true"
+      - "readOnlyRootFilesystem: true"
+      - "hostUsers: true"
+    answer: "runAsNonRoot: true"
+
+  - id: "x-drop-capabilities"
+    type: multiple_choice
+    prompt: "Which securityContext pattern follows least privilege for Linux capabilities?"
+    options:
+      - "Add ALL"
+      - "Add SYS_ADMIN"
+      - "Leave defaults"
+      - "Drop ALL, add needed ones"
+    answer: "Drop ALL, add needed ones"

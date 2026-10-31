@@ -188,3 +188,1178 @@ cards:
     type: qa
     prompt: "Which kubectl command shows CPU and memory use by node?"
     answer: "kubectl top node"
+
+  - id: "kubeconfig-default-path"
+    type: qa
+    prompt: "What is the default kubeconfig file path for kubectl? Give the path starting with ~."
+    answer: "~/.kube/config"
+
+  - id: "kubeconfig-env-var"
+    type: fill_blank
+    prompt: "The environment variable that points kubectl at one or more client config files is _____."
+    answer: "KUBECONFIG"
+
+  - id: "kubeconfig-flag"
+    type: qa
+    prompt: "Which kubectl flag, including the leading dashes, selects a specific kubeconfig file for one command?"
+    answer: "--kubeconfig"
+
+  - id: "config-current-context"
+    type: qa
+    prompt: "Which kubectl command prints the name of the active context?"
+    answer: "kubectl config current-context"
+
+  - id: "config-get-contexts"
+    type: qa
+    prompt: "Which kubectl command lists all contexts in your kubeconfig?"
+    answer: "kubectl config get-contexts"
+
+  - id: "config-view"
+    type: fill_blank
+    prompt: "The command kubectl config _____ displays the merged kubeconfig settings."
+    answer: "view"
+
+  - id: "set-context-namespace"
+    type: fill_blank
+    prompt: "To make dev the default for the current context, run kubectl config set-context --current --_____=dev."
+    answer: "namespace"
+
+  - id: "kubeconfig-clusters-section"
+    type: qa
+    prompt: "Which kubeconfig section lists API server endpoints and their CA data?"
+    answer: "clusters"
+
+  - id: "kubeconfig-users-section"
+    type: qa
+    prompt: "Which kubeconfig section holds client credentials such as certificates or tokens?"
+    answer: "users"
+
+  - id: "kubeconfig-current-context-field"
+    type: qa
+    prompt: "Which top-level kubeconfig field names the context kubectl uses by default?"
+    answer: "current-context"
+
+  - id: "kube-public-namespace"
+    type: qa
+    prompt: "Which built-in namespace is readable by all clients, including unauthenticated ones, and holds the cluster-info ConfigMap?"
+    answer: "kube-public"
+
+  - id: "kube-node-lease-namespace"
+    type: fill_blank
+    prompt: "The _____ namespace holds the Lease objects that nodes use as heartbeats."
+    answer: "kube-node-lease"
+
+  - id: "namespace-flag-short"
+    type: qa
+    prompt: "Which short kubectl flag, including the leading dash, selects a namespace?"
+    answer: "-n"
+
+  - id: "all-namespaces-short"
+    type: qa
+    prompt: "Which short kubectl flag, including the leading dash, lists resources across all namespaces?"
+    answer: "-A"
+
+  - id: "all-namespaces-long"
+    type: fill_blank
+    prompt: "The long form of kubectl's -A flag is --_____."
+    answer: "all-namespaces"
+
+  - id: "create-namespace-cmd"
+    type: qa
+    prompt: "Which kubectl command imperatively creates a namespace named dev?"
+    answer: "kubectl create namespace dev"
+
+  - id: "api-resources-cluster-scoped"
+    type: qa
+    prompt: "Which kubectl command lists only cluster-scoped resource types? Give the full command with its flag."
+    answer: "kubectl api-resources --namespaced=false"
+
+  - id: "node-scope"
+    type: qa
+    prompt: "Is the Node resource namespaced or cluster-scoped? Answer namespaced or cluster-scoped."
+    answer: "cluster-scoped"
+
+  - id: "pv-scope"
+    type: qa
+    prompt: "Is a PersistentVolume namespaced or cluster-scoped? Answer namespaced or cluster-scoped."
+    answer: "cluster-scoped"
+
+  - id: "pvc-scope"
+    type: qa
+    prompt: "Is a PersistentVolumeClaim namespaced or cluster-scoped? Answer namespaced or cluster-scoped."
+    answer: "namespaced"
+
+  - id: "namespace-terminating-phase"
+    type: qa
+    prompt: "Which phase does a namespace report while its contents are being deleted?"
+    answer: "Terminating"
+
+  - id: "namespace-active-phase"
+    type: fill_blank
+    prompt: "A namespace in normal use reports the phase _____."
+    answer: "Active"
+
+  - id: "kubectl-label-cmd"
+    type: qa
+    prompt: "Which kubectl command adds or changes labels on an object?"
+    answer: "kubectl label"
+
+  - id: "kubectl-annotate-cmd"
+    type: qa
+    prompt: "Which kubectl command adds or changes annotations on an object?"
+    answer: "kubectl annotate"
+
+  - id: "label-remove-suffix"
+    type: fill_blank
+    prompt: "Running kubectl label pod web _____ removes the tier label. Give the argument exactly."
+    answer: "tier-"
+
+  - id: "label-overwrite-flag"
+    type: qa
+    prompt: "Which kubectl label flag, including the dashes, is required to change the value of an existing label?"
+    answer: "--overwrite"
+
+  - id: "label-selector-short"
+    type: qa
+    prompt: "Which short kubectl flag, including the dash, filters resources by label selector?"
+    answer: "-l"
+
+  - id: "show-labels-flag"
+    type: qa
+    prompt: "Which kubectl get flag, including the dashes, adds a column showing each object's labels?"
+    answer: "--show-labels"
+
+  - id: "set-based-selector"
+    type: fill_blank
+    prompt: "Label selectors that use in, notin, and exists operators are called _____-based selectors."
+    answer: "set"
+
+  - id: "equality-based-selector"
+    type: fill_blank
+    prompt: "Label selectors that use =, ==, and != are called _____-based selectors."
+    answer: "equality"
+
+  - id: "recommended-label-prefix"
+    type: qa
+    prompt: "Which key prefix do the Kubernetes recommended labels such as name and version use? Omit the trailing slash."
+    answer: "app.kubernetes.io"
+
+  - id: "output-wide"
+    type: qa
+    prompt: "Which kubectl output flag adds extra columns such as the node name and Pod IP?"
+    answer: "-o wide"
+
+  - id: "output-json"
+    type: qa
+    prompt: "Which kubectl output flag prints an object as JSON?"
+    answer: "-o json"
+
+  - id: "output-jsonpath"
+    type: fill_blank
+    prompt: "The kubectl output format _____ extracts specific fields with an expression like {.status.podIP}."
+    answer: "jsonpath"
+
+  - id: "output-name"
+    type: qa
+    prompt: "Which kubectl output flag prints only resource/name pairs?"
+    answer: "-o name"
+
+  - id: "watch-flag"
+    type: qa
+    prompt: "Which short kubectl get flag, including the dash, keeps watching for changes?"
+    answer: "-w"
+
+  - id: "sort-by-flag"
+    type: qa
+    prompt: "Which kubectl get flag, including the dashes, orders output by a JSONPath field?"
+    answer: "--sort-by"
+
+  - id: "custom-columns"
+    type: fill_blank
+    prompt: "The kubectl output format _____ lets you define your own table headings mapped to JSONPath fields."
+    answer: "custom-columns"
+
+  - id: "dry-run-client"
+    type: fill_blank
+    prompt: "To generate a manifest without creating anything, add --dry-run=_____ -o yaml to a kubectl create command."
+    answer: "client"
+
+  - id: "dry-run-server"
+    type: qa
+    prompt: "Which --dry-run value sends the request through API server validation and admission without persisting it?"
+    answer: "server"
+
+  - id: "create-deployment-cmd"
+    type: qa
+    prompt: "Which kubectl command imperatively creates a Deployment? Give the first three words."
+    answer: "kubectl create deployment"
+
+  - id: "kubectl-run-cmd"
+    type: qa
+    prompt: "Which kubectl command imperatively starts a single Pod from an image?"
+    answer: "kubectl run"
+
+  - id: "kubectl-expose-cmd"
+    type: fill_blank
+    prompt: "The kubectl command that creates a Service for an existing Deployment is kubectl _____."
+    answer: "expose"
+
+  - id: "set-image-cmd"
+    type: qa
+    prompt: "Which kubectl command updates a Deployment's container image without editing YAML? Give the first three words."
+    answer: "kubectl set image"
+
+  - id: "last-applied-annotation"
+    type: fill_blank
+    prompt: "Client-side kubectl apply stores the previous configuration in the kubectl.kubernetes.io/_____ annotation."
+    answer: "last-applied-configuration"
+
+  - id: "server-side-apply-flag"
+    type: qa
+    prompt: "Which kubectl apply flag, including the dashes, makes the API server compute the merge and track field ownership?"
+    answer: "--server-side"
+
+  - id: "managed-fields"
+    type: fill_blank
+    prompt: "Server-side apply records which manager owns each field in metadata._____."
+    answer: "managedFields"
+
+  - id: "kubectl-diff-cmd"
+    type: qa
+    prompt: "Which kubectl command shows what would change if a manifest were applied to the live cluster?"
+    answer: "kubectl diff"
+
+  - id: "kubectl-replace-cmd"
+    type: qa
+    prompt: "Which kubectl command overwrites a live object entirely with the contents of a manifest?"
+    answer: "kubectl replace"
+
+  - id: "kubectl-patch-cmd"
+    type: qa
+    prompt: "Which kubectl command updates specific fields of a live object from the command line?"
+    answer: "kubectl patch"
+
+  - id: "patch-default-type"
+    type: fill_blank
+    prompt: "By default, kubectl patch uses the _____ merge patch type."
+    answer: "strategic"
+
+  - id: "patch-json-type"
+    type: qa
+    prompt: "Besides strategic and merge, what is the third value accepted by kubectl patch --type?"
+    answer: "json"
+
+  - id: "kube-editor-var"
+    type: qa
+    prompt: "Which environment variable chooses the editor that kubectl edit opens, ahead of EDITOR?"
+    answer: "KUBE_EDITOR"
+
+  - id: "delete-from-file"
+    type: qa
+    prompt: "Which kubectl command deletes every object defined in manifest.yaml?"
+    answer: "kubectl delete -f manifest.yaml"
+
+  - id: "declarative-preferred"
+    type: qa
+    prompt: "Which approach is better suited to version-controlled, repeatable cluster changes? Answer imperative or declarative."
+    answer: "declarative"
+
+  - id: "force-delete-grace"
+    type: fill_blank
+    prompt: "To force-delete a stuck Pod immediately, run kubectl delete pod web --force --grace-period=_____."
+    answer: "0"
+
+  - id: "termination-grace-default"
+    type: qa
+    prompt: "What is the default Pod termination grace period in seconds?"
+    answer: "30"
+
+  - id: "kubectl-api-versions"
+    type: fill_blank
+    prompt: "The kubectl command that lists group/version pairs such as apps/v1 is kubectl _____."
+    answer: "api-versions"
+
+  - id: "kubectl-version-cmd"
+    type: qa
+    prompt: "Which kubectl command shows the client and server versions?"
+    answer: "kubectl version"
+
+  - id: "kubectl-cluster-info"
+    type: qa
+    prompt: "Which kubectl command prints the control plane address and core add-on endpoints?"
+    answer: "kubectl cluster-info"
+
+  - id: "explain-recursive"
+    type: fill_blank
+    prompt: "Running kubectl explain pod.spec --_____ prints every nested field at once."
+    answer: "recursive"
+
+  - id: "get-events-cmd"
+    type: qa
+    prompt: "Which kubectl command lists recent Events in the current namespace?"
+    answer: "kubectl get events"
+
+  - id: "logs-previous-flag"
+    type: qa
+    prompt: "Which kubectl logs flag, including the dashes, shows logs from the previous, crashed container instance?"
+    answer: "--previous"
+
+  - id: "logs-follow-flag"
+    type: qa
+    prompt: "Which short kubectl logs flag, including the dash, streams new log lines as they arrive?"
+    answer: "-f"
+
+  - id: "logs-container-flag"
+    type: qa
+    prompt: "Which short kubectl logs flag, including the dash, selects a container in a multi-container Pod?"
+    answer: "-c"
+
+  - id: "kubectl-exec-cmd"
+    type: fill_blank
+    prompt: "The kubectl command that runs a command inside a running container is kubectl _____."
+    answer: "exec"
+
+  - id: "kubectl-port-forward"
+    type: qa
+    prompt: "Which kubectl command forwards a local port to a Pod or Service?"
+    answer: "kubectl port-forward"
+
+  - id: "kubectl-cp-cmd"
+    type: fill_blank
+    prompt: "The kubectl subcommand that copies files to or from a container is kubectl _____."
+    answer: "cp"
+
+  - id: "kubectl-proxy-cmd"
+    type: fill_blank
+    prompt: "kubectl _____ starts a local listener that relays requests to the API server with your credentials."
+    answer: "proxy"
+
+  - id: "top-pod-cmd"
+    type: qa
+    prompt: "Which kubectl command shows CPU and memory use by Pod?"
+    answer: "kubectl top pod"
+
+  - id: "metrics-server-needed"
+    type: fill_blank
+    prompt: "kubectl top depends on the _____ add-on to serve resource metrics."
+    answer: "metrics-server"
+
+  - id: "metrics-api-group"
+    type: qa
+    prompt: "Which API group does metrics-server serve for kubectl top and the HPA?"
+    answer: "metrics.k8s.io"
+
+  - id: "kubectl-plugin-prefix"
+    type: qa
+    prompt: "kubectl plugins are executables on the PATH whose names start with which prefix?"
+    answer: "kubectl-"
+
+  - id: "krew-plugin-manager"
+    type: qa
+    prompt: "Which tool is the plugin manager for kubectl plugins?"
+    answer: "krew"
+
+  - id: "rollout-history-cmd"
+    type: qa
+    prompt: "Which kubectl command lists a Deployment's previous revisions?"
+    answer: "kubectl rollout history"
+
+  - id: "rollout-undo-cmd"
+    type: qa
+    prompt: "Which kubectl command reverts a Deployment to its previous revision?"
+    answer: "kubectl rollout undo"
+
+  - id: "rollout-status-cmd"
+    type: fill_blank
+    prompt: "kubectl rollout _____ deployment/web waits for and reports rollout progress."
+    answer: "status"
+
+  - id: "rollout-pause-cmd"
+    type: qa
+    prompt: "Which kubectl command pauses a Deployment rollout so you can batch several changes?"
+    answer: "kubectl rollout pause"
+
+  - id: "revision-history-limit"
+    type: fill_blank
+    prompt: "The Deployment field _____ sets how many old ReplicaSets are kept for rollback."
+    answer: "revisionHistoryLimit"
+
+  - id: "core-group-path"
+    type: fill_blank
+    prompt: "Core group resources such as Pods are served under the URL path /api/_____."
+    answer: "v1"
+
+  - id: "named-group-path"
+    type: qa
+    prompt: "Under which URL path prefix are named API groups such as apps served? Include the leading slash."
+    answer: "/apis"
+
+  - id: "core-group-rbac"
+    type: qa
+    prompt: "In an RBAC rule's apiGroups list, how is the core API group written? Answer in two words."
+    answer: "empty string"
+
+  - id: "apps-api-group"
+    type: qa
+    prompt: "Which API group contains Deployment, StatefulSet, and DaemonSet?"
+    answer: "apps"
+
+  - id: "batch-api-group"
+    type: fill_blank
+    prompt: "Job and CronJob belong to the _____ API group."
+    answer: "batch"
+
+  - id: "rbac-api-group"
+    type: qa
+    prompt: "Which API group contains Role and ClusterRole?"
+    answer: "rbac.authorization.k8s.io"
+
+  - id: "networking-api-group"
+    type: qa
+    prompt: "Which API group contains Ingress and NetworkPolicy?"
+    answer: "networking.k8s.io"
+
+  - id: "storage-api-group"
+    type: qa
+    prompt: "Which API group contains StorageClass?"
+    answer: "storage.k8s.io"
+
+  - id: "policy-api-group"
+    type: fill_blank
+    prompt: "PodDisruptionBudget belongs to the _____ API group."
+    answer: "policy"
+
+  - id: "autoscaling-api-group"
+    type: qa
+    prompt: "Which API group contains HorizontalPodAutoscaler?"
+    answer: "autoscaling"
+
+  - id: "apiextensions-api-group"
+    type: qa
+    prompt: "Which API group contains CustomResourceDefinition?"
+    answer: "apiextensions.k8s.io"
+
+  - id: "coordination-api-group"
+    type: qa
+    prompt: "Which API group contains the Lease kind?"
+    answer: "coordination.k8s.io"
+
+  - id: "certificates-api-group"
+    type: qa
+    prompt: "Which API group contains CertificateSigningRequest?"
+    answer: "certificates.k8s.io"
+
+  - id: "alpha-removable"
+    type: qa
+    prompt: "Which API maturity level is off by default and may be dropped in any release without notice? Answer alpha, beta, or stable."
+    answer: "alpha"
+
+  - id: "new-beta-default-off"
+    type: qa
+    prompt: "Since Kubernetes 1.24, are newly introduced beta APIs enabled by default? Answer Yes or No."
+    answer: "No"
+
+  - id: "feature-gates-flag"
+    type: fill_blank
+    prompt: "Alpha features are switched on with the --_____ flag on Kubernetes components."
+    answer: "feature-gates"
+
+  - id: "ga-not-removed"
+    type: qa
+    prompt: "May a GA (stable) API version be removed within the same major Kubernetes version? Answer Yes or No."
+    answer: "No"
+
+  - id: "kubectl-convert"
+    type: qa
+    prompt: "Which kubectl plugin command rewrites manifests from an old API version to a newer one? Give two words."
+    answer: "kubectl convert"
+
+  - id: "apiserver-port"
+    type: fill_blank
+    prompt: "In kubeadm clusters, kube-apiserver serves its secure port on _____ by default."
+    answer: "6443"
+
+  - id: "etcd-client-port"
+    type: fill_blank
+    prompt: "etcd serves client requests, such as those from kube-apiserver, on port _____ by default."
+    answer: "2379"
+
+  - id: "etcd-peer-port"
+    type: fill_blank
+    prompt: "etcd members talk to each other on port _____ by default."
+    answer: "2380"
+
+  - id: "kubelet-api-port"
+    type: qa
+    prompt: "On which port does the kubelet API listen by default?"
+    answer: "10250"
+
+  - id: "semver-minor"
+    type: fill_blank
+    prompt: "Kubernetes versions follow the format major._____.patch."
+    answer: "minor"
+
+  - id: "supported-minor-count"
+    type: qa
+    prompt: "For how many of the most recent minor releases does the Kubernetes project maintain release branches?"
+    answer: "3"
+
+  - id: "no-skip-minor"
+    type: qa
+    prompt: "With kubeadm, can you upgrade directly from 1.33 to 1.35, skipping 1.34? Answer Yes or No."
+    answer: "No"
+
+  - id: "kubeadm-upgrade-plan"
+    type: qa
+    prompt: "Which kubeadm command checks which versions a cluster can be upgraded to?"
+    answer: "kubeadm upgrade plan"
+
+  - id: "kubeadm-upgrade-apply"
+    type: fill_blank
+    prompt: "On the first control plane node, run kubeadm upgrade _____ with the target version."
+    answer: "apply"
+
+  - id: "kubeadm-upgrade-node"
+    type: qa
+    prompt: "Which kubeadm command upgrades additional control plane nodes and worker nodes?"
+    answer: "kubeadm upgrade node"
+
+  - id: "restart-kubelet-after-upgrade"
+    type: fill_blank
+    prompt: "After upgrading the kubelet package, run systemctl daemon-reload and then systemctl _____ kubelet."
+    answer: "restart"
+
+  - id: "kubelet-skew"
+    type: qa
+    prompt: "Up to how many minor versions older than kube-apiserver may the kubelet be?"
+    answer: "3"
+
+  - id: "kubelet-newer-skew"
+    type: qa
+    prompt: "May the kubelet run a newer minor version than kube-apiserver? Answer Yes or No."
+    answer: "No"
+
+  - id: "kubectl-skew"
+    type: qa
+    prompt: "kubectl is supported within how many minor versions, older or newer, of kube-apiserver?"
+    answer: "1"
+
+  - id: "controller-manager-skew"
+    type: qa
+    prompt: "Up to how many minor versions older than kube-apiserver may kube-controller-manager be?"
+    answer: "1"
+
+  - id: "kubeadm-init"
+    type: fill_blank
+    prompt: "kubeadm _____ bootstraps the first control plane node."
+    answer: "init"
+
+  - id: "kubeadm-join"
+    type: fill_blank
+    prompt: "The kubeadm subcommand that adds a node to an existing cluster is kubeadm _____."
+    answer: "join"
+
+  - id: "print-join-command"
+    type: fill_blank
+    prompt: "kubeadm token create --_____ prints a complete command for adding a node."
+    answer: "print-join-command"
+
+  - id: "kubeadm-reset"
+    type: fill_blank
+    prompt: "kubeadm _____ reverts the changes kubeadm made to a host."
+    answer: "reset"
+
+  - id: "admin-conf-path"
+    type: qa
+    prompt: "Which file does kubeadm write as the cluster-admin kubeconfig on control plane nodes? Give the full path."
+    answer: "/etc/kubernetes/admin.conf"
+
+  - id: "pki-dir-path"
+    type: qa
+    prompt: "Which directory holds a kubeadm cluster's certificates and keys? Give the full path."
+    answer: "/etc/kubernetes/pki"
+
+  - id: "kubeadm-static-pods"
+    type: fill_blank
+    prompt: "kubeadm runs kube-apiserver, etcd, the scheduler, and the controller manager as _____ Pods."
+    answer: "static"
+
+  - id: "certs-check-expiration"
+    type: qa
+    prompt: "Which kubeadm command reports when cluster certificates expire?"
+    answer: "kubeadm certs check-expiration"
+
+  - id: "leaf-cert-validity"
+    type: qa
+    prompt: "By default, how long are kubeadm-generated client and serving certificates valid? Answer like '2 years'."
+    answer: "1 year"
+
+  - id: "ca-cert-validity"
+    type: qa
+    prompt: "By default, how long is the kubeadm-generated cluster CA certificate valid? Answer like '2 years'."
+    answer: "10 years"
+
+  - id: "certs-renew-all"
+    type: qa
+    prompt: "Which kubeadm command manually renews all cluster certificates?"
+    answer: "kubeadm certs renew all"
+
+  - id: "upgrade-renews-certs"
+    type: fill_blank
+    prompt: "By default, kubeadm upgrade automatically _____ the certificates it manages on the node."
+    answer: "renews"
+
+  - id: "kubelet-systemd"
+    type: qa
+    prompt: "Which init system runs the kubelet as a service on most kubeadm nodes?"
+    answer: "systemd"
+
+  - id: "kubelet-journalctl"
+    type: qa
+    prompt: "Which command shows the kubelet service logs on a systemd node?"
+    answer: "journalctl -u kubelet"
+
+  - id: "etcd-raft"
+    type: fill_blank
+    prompt: "etcd keeps its members consistent with the _____ consensus algorithm."
+    answer: "Raft"
+
+  - id: "etcd-odd-members"
+    type: fill_blank
+    prompt: "etcd clusters should have an _____ number of members."
+    answer: "odd"
+
+  - id: "etcd-five-tolerance"
+    type: qa
+    prompt: "How many member failures can a five-member etcd cluster tolerate?"
+    answer: "2"
+
+  - id: "etcdctl-api-var"
+    type: qa
+    prompt: "Which environment variable selected the v3 API for etcdctl in older etcd releases?"
+    answer: "ETCDCTL_API"
+
+  - id: "etcdctl-cacert-flag"
+    type: qa
+    prompt: "Which etcdctl flag, including the dashes, gives the CA certificate used to verify the etcd server?"
+    answer: "--cacert"
+
+  - id: "etcdctl-endpoints-flag"
+    type: qa
+    prompt: "Which etcdctl flag, including the dashes, specifies the etcd server addresses?"
+    answer: "--endpoints"
+
+  - id: "etcdutl-restore"
+    type: qa
+    prompt: "Which etcd utility do newer etcd releases recommend for restoring snapshots?"
+    answer: "etcdutl"
+
+  - id: "etcd-snapshot-no-pv"
+    type: qa
+    prompt: "Does an etcd snapshot include the data stored inside PersistentVolumes? Answer Yes or No."
+    answer: "No"
+
+  - id: "rbac-read-verbs"
+    type: fill_blank
+    prompt: "The read-only RBAC verbs are get, list, and _____."
+    answer: "watch"
+
+  - id: "rbac-deletecollection"
+    type: fill_blank
+    prompt: "The RBAC verb _____ allows deleting many objects of one type in a single request."
+    answer: "deletecollection"
+
+  - id: "rbac-subject-kinds"
+    type: qa
+    prompt: "Besides User and Group, what is the third RBAC subject kind?"
+    answer: "ServiceAccount"
+
+  - id: "no-user-object"
+    type: qa
+    prompt: "Does Kubernetes have a built-in API object for normal user accounts? Answer Yes or No."
+    answer: "No"
+
+  - id: "cluster-admin-role"
+    type: fill_blank
+    prompt: "The default ClusterRole that grants superuser access to every resource is _____."
+    answer: "cluster-admin"
+
+  - id: "view-clusterrole"
+    type: qa
+    prompt: "Which default user-facing ClusterRole allows read-only access to most namespaced objects but not Secrets?"
+    answer: "view"
+
+  - id: "edit-clusterrole"
+    type: qa
+    prompt: "Which default ClusterRole allows read/write on most namespaced objects but not viewing or changing Roles and RoleBindings?"
+    answer: "edit"
+
+  - id: "admin-clusterrole"
+    type: qa
+    prompt: "Which default ClusterRole, granted through a RoleBinding, lets a user manage a namespace including its Roles and RoleBindings?"
+    answer: "admin"
+
+  - id: "rbac-additive"
+    type: qa
+    prompt: "Are RBAC permissions purely additive, with no deny rules? Answer Yes or No."
+    answer: "Yes"
+
+  - id: "rolebinding-clusterrole-ns"
+    type: fill_blank
+    prompt: "A RoleBinding that references a ClusterRole grants those permissions only within the binding's own _____."
+    answer: "namespace"
+
+  - id: "roleref-immutable"
+    type: fill_blank
+    prompt: "A RoleBinding's _____ field cannot be changed after the binding is created."
+    answer: "roleRef"
+
+  - id: "aggregation-rule"
+    type: qa
+    prompt: "Which ClusterRole field combines rules from other ClusterRoles that match a label selector?"
+    answer: "aggregationRule"
+
+  - id: "sa-username-prefix"
+    type: qa
+    prompt: "What username prefix identifies ServiceAccounts to the API server? Include the trailing colon."
+    answer: "system:serviceaccount:"
+
+  - id: "default-serviceaccount"
+    type: fill_blank
+    prompt: "A Pod that does not set serviceAccountName uses the ServiceAccount named _____."
+    answer: "default"
+
+  - id: "create-token-cmd"
+    type: qa
+    prompt: "Which kubectl command requests a short-lived token for a ServiceAccount? Give the first three words."
+    answer: "kubectl create token"
+
+  - id: "can-i-impersonate"
+    type: fill_blank
+    prompt: "kubectl auth can-i list pods --_____=jane checks permissions while impersonating user jane."
+    answer: "as"
+
+  - id: "can-i-list-flag"
+    type: qa
+    prompt: "Which kubectl auth can-i flag, including the dashes, prints every action you are allowed to perform?"
+    answer: "--list"
+
+  - id: "auth-whoami"
+    type: qa
+    prompt: "Which kubectl command shows the username and groups the API server sees for you?"
+    answer: "kubectl auth whoami"
+
+  - id: "cert-cn-username"
+    type: qa
+    prompt: "In X.509 client certificate authentication, which subject field becomes the Kubernetes username? Give the abbreviation."
+    answer: "CN"
+
+  - id: "cert-o-group"
+    type: qa
+    prompt: "In X.509 client certificate authentication, which subject field supplies group membership? Give the abbreviation."
+    answer: "O"
+
+  - id: "system-masters"
+    type: qa
+    prompt: "Which built-in group bypasses RBAC authorization checks entirely?"
+    answer: "system:masters"
+
+  - id: "request-pipeline-order"
+    type: fill_blank
+    prompt: "API requests pass through authentication, then _____, then admission control."
+    answer: "authorization"
+
+  - id: "node-authorizer"
+    type: qa
+    prompt: "Which authorization mode limits each kubelet to the objects related to its own node?"
+    answer: "Node"
+
+  - id: "abac-mode"
+    type: qa
+    prompt: "Which older authorization mode uses a static policy file of attribute rules? Give the acronym."
+    answer: "ABAC"
+
+  - id: "webhook-authz"
+    type: qa
+    prompt: "Which authorization mode delegates decisions to an external HTTP service?"
+    answer: "Webhook"
+
+  - id: "authorization-mode-flag"
+    type: fill_blank
+    prompt: "kube-apiserver lists its authorizers, such as Node,RBAC, in the --_____ flag."
+    answer: "authorization-mode"
+
+  - id: "certificate-approve"
+    type: qa
+    prompt: "Which kubectl command approves a pending CertificateSigningRequest? Give the first three words."
+    answer: "kubectl certificate approve"
+
+  - id: "oidc-auth"
+    type: qa
+    prompt: "Which identity standard lets kube-apiserver accept ID tokens from an external identity provider? Give the acronym."
+    answer: "OIDC"
+
+  - id: "mutating-before-validating"
+    type: qa
+    prompt: "Which admission phase runs first? Answer mutating or validating."
+    answer: "mutating"
+
+  - id: "vap-cel"
+    type: qa
+    prompt: "Which expression language does ValidatingAdmissionPolicy use? Give the acronym."
+    answer: "CEL"
+
+  - id: "cel-expansion"
+    type: fill_blank
+    prompt: "CEL stands for Common _____ Language."
+    answer: "Expression"
+
+  - id: "enable-admission-plugins"
+    type: fill_blank
+    prompt: "kube-apiserver turns on extra admission controllers with the --_____ flag."
+    answer: "enable-admission-plugins"
+
+  - id: "namespacelifecycle-admission"
+    type: qa
+    prompt: "Which admission controller rejects new objects in a namespace that is being deleted?"
+    answer: "NamespaceLifecycle"
+
+  - id: "mutating-webhook-config"
+    type: qa
+    prompt: "Which resource kind registers an external webhook that can modify objects during admission?"
+    answer: "MutatingWebhookConfiguration"
+
+  - id: "quota-requires-requests"
+    type: fill_blank
+    prompt: "If a ResourceQuota caps CPU requests, Pods that omit CPU requests are _____ unless a LimitRange supplies defaults."
+    answer: "rejected"
+
+  - id: "limitrange-defaultrequest"
+    type: qa
+    prompt: "Which LimitRange field sets the request applied to containers that specify none?"
+    answer: "defaultRequest"
+
+  - id: "limitrange-default-limit"
+    type: qa
+    prompt: "Which LimitRange field sets the limit applied to containers that specify none?"
+    answer: "default"
+
+  - id: "quota-count-key"
+    type: qa
+    prompt: "Which ResourceQuota key caps the number of Deployments in a namespace? Give the exact key."
+    answer: "count/deployments.apps"
+
+  - id: "cpu-500m"
+    type: qa
+    prompt: "A CPU request of 500m equals how many CPU cores? Answer as a decimal."
+    answer: "0.5"
+
+  - id: "memory-mi-suffix"
+    type: fill_blank
+    prompt: "In Kubernetes quantities, the suffix _____ means mebibytes."
+    answer: "Mi"
+
+  - id: "drain-ignore-daemonsets"
+    type: fill_blank
+    prompt: "kubectl drain stops on DaemonSet-managed Pods unless you pass --_____."
+    answer: "ignore-daemonsets"
+
+  - id: "drain-delete-emptydir"
+    type: qa
+    prompt: "Which kubectl drain flag, including the dashes, allows evicting Pods that use emptyDir volumes?"
+    answer: "--delete-emptydir-data"
+
+  - id: "drain-force-flag"
+    type: qa
+    prompt: "Which kubectl drain flag, including the dashes, also deletes Pods that no controller manages?"
+    answer: "--force"
+
+  - id: "drain-cordons"
+    type: qa
+    prompt: "Does kubectl drain also cordon the node? Answer Yes or No."
+    answer: "Yes"
+
+  - id: "cordon-spec-field"
+    type: qa
+    prompt: "Which Node spec field does kubectl cordon set to true?"
+    answer: "unschedulable"
+
+  - id: "drain-respects-pdb"
+    type: fill_blank
+    prompt: "kubectl drain uses the Eviction API, so it honors each _____ that limits voluntary disruptions."
+    answer: "PodDisruptionBudget"
+
+  - id: "pdb-maxunavailable"
+    type: qa
+    prompt: "Besides minAvailable, which PodDisruptionBudget field limits disruption?"
+    answer: "maxUnavailable"
+
+  - id: "drain-voluntary"
+    type: qa
+    prompt: "Is draining a node a voluntary or involuntary disruption? Answer voluntary or involuntary."
+    answer: "voluntary"
+
+  - id: "node-ready-condition"
+    type: qa
+    prompt: "Which node condition reports whether the kubelet is healthy and the node can accept Pods?"
+    answer: "Ready"
+
+  - id: "node-pid-pressure"
+    type: fill_blank
+    prompt: "The node conditions MemoryPressure, DiskPressure, and _____ signal resource exhaustion."
+    answer: "PIDPressure"
+
+  - id: "node-lease-heartbeat"
+    type: qa
+    prompt: "Which object kind does each kubelet renew as a lightweight heartbeat?"
+    answer: "Lease"
+
+  - id: "unschedulable-taint"
+    type: qa
+    prompt: "Which taint key appears on a cordoned node?"
+    answer: "node.kubernetes.io/unschedulable"
+
+  - id: "kubectl-taint-cmd"
+    type: qa
+    prompt: "Which kubectl command adds a taint to a node?"
+    answer: "kubectl taint"
+
+  - id: "helm-install"
+    type: fill_blank
+    prompt: "The Helm command that deploys a chart as a new release is helm _____."
+    answer: "install"
+
+  - id: "helm-upgrade"
+    type: qa
+    prompt: "Which Helm command updates an existing release with a new chart version or new values?"
+    answer: "helm upgrade"
+
+  - id: "helm-upgrade-install"
+    type: fill_blank
+    prompt: "helm upgrade --_____ creates the release if it does not exist yet."
+    answer: "install"
+
+  - id: "helm-rollback"
+    type: fill_blank
+    prompt: "The Helm command that returns a release to an earlier revision is helm _____."
+    answer: "rollback"
+
+  - id: "helm-uninstall"
+    type: qa
+    prompt: "Which Helm 3 command removes a release from the cluster?"
+    answer: "helm uninstall"
+
+  - id: "helm-list"
+    type: qa
+    prompt: "Which Helm command lists releases in the current namespace?"
+    answer: "helm list"
+
+  - id: "helm-history"
+    type: fill_blank
+    prompt: "The Helm command that shows a release's revisions is helm _____."
+    answer: "history"
+
+  - id: "helm-repo-add"
+    type: qa
+    prompt: "Which Helm command registers a chart repository?"
+    answer: "helm repo add"
+
+  - id: "helm-repo-update"
+    type: qa
+    prompt: "Which Helm command refreshes the local cache of chart repository indexes?"
+    answer: "helm repo update"
+
+  - id: "helm-template-cmd"
+    type: qa
+    prompt: "Which Helm command renders a chart's manifests locally without installing anything?"
+    answer: "helm template"
+
+  - id: "helm-show-values"
+    type: qa
+    prompt: "Which Helm command prints a chart's default values?"
+    answer: "helm show values"
+
+  - id: "helm-set-flag"
+    type: fill_blank
+    prompt: "helm install --_____ replicaCount=3 overrides one value on the command line."
+    answer: "set"
+
+  - id: "helm-values-file-flag"
+    type: qa
+    prompt: "Which short Helm flag, including the dash, supplies a custom values file?"
+    answer: "-f"
+
+  - id: "chart-yaml"
+    type: fill_blank
+    prompt: "A Helm chart declares its name and version in the file _____."
+    answer: "Chart.yaml"
+
+  - id: "chart-templates-dir"
+    type: fill_blank
+    prompt: "A Helm chart keeps its Go-templated manifests in the _____/ directory."
+    answer: "templates"
+
+  - id: "helm-release"
+    type: qa
+    prompt: "What is one installed instance of a chart in a cluster called in Helm?"
+    answer: "release"
+
+  - id: "helm-go-templates"
+    type: qa
+    prompt: "Helm templates use the template engine of which programming language?"
+    answer: "Go"
+
+  - id: "helm-tiller-removed"
+    type: qa
+    prompt: "Which in-cluster server component did Helm 3 remove?"
+    answer: "Tiller"
+
+  - id: "helm-lint"
+    type: fill_blank
+    prompt: "helm _____ checks a chart for problems and best-practice issues."
+    answer: "lint"
+
+  - id: "helm-create"
+    type: fill_blank
+    prompt: "helm _____ scaffolds a new chart directory."
+    answer: "create"
+
+  - id: "helm-package"
+    type: fill_blank
+    prompt: "helm _____ bundles a chart directory into a .tgz archive."
+    answer: "package"
+
+  - id: "helm-oci"
+    type: qa
+    prompt: "Besides classic chart repositories, which kind of registry can store Helm charts? Give the acronym."
+    answer: "OCI"
+
+  - id: "helm-maturity"
+    type: qa
+    prompt: "What is Helm's CNCF maturity level?"
+    answer: "Graduated"
+
+  - id: "helm-release-storage"
+    type: qa
+    prompt: "By default, in which resource kind does Helm 3 store release information?"
+    answer: "Secret"
+
+  - id: "kubectl-kustomize-render"
+    type: fill_blank
+    prompt: "kubectl _____ renders a kustomization directory to stdout without applying it."
+    answer: "kustomize"
+
+  - id: "kustomize-overlay"
+    type: qa
+    prompt: "In Kustomize, what is a directory that customizes a shared base for one environment called?"
+    answer: "overlay"
+
+  - id: "kustomize-base"
+    type: fill_blank
+    prompt: "In Kustomize, overlays build on a shared set of manifests called the _____."
+    answer: "base"
+
+  - id: "configmap-generator"
+    type: fill_blank
+    prompt: "The kustomization.yaml field _____ creates a ConfigMap from files or literals."
+    answer: "configMapGenerator"
+
+  - id: "secret-generator"
+    type: qa
+    prompt: "Which kustomization.yaml field creates a Secret from files or literals?"
+    answer: "secretGenerator"
+
+  - id: "generator-hash-suffix"
+    type: fill_blank
+    prompt: "Kustomize generators add a content _____ suffix to generated names, so changed data triggers a rollout."
+    answer: "hash"
+
+  - id: "kustomize-nameprefix"
+    type: fill_blank
+    prompt: "The kustomization.yaml field _____ adds a prefix to every resource name."
+    answer: "namePrefix"
+
+  - id: "kustomize-images"
+    type: qa
+    prompt: "Which kustomization.yaml field overrides container image names or tags without a patch?"
+    answer: "images"
+
+  - id: "kustomize-patches"
+    type: qa
+    prompt: "Which kustomization.yaml field lists strategic merge or JSON 6902 patches?"
+    answer: "patches"
+
+  - id: "kustomize-no-templates"
+    type: qa
+    prompt: "Does Kustomize use a template language? Answer Yes or No."
+    answer: "No"
+
+  - id: "hpa-object"
+    type: qa
+    prompt: "Which object scales a Deployment's replica count based on observed metrics?"
+    answer: "HorizontalPodAutoscaler"
+
+  - id: "vpa-object"
+    type: qa
+    prompt: "Which autoscaler adjusts Pods' CPU and memory requests?"
+    answer: "VerticalPodAutoscaler"
+
+  - id: "kubectl-autoscale"
+    type: fill_blank
+    prompt: "The kubectl command that quickly creates an HPA for a Deployment is kubectl _____."
+    answer: "autoscale"
+
+  - id: "hpa-v2"
+    type: fill_blank
+    prompt: "The HorizontalPodAutoscaler API version that supports memory and custom metrics is autoscaling/_____."
+    answer: "v2"
+
+  - id: "hpa-uses-requests"
+    type: qa
+    prompt: "An HPA CPU utilization target is a percentage of which container setting? Answer requests or limits."
+    answer: "requests"
+
+  - id: "keda-scaler"
+    type: qa
+    prompt: "Which CNCF project scales workloads from event sources such as queue length, including down to zero?"
+    answer: "KEDA"
+
+  - id: "karpenter"
+    type: qa
+    prompt: "Which node autoscaler provisions right-sized nodes directly from pending Pods' requirements instead of fixed node groups?"
+    answer: "Karpenter"
+
+  - id: "owner-references"
+    type: fill_blank
+    prompt: "A dependent object points to the object that owns it through metadata._____."
+    answer: "ownerReferences"
+
+  - id: "cascade-orphan"
+    type: qa
+    prompt: "Which kubectl delete --cascade value deletes an owner but leaves its dependents running?"
+    answer: "orphan"
+
+  - id: "cascade-foreground"
+    type: qa
+    prompt: "Which --cascade value deletes dependents before the owner itself is removed?"
+    answer: "foreground"
+
+  - id: "cascade-default"
+    type: qa
+    prompt: "Which cascading deletion mode does kubectl delete use by default?"
+    answer: "background"
+
+  - id: "deletion-timestamp"
+    type: fill_blank
+    prompt: "When an object with finalizers is deleted, the API server sets metadata._____ instead of removing it at once."
+    answer: "deletionTimestamp"
+
+  - id: "leader-election"
+    type: qa
+    prompt: "With several kube-controller-manager replicas, which mechanism ensures only one is active at a time?"
+    answer: "leader election"
+
+  - id: "velero-schedule"
+    type: qa
+    prompt: "Which Velero resource kind defines a recurring backup?"
+    answer: "Schedule"
