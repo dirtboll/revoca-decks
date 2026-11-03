@@ -58,7 +58,7 @@ cards:
   prompt: What does a plan compare?
   options:
   - Config and variables
-  - State only
+  - Only the configuration files
   - Config, state, real objects
   - API responses only
   answer: Config, state, real objects
@@ -400,8 +400,8 @@ cards:
   prompt: Which environment variable adjusts Terraform output for CI pipelines?
   options:
   - TF_IN_AUTOMATION
-  - TF_LOG
   - TF_INPUT
+  - TF_CI_MODE
   - TF_CLI_ARGS
   answer: TF_IN_AUTOMATION
 - id: mc-snowflake
@@ -410,7 +410,7 @@ cards:
   options:
   - Auto-scaled node
   - Unique hand-built server
-  - Container image
+  - Immutable golden image
   - Serverless function
   answer: Unique hand-built server
 - id: mc-cattle
@@ -510,7 +510,7 @@ cards:
   - Config describes resources
   - Auto-generated wikis
   - Console screenshots
-  - Change tickets
+  - Change advisory boards
   answer: Config describes resources
 - id: mc-reuse-pattern
   type: multiple_choice
@@ -536,7 +536,7 @@ cards:
   options:
   - Use apply -auto-approve
   - Edit in the console
-  - Disable state
+  - Apply from a laptop nightly
   - Review plans in pull requests
   answer: Review plans in pull requests
 - id: mc-distribution
@@ -634,7 +634,7 @@ cards:
   prompt: Which files make up the root module?
   options:
   - All files recursively
-  - Only main.tf
+  - Only files named main.tf
   - .tf files in the working directory
   - Only the modules folder
   answer: .tf files in the working directory
@@ -654,5 +654,25 @@ cards:
   - Automated, repeatable runs
   - Faster cloud APIs
   - Bigger instances
-  - Fewer providers
+  - Larger default quotas
   answer: Automated, repeatable runs
+- id: tf-tf-multicloud-translate
+  type: multiple_choice
+  prompt: 'True or false: Terraform automatically translates an AWS configuration to run on Azure.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'False'
+- id: tf-ma-iac-benefits
+  type: multiple_choice_multiple_answer
+  prompt: Which are benefits of infrastructure as code? (Choose three.)
+  options:
+  - Zero downtime is guaranteed
+  - Environments are repeatable
+  - Changes can be peer reviewed
+  - Testing is no longer needed
+  - Changes are version controlled
+  answer:
+  - Environments are repeatable
+  - Changes can be peer reviewed
+  - Changes are version controlled

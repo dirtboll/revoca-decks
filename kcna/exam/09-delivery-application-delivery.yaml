@@ -99,7 +99,7 @@ cards:
       - "RollingUpdate"
     answer: "Canary"
 
-  - id: "x-maxsurge"
+  - id: "x-maxsurge-f09"
     type: multiple_choice
     prompt: "Which rolling update field allows extra Pods above the desired count?"
     options:
@@ -119,7 +119,7 @@ cards:
       - "kubeadm"
     answer: "Helm"
 
-  - id: "x-rollout-undo"
+  - id: "x-rollout-undo-f09"
     type: multiple_choice
     prompt: "Which command reverts a Deployment to its previous revision?"
     options:
@@ -159,7 +159,7 @@ cards:
       - "ResourceQuota"
     answer: "Feature flag"
 
-  - id: "x-keda"
+  - id: "x-keda-f09"
     type: multiple_choice
     prompt: "Which project scales workloads from event sources?"
     options:
@@ -184,7 +184,7 @@ cards:
     prompt: "Which project adds canary and blue-green rollouts?"
     options:
       - "Argo CD"
-      - "Flux"
+      - Flux
       - "KEDA"
       - "Argo Rollouts"
     answer: "Argo Rollouts"
@@ -269,7 +269,7 @@ cards:
       - "Build once, deploy many"
     answer: "Build once, deploy many"
 
-  - id: "x-shift-left"
+  - id: "x-shift-left-f09"
     type: multiple_choice
     prompt: "Running security scans on every pull request instead of after release is an example of what?"
     options:
@@ -284,7 +284,7 @@ cards:
     prompt: "Where does a CI pipeline typically push a built container image?"
     options:
       - "Container registry"
-      - "etcd"
+      - The node's kubelet cache
       - "Kubelet cache"
       - "Git repository"
     answer: "Container registry"
@@ -343,7 +343,7 @@ cards:
     type: multiple_choice
     prompt: "Instead of reverting, a team ships a patched version to fix a bad release. What is this called?"
     options:
-      - "Canary"
+      - Rolling back
       - "Rollback"
       - "Recreate"
       - "Roll forward"
@@ -406,7 +406,7 @@ cards:
       - "Reconciliation"
       - "Admission"
       - "Preemption"
-      - "Eviction"
+      - Pod preemption
     answer: "Reconciliation"
 
   - id: "x-gitops-rollback"
@@ -709,7 +709,7 @@ cards:
       - "requirements.lock.yaml"
     answer: "Chart.yaml"
 
-  - id: "x-helm-upgrade-install"
+  - id: "x-helm-upgrade-install-f09"
     type: multiple_choice
     prompt: "Which command installs a release if missing or upgrades it if present?"
     options:
@@ -719,7 +719,7 @@ cards:
       - "helm upgrade --install"
     answer: "helm upgrade --install"
 
-  - id: "x-helm-template"
+  - id: "x-helm-template-f09"
     type: multiple_choice
     prompt: "A pipeline needs plain rendered YAML from a chart without contacting the cluster. Which command?"
     options:
@@ -729,7 +729,7 @@ cards:
       - "helm get manifest"
     answer: "helm template"
 
-  - id: "x-helm-rollback"
+  - id: "x-helm-rollback-f09"
     type: multiple_choice
     prompt: "A Helm upgrade broke an app. Which command returns release myapp to revision 3?"
     options:
@@ -749,7 +749,7 @@ cards:
       - "values.yaml"
     answer: "Tiller"
 
-  - id: "x-helm-storage"
+  - id: "x-helm-storage-f09"
     type: multiple_choice
     prompt: "Where does Helm 3 store release records by default?"
     options:
@@ -759,7 +759,7 @@ cards:
       - "Secrets in release namespace"
     answer: "Secrets in release namespace"
 
-  - id: "x-helm-set"
+  - id: "x-helm-set-f09"
     type: multiple_choice
     prompt: "Which flag overrides a single chart value on the command line?"
     options:
@@ -786,7 +786,7 @@ cards:
       - "Jsonnet"
       - "Go templates"
       - "Mustache"
-      - "Jinja2"
+      - Jinja2 templates
     answer: "Go templates"
 
   - id: "x-artifact-hub"
@@ -805,7 +805,7 @@ cards:
     options:
       - "OCI registries"
       - "ConfigMaps"
-      - "etcd"
+      - Git LFS buckets
       - "Git LFS"
     answer: "OCI registries"
 
@@ -816,7 +816,7 @@ cards:
       - "Chart.yaml"
       - "values.yaml"
       - "kustomization.yaml"
-      - "Kptfile"
+      - Kptfile
     answer: "kustomization.yaml"
 
   - id: "x-kustomize-apply"
@@ -839,7 +839,7 @@ cards:
       - "Patches YAML without templates"
     answer: "Patches YAML without templates"
 
-  - id: "x-kustomize-overlay"
+  - id: "x-kustomize-overlay-f09"
     type: multiple_choice
     prompt: "Prod must run 5 replicas while dev runs 1, both from a shared base. Which Kustomize concept fits?"
     options:
@@ -849,7 +849,7 @@ cards:
       - "Overlay"
     answer: "Overlay"
 
-  - id: "x-kustomize-images"
+  - id: "x-kustomize-images-f09"
     type: multiple_choice
     prompt: "Which kustomization field changes an image tag without patching the Deployment?"
     options:
@@ -864,7 +864,7 @@ cards:
     prompt: "Why does Kustomize's configMapGenerator append a hash to the ConfigMap name?"
     options:
       - "To trigger rollouts on change"
-      - "To encrypt the data"
+      - To encrypt the stored data
       - "To bypass RBAC checks"
       - "To shorten the name"
     answer: "To trigger rollouts on change"
@@ -899,7 +899,7 @@ cards:
       - "replicas: 0"
     answer: "maxUnavailable: 0"
 
-  - id: "x-rollout-status"
+  - id: "x-rollout-status-f09"
     type: multiple_choice
     prompt: "Which command waits and reports whether a Deployment rollout finished?"
     options:
@@ -909,7 +909,7 @@ cards:
       - "kubectl rollout status"
     answer: "kubectl rollout status"
 
-  - id: "x-rollout-history"
+  - id: "x-rollout-history-f09"
     type: multiple_choice
     prompt: "Which command lists the past revisions of a Deployment?"
     options:
@@ -929,7 +929,7 @@ cards:
       - "--rollback-to"
     answer: "--to-revision"
 
-  - id: "x-rollout-restart"
+  - id: "x-rollout-restart-f09"
     type: multiple_choice
     prompt: "Pods must pick up new ConfigMap env values without editing the Deployment spec. Which command?"
     options:
@@ -959,7 +959,7 @@ cards:
       - "Scaling the replicas"
     answer: "Changing the container image"
 
-  - id: "x-progress-deadline"
+  - id: "x-progress-deadline-f09"
     type: multiple_choice
     prompt: "A rollout stalls and the Deployment later reports ProgressDeadlineExceeded. Which field sets that timeout?"
     options:
@@ -1009,7 +1009,7 @@ cards:
       - "maxSurge"
     answer: "partition"
 
-  - id: "x-recreate-use"
+  - id: "x-recreate-use-f09"
     type: multiple_choice
     prompt: "An app cannot tolerate two versions running at once. Which Deployment strategy fits?"
     options:
@@ -1034,7 +1034,7 @@ cards:
     prompt: "Which technique sends a copy of live traffic to a new version and discards its responses?"
     options:
       - "Traffic mirroring"
-      - "Canary"
+      - A/B testing split
       - "A/B testing"
       - "Blue-green"
     answer: "Traffic mirroring"
@@ -1119,7 +1119,7 @@ cards:
       - "To stdout as a stream"
     answer: "To stdout as a stream"
 
-  - id: "x-configmap-size"
+  - id: "x-configmap-size-f09"
     type: multiple_choice
     prompt: "What is the size limit of a ConfigMap's data?"
     options:
@@ -1129,7 +1129,7 @@ cards:
       - "64 KiB"
     answer: "1 MiB"
 
-  - id: "x-secret-base64"
+  - id: "x-secret-base64-f09"
     type: multiple_choice
     prompt: "How are the values in a Secret's data field represented in the manifest?"
     options:
@@ -1139,14 +1139,14 @@ cards:
       - "SHA-256 hashed"
     answer: "Base64-encoded"
 
-  - id: "x-sealed-secrets"
+  - id: "x-sealed-secrets-f09"
     type: multiple_choice
     prompt: "A team wants to commit encrypted Secrets to a public Git repo for GitOps. Which tool fits?"
     options:
       - "Trivy"
       - "Sealed Secrets"
       - "Kustomize"
-      - "Helm"
+      - Helm
     answer: "Sealed Secrets"
 
   - id: "x-external-secrets"
@@ -1154,7 +1154,7 @@ cards:
     prompt: "Which operator syncs secrets from Vault or a cloud secret manager into Kubernetes Secrets?"
     options:
       - "Sealed Secrets"
-      - "Kyverno"
+      - cert-manager issuer
       - "cert-manager"
       - "External Secrets Operator"
     answer: "External Secrets Operator"
@@ -1169,7 +1169,7 @@ cards:
       - "Within 60 seconds"
     answer: "After the Pods restart"
 
-  - id: "x-cosign"
+  - id: "x-cosign-f09"
     type: multiple_choice
     prompt: "Which tool signs container images as part of the Sigstore project?"
     options:
@@ -1179,7 +1179,7 @@ cards:
       - "Syft"
     answer: "cosign"
 
-  - id: "x-sbom"
+  - id: "x-sbom-f09"
     type: multiple_choice
     prompt: "What lists all components and dependencies inside a software artifact?"
     options:
@@ -1189,7 +1189,7 @@ cards:
       - "SBOM"
     answer: "SBOM"
 
-  - id: "x-digest-pin"
+  - id: "x-digest-pin-f09"
     type: multiple_choice
     prompt: "Which image reference guarantees the exact same image is deployed every time?"
     options:
@@ -1279,7 +1279,7 @@ cards:
       - "kubectl explain"
     answer: "kubectl diff"
 
-  - id: "x-server-side-apply"
+  - id: "x-server-side-apply-f09"
     type: multiple_choice
     prompt: "Which kubectl apply flag moves merging to the API server with field ownership tracking?"
     options:

@@ -83,7 +83,7 @@ cards:
     type: multiple_choice
     prompt: What is app-of-apps?
     options:
-      - A cluster generator
+      - One Application on many clusters
       - An Application of Applications
       - A Helm bootstrap chart
       - One app on many clusters
@@ -133,7 +133,7 @@ cards:
     type: multiple_choice
     prompt: How does branch-per-environment promote?
     options:
-      - Copy to a drive
+      - Copy files to a shared drive
       - Rebuild the image
       - Merge between branches
       - Delete the branch
@@ -146,7 +146,7 @@ cards:
       - CI holds cluster credentials
       - Git is unencrypted
       - Images are too large
-      - Pods lack probes
+      - Git holds plaintext manifests
     answer: CI holds cluster credentials
 
   - id: ex-pat-pull-firewall
@@ -164,7 +164,7 @@ cards:
     prompt: Someone edits a Deployment by hand after a push pipeline ran. What happens?
     options:
       - It is reverted instantly
-      - Git is updated
+      - It is reverted on next poll by Git
       - The pipeline fails
       - Drift persists until the next run
     answer: Drift persists until the next run
@@ -176,14 +176,14 @@ cards:
       - They rebuild images
       - They reconcile continuously
       - They lock kubectl
-      - They own CI
+      - They lock out kubectl edits
     answer: They reconcile continuously
 
   - id: ex-pat-pull-outbound
     type: multiple_choice
     prompt: Which connection does an in-cluster pull agent make?
     options:
-      - Outbound to CI
+      - Inbound from the CI system
       - Inbound from Git
       - Outbound to the state store
       - Inbound from CI
@@ -195,7 +195,7 @@ cards:
     options:
       - The agent fetches the state
       - Webhooks carry YAML
-      - CI applies changes
+      - Webhooks carry the manifests
       - Git pushes manifests
     answer: The agent fetches the state
 
@@ -216,7 +216,7 @@ cards:
       - spec.interval in Application
       - timeout.reconciliation in argocd-cm
       - The Git webhook
-      - argocd-rbac-cm
+      - spec.interval in the Application
     answer: timeout.reconciliation in argocd-cm
 
   - id: ex-pat-argocd-webhook-path
@@ -254,7 +254,7 @@ cards:
     prompt: Force Flux to fetch a Git source now. Which command?
     options:
       - flux bootstrap
-      - flux export
+      - flux resume source git
       - flux suspend
       - flux reconcile source git
     answer: flux reconcile source git
@@ -273,10 +273,10 @@ cards:
     type: multiple_choice
     prompt: Which Argo CD component detects drift?
     options:
-      - argocd-redis
+      - argocd-repo-server
       - argocd-dex-server
       - argocd-application-controller
-      - argocd-repo-server
+      - argocd-redis
     answer: argocd-application-controller
 
   - id: ex-pat-argocd-repo-server
@@ -403,7 +403,7 @@ cards:
     type: multiple_choice
     prompt: Which connection does a hub reconciler need?
     options:
-      - None
+      - CI runner to every spoke
       - CI to spoke
       - Spoke to hub API
       - Hub to spoke API servers
@@ -415,7 +415,7 @@ cards:
     options:
       - Outside the target cluster
       - Inside Git
-      - Inside CI
+      - Inside each target cluster
       - Inside each pod
     answer: Outside the target cluster
 
@@ -574,7 +574,7 @@ cards:
     prompt: Reviewers want to see exactly what will be applied. Which pattern?
     options:
       - App-of-apps
-      - Helm hooks
+      - Helm chart dependencies
       - Sync waves
       - Rendered manifests
     answer: Rendered manifests
@@ -626,7 +626,7 @@ cards:
       - cosign or notation
       - Rego or CUE
       - SOPS or age
-      - GPG or SSH
+      - GPG or SSH host keys
     answer: cosign or notation
 
   - id: ex-pat-sealed
@@ -636,7 +636,7 @@ cards:
       - Kustomize
       - Sealed Secrets
       - Kyverno
-      - Helm
+      - External Secrets Operator
     answer: Sealed Secrets
 
   - id: ex-pat-eso
@@ -644,7 +644,7 @@ cards:
     prompt: Keep secrets in Vault rather than Git. Which tool syncs them into the cluster?
     options:
       - External Secrets Operator
-      - SOPS
+      - kube-bench scanner
       - kubeseal
       - Sealed Secrets
     answer: External Secrets Operator
@@ -684,7 +684,7 @@ cards:
     prompt: Developers want sync results shown on the PR commit. What provides this?
     options:
       - Commit status notifications
-      - Polling
+      - Periodic Git polling
       - Pruning
       - Sync waves
     answer: Commit status notifications
@@ -704,7 +704,7 @@ cards:
     prompt: Which Argo CD component sends Slack messages?
     options:
       - argocd-dex-server
-      - argocd-redis
+      - argocd-applicationset-controller
       - argocd-repo-server
       - argocd-notifications-controller
     answer: argocd-notifications-controller
@@ -718,3 +718,139 @@ cards:
       - git revert
       - Disable the agent
     answer: git revert
+
+  - id: v2-tf-ci-admin
+    type: multiple_choice
+    prompt: 'True or false: In a pull-based setup, the CI pipeline should hold admin credentials for production clusters.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'False'
+
+  - id: v2-tf-argocd-remote
+    type: multiple_choice
+    prompt: 'True or false: Argo CD can manage clusters other than the one it runs in.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-tf-tenant-isolation
+    type: multiple_choice
+    prompt: 'True or false: Running several teams'' apps through one reconciler requires limits on which repositories and namespaces each team can use.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-ma-pull-benefits
+    type: multiple_choice_multiple_answer
+    prompt: Which are benefits of the pull model? (Choose two.)
+    options:
+    - Container images build faster
+    - CI needs no cluster credentials
+    - No state store is needed
+    - Drift is corrected continuously
+    answer:
+    - CI needs no cluster credentials
+    - Drift is corrected continuously
+
+  - id: v2-ma-appproject
+    type: multiple_choice_multiple_answer
+    prompt: Which can an Argo CD AppProject restrict for a tenant? (Choose three.)
+    options:
+    - The Git polling interval
+    - Allowed source repositories
+    - Allowed destination clusters and namespaces
+    - The Helm binary version
+    - Allowed resource kinds
+    answer:
+    - Allowed source repositories
+    - Allowed destination clusters and namespaces
+    - Allowed resource kinds
+
+  - id: v2-ma-flux-tenancy
+    type: multiple_choice_multiple_answer
+    prompt: Which Flux features support multi-tenancy? (Choose two.)
+    options:
+    - AppProject resources
+    - Blocking cross-namespace references
+    - Sync windows
+    - Reconciling as a tenant ServiceAccount
+    answer:
+    - Blocking cross-namespace references
+    - Reconciling as a tenant ServiceAccount
+
+  - id: v2-ma-hub
+    type: multiple_choice_multiple_answer
+    prompt: Which are true of a hub (external) reconciler managing many clusters? (Choose two.)
+    options:
+    - It runs inside every target cluster
+    - It gives one view across all clusters
+    - It needs no network access
+    - It needs credentials for each cluster's API
+    answer:
+    - It gives one view across all clusters
+    - It needs credentials for each cluster's API
+
+  - id: v2-ma-in-cluster
+    type: multiple_choice_multiple_answer
+    prompt: Which are true of one in-cluster agent per cluster? (Choose two.)
+    options:
+    - One UI across clusters comes built in
+    - A hub must reach its API server
+    - Only outbound connections are needed
+    - A failure affects only that cluster
+    answer:
+    - Only outbound connections are needed
+    - A failure affects only that cluster
+
+  - id: v2-mc-multitenancy-argocd
+    type: multiple_choice
+    prompt: Team A must not deploy into Team B's namespaces through a shared Argo CD. What enforces this?
+    options:
+    - A separate Git branch per team
+    - An ignoreDifferences rule
+    - A sync wave on each Application
+    - An AppProject with limited destinations
+    answer: An AppProject with limited destinations
+
+  - id: v2-mc-multitenancy-flux
+    type: multiple_choice
+    prompt: In Flux, how do you make a tenant's Kustomization apply with only that tenant's permissions?
+    options:
+    - Set spec.suspend to true
+    - Set spec.serviceAccountName
+    - Set spec.interval to 1m
+    - Set spec.prune to false
+    answer: Set spec.serviceAccountName
+
+  - id: v2-mc-flux-cross-ns
+    type: multiple_choice
+    prompt: Which Flux controller flag stops tenants from referencing sources in other namespaces?
+    options:
+    - --watch-all-namespaces
+    - --no-cross-namespace-refs
+    - --enable-leader-election
+    - --default-service-account
+    answer: --no-cross-namespace-refs
+
+  - id: v2-mc-hub-risk
+    type: multiple_choice
+    prompt: What is a key risk of one hub reconciler holding credentials for every cluster?
+    options:
+    - Clusters cannot pull images
+    - A single breach exposes all clusters
+    - Git history is rewritten
+    - Drift is never detected
+    answer: A single breach exposes all clusters
+
+  - id: v2-mc-in-cluster-firewall
+    type: multiple_choice
+    prompt: Clusters sit behind firewalls that block all inbound traffic. Which reconciler placement fits?
+    options:
+    - A webhook into each API server
+    - One external hub reconciler
+    - An agent inside each cluster
+    - A CI job running kubectl
+    answer: An agent inside each cluster

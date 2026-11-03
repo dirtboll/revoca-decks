@@ -45,7 +45,7 @@ cards:
     options:
       - "metrics-server"
       - "node-exporter"
-      - "CoreDNS"
+      - CoreDNS
       - "kube-state-metrics"
     answer: "kube-state-metrics"
 
@@ -383,7 +383,7 @@ cards:
     type: multiple_choice
     prompt: "An app writes logs only to a file in a volume. How do you make them visible to kubectl logs?"
     options:
-      - "hostPath mount"
+      - A hostPath log mount
       - "Streaming sidecar container"
       - "Init container"
       - "Higher log level"
@@ -429,7 +429,7 @@ cards:
       - "Grafana"
     answer: "Fluent Bit"
 
-  - id: "x-audit-level"
+  - id: "x-audit-level-f11"
     type: multiple_choice
     prompt: "You must record who accessed Secrets without logging Secret contents. Which audit level?"
     options:
@@ -585,7 +585,7 @@ cards:
     options:
       - "Exemplars"
       - "Span links"
-      - "Baggage"
+      - Exemplar mappings
       - "Semantic conventions"
     answer: "Semantic conventions"
 
@@ -613,9 +613,9 @@ cards:
     type: multiple_choice
     prompt: "An HPA must scale on requests per second from Prometheus. Which API serves that metric?"
     options:
-      - "apps/v1"
+      - events.k8s.io
       - "custom.metrics.k8s.io"
-      - "events.k8s.io"
+      - apps/v1
       - "metrics.k8s.io"
     answer: "custom.metrics.k8s.io"
 
@@ -645,7 +645,7 @@ cards:
     options:
       - "kube-state-metrics"
       - "metrics-server"
-      - "cAdvisor"
+      - cAdvisor
       - "node-exporter"
     answer: "kube-state-metrics"
 
@@ -778,3 +778,25 @@ cards:
       - "Graduated"
       - "Incubating"
     answer: "Graduated"
+
+  - id: v2-tf-prometheus-pull
+    type: multiple_choice
+    prompt: 'True or false: Prometheus mainly collects metrics by scraping (pulling) targets.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-ma-otel-signals
+    type: multiple_choice_multiple_answer
+    prompt: Which are stable OpenTelemetry signals? (Choose three.)
+    options:
+    - Logs
+    - Dashboards
+    - Metrics
+    - Alerts
+    - Traces
+    answer:
+    - Logs
+    - Metrics
+    - Traces

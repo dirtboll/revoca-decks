@@ -74,7 +74,7 @@ cards:
     prompt: "What does WaitForFirstConsumer do?"
     options:
       - "Provisions immediately"
-      - "Deletes after use"
+      - Provisions as soon as created
       - "Expands automatically"
       - "Delays provisioning until scheduled"
     answer: "Delays provisioning until scheduled"
@@ -139,7 +139,7 @@ cards:
       - "readOnly: true"
     answer: "medium: Memory"
 
-  - id: "x-emptydir-share"
+  - id: "x-emptydir-share-f08"
     type: multiple_choice
     prompt: "Two containers in one Pod must share temporary files. Which volume type fits best?"
     options:
@@ -173,10 +173,10 @@ cards:
     type: multiple_choice
     prompt: "Which storage object is namespaced?"
     options:
-      - "PersistentVolume"
+      - CSIDriver
       - "PersistentVolumeClaim"
       - "StorageClass"
-      - "CSIDriver"
+      - PersistentVolume
     answer: "PersistentVolumeClaim"
 
   - id: "x-released-phase"
@@ -393,7 +393,7 @@ cards:
     type: multiple_choice
     prompt: "What is a key advantage of CSI over in-tree volume plugins?"
     options:
-      - "No kubelet needed"
+      - No kubelet involvement needed
       - "Only supports NFS"
       - "Removes the need for PVs"
       - "Drivers ship outside Kubernetes"
@@ -474,7 +474,7 @@ cards:
     prompt: "Which object lets the scheduler account for remaining CSI capacity per topology segment?"
     options:
       - "ResourceQuota"
-      - "CSINode"
+      - CSINode
       - "LimitRange"
       - "CSIStorageCapacity"
     answer: "CSIStorageCapacity"
@@ -529,7 +529,7 @@ cards:
       - "data-2"
     answer: "data-db-2"
 
-  - id: "x-sts-scale-down"
+  - id: "x-sts-scale-down-f08"
     type: multiple_choice
     prompt: "A StatefulSet scales from 3 to 1 with default settings. What happens to the extra PVCs?"
     options:
@@ -543,8 +543,8 @@ cards:
     type: multiple_choice
     prompt: "Which StatefulSet field can delete PVCs automatically on scale-down?"
     options:
-      - "reclaimPolicy"
-      - "podManagementPolicy"
+      - podManagementPolicy
+      - reclaimPolicy
       - "persistentVolumeClaimRetentionPolicy"
       - "updateStrategy"
     answer: "persistentVolumeClaimRetentionPolicy"
@@ -579,14 +579,14 @@ cards:
       - "kubernetes.io/local"
     answer: "kubernetes.io/no-provisioner"
 
-  - id: "x-hostpath-risk"
+  - id: "x-hostpath-risk-f08"
     type: multiple_choice
     prompt: "Why is hostPath discouraged in multi-tenant clusters?"
     options:
       - "Requires a CSI driver"
       - "Data lost on restart"
       - "Exposes the node filesystem"
-      - "Only supports RWX"
+      - Data is lost on Pod restart
     answer: "Exposes the node filesystem"
 
   - id: "x-hostpath-type"
@@ -595,7 +595,7 @@ cards:
     options:
       - "Directory"
       - "FileOrCreate"
-      - "Socket"
+      - Socket
       - "DirectoryOrCreate"
     answer: "DirectoryOrCreate"
 
@@ -629,7 +629,7 @@ cards:
       - "emptyDir"
     answer: "downwardAPI"
 
-  - id: "x-secret-tmpfs"
+  - id: "x-secret-tmpfs-f08"
     type: multiple_choice
     prompt: "Where does the kubelet store Secret volume files on the node?"
     options:
@@ -639,7 +639,7 @@ cards:
       - "tmpfs in memory"
     answer: "tmpfs in memory"
 
-  - id: "x-configmap-size"
+  - id: "x-configmap-size-f08"
     type: multiple_choice
     prompt: "What is the size limit for a ConfigMap's data?"
     options:
@@ -649,7 +649,7 @@ cards:
       - "1 GiB"
     answer: "1 MiB"
 
-  - id: "x-fsgroup"
+  - id: "x-fsgroup-f08"
     type: multiple_choice
     prompt: "A non-root container cannot write to its mounted volume. Which Pod securityContext field helps?"
     options:
@@ -663,7 +663,7 @@ cards:
     type: multiple_choice
     prompt: "Which resource name limits a container's local scratch disk usage?"
     options:
-      - "storage"
+      - scratch-space
       - "local-disk"
       - "ephemeral-storage"
       - "scratch"
@@ -686,7 +686,7 @@ cards:
       - "DefaultStorageClass admission"
       - "kube-scheduler"
       - "CSI node plugin"
-      - "kubelet"
+      - The CSI node plugin itself
     answer: "DefaultStorageClass admission"
 
   - id: "x-empty-class"
@@ -695,7 +695,7 @@ cards:
     options:
       - "default"
       - "Empty string"
-      - "none"
+      - The literal value none
       - "static"
     answer: "Empty string"
 
@@ -729,7 +729,7 @@ cards:
       - "Harbor"
     answer: "TiKV"
 
-  - id: "x-velero"
+  - id: "x-velero-f08"
     type: multiple_choice
     prompt: "A team needs to back up cluster resources and PV data for disaster recovery. Which tool fits?"
     options:
@@ -748,3 +748,17 @@ cards:
       - "VolumeAttributesClass"
       - "PriorityClass"
     answer: "VolumeAttributesClass"
+
+  - id: v2-ma-access-modes
+    type: multiple_choice_multiple_answer
+    prompt: Which are valid PersistentVolume access modes? (Choose three.)
+    options:
+    - ReadWriteOnce
+    - ReadOnlyMany
+    - ReadWriteMany
+    - ReadWriteAll
+    - WriteOnlyMany
+    answer:
+    - ReadWriteOnce
+    - ReadOnlyMany
+    - ReadWriteMany

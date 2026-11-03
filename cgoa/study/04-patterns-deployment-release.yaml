@@ -543,3 +543,23 @@ cards:
     type: fill_blank
     prompt: In a kustomization.yaml images entry, the _____ field sets the replacement tag.
     answer: newTag
+
+  - id: v2-qa-env-dirs
+    type: qa
+    prompt: What layout is usually preferred over branch-per-environment?
+    answer: One directory per environment on a single branch
+
+  - id: v2-qa-env-branch-issue
+    type: qa
+    prompt: What main problem do long-lived environment branches cause?
+    answer: They drift apart and need cherry-picks
+
+  - id: v2-fb-promotion-pr
+    type: fill_blank
+    prompt: With directory-per-environment, a release is promoted by a pull request that changes files in the target environment's _____.
+    answer: directory
+
+  - id: v2-qa-kustomize-overlays
+    type: qa
+    prompt: Which Kustomize feature lets dev and prod share a base but differ in settings?
+    answer: Overlays

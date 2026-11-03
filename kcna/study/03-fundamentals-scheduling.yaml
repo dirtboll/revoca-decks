@@ -1,5 +1,5 @@
 cards:
-  - id: "scheduler-two-phases"
+  - id: "scheduler-two-phases-f03"
     type: fill_blank
     prompt: "The scheduler filters feasible nodes and then _____ them."
     answer: "scores"
@@ -291,7 +291,7 @@ cards:
     prompt: "One CPU core equals _____ millicores."
     answer: "1000"
 
-  - id: "memory-mi-suffix"
+  - id: "memory-mi-suffix-f03"
     type: qa
     prompt: "Which memory suffix means 2 to the power of 20 bytes?"
     answer: "Mi"
@@ -519,7 +519,7 @@ cards:
     prompt: "By default, Pods tolerate the not-ready and unreachable NoExecute taints for _____ seconds."
     answer: "300"
 
-  - id: "control-plane-taint"
+  - id: "control-plane-taint-f03"
     type: qa
     prompt: "Which taint key keeps ordinary workloads off kubeadm control plane nodes?"
     answer: "node-role.kubernetes.io/control-plane"
@@ -611,7 +611,7 @@ cards:
     prompt: "Is a node kernel panic a voluntary or involuntary disruption?"
     answer: "involuntary"
 
-  - id: "drain-ignore-daemonsets"
+  - id: "drain-ignore-daemonsets-f03"
     type: qa
     prompt: "Which kubectl drain flag lets the drain proceed when DaemonSet-managed Pods are present? Include the leading dashes."
     answer: "--ignore-daemonsets"
@@ -748,7 +748,7 @@ cards:
     prompt: "In kubeadm clusters, which directory does the kubelet watch for static Pod manifests?"
     answer: "/etc/kubernetes/manifests"
 
-  - id: "mirror-pod"
+  - id: "mirror-pod-f03"
     type: fill_blank
     prompt: "The read-only API object the kubelet creates to represent a static Pod is called a _____ Pod."
     answer: "mirror"
@@ -777,3 +777,13 @@ cards:
     type: qa
     prompt: "Which kubectl command shows a node's allocatable resources and the requests already allocated on it? Give the command without the node name."
     answer: "kubectl describe node"
+
+  - id: v2-qa-dra
+    type: qa
+    prompt: Which Kubernetes feature lets Pods request GPUs and other devices through ResourceClaims?
+    answer: Dynamic Resource Allocation (DRA)
+
+  - id: v2-fb-dra-claim
+    type: fill_blank
+    prompt: In DRA, a Pod references a ResourceClaim or a ResourceClaim_____ to get devices.
+    answer: Template

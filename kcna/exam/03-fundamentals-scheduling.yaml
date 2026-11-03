@@ -89,7 +89,7 @@ cards:
       - "Setting memory limits"
     answer: "Keeping labeled Pods apart"
 
-  - id: "x-pdb-scope"
+  - id: "x-pdb-scope-f03"
     type: multiple_choice
     prompt: "A PodDisruptionBudget limits which kind of disruption?"
     options:
@@ -113,7 +113,7 @@ cards:
     type: multiple_choice
     prompt: "Which add-on is required for HPA CPU and memory metrics?"
     options:
-      - "CoreDNS"
+      - CoreDNS
       - "metrics-server"
       - "kube-proxy"
       - "CSI driver"
@@ -124,7 +124,7 @@ cards:
     prompt: "What does a VerticalPodAutoscaler adjust?"
     options:
       - "Pod replica count"
-      - "Node pool size"
+      - Number of nodes in the pool
       - "Container requests and limits"
       - "Service endpoints"
     answer: "Container requests and limits"
@@ -146,7 +146,7 @@ cards:
       - "Preemption of lower-priority Pods"
       - "Faster image pulls"
       - "Cross-namespace DNS"
-      - "Volume expansion"
+      - Cross-namespace DNS lookups
     answer: "Preemption of lower-priority Pods"
 
   - id: "x-daemonset-placement"
@@ -204,7 +204,7 @@ cards:
     type: multiple_choice
     prompt: "What happens during the scoring step?"
     options:
-      - "Pods are evicted"
+      - Infeasible nodes are filtered
       - "Images are pulled"
       - "Nodes are cordoned"
       - "Feasible nodes are ranked"
@@ -214,8 +214,8 @@ cards:
     type: multiple_choice
     prompt: "A Pod stays Pending. Which Event reason confirms the scheduler could not place it?"
     options:
-      - "BackOff"
-      - "FailedMount"
+      - FailedMount
+      - BackOff
       - "FailedScheduling"
       - "Unhealthy"
     answer: "FailedScheduling"
@@ -267,14 +267,14 @@ cards:
       - "KubeletConfiguration"
       - "KubeSchedulerConfiguration"
       - "SchedulerPolicy"
-      - "PriorityClass"
+      - PriorityClass
     answer: "KubeSchedulerConfiguration"
 
   - id: "x-scheduler-actual-usage"
     type: multiple_choice
     prompt: "A node is busy at runtime, but its Pods requested little CPU. How does the scheduler see it?"
     options:
-      - "As full"
+      - As full and unschedulable
       - "As tainted"
       - "As having free capacity"
       - "As NotReady"
@@ -316,7 +316,7 @@ cards:
     options:
       - "WaitForFirstConsumer"
       - "Immediate"
-      - "Retain"
+      - Retain
       - "ReadWriteOnce"
     answer: "WaitForFirstConsumer"
 
@@ -355,7 +355,7 @@ cards:
     prompt: "A container requests 250m CPU. How much CPU is that?"
     options:
       - "250 cores"
-      - "250 MHz"
+      - 250 megahertz of CPU time
       - "A quarter of a core"
       - "25% of the node"
     answer: "A quarter of a core"
@@ -375,7 +375,7 @@ cards:
     prompt: "A container sets only limits, with no requests. What are its requests?"
     options:
       - "Equal to the limits"
-      - "Zero"
+      - Zero, so it is BestEffort
       - "Half the limits"
       - "Unbounded"
     answer: "Equal to the limits"
@@ -535,7 +535,7 @@ cards:
     prompt: "A team wants replicas spread evenly across zones with at most a difference of one. Which field fits best?"
     options:
       - "nodeSelector"
-      - "tolerations"
+      - podAntiAffinity on hostname
       - "priorityClassName"
       - "topologySpreadConstraints"
     answer: "topologySpreadConstraints"
@@ -545,7 +545,7 @@ cards:
     prompt: "In topologySpreadConstraints, what does maxSkew limit?"
     options:
       - "Total replica count"
-      - "CPU per node"
+      - Restart count per Pod
       - "Imbalance between domains"
       - "Restart count"
     answer: "Imbalance between domains"
@@ -587,7 +587,7 @@ cards:
       - "kubectl untaint node1 key"
       - "kubectl taint nodes node1 key=value:NoSchedule-"
       - "kubectl delete taint node1 key"
-      - "kubectl uncordon node1"
+      - kubectl taint nodes node1 key=value:NoSchedule
     answer: "kubectl taint nodes node1 key=value:NoSchedule-"
 
   - id: "x-exists-operator"
@@ -620,7 +620,7 @@ cards:
       - "600 seconds"
     answer: "300 seconds"
 
-  - id: "x-control-plane-taint"
+  - id: "x-control-plane-taint-f03"
     type: multiple_choice
     prompt: "Why do ordinary Pods avoid kubeadm control plane nodes?"
     options:
@@ -634,17 +634,17 @@ cards:
     type: multiple_choice
     prompt: "GPU nodes must accept only GPU workloads, and GPU workloads must land only on GPU nodes. Which combination fits?"
     options:
-      - "Toleration only"
+      - Toleration only on GPU workloads
       - "Pod anti-affinity only"
       - "Taint plus toleration and node affinity"
       - "PodDisruptionBudget plus HPA"
     answer: "Taint plus toleration and node affinity"
 
-  - id: "x-cordon-effect"
+  - id: "x-cordon-effect-f03"
     type: multiple_choice
     prompt: "What does kubectl cordon do?"
     options:
-      - "Evicts all Pods"
+      - Evicts Pods and drains it
       - "Marks a node unschedulable"
       - "Deletes the node"
       - "Restarts the kubelet"
@@ -655,7 +655,7 @@ cards:
     prompt: "kubectl drain stalls on a Deployment's Pods. What is a likely cause?"
     options:
       - "A PodDisruptionBudget blocks eviction"
-      - "A missing HPA"
+      - A NetworkPolicy on the Pods
       - "A LimitRange default"
       - "An unused PriorityClass"
     answer: "A PodDisruptionBudget blocks eviction"
@@ -760,7 +760,7 @@ cards:
       - "minReadySeconds"
     answer: "stabilizationWindowSeconds"
 
-  - id: "x-cluster-autoscaler"
+  - id: "x-cluster-autoscaler-f03"
     type: multiple_choice
     prompt: "Pods are Pending for lack of CPU across all nodes. Which component adds nodes?"
     options:
@@ -829,3 +829,37 @@ cards:
       - "Descheduler"
       - "metrics-server"
     answer: "Descheduler"
+
+  - id: v2-ma-autoscalers
+    type: multiple_choice_multiple_answer
+    prompt: Which are Kubernetes autoscalers? (Choose three.)
+    options:
+    - LimitRange
+    - PodDisruptionBudget
+    - Cluster Autoscaler
+    - HorizontalPodAutoscaler
+    - VerticalPodAutoscaler
+    answer:
+    - Cluster Autoscaler
+    - HorizontalPodAutoscaler
+    - VerticalPodAutoscaler
+
+  - id: v2-mc-dra
+    type: multiple_choice
+    prompt: Which API lets Pods request devices such as GPUs through ResourceClaims?
+    options:
+    - Vertical Pod Autoscaling
+    - Pod Security Admission
+    - Dynamic Resource Allocation
+    - Topology Spread
+    answer: Dynamic Resource Allocation
+
+  - id: v2-mc-dra-class
+    type: multiple_choice
+    prompt: In Dynamic Resource Allocation, which object describes a category of devices a claim can select?
+    options:
+    - RuntimeClass
+    - PriorityClass
+    - StorageClass
+    - DeviceClass
+    answer: DeviceClass

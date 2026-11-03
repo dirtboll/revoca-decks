@@ -23,7 +23,7 @@ cards:
     type: multiple_choice
     prompt: "A Pod has no nodeName. Which component assigns it to a node?"
     options:
-      - "kubelet"
+      - kube-controller-manager
       - "kube-proxy"
       - "kube-scheduler"
       - "containerd"
@@ -114,7 +114,7 @@ cards:
     prompt: "Which object adds a new resource type to the Kubernetes API?"
     options:
       - "ConfigMap"
-      - "Role"
+      - APIService
       - "Ingress"
       - "CustomResourceDefinition"
     answer: "CustomResourceDefinition"
@@ -125,7 +125,7 @@ cards:
     options:
       - "kube-scheduler"
       - "kubelet"
-      - "etcd"
+      - etcd
       - "kube-controller-manager"
     answer: "kube-controller-manager"
 
@@ -194,7 +194,7 @@ cards:
     prompt: "A ReplicaSet-managed Pod is deleted. What happens next?"
     options:
       - "Node restarts same Pod"
-      - "Service recreates Pod"
+      - Node restarts the same Pod
       - "ReplicaSet creates replacement"
       - "Manual action required"
     answer: "ReplicaSet creates replacement"
@@ -363,7 +363,7 @@ cards:
     type: multiple_choice
     prompt: "Which command switches the active kubeconfig context?"
     options:
-      - "kubectl config view"
+      - kubectl config set-context
       - "kubectl set-context"
       - "kubectl cluster-info"
       - "kubectl config use-context"
@@ -416,7 +416,7 @@ cards:
       - "activeDeadlineSeconds"
       - "terminationGracePeriodSeconds"
       - "progressDeadlineSeconds"
-      - "backoffLimit"
+      - backoffLimit
     answer: "terminationGracePeriodSeconds"
 
   - id: "x-container-command"
@@ -536,7 +536,7 @@ cards:
       - "kube-proxy"
       - "cloud-controller-manager"
       - "kube-scheduler"
-      - "CoreDNS"
+      - kube-controller-manager
     answer: "cloud-controller-manager"
 
   - id: "x-ccm-skip"
@@ -553,7 +553,7 @@ cards:
     type: multiple_choice
     prompt: "Someone starts a container on a node directly with a runtime CLI. Does the kubelet manage it?"
     options:
-      - "Yes, it adopts it"
+      - Yes, the kubelet adopts it
       - "Yes, as a mirror Pod"
       - "Only in kube-system"
       - "No, K8s did not create it"
@@ -626,7 +626,7 @@ cards:
       - "kube-system"
       - "kube-public"
       - "kube-node-lease"
-      - "default"
+      - default
     answer: "kube-node-lease"
 
   - id: "x-leader-election"
@@ -675,7 +675,7 @@ cards:
     options:
       - "Runs health probes"
       - "Collects logs"
-      - "Pulls images"
+      - Runs the health probes
       - "Holds shared namespaces"
     answer: "Holds shared namespaces"
 
@@ -1063,7 +1063,7 @@ cards:
     type: multiple_choice
     prompt: "Which flag lets kubectl generate a manifest without creating anything?"
     options:
-      - "--force"
+      - --validate=false
       - "--record"
       - "--dry-run=client"
       - "--watch"
@@ -1073,7 +1073,7 @@ cards:
     type: multiple_choice
     prompt: "You need only the Pod IPs from kubectl get, with no other columns. Which output format fits?"
     options:
-      - "wide"
+      - custom-columns-file
       - "yaml"
       - "name"
       - "jsonpath"
@@ -1234,7 +1234,7 @@ cards:
     prompt: "Why should you avoid naming a namespace kube-apps?"
     options:
       - "Names must be numeric"
-      - "It is too long"
+      - Names cannot contain dashes
       - "Names need dots"
       - "The kube- prefix is reserved"
     answer: "The kube- prefix is reserved"
@@ -1266,7 +1266,7 @@ cards:
       - "kubectl config use-context dev"
       - "kubectl create namespace dev"
       - "kubectl config set-context --current --namespace=dev"
-      - "kubectl get ns dev"
+      - kubectl config view --namespace=dev
     answer: "kubectl config set-context --current --namespace=dev"
 
   - id: "x-namespace-versions"
@@ -1335,7 +1335,7 @@ cards:
     options:
       - "Set-based only"
       - "Equality-based only"
-      - "Both styles"
+      - Both styles
       - "Field selectors"
     answer: "Equality-based only"
 
@@ -1354,7 +1354,7 @@ cards:
     prompt: "You want to list only Pods in the Running phase. Which flag filters on that field?"
     options:
       - "--show-labels"
-      - "-o wide"
+      - --selector status.phase=Running
       - "--sort-by=.status"
       - "--field-selector status.phase=Running"
     answer: "--field-selector status.phase=Running"
@@ -1384,7 +1384,7 @@ cards:
     prompt: "You remove the selector label from one Pod managed by a ReplicaSet. What happens?"
     options:
       - "The Pod is deleted"
-      - "Nothing changes"
+      - Nothing changes
       - "ReplicaSet creates a new Pod"
       - "ReplicaSet scales down"
     answer: "ReplicaSet creates a new Pod"
@@ -1515,7 +1515,7 @@ cards:
     options:
       - "Pulling the image again"
       - "Rescheduling the Pod"
-      - "Deleting the Pod"
+      - Pulling a fresh copy of the image
       - "Restarting with growing delays"
     answer: "Restarting with growing delays"
 
@@ -1735,7 +1735,7 @@ cards:
     options:
       - "kubectl expose"
       - "kubectl port-forward"
-      - "kubectl cp"
+      - kubectl proxy --port=8080
       - "kubectl attach"
     answer: "kubectl port-forward"
 
@@ -1754,7 +1754,7 @@ cards:
     prompt: "You edit a running Pod to change a container's command and the API rejects it. Why?"
     options:
       - "RBAC denies all edits"
-      - "The Pod is Pending"
+      - The Pod must be Pending to edit
       - "Edits require --force"
       - "Most Pod spec fields are immutable"
     answer: "Most Pod spec fields are immutable"
@@ -1776,7 +1776,7 @@ cards:
       - "Recreate"
       - "RollingUpdate"
       - "BlueGreen"
-      - "Canary"
+      - Canary
     answer: "RollingUpdate"
 
   - id: "x-recreate-use"
@@ -1804,7 +1804,7 @@ cards:
     prompt: "You set maxUnavailable to 0 on a Deployment. What does this ensure during a rolling update?"
     options:
       - "Available Pods never drop below desired"
-      - "Rollouts are paused"
+      - Old Pods are all deleted first
       - "No new Pods are created"
       - "Old Pods are kept forever"
     answer: "Available Pods never drop below desired"
@@ -2075,7 +2075,7 @@ cards:
     options:
       - "DaemonSet"
       - "StatefulSet"
-      - "Job"
+      - Job
       - "ReplicationController"
     answer: "ReplicationController"
 
@@ -2095,7 +2095,7 @@ cards:
     options:
       - "Too many replicas"
       - "Selector does not match labels"
-      - "Wrong apiVersion"
+      - Service uses the wrong apiVersion
       - "Missing annotation"
     answer: "Selector does not match labels"
 
@@ -2103,7 +2103,7 @@ cards:
     type: multiple_choice
     prompt: "Clients must keep reaching the same backend Pod. Which Service setting helps?"
     options:
-      - "type: NodePort"
+      - "externalTrafficPolicy: Local"
       - "clusterIP: None"
       - "sessionAffinity: ClientIP"
       - "externalName: pod"
@@ -2154,7 +2154,7 @@ cards:
     prompt: "A ConfigMap is mounted as a volume without subPath. What happens after you update it?"
     options:
       - "The Pod restarts"
-      - "Nothing changes"
+      - The container is rebuilt
       - "The Pod is evicted"
       - "Files update eventually"
     answer: "Files update eventually"
@@ -2186,7 +2186,7 @@ cards:
       - "kubectl create secret generic"
       - "kubectl create secret tls"
       - "kubectl create secret docker-registry"
-      - "kubectl create configmap"
+      - kubectl create configmap regcred
     answer: "kubectl create secret docker-registry"
 
   - id: "x-encryption-at-rest"
@@ -2266,7 +2266,7 @@ cards:
       - "kubectl cluster-info"
       - "kubectl version"
       - "kubectl config current-context"
-      - "kubectl get ns"
+      - kubectl config get-contexts --all
     answer: "kubectl config current-context"
 
   - id: "x-rollout-status"
@@ -2285,7 +2285,7 @@ cards:
     options:
       - "kubectl scale deployment web --replicas=5"
       - "kubectl set replicas web 5"
-      - "kubectl rollout web 5"
+      - kubectl rollout deployment web --replicas=5
       - "kubectl expose web --replicas=5"
     answer: "kubectl scale deployment web --replicas=5"
 
@@ -2343,8 +2343,106 @@ cards:
     type: multiple_choice
     prompt: "A Pod is Pending. Where do you first look for the scheduler's reason?"
     options:
-      - "kubectl logs output"
+      - The container's stdout logs
       - "The container image"
       - "Events in kubectl describe"
       - "The kubeconfig file"
     answer: "Events in kubectl describe"
+
+  - id: v2-tf-inplace-resize
+    type: multiple_choice
+    prompt: 'True or false: Recent Kubernetes versions can change a running Pod''s CPU and memory without recreating it.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-tf-pod-all-immutable
+    type: multiple_choice
+    prompt: 'True or false: Every field of a Pod spec is immutable after creation.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'False'
+
+  - id: v2-tf-daemonset
+    type: multiple_choice
+    prompt: 'True or false: A DaemonSet runs one copy of its Pod on each eligible node.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-ma-control-plane
+    type: multiple_choice_multiple_answer
+    prompt: Which are control plane components? (Choose three.)
+    options:
+    - kube-scheduler
+    - etcd
+    - kubelet
+    - kube-apiserver
+    - kube-proxy
+    answer:
+    - kube-scheduler
+    - etcd
+    - kube-apiserver
+
+  - id: v2-ma-node-components
+    type: multiple_choice_multiple_answer
+    prompt: Which run on every worker node? (Choose three.)
+    options:
+    - kubelet
+    - kube-controller-manager
+    - kube-proxy
+    - etcd
+    - A container runtime
+    answer:
+    - kubelet
+    - kube-proxy
+    - A container runtime
+
+  - id: v2-ma-workloads
+    type: multiple_choice_multiple_answer
+    prompt: Which workload resources create and manage Pods? (Choose three.)
+    options:
+    - Deployment
+    - Service
+    - DaemonSet
+    - StatefulSet
+    - ConfigMap
+    answer:
+    - Deployment
+    - DaemonSet
+    - StatefulSet
+
+  - id: v2-ma-resize
+    type: multiple_choice_multiple_answer
+    prompt: Which container resources can be resized in place on a running Pod? (Choose two.)
+    options:
+    - Memory
+    - The container image
+    - ephemeral-storage
+    - CPU
+    answer:
+    - Memory
+    - CPU
+
+  - id: v2-mc-resize-policy
+    type: multiple_choice
+    prompt: Which container field controls whether a resize restarts the container?
+    options:
+    - updateStrategy
+    - restartPolicy
+    - resizePolicy
+    - lifecycle
+    answer: resizePolicy
+
+  - id: v2-mc-resize-qos
+    type: multiple_choice
+    prompt: What cannot change when you resize a running Pod in place?
+    options:
+    - Its CPU request
+    - Its QoS class
+    - Its CPU limit
+    - Its memory limit
+    answer: Its QoS class

@@ -19,7 +19,7 @@ cards:
     prompt: "The termination reason for exceeding a memory limit is _____."
     answer: "OOMKilled"
 
-  - id: "exit-code-137"
+  - id: "exit-code-137-f07"
     type: qa
     prompt: "Which exit code usually indicates SIGKILL, often from an OOM kill?"
     answer: "137"
@@ -29,7 +29,7 @@ cards:
     prompt: "Which exit code indicates a process received SIGTERM?"
     answer: "143"
 
-  - id: "logs-previous-flag"
+  - id: "logs-previous-flag-f07"
     type: fill_blank
     prompt: "The kubectl logs flag for a previous container instance is _____."
     answer: "--previous"
@@ -64,7 +64,7 @@ cards:
     prompt: "Which kubectl command reports whether a Deployment rollout has completed?"
     answer: "kubectl rollout status"
 
-  - id: "kubectl-debug-command"
+  - id: "kubectl-debug-command-f07"
     type: qa
     prompt: "Which kubectl command adds a temporary debugging container to a running Pod?"
     answer: "kubectl debug"
@@ -139,17 +139,17 @@ cards:
     prompt: "A Pod is stuck ContainerCreating with a volume mount error. What should you check? Answer as the claim abbreviation followed by events."
     answer: "PVC events"
 
-  - id: "phase-unknown"
+  - id: "phase-unknown-f07"
     type: fill_blank
     prompt: "The Pod phase reported when the node hosting the Pod cannot be contacted is _____."
     answer: "Unknown"
 
-  - id: "phase-succeeded"
+  - id: "phase-succeeded-f07"
     type: fill_blank
     prompt: "The Pod phase for a Pod whose containers all exited with code 0 and will not be restarted is _____."
     answer: "Succeeded"
 
-  - id: "phase-failed"
+  - id: "phase-failed-f07"
     type: fill_blank
     prompt: "The Pod phase when all containers have terminated and at least one terminated in failure is _____."
     answer: "Failed"
@@ -159,17 +159,17 @@ cards:
     prompt: "A Pod is still downloading a large container image. Which Pod phase is it in?"
     answer: "Pending"
 
-  - id: "container-state-waiting"
+  - id: "container-state-waiting-f07"
     type: fill_blank
     prompt: "The container state that covers reasons such as ImagePullBackOff and CrashLoopBackOff is _____."
     answer: "Waiting"
 
-  - id: "condition-podscheduled"
+  - id: "condition-podscheduled-f07"
     type: qa
     prompt: "Which Pod condition becomes True once the Pod has been bound to a node?"
     answer: "PodScheduled"
 
-  - id: "condition-containersready"
+  - id: "condition-containersready-f07"
     type: qa
     prompt: "Which Pod condition is True when every container in the Pod passes its readiness check?"
     answer: "ContainersReady"
@@ -279,7 +279,7 @@ cards:
     prompt: "A Deployment's container runs a script that exits 0 and keeps being restarted. Which status will the Pod eventually show?"
     answer: "CrashLoopBackOff"
 
-  - id: "restartpolicy-default"
+  - id: "restartpolicy-default-f07"
     type: qa
     prompt: "What is the default restartPolicy for a Pod?"
     answer: "Always"
@@ -294,7 +294,7 @@ cards:
     prompt: "The CrashLoopBackOff restart delay doubles after each crash and is capped at _____ minutes by default. Answer with a number."
     answer: "5"
 
-  - id: "grace-period-default"
+  - id: "grace-period-default-f07"
     type: fill_blank
     prompt: "By default the kubelet waits terminationGracePeriodSeconds of _____ seconds after SIGTERM before sending SIGKILL."
     answer: "30"
@@ -309,7 +309,7 @@ cards:
     prompt: "Which terminationMessagePolicy value uses the tail of the container log when the termination message file is empty and the container failed?"
     answer: "FallbackToLogsOnError"
 
-  - id: "cpu-limit-throttle"
+  - id: "cpu-limit-throttle-f07"
     type: qa
     prompt: "What happens to a container that tries to use more CPU than its limit? Answer with one word."
     answer: "throttled"
@@ -319,7 +319,7 @@ cards:
     prompt: "FailedScheduling says Insufficient cpu. Which container resources field does the scheduler compare against node allocatable capacity?"
     answer: "requests"
 
-  - id: "describe-node-allocated"
+  - id: "describe-node-allocated-f07"
     type: qa
     prompt: "Which section of kubectl describe node summarizes the CPU and memory requests and limits already committed on the node?"
     answer: "Allocated resources"
@@ -329,7 +329,7 @@ cards:
     prompt: "Which QoS class is evicted first when a node is under memory pressure?"
     answer: "BestEffort"
 
-  - id: "qos-evicted-last"
+  - id: "qos-evicted-last-f07"
     type: qa
     prompt: "Which QoS class is evicted last when a node is under memory pressure?"
     answer: "Guaranteed"
@@ -409,7 +409,7 @@ cards:
     prompt: "Which kubectl command prints a Pod's conditions, container states and recent Events in human-readable form? Give the command without the Pod name."
     answer: "kubectl describe pod"
 
-  - id: "logs-container-flag"
+  - id: "logs-container-flag-f07"
     type: fill_blank
     prompt: "To read logs from one container in a multi-container Pod, pass its name with kubectl logs _____. Give the short flag."
     answer: "-c"
@@ -474,7 +474,7 @@ cards:
     prompt: "kubectl get pods _____ app=web lists only Pods carrying that label. Give the short flag."
     answer: "-l"
 
-  - id: "show-labels-flag"
+  - id: "show-labels-flag-f07"
     type: qa
     prompt: "Which kubectl get flag adds a column showing each object's labels, useful for spotting Service selector typos?"
     answer: "--show-labels"
@@ -509,12 +509,12 @@ cards:
     prompt: "kubectl get pods -v=_____ is the verbosity level that starts displaying requested resources (request URLs and response codes)."
     answer: "6"
 
-  - id: "rollout-undo-cmd"
+  - id: "rollout-undo-cmd-f07"
     type: qa
     prompt: "Which kubectl command reverts a Deployment to its previous revision?"
     answer: "kubectl rollout undo"
 
-  - id: "rollout-history-cmd"
+  - id: "rollout-history-cmd-f07"
     type: qa
     prompt: "Which kubectl command lists a Deployment's recorded revisions?"
     answer: "kubectl rollout history"
@@ -529,7 +529,7 @@ cards:
     prompt: "A Deployment rollout that stops making progress gets a Progressing condition with reason _____."
     answer: "ProgressDeadlineExceeded"
 
-  - id: "progress-deadline-default"
+  - id: "progress-deadline-default-f07"
     type: fill_blank
     prompt: "The default progressDeadlineSeconds for a Deployment is _____."
     answer: "600"
@@ -574,7 +574,7 @@ cards:
     prompt: "When a readiness probe fails, does the kubelet restart the container? Answer Yes or No."
     answer: "No"
 
-  - id: "probe-grpc"
+  - id: "probe-grpc-f07"
     type: qa
     prompt: "Besides httpGet, tcpSocket and exec, which probe mechanism checks a gRPC health service?"
     answer: "grpc"
@@ -584,7 +584,7 @@ cards:
     prompt: "Which HTTP status code range counts as success for an httpGet probe? Answer as low-high."
     answer: "200-399"
 
-  - id: "probe-failure-threshold"
+  - id: "probe-failure-threshold-f07"
     type: fill_blank
     prompt: "The default failureThreshold for a probe is _____."
     answer: "3"
@@ -604,17 +604,17 @@ cards:
     prompt: "The taint the node controller adds when a node's Ready condition is False is node.kubernetes.io/_____."
     answer: "not-ready"
 
-  - id: "unreachable-taint"
+  - id: "unreachable-taint-f07"
     type: fill_blank
     prompt: "The taint the node controller adds when a node's Ready condition is Unknown is node.kubernetes.io/_____."
     answer: "unreachable"
 
-  - id: "default-toleration-seconds"
+  - id: "default-toleration-seconds-f07"
     type: fill_blank
     prompt: "By default Pods tolerate the not-ready and unreachable taints for _____ seconds before being evicted."
     answer: "300"
 
-  - id: "node-lease-ns"
+  - id: "node-lease-ns-f07"
     type: fill_blank
     prompt: "Node heartbeat Lease objects are stored in the _____ namespace."
     answer: "kube-node-lease"
@@ -664,7 +664,7 @@ cards:
     prompt: "Which add-on reports kernel, hardware and runtime problems as node conditions and Events?"
     answer: "node-problem-detector"
 
-  - id: "crictl-tool"
+  - id: "crictl-tool-f07"
     type: qa
     prompt: "Which CLI talks directly to a CRI container runtime on a node, letting you list containers even when the API server is down?"
     answer: "crictl"
@@ -674,7 +674,7 @@ cards:
     prompt: "Which crictl command lists running containers? Give the full command."
     answer: "crictl ps"
 
-  - id: "crictl-pods"
+  - id: "crictl-pods-f07"
     type: qa
     prompt: "Which crictl command lists Pod sandboxes on the node? Give the full command."
     answer: "crictl pods"
@@ -694,7 +694,7 @@ cards:
     prompt: "On which localhost port does the kubelet serve its /healthz endpoint by default?"
     answer: "10248"
 
-  - id: "kubelet-api-port"
+  - id: "kubelet-api-port-f07"
     type: fill_blank
     prompt: "The kubelet API listens on TCP port _____."
     answer: "10250"
@@ -724,12 +724,12 @@ cards:
     prompt: "Which older API server health endpoint is deprecated in favor of /livez and /readyz?"
     answer: "/healthz"
 
-  - id: "etcd-client-port"
+  - id: "etcd-client-port-f07"
     type: fill_blank
     prompt: "etcd serves client requests on TCP port _____."
     answer: "2379"
 
-  - id: "etcd-peer-port"
+  - id: "etcd-peer-port-f07"
     type: qa
     prompt: "On which TCP port do etcd members talk to each other (peer traffic)?"
     answer: "2380"
@@ -739,7 +739,7 @@ cards:
     prompt: "Which etcdctl subcommand checks whether etcd endpoints are healthy? Give the two words after etcdctl."
     answer: "endpoint health"
 
-  - id: "etcd-snapshot-save"
+  - id: "etcd-snapshot-save-f07"
     type: qa
     prompt: "Which etcdctl subcommand takes a backup? Give the two words after etcdctl, without the filename."
     answer: "snapshot save"
@@ -754,12 +754,12 @@ cards:
     prompt: "How many members can a 5-member etcd cluster lose and still keep quorum?"
     answer: "2"
 
-  - id: "certs-check-expiration"
+  - id: "certs-check-expiration-f07"
     type: fill_blank
     prompt: "The kubeadm command that shows when cluster certificates expire is kubeadm certs _____."
     answer: "check-expiration"
 
-  - id: "certs-renew-all"
+  - id: "certs-renew-all-f07"
     type: qa
     prompt: "Which kubeadm command renews all cluster certificates? Give the full command."
     answer: "kubeadm certs renew all"
@@ -784,7 +784,7 @@ cards:
     prompt: "By default kubectl reads its configuration from the file _____."
     answer: "~/.kube/config"
 
-  - id: "kubeconfig-env"
+  - id: "kubeconfig-env-f07"
     type: qa
     prompt: "Which environment variable points kubectl at one or more kubeconfig files?"
     answer: "KUBECONFIG"
@@ -844,7 +844,7 @@ cards:
     prompt: "Pods match a Service selector but are not Ready. Are they used as ready Service endpoints? Answer Yes or No."
     answer: "No"
 
-  - id: "endpointslice-label"
+  - id: "endpointslice-label-f07"
     type: qa
     prompt: "Which label links an EndpointSlice to its Service?"
     answer: "kubernetes.io/service-name"
@@ -894,7 +894,7 @@ cards:
     prompt: "Pods stopped reaching each other right after a default-deny policy was applied. Which resource kind needs an allow rule?"
     answer: "NetworkPolicy"
 
-  - id: "metrics-api-group"
+  - id: "metrics-api-group-f07"
     type: qa
     prompt: "kubectl top reads from which API group?"
     answer: "metrics.k8s.io"

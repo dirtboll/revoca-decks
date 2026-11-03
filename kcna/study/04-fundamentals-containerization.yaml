@@ -206,7 +206,7 @@ cards:
     answer: "hostUsers"
 
   # --- Pod internals ---
-  - id: "pause-container"
+  - id: "pause-container-f04"
     type: qa
     prompt: "What is the name of the small infrastructure container that holds a Pod's shared namespaces?"
     answer: "pause"
@@ -505,7 +505,7 @@ cards:
     prompt: "CRI defines two gRPC services: RuntimeService and _____."
     answer: "ImageService"
 
-  - id: "containerd-runtime"
+  - id: "containerd-runtime-f04"
     type: qa
     prompt: "Which CNCF-graduated container runtime originated from Docker and is widely used as a Kubernetes CRI runtime?"
     answer: "containerd"
@@ -668,17 +668,17 @@ cards:
     answer: "80"
 
   # --- container lifecycle and termination ---
-  - id: "container-state-waiting"
+  - id: "container-state-waiting-f04"
     type: qa
     prompt: "Which container state covers pulling images or applying Secrets before the container starts?"
     answer: "Waiting"
 
-  - id: "container-state-terminated"
+  - id: "container-state-terminated-f04"
     type: fill_blank
     prompt: "A container that ran and then exited, successfully or not, is in the _____ state."
     answer: "Terminated"
 
-  - id: "restartpolicy-default"
+  - id: "restartpolicy-default-f04"
     type: qa
     prompt: "What is the default Pod restartPolicy?"
     answer: "Always"
@@ -713,17 +713,17 @@ cards:
     prompt: "Which signal does the kubelet send first to stop a container gracefully?"
     answer: "SIGTERM"
 
-  - id: "termination-grace-default"
+  - id: "termination-grace-default-f04"
     type: fill_blank
     prompt: "The default terminationGracePeriodSeconds is _____."
     answer: "30"
 
-  - id: "termination-grace-field"
+  - id: "termination-grace-field-f04"
     type: qa
     prompt: "Which Pod spec field sets how long containers get to shut down before SIGKILL?"
     answer: "terminationGracePeriodSeconds"
 
-  - id: "prestop-hook"
+  - id: "prestop-hook-f04"
     type: fill_blank
     prompt: "The _____ lifecycle hook runs before a container receives its termination signal."
     answer: "preStop"
@@ -759,7 +759,7 @@ cards:
     prompt: "Probe mechanisms are exec, httpGet, tcpSocket, and _____."
     answer: "grpc"
 
-  - id: "probe-period-default"
+  - id: "probe-period-default-f04"
     type: qa
     prompt: "What is the default probe periodSeconds?"
     answer: "10"
@@ -805,7 +805,7 @@ cards:
     prompt: "Which kubectl logs flag shows logs from the previous, crashed instance of a container? Include the leading dashes."
     answer: "--previous"
 
-  - id: "kubectl-set-image"
+  - id: "kubectl-set-image-f04"
     type: qa
     prompt: "Which kubectl subcommand changes a Deployment container's image in place?"
     answer: "kubectl set image"
@@ -840,3 +840,18 @@ cards:
     type: qa
     prompt: "What are containers called when the runtime itself runs as an unprivileged user? Answer in two words."
     answer: "rootless containers"
+
+  - id: v2-qa-runwasi
+    type: qa
+    prompt: Which containerd project provides shims for running WebAssembly workloads?
+    answer: runwasi
+
+  - id: v2-qa-wasm-select
+    type: qa
+    prompt: Which Kubernetes object selects the Wasm shim for a Pod?
+    answer: RuntimeClass
+
+  - id: v2-qa-native-sidecar
+    type: qa
+    prompt: Which restartPolicy turns an init container into a native sidecar?
+    answer: Always

@@ -139,7 +139,7 @@ cards:
   prompt: Which is a valid public Terraform Registry module source?
   options:
   - registry/vpc
-  - vpc@aws
+  - registry.io/vpc/aws/latest
   - aws:vpc
   - terraform-aws-modules/vpc/aws
   answer: terraform-aws-modules/vpc/aws
@@ -165,8 +165,8 @@ cards:
   type: multiple_choice
   prompt: Which source clones a private Git repository over SSH?
   options:
-  - ssh::example.com/net.git
   - https::example.com/net.git
+  - ssh://example.com/net.git?mod=1
   - git::ssh://git@example.com/net.git
   - git+ssh/example.com/net.git
   answer: git::ssh://git@example.com/net.git
@@ -309,7 +309,7 @@ cards:
   type: multiple_choice
   prompt: How can you select the prerelease 2.0.0-beta1 of a module?
   options:
-  - ~> 2.0
+  - ~> 2.0 constraint
   - '>= 2.0'
   - Exact version constraint
   - ?ref=beta
@@ -440,7 +440,7 @@ cards:
   - for_each
   - depends_on
   answer: lifecycle
-- id: mc-count-and-foreach
+- id: mc-count-and-foreach-f05
   type: multiple_choice
   prompt: A module block sets both count and for_each. What happens?
   options:
@@ -473,17 +473,17 @@ cards:
   options:
   - providers = { aws = aws.west }
   - provider = aws.west
-  - alias = "west"
+  - provider_alias = "aws.west"
   - aws_provider = west
   answer: providers = { aws = aws.west }
-- id: mc-configuration-aliases
+- id: mc-configuration-aliases-f05
   type: multiple_choice
   prompt: A child module expects two aliased aws configurations from its caller. What declares them?
   options:
-  - alias
+  - required_aliases
   - configuration_aliases
   - providers
-  - required_aliases
+  - module_provider_aliases
   answer: configuration_aliases
 - id: mc-legacy-module
   type: multiple_choice
@@ -562,7 +562,7 @@ cards:
   prompt: How does the public registry detect new module versions?
   options:
   - Commit messages
-  - Branch names
+  - Branches named release/*
   - Semantic version tags
   - Pull requests
   answer: Semantic version tags
@@ -701,3 +701,71 @@ cards:
   - Modules and providers
   - State snapshots
   answer: Modules only
+- id: tf-code-module-output
+  type: multiple_choice
+  prompt: |-
+    The root module contains:
+
+    module "network" {
+      source = "./network"
+    }
+
+    resource "aws_instance" "web" {
+      subnet_id = module.network.subnet_id
+    }
+
+    What must ./network define for this to work?
+  options:
+  - A local named subnet_id
+  - A variable named subnet_id
+  - A data block named subnet_id
+  - An output named subnet_id
+  answer: An output named subnet_id
+- id: tf-code-module-version-local
+  type: multiple_choice
+  prompt: |-
+    module "vpc" {
+      source  = "./modules/vpc"
+      version = "1.2.0"
+    }
+
+    What happens on terraform init?
+  options:
+  - The lock file pins the module
+  - Version 1.2.0 is downloaded
+  - The version is ignored silently
+  - 'Error: version needs a registry source'
+  answer: 'Error: version needs a registry source'
+- id: tf-tf-child-root-vars
+  type: multiple_choice
+  prompt: 'True or false: A child module can read the root module''s variables directly.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'False'
+- id: tf-ma-module-sources
+  type: multiple_choice_multiple_answer
+  prompt: Which are valid module source values? (Choose three.)
+  options:
+  - module://vpc
+  - ./modules/vpc
+  - git::https://example.com/vpc.git
+  - docker://vpc:latest
+  - terraform-aws-modules/vpc/aws
+  answer:
+  - ./modules/vpc
+  - git::https://example.com/vpc.git
+  - terraform-aws-modules/vpc/aws
+- id: tf-ma-module-args
+  type: multiple_choice_multiple_answer
+  prompt: Which arguments are valid in a module block? (Choose three.)
+  options:
+  - providers
+  - provisioner
+  - source
+  - alias
+  - version
+  answer:
+  - providers
+  - source
+  - version

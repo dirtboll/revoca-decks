@@ -443,3 +443,43 @@ cards:
     type: qa
     prompt: Which git command creates a new commit that undoes an earlier one, the usual GitOps rollback? Give the full command without arguments.
     answer: git revert
+
+  - id: v2-qa-appproject
+    type: qa
+    prompt: Which Argo CD resource limits a tenant's source repos, destinations and resource kinds?
+    answer: AppProject
+
+  - id: v2-fb-flux-sa
+    type: fill_blank
+    prompt: Flux applies a tenant's Kustomization with that tenant's permissions when spec._____ is set.
+    answer: serviceAccountName
+
+  - id: v2-fb-flux-cross-ns
+    type: fill_blank
+    prompt: The Flux flag --no-cross-namespace-_____ stops tenants from using sources in other namespaces.
+    answer: refs
+
+  - id: v2-qa-hub-access
+    type: qa
+    prompt: A hub reconciler must reach what on each spoke cluster?
+    answer: Its Kubernetes API server
+
+  - id: v2-qa-in-cluster-conn
+    type: qa
+    prompt: 'Which direction of network connection does an in-cluster pull agent need: inbound or outbound?'
+    answer: outbound
+
+  - id: v2-qa-hub-blast
+    type: qa
+    prompt: 'Which placement has the larger blast radius if compromised: one hub reconciler or one agent per cluster?'
+    answer: one hub reconciler
+
+  - id: v2-qa-hub-benefit
+    type: qa
+    prompt: 'Which placement gives a single view of every cluster: hub or per-cluster agent?'
+    answer: hub
+
+  - id: v2-fb-multitenancy
+    type: fill_blank
+    prompt: Sharing one reconciler among several teams while isolating them is called multi-_____.
+    answer: tenancy

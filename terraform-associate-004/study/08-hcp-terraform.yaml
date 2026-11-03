@@ -155,7 +155,7 @@ cards:
   type: qa
   prompt: Which HCP Terraform feature hosts private modules and providers?
   answer: Private registry
-- id: tfe-outputs
+- id: tfe-outputs-f08
   type: qa
   prompt: Which data source reads outputs from another HCP Terraform workspace without full state access?
   answer: tfe_outputs
@@ -227,7 +227,7 @@ cards:
   type: fill_blank
   prompt: HCP Terraform was previously named Terraform _____.
   answer: Cloud
-- id: tfe-self-hosted
+- id: tfe-self-hosted-f08
   type: fill_blank
   prompt: Terraform Enterprise is the self-hosted distribution of _____.
   answer: HCP Terraform
@@ -235,7 +235,7 @@ cards:
   type: qa
   prompt: Which HashiCorp product lets an organization run its own private installation of HCP Terraform?
   answer: Terraform Enterprise
-- id: hcp-acronym
+- id: hcp-acronym-f08
   type: fill_blank
   prompt: In HCP Terraform, HCP stands for HashiCorp _____ Platform.
   answer: Cloud
@@ -311,7 +311,7 @@ cards:
   type: qa
   prompt: Which workspace setting makes runs queued by run triggers apply without confirmation?
   answer: Auto-apply run triggers
-- id: working-directory
+- id: working-directory-f08
   type: fill_blank
   prompt: The Terraform _____ setting tells HCP Terraform which repository subdirectory to run Terraform in.
   answer: working directory
@@ -423,11 +423,11 @@ cards:
   type: qa
   prompt: Which cloud block argument points the CLI at a Terraform Enterprise instance instead of HCP Terraform?
   answer: hostname
-- id: cloud-hostname-default
+- id: cloud-hostname-default-f08
   type: qa
   prompt: What is the default value of the cloud block's hostname argument?
   answer: app.terraform.io
-- id: cloud-workspaces-block
+- id: cloud-workspaces-block-f08
   type: qa
   prompt: Which nested block inside the cloud block selects the workspace or workspaces to use?
   answer: workspaces
@@ -443,7 +443,7 @@ cards:
   type: qa
   prompt: Which environment variable supplies the hostname when the cloud block omits it?
   answer: TF_CLOUD_HOSTNAME
-- id: tf-workspace-env
+- id: tf-workspace-env-f08
   type: qa
   prompt: Which environment variable picks one workspace from the set matched by the cloud block's tags?
   answer: TF_WORKSPACE
@@ -811,7 +811,7 @@ cards:
   type: qa
   prompt: Which tfe_outputs attribute returns all outputs and is itself treated as sensitive?
   answer: values
-- id: remote-state-backend
+- id: remote-state-backend-f08
   type: qa
   prompt: Which backend value does terraform_remote_state use to read state from an HCP Terraform workspace?
   answer: remote
@@ -823,11 +823,11 @@ cards:
   type: fill_blank
   prompt: HCP Terraform provides state _____ automatically, so two applies cannot write the same state at once.
   answer: locking
-- id: force-unlock
+- id: force-unlock-f08
   type: qa
   prompt: Which CLI command releases a stuck state lock, including on an HCP Terraform workspace?
   answer: terraform force-unlock
-- id: refresh-only-drift
+- id: refresh-only-drift-f08
   type: qa
   prompt: Which plan mode accepts real-world drift into state without changing infrastructure? Answer with the hyphenated mode name.
   answer: refresh-only
@@ -951,7 +951,7 @@ cards:
   type: fill_blank
   prompt: An OPA policy with the _____ enforcement level only warns when it fails.
   answer: advisory
-- id: opa-acronym
+- id: opa-acronym-f08
   type: qa
   prompt: What does OPA stand for?
   answer: Open Policy Agent
@@ -979,7 +979,7 @@ cards:
   type: fill_blank
   prompt: You can download Sentinel _____ data from a run to test policies locally against realistic input.
   answer: mock
-- id: policy-as-code
+- id: policy-as-code-f08
   type: qa
   prompt: What is the practice of writing organizational rules, such as required tags, as code that runs are checked against?
   answer: Policy as code

@@ -214,7 +214,7 @@ cards:
     prompt: "Which component adds nodes when Pods cannot be scheduled and removes underused nodes? Answer with two words."
     answer: "Cluster Autoscaler"
 
-  - id: "karpenter"
+  - id: "karpenter-f12"
     type: qa
     prompt: "Which open source node autoscaler, originally built by AWS, provisions right-sized nodes directly for pending Pods?"
     answer: "Karpenter"
@@ -329,7 +329,7 @@ cards:
     prompt: "Which CNCF graduated project is the default cluster DNS server in Kubernetes?"
     answer: "CoreDNS"
 
-  - id: "opa-rego"
+  - id: "opa-rego-f12"
     type: fill_blank
     prompt: "Open Policy Agent policies are written in the _____ language."
     answer: "Rego"
@@ -349,7 +349,7 @@ cards:
     prompt: "Which CNCF graduated project orchestrates Ceph storage on Kubernetes?"
     answer: "Rook"
 
-  - id: "vitess"
+  - id: "vitess-f12"
     type: qa
     prompt: "Which CNCF graduated project horizontally scales MySQL?"
     answer: "Vitess"
@@ -369,7 +369,7 @@ cards:
     prompt: "SPIFFE stands for Secure Production Identity Framework for _____."
     answer: "Everyone"
 
-  - id: "cert-manager"
+  - id: "cert-manager-f12"
     type: qa
     prompt: "Which CNCF project automates issuing and renewing TLS certificates in Kubernetes?"
     answer: "cert-manager"
@@ -384,7 +384,7 @@ cards:
     prompt: "What practice brings financial accountability to variable cloud spending across engineering and finance?"
     answer: "FinOps"
 
-  - id: "opencost"
+  - id: "opencost-f12"
     type: qa
     prompt: "Which CNCF project measures and allocates Kubernetes costs?"
     answer: "OpenCost"

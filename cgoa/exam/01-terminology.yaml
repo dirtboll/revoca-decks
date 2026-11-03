@@ -64,7 +64,7 @@ cards:
     prompt: Which item may desired state include despite excluding persistent data?
     options:
       - Database contents
-      - User uploads
+      - Cached query result sets
       - Data access credentials
       - Transaction logs
     answer: Data access credentials
@@ -143,7 +143,7 @@ cards:
     type: multiple_choice
     prompt: What is the status of Git under the GitOps principles?
     options:
-      - Mandatory
+      - Mandatory for every agent
       - Forbidden
       - Canonical but optional
       - Sufficient alone
@@ -155,7 +155,7 @@ cards:
     options:
       - Slack notifications
       - Review comments
-      - Commit history
+      - Approvals logged by reviewers
       - Effects of previous attempts
     answer: Effects of previous attempts
 
@@ -173,7 +173,7 @@ cards:
     type: multiple_choice
     prompt: What is GitOps rollback?
     options:
-      - Run kubectl undo
+      - Patch live objects by hand
       - Restore a prior desired version
       - Restore a disk snapshot
       - Delete the namespace
@@ -233,7 +233,7 @@ cards:
     type: multiple_choice
     prompt: Which property is NOT implied by "continuous" in OpenGitOps?
     options:
-      - Ongoing
+      - Ongoing over time
       - Repeated
       - Recurring
       - Instantaneous
@@ -266,7 +266,7 @@ cards:
       - A declarative format
       - Version history
       - Continuous reconciliation
-      - Access control
+      - A versioned manifest repository
     answer: Continuous reconciliation
 
   - id: ex-term-continuous-loop-name
@@ -344,7 +344,7 @@ cards:
     prompt: What does a declarative description leave out?
     options:
       - The desired state
-      - Resource names
+      - The target end state itself
       - Procedures to reach the state
       - Configuration values
     answer: Procedures to reach the state
@@ -354,7 +354,7 @@ cards:
     prompt: Systems recreated from desired state should be what?
     options:
       - Byte-for-byte identical
-      - Data-identical
+      - Identical including runtime data
       - Independently versioned
       - Behaviourally indistinguishable
     answer: Behaviourally indistinguishable
@@ -364,7 +364,7 @@ cards:
     prompt: Which item can belong to desired state?
     options:
       - Backup tool configuration
-      - Database rows
+      - Rows in the orders table
       - Uploaded user files
       - Queued messages
     answer: Backup tool configuration
@@ -373,7 +373,7 @@ cards:
     type: multiple_choice
     prompt: Which item is NOT part of desired state?
     options:
-      - Replica count
+      - Memory and CPU requests
       - Generated pod names
       - Container image
       - Resource limits
@@ -433,7 +433,7 @@ cards:
     type: multiple_choice
     prompt: Which field increments when an object's spec changes?
     options:
-      - status.phase
+      - metadata.resourceVersion
       - metadata.uid
       - spec.replicas
       - metadata.generation
@@ -566,7 +566,7 @@ cards:
       - Compares Git with live state
       - Applies manifests
       - Deletes orphans
-      - Rolls back
+      - Applies Git state to the cluster
     answer: Compares Git with live state
 
   - id: ex-term-argocd-controller
@@ -576,7 +576,7 @@ cards:
       - Repo server
       - Application controller
       - API server
-      - Dex
+      - Repository server cache
     answer: Application controller
 
   - id: ex-term-flux-kustomize-controller
@@ -595,7 +595,7 @@ cards:
     options:
       - Drift from a manual edit
       - A nightly cron job
-      - A change ticket
+      - A scheduled weekly sync window
       - Divergence from the new desired state
     answer: Divergence from the new desired state
 
@@ -634,7 +634,7 @@ cards:
     prompt: Which Flux field sets the delay before retrying a failed reconcile?
     options:
       - interval
-      - timeout
+      - reconcileTimeout
       - backoff
       - retryInterval
     answer: retryInterval
@@ -646,7 +646,7 @@ cards:
       - Feedback and prior attempts
       - Ticket priority
       - Commit authorship
-      - Image size
+      - Who approved the last merge
     answer: Feedback and prior attempts
 
   - id: ex-term-operator
@@ -674,7 +674,7 @@ cards:
     prompt: What do runtime environments consist of?
     options:
       - Git repositories
-      - CI runners
+      - Developer laptops and IDEs
       - Developer laptops
       - Resources under management
     answer: Resources under management
@@ -695,7 +695,7 @@ cards:
     options:
       - Only Git repositories
       - Repositories, deployments, runtimes
-      - Only CI jobs
+      - Only container image tags
       - Only container images
     answer: Repositories, deployments, runtimes
 
@@ -804,7 +804,7 @@ cards:
     prompt: Which action breaks complete version history?
     options:
       - Force-pushing rewritten history
-      - git revert
+      - Reverting a commit with git revert
       - Merging a pull request
       - Tagging a release
     answer: Force-pushing rewritten history
@@ -853,7 +853,7 @@ cards:
     type: multiple_choice
     prompt: An auditor asks who changed production config last month. What answers this?
     options:
-      - Pod logs
+      - Container stdout logs on nodes
       - State store version history
       - Node metrics
       - Image cache
@@ -913,7 +913,7 @@ cards:
     type: multiple_choice
     prompt: Which is an open-loop process?
     options:
-      - Argo CD self-heal
+      - A controller-based Flux sync
       - Flux reconciliation
       - A Kubernetes controller
       - A fire-and-forget deploy script
@@ -1033,7 +1033,7 @@ cards:
     type: multiple_choice
     prompt: Why would argocd app rollback be refused?
     options:
-      - The repo is public
+      - The application is Healthy now
       - The app is Healthy
       - The app has labels
       - Automated sync is enabled
@@ -1113,7 +1113,7 @@ cards:
     type: multiple_choice
     prompt: Which project defines the GitOps principles?
     options:
-      - Argo
+      - CNCF TAG Security
       - Flux
       - Tekton
       - OpenGitOps
@@ -1133,7 +1133,7 @@ cards:
     type: multiple_choice
     prompt: Where does the agent run in pull-based GitOps?
     options:
-      - In the CI runner
+      - Inside the CI pipeline runner
       - Inside the target environment
       - On a developer laptop
       - On the Git server
@@ -1153,7 +1153,7 @@ cards:
     type: multiple_choice
     prompt: Flux gets a Git webhook and then fetches the repo itself. Which model is this?
     options:
-      - Pure push
+      - Push, initiated by the CI job
       - Manual deployment
       - Imperative push
       - Pull, triggered by an event
@@ -1184,7 +1184,7 @@ cards:
     prompt: What does OCI stand for?
     options:
       - Open Cloud Interface
-      - Open Compute Index
+      - Open Container Interface
       - Open Container Initiative
       - Open Cluster Image
     answer: Open Container Initiative
@@ -1198,3 +1198,49 @@ cards:
       - Pet infrastructure
       - Immutable infrastructure
     answer: Immutable infrastructure
+
+  - id: v2-tf-continuous-instant
+    type: multiple_choice
+    prompt: 'True or false: In OpenGitOps, "continuous" means changes are applied instantly.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'False'
+
+  - id: v2-tf-db-desired
+    type: multiple_choice
+    prompt: 'True or false: Database contents are part of a system''s desired state.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'False'
+
+  - id: v2-tf-revert-rollback
+    type: multiple_choice
+    prompt: 'True or false: Reverting a commit in the state store is a valid GitOps rollback.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-tf-drift-manual-only
+    type: multiple_choice
+    prompt: 'True or false: State drift can only be caused by manual edits.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'False'
+
+  - id: v2-ma-desired-state
+    type: multiple_choice_multiple_answer
+    prompt: Which belong in a cluster's desired state? (Choose three.)
+    options:
+    - Database rows
+    - User-uploaded files
+    - Deployment specs
+    - RBAC roles
+    - Ingress rules
+    answer:
+    - Deployment specs
+    - RBAC roles
+    - Ingress rules

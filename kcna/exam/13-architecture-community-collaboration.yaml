@@ -35,7 +35,7 @@ cards:
     options:
       - "Contributor ladder"
       - "Release team"
-      - "OWNERS file"
+      - Kubernetes Enhancement Proposal
       - "KEP process"
     answer: "Contributor ladder"
 
@@ -139,7 +139,7 @@ cards:
       - "Microsoft"
     answer: "Google"
 
-  - id: "x-borg"
+  - id: "x-borg-f13"
     type: multiple_choice
     prompt: "Kubernetes drew on lessons from which internal Google system?"
     options:
@@ -149,7 +149,7 @@ cards:
       - "Nomad"
     answer: "Borg"
 
-  - id: "x-first-graduated"
+  - id: "x-first-graduated-f13"
     type: multiple_choice
     prompt: "Which was the first CNCF project to graduate?"
     options:
@@ -173,7 +173,7 @@ cards:
     type: multiple_choice
     prompt: "What does the 8 in K8s represent?"
     options:
-      - "Version 8"
+      - Eight core components
       - "Eight omitted letters"
       - "Eight components"
       - "Eight founders"
@@ -206,7 +206,7 @@ cards:
       - "Kubernetes Steering Committee"
       - "CNCF Governing Board"
       - "SIG Architecture"
-      - "Release Team"
+      - Release Team
     answer: "Kubernetes Steering Committee"
 
   - id: "x-tag-meaning"
@@ -245,7 +245,7 @@ cards:
     options:
       - "SIG Cluster Lifecycle"
       - "SIG Node"
-      - "SIG CLI"
+      - SIG CLI
       - "SIG Apps"
     answer: "SIG Cluster Lifecycle"
 
@@ -314,7 +314,7 @@ cards:
     prompt: "A CRD validation enhancement belongs to which SIG?"
     options:
       - "SIG Apps"
-      - "SIG CLI"
+      - SIG CLI
       - "SIG Auth"
       - "SIG API Machinery"
     answer: "SIG API Machinery"
@@ -333,7 +333,7 @@ cards:
     type: multiple_choice
     prompt: "Which SIG runs the contributor guide and mentoring programs?"
     options:
-      - "SIG Docs"
+      - SIG Docs
       - "SIG Contributor Experience"
       - "SIG Release"
       - "SIG Architecture"
@@ -456,7 +456,7 @@ cards:
       - "Reviewer"
       - "Subproject owner"
       - "Approver"
-      - "Member"
+      - Member
     answer: "Subproject owner"
 
   - id: "x-dco-requirement"
@@ -464,7 +464,7 @@ cards:
     prompt: "A project requires DCO. What must each commit include?"
     options:
       - "A GPG signature"
-      - "A CLA link"
+      - A CLA link
       - "A Signed-off-by line"
       - "A ticket number"
     answer: "A Signed-off-by line"
@@ -503,7 +503,7 @@ cards:
     type: multiple_choice
     prompt: "Which KEP review checks monitoring, scalability, and rollback readiness?"
     options:
-      - "API review"
+      - API review
       - "Docs review"
       - "Production Readiness Review"
       - "Release notes review"
@@ -513,8 +513,8 @@ cards:
     type: multiple_choice
     prompt: "A KEP missed enhancement freeze but is critical. What can its owner file?"
     options:
-      - "A new KEP"
-      - "A patch release"
+      - A patch release
+      - A new KEP
       - "A feature gate"
       - "An exception request"
     answer: "An exception request"
@@ -529,17 +529,17 @@ cards:
       - "Alpha graduation"
     answer: "Code freeze"
 
-  - id: "x-release-cadence"
+  - id: "x-release-cadence-f13"
     type: multiple_choice
     prompt: "About how often does Kubernetes ship a new minor release?"
     options:
-      - "Every month"
+      - Twice a year
       - "Three times a year"
-      - "Twice a year"
+      - Every month
       - "Once a year"
     answer: "Three times a year"
 
-  - id: "x-supported-branches"
+  - id: "x-supported-branches-f13"
     type: multiple_choice
     prompt: "For how many recent minor releases does Kubernetes maintain release branches?"
     options:
@@ -595,18 +595,18 @@ cards:
     options:
       - "SLSA Level 4"
       - "ISO 27001"
-      - "SOC 2"
+      - SOC 2
       - "OpenSSF Best Practices"
     answer: "OpenSSF Best Practices"
 
-  - id: "x-graduation-audit"
+  - id: "x-graduation-audit-f13"
     type: multiple_choice
     prompt: "Which audit must a CNCF project complete before graduating?"
     options:
       - "Third-party security audit"
       - "Financial audit"
       - "Trademark audit"
-      - "No audit"
+      - No audit
     answer: "Third-party security audit"
 
   - id: "x-vendor-neutral"
@@ -629,7 +629,7 @@ cards:
       - "Benevolent dictator"
     answer: "Lazy consensus"
 
-  - id: "x-landscape"
+  - id: "x-landscape-f13"
     type: multiple_choice
     prompt: "You need to find projects in the service mesh category. Which CNCF resource helps?"
     options:
@@ -653,13 +653,13 @@ cards:
     type: multiple_choice
     prompt: "A team builds a self-service internal developer platform. Which discipline is this?"
     options:
-      - "FinOps"
+      - FinOps practice
       - "Platform engineering"
       - "Site design"
       - "QA testing"
     answer: "Platform engineering"
 
-  - id: "x-finops"
+  - id: "x-finops-f13"
     type: multiple_choice
     prompt: "Leadership wants each team accountable for its cloud costs. Which practice fits?"
     options:
@@ -708,3 +708,89 @@ cards:
       - "kubernetes/community"
       - "kubernetes/website"
     answer: "kubernetes/community"
+
+  - id: v2-tf-kubelet-newer
+    type: multiple_choice
+    prompt: 'True or false: A kubelet may run a newer minor version than the kube-apiserver.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'False'
+
+  - id: v2-tf-kubectl-skew
+    type: multiple_choice
+    prompt: 'True or false: kubectl is supported within one minor version (older or newer) of the kube-apiserver.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-tf-release-cadence
+    type: multiple_choice
+    prompt: 'True or false: Kubernetes ships about three minor releases per year.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-ma-version-skew
+    type: multiple_choice_multiple_answer
+    prompt: Which follow the Kubernetes version skew policy? (Choose two.)
+    options:
+    - kubelet up to three minors older than the API server
+    - kube-scheduler two minors newer than the API server
+    - kubectl one minor older than the API server
+    - kubelet one minor newer than the API server
+    answer:
+    - kubelet up to three minors older than the API server
+    - kubectl one minor older than the API server
+
+  - id: v2-mc-kubelet-skew
+    type: multiple_choice
+    prompt: The kube-apiserver runs 1.35. What is the oldest kubelet minor version it supports?
+    options:
+    - '1.31'
+    - '1.34'
+    - '1.33'
+    - '1.32'
+    answer: '1.32'
+
+  - id: v2-mc-upgrade-order
+    type: multiple_choice
+    prompt: In what order should you upgrade a cluster?
+    options:
+    - All components at once
+    - kubectl first, then nodes
+    - Nodes first, then control plane
+    - Control plane first, then nodes
+    answer: Control plane first, then nodes
+
+  - id: v2-mc-scheduler-skew
+    type: multiple_choice
+    prompt: Which kube-scheduler version is supported with a 1.35 kube-apiserver?
+    options:
+    - '1.34'
+    - '1.32'
+    - '1.33'
+    - '1.36'
+    answer: '1.34'
+
+  - id: v2-mc-supported-branches
+    type: multiple_choice
+    prompt: How many recent minor releases does the Kubernetes project maintain with patches?
+    options:
+    - Two
+    - One
+    - Three
+    - Five
+    answer: Three
+
+  - id: v2-mc-patch-support
+    type: multiple_choice
+    prompt: Roughly how long does a Kubernetes minor release get patch support?
+    options:
+    - About three months
+    - About five years
+    - About three years
+    - About one year
+    answer: About one year

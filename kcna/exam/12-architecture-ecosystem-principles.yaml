@@ -33,7 +33,7 @@ cards:
     type: multiple_choice
     prompt: "Which CNCF body provides technical oversight of projects?"
     options:
-      - "Governing Board"
+      - CNCF Governing Board
       - "End User Community"
       - "Technical Oversight Committee"
       - "Marketing Committee"
@@ -79,7 +79,7 @@ cards:
       - "Minikube"
     answer: "K3s"
 
-  - id: "x-harbor"
+  - id: "x-harbor-f12"
     type: multiple_choice
     prompt: "Which project provides a container registry with scanning and replication?"
     options:
@@ -149,7 +149,7 @@ cards:
       - "Manual scaling"
     answer: "Horizontal scaling"
 
-  - id: "x-vpa"
+  - id: "x-vpa-f12"
     type: multiple_choice
     prompt: "Which autoscaler adjusts container CPU and memory requests?"
     options:
@@ -159,7 +159,7 @@ cards:
       - "Vertical Pod Autoscaler"
     answer: "Vertical Pod Autoscaler"
 
-  - id: "x-cluster-autoscaler"
+  - id: "x-cluster-autoscaler-f12"
     type: multiple_choice
     prompt: "Pods are Pending because every node is full. Which component adds nodes?"
     options:
@@ -175,7 +175,7 @@ cards:
     options:
       - "CoreDNS"
       - "metrics-server"
-      - "etcd"
+      - etcd
       - "kube-proxy"
     answer: "metrics-server"
 
@@ -233,7 +233,7 @@ cards:
     type: multiple_choice
     prompt: "Which body defines the container image and runtime specifications?"
     options:
-      - "IETF"
+      - Cloud Native Computing Foundation
       - "CNCF TOC"
       - "Open Container Initiative"
       - "Docker Inc."
@@ -269,7 +269,7 @@ cards:
       - "OCI"
     answer: "CSI"
 
-  - id: "x-runc"
+  - id: "x-runc-f12"
     type: multiple_choice
     prompt: "Which is the OCI reference low-level container runtime?"
     options:
@@ -286,7 +286,7 @@ cards:
       - "Runtime Spec"
       - "Bundle Spec"
       - "Distribution Spec"
-      - "Image Spec"
+      - Image Spec
     answer: "Distribution Spec"
 
   - id: "x-gateway-api"
@@ -319,7 +319,7 @@ cards:
       - "Traefik"
     answer: "Envoy"
 
-  - id: "x-linkerd"
+  - id: "x-linkerd-f12"
     type: multiple_choice
     prompt: "Which CNCF graduated service mesh uses its own Rust micro-proxy?"
     options:
@@ -393,13 +393,13 @@ cards:
     type: multiple_choice
     prompt: "Which CNCF graduated policy engine uses the Rego language?"
     options:
-      - "Falco"
+      - Kyverno
       - "Open Policy Agent"
       - "SPIRE"
-      - "Kyverno"
+      - Falco
     answer: "Open Policy Agent"
 
-  - id: "x-falco"
+  - id: "x-falco-f12"
     type: multiple_choice
     prompt: "Which project detects anomalous syscalls in running containers?"
     options:
@@ -419,7 +419,7 @@ cards:
       - "Calico"
     answer: "Cilium"
 
-  - id: "x-rook"
+  - id: "x-rook-f12"
     type: multiple_choice
     prompt: "Which project runs Ceph storage on Kubernetes?"
     options:
@@ -486,7 +486,7 @@ cards:
       - "You edit etcd directly"
       - "You list ordered commands"
       - "You specify the desired end state"
-      - "You SSH to each node"
+      - You list the ordered commands to run
     answer: "You specify the desired end state"
 
   - id: "x-circuit-breaker"
@@ -499,13 +499,13 @@ cards:
       - "Sticky session"
     answer: "Circuit breaker"
 
-  - id: "x-cert-manager"
+  - id: "x-cert-manager-f12"
     type: multiple_choice
     prompt: "Which project automates TLS certificate issuance and renewal in clusters?"
     options:
       - "Harbor"
       - "cert-manager"
-      - "SPIRE"
+      - SPIRE
       - "Vault"
     answer: "cert-manager"
 
@@ -513,7 +513,7 @@ cards:
     type: multiple_choice
     prompt: "Why do cloud native designs prefer stateless services?"
     options:
-      - "They never crash"
+      - They never crash under load
       - "They need no network"
       - "They avoid containers"
       - "Any replica can serve any request"
@@ -528,3 +528,39 @@ cards:
       - "Observability"
       - "Immutability"
     answer: "Self-healing"
+
+  - id: v2-tf-sandbox-graduated
+    type: multiple_choice
+    prompt: 'True or false: A CNCF Sandbox project has the same maturity as a Graduated project.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'False'
+
+  - id: v2-ma-graduated
+    type: multiple_choice_multiple_answer
+    prompt: Which are CNCF Graduated projects? (Choose three.)
+    options:
+    - Helm
+    - Docker Swarm
+    - Prometheus
+    - Envoy
+    - Terraform
+    answer:
+    - Helm
+    - Prometheus
+    - Envoy
+
+  - id: v2-ma-maturity
+    type: multiple_choice_multiple_answer
+    prompt: Which are CNCF project maturity levels? (Choose three.)
+    options:
+    - Beta
+    - Sandbox
+    - Incubating
+    - Stable
+    - Graduated
+    answer:
+    - Sandbox
+    - Incubating
+    - Graduated

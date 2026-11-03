@@ -31,7 +31,7 @@ cards:
   prompt: With plan -detailed-exitcode, what does exit code 2 mean?
   options:
   - No changes
-  - Error
+  - Plan errored
   - Changes pending
   - Lock held
   answer: Changes pending
@@ -105,7 +105,7 @@ cards:
   - Plan only
   - Apply only
   - Plan and apply
-  - Neither
+  - Only refresh-only runs
   answer: Plan and apply
 - id: mc-refresh-false
   type: multiple_choice
@@ -192,10 +192,10 @@ cards:
   type: multiple_choice
   prompt: CI must fail if init would change the dependency lock file. Which option?
   options:
-  - -upgrade
+  - -get=false
   - -lockfile=readonly
   - -lock=false
-  - -get=false
+  - -reconfigure
   answer: -lockfile=readonly
 - id: mc-init-dotdir
   type: multiple_choice
@@ -246,7 +246,7 @@ cards:
   type: multiple_choice
   prompt: terraform validate fails because a required provider is missing. What is the likely cause?
   options:
-  - Syntax error
+  - Syntax error in HCL
   - State is locked
   - No credentials
   - Directory not initialized
@@ -319,7 +319,7 @@ cards:
   prompt: Why does an attribute appear as (known after apply)?
   options:
   - It is marked sensitive
-  - It is deprecated
+  - The value is ephemeral
   - Refresh was disabled
   - Provider sets it at creation
   answer: Provider sets it at creation
@@ -338,7 +338,7 @@ cards:
   options:
   - Changes pending
   - Success, no changes
-  - Plan failed
+  - Lock acquisition failed
   - Drift detected
   answer: Success, no changes
 - id: mc-plan-show
@@ -447,7 +447,7 @@ cards:
   - prod.tfvars
   - prod.auto.tfvars
   - vars.tfvars
-  - prod.vars
+  - terraform.tfvars.prod
   answer: prod.auto.tfvars
 - id: mc-var-file-repeat
   type: multiple_choice
@@ -755,3 +755,50 @@ cards:
   - terraform verify
   - terraform test
   answer: terraform test
+- id: tf-tf-fmt-writes
+  type: multiple_choice
+  prompt: 'True or false: terraform fmt rewrites files in place by default.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'True'
+- id: tf-tf-validate-remote
+  type: multiple_choice
+  prompt: 'True or false: terraform validate checks that remote resources exist.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'False'
+- id: tf-tf-destroy-alias
+  type: multiple_choice
+  prompt: 'True or false: terraform destroy is equivalent to terraform apply -destroy.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'True'
+- id: tf-ma-init-does
+  type: multiple_choice_multiple_answer
+  prompt: What does terraform init do? (Choose three.)
+  options:
+  - Formats configuration files
+  - Installs required providers
+  - Creates planned resources
+  - Initializes the backend
+  - Downloads referenced modules
+  answer:
+  - Installs required providers
+  - Initializes the backend
+  - Downloads referenced modules
+- id: tf-ma-replace-causes
+  type: multiple_choice_multiple_answer
+  prompt: Which can cause Terraform to replace a resource? (Choose three.)
+  options:
+  - Running apply with -replace
+  - A change listed in replace_triggered_by
+  - Adding a new output
+  - Running terraform fmt
+  - Changing an attribute that forces replacement
+  answer:
+  - Running apply with -replace
+  - A change listed in replace_triggered_by
+  - Changing an attribute that forces replacement

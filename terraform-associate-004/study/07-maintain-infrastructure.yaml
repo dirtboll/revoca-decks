@@ -47,7 +47,7 @@ cards:
   type: fill_blank
   prompt: The command _____ stops tracking a resource without destroying it.
   answer: terraform state rm
-- id: state-pull
+- id: state-pull-f07
   type: qa
   prompt: Which command prints the current state to stdout?
   answer: terraform state pull
@@ -115,7 +115,7 @@ cards:
   type: qa
   prompt: Can import for_each be used with -generate-config-out?
   answer: 'No'
-- id: output-command
+- id: output-command-f07
   type: qa
   prompt: Which command prints root module output values?
   answer: terraform output
@@ -127,7 +127,7 @@ cards:
   type: qa
   prompt: Which command shows human-readable state or plan data?
   answer: terraform show
-- id: show-json
+- id: show-json-f07
   type: qa
   prompt: Which terraform show flag prints machine-readable JSON?
   answer: -json
@@ -167,7 +167,7 @@ cards:
   type: fill_blank
   prompt: To import into a resource configured with an alias such as aws.west, set the import block's _____ meta-argument.
   answer: provider
-- id: import-block-version
+- id: import-block-version-f07
   type: fill_blank
   prompt: Import blocks were introduced in Terraform _____.
   answer: '1.5'
@@ -347,7 +347,7 @@ cards:
   type: qa
   prompt: Which top-level key in terraform show -json output gives the JSON format's version?
   answer: format_version
-- id: state-dry-run
+- id: state-dry-run-f07
   type: fill_blank
   prompt: Add _____ to terraform state mv to preview the move without changing state.
   answer: -dry-run
@@ -383,19 +383,19 @@ cards:
   type: fill_blank
   prompt: terraform state rm module.legacy removes _____ resources in that module from state.
   answer: all
-- id: state-push-force
+- id: state-push-force-f07
   type: fill_blank
   prompt: terraform state push _____ skips the lineage and serial safety checks.
   answer: -force
-- id: state-push-serial
+- id: state-push-serial-f07
   type: fill_blank
   prompt: terraform state push refuses to overwrite remote state when the lineage differs or the remote _____ is higher.
   answer: serial
-- id: state-lineage
+- id: state-lineage-f07
   type: fill_blank
   prompt: Every version of one state's history shares the same _____ value.
   answer: lineage
-- id: state-serial
+- id: state-serial-f07
   type: fill_blank
   prompt: The state _____ number increases each time a new state version is written.
   answer: serial
@@ -435,7 +435,7 @@ cards:
   type: qa
   prompt: terraform output -raw supports only primitive values. Which flag should you use for a map output? Include the leading dash.
   answer: -json
-- id: output-sensitive-listing
+- id: output-sensitive-listing-f07
   type: qa
   prompt: How does plain terraform output display a sensitive output in its listing?
   answer: <sensitive>
@@ -451,15 +451,15 @@ cards:
   type: qa
   prompt: Which command typed at the terraform console prompt leaves the console?
   answer: exit
-- id: providers-command
+- id: providers-command-f07
   type: qa
   prompt: Which command lists the providers required by the configuration and its modules?
   answer: terraform providers
-- id: providers-schema
+- id: providers-schema-f07
   type: fill_blank
   prompt: terraform providers _____ -json prints provider schemas.
   answer: schema
-- id: version-command
+- id: version-command-f07
   type: qa
   prompt: Which command prints the Terraform CLI version and the versions of installed providers?
   answer: terraform version
@@ -563,15 +563,15 @@ cards:
   type: fill_blank
   prompt: Setting the environment variable _____=0 disables interactive input prompts.
   answer: TF_INPUT
-- id: tf-cli-args
+- id: tf-cli-args-f07
   type: qa
   prompt: Which environment variable adds extra default arguments to every terraform command?
   answer: TF_CLI_ARGS
-- id: tf-cli-args-plan
+- id: tf-cli-args-plan-f07
   type: qa
   prompt: Which environment variable adds default arguments only to terraform plan?
   answer: TF_CLI_ARGS_plan
-- id: tf-data-dir
+- id: tf-data-dir-f07
   type: fill_blank
   prompt: Set _____ to store per-directory data somewhere other than .terraform.
   answer: TF_DATA_DIR
@@ -579,7 +579,7 @@ cards:
   type: qa
   prompt: Which environment variable selects a CLI workspace without running terraform workspace select?
   answer: TF_WORKSPACE
-- id: tf-in-automation
+- id: tf-in-automation-f07
   type: qa
   prompt: Which environment variable, set to any non-empty value, removes hints about next commands for automated runs?
   answer: TF_IN_AUTOMATION

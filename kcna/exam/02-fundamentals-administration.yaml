@@ -14,8 +14,8 @@ cards:
     prompt: "Which object grants a ClusterRole to a subject across the whole cluster?"
     options:
       - "ClusterRoleBinding"
-      - "RoleBinding"
-      - "Role"
+      - Role in kube-system
+      - RoleBinding
       - "NetworkPolicy"
     answer: "ClusterRoleBinding"
 
@@ -23,7 +23,7 @@ cards:
     type: multiple_choice
     prompt: "Which identity object do Pods use to authenticate to the API server?"
     options:
-      - "User"
+      - User
       - "ServiceAccount"
       - "Group"
       - "Role"
@@ -43,7 +43,7 @@ cards:
     type: multiple_choice
     prompt: "What does kubectl cordon do?"
     options:
-      - "Evicts all Pods"
+      - Evicts Pods, keeps them stopped
       - "Deletes the node"
       - "Unschedulable, no eviction"
       - "Restarts kubelet"
@@ -54,7 +54,7 @@ cards:
     prompt: "Why run kubectl drain on a node?"
     options:
       - "Evict Pods for maintenance"
-      - "Add a taint"
+      - Add a NoExecute taint only
       - "Upgrade runtime"
       - "Scale node pool"
     answer: "Evict Pods for maintenance"
@@ -105,7 +105,7 @@ cards:
     options:
       - "Per-container only"
       - "Node capacity"
-      - "PV size only"
+      - Per-container defaults only
       - "Namespace total consumption"
     answer: "Namespace total consumption"
 
@@ -116,7 +116,7 @@ cards:
       - "Namespace total quota"
       - "Node allocatable capacity"
       - "Per-container defaults and limits"
-      - "Service port range"
+      - Namespace total consumption caps
     answer: "Per-container defaults and limits"
 
   - id: "x-etcd-quorum"
@@ -139,7 +139,7 @@ cards:
       - "kube-proxy"
     answer: "Cluster Autoscaler"
 
-  - id: "x-admission-order"
+  - id: "x-admission-order-f02"
     type: multiple_choice
     prompt: "When does admission control run on an API request?"
     options:
@@ -219,7 +219,7 @@ cards:
       - "kubectl apply -f"
     answer: "kubectl apply -k"
 
-  - id: "x-explain"
+  - id: "x-explain-f02"
     type: multiple_choice
     prompt: "Which command shows documentation for a resource field?"
     options:
@@ -236,7 +236,7 @@ cards:
       - "--selector"
       - "--filter"
       - "--field-selector"
-      - "--where"
+      - --where
     answer: "--field-selector"
 
   - id: "x-top-node"
@@ -249,7 +249,7 @@ cards:
       - "kubectl get node"
     answer: "kubectl top node"
 
-  - id: "x-rollout-restart"
+  - id: "x-rollout-restart-f02"
     type: multiple_choice
     prompt: "Which command restarts a Deployment's Pods without a manifest change?"
     options:
@@ -293,13 +293,13 @@ cards:
     type: multiple_choice
     prompt: "Every command in the current context should default to the dev namespace. Which command?"
     options:
-      - "kubectl namespace dev"
+      - kubectl config use-context dev --namespace=dev
       - "kubectl config set-context --current --namespace=dev"
       - "kubectl config use-namespace dev"
       - "kubectl set namespace dev"
     answer: "kubectl config set-context --current --namespace=dev"
 
-  - id: "x-current-context"
+  - id: "x-current-context-f02"
     type: multiple_choice
     prompt: "Which command prints only the active context name?"
     options:
@@ -309,7 +309,7 @@ cards:
       - "kubectl cluster-info"
     answer: "kubectl config current-context"
 
-  - id: "x-kube-public"
+  - id: "x-kube-public-f02"
     type: multiple_choice
     prompt: "Which namespace is readable by unauthenticated clients and holds the cluster-info ConfigMap in kubeadm clusters?"
     options:
@@ -326,10 +326,10 @@ cards:
       - "kube-node-lease"
       - "kube-system"
       - "kube-public"
-      - "default"
+      - default
     answer: "kube-node-lease"
 
-  - id: "x-cluster-scoped"
+  - id: "x-cluster-scoped-f02"
     type: multiple_choice
     prompt: "Which resource is cluster-scoped?"
     options:
@@ -339,7 +339,7 @@ cards:
       - "Role"
     answer: "PersistentVolume"
 
-  - id: "x-namespaced"
+  - id: "x-namespaced-f02"
     type: multiple_choice
     prompt: "Which resource is namespaced?"
     options:
@@ -353,13 +353,13 @@ cards:
     type: multiple_choice
     prompt: "How do you list only the cluster-scoped resource types?"
     options:
-      - "kubectl get all -A"
+      - kubectl get all --all-namespaces --cluster
       - "kubectl api-versions"
       - "kubectl get namespaces"
       - "kubectl api-resources --namespaced=false"
     answer: "kubectl api-resources --namespaced=false"
 
-  - id: "x-all-namespaces"
+  - id: "x-all-namespaces-f02"
     type: multiple_choice
     prompt: "You need to list Pods from every namespace. Which flag?"
     options:
@@ -389,7 +389,7 @@ cards:
       - "kubectl label pod web --remove env"
     answer: "kubectl label pod web env-"
 
-  - id: "x-label-overwrite"
+  - id: "x-label-overwrite-f02"
     type: multiple_choice
     prompt: "kubectl label fails because the env key already has a value. Which flag lets you change it?"
     options:
@@ -404,12 +404,12 @@ cards:
     prompt: "Which label selector is set-based?"
     options:
       - "env in (prod, qa)"
-      - "env=prod"
-      - "env!=prod"
+      - env!=prod
+      - env=prod
       - "env==prod"
     answer: "env in (prod, qa)"
 
-  - id: "x-annotation-use"
+  - id: "x-annotation-use-f02"
     type: multiple_choice
     prompt: "A team wants to attach a build URL to a Deployment that no selector will ever match. Where should it go?"
     options:
@@ -429,11 +429,11 @@ cards:
       - "-o table"
     answer: "-o wide"
 
-  - id: "x-jsonpath"
+  - id: "x-jsonpath-f02"
     type: multiple_choice
     prompt: "A script needs only a Pod's IP address. Which output option fits?"
     options:
-      - "-o wide"
+      - -o custom-columns-file=ip.txt
       - "-o name"
       - "--show-labels"
       - "-o jsonpath={.status.podIP}"
@@ -456,7 +456,7 @@ cards:
       - "--order=age"
       - "--sort-by=.metadata.creationTimestamp"
       - "--sort age"
-      - "-o sorted"
+      - --sort-by=.status.startTime --reverse
     answer: "--sort-by=.metadata.creationTimestamp"
 
   - id: "x-dry-run-client"
@@ -486,7 +486,7 @@ cards:
       - "kubectl create deployment web --image=nginx"
       - "kubectl apply -f web.yaml"
       - "kubectl apply -k overlays/prod"
-      - "kubectl diff -f web.yaml"
+      - kubectl apply -f deploy/web-deployment.yaml
     answer: "kubectl create deployment web --image=nginx"
 
   - id: "x-declarative-benefit"
@@ -496,14 +496,14 @@ cards:
       - "Faster one-off fixes"
       - "Repeatable, reviewable changes"
       - "No API server needed"
-      - "Bypasses RBAC"
+      - Faster one-off emergency fixes
     answer: "Repeatable, reviewable changes"
 
-  - id: "x-last-applied"
+  - id: "x-last-applied-f02"
     type: multiple_choice
     prompt: "Which annotation does client-side kubectl apply use to work out which fields to remove?"
     options:
-      - "kubernetes.io/change-cause"
+      - deployment.kubernetes.io/last-applied-revision
       - "deployment.kubernetes.io/revision"
       - "kubectl.kubernetes.io/last-applied-configuration"
       - "kubectl.kubernetes.io/restartedAt"
@@ -529,7 +529,7 @@ cards:
       - "spec.owners"
     answer: "metadata.managedFields"
 
-  - id: "x-diff"
+  - id: "x-diff-f02"
     type: multiple_choice
     prompt: "Before applying, you want to compare a manifest against the live cluster. Which command?"
     options:
@@ -543,7 +543,7 @@ cards:
     type: multiple_choice
     prompt: "Which patch type does kubectl patch use by default?"
     options:
-      - "json"
+      - json
       - "merge"
       - "strategic"
       - "apply"
@@ -559,7 +559,7 @@ cards:
       - "Deletes and recreates the object"
     answer: "Deletes and recreates the object"
 
-  - id: "x-force-delete"
+  - id: "x-force-delete-f02"
     type: multiple_choice
     prompt: "A Pod is stuck Terminating on a node that is gone. Which command removes the Pod object immediately?"
     options:
@@ -569,7 +569,7 @@ cards:
       - "kubectl cordon pod web"
     answer: "kubectl delete pod web --force --grace-period=0"
 
-  - id: "x-grace-default"
+  - id: "x-grace-default-f02"
     type: multiple_choice
     prompt: "What is the default Pod termination grace period?"
     options:
@@ -579,7 +579,7 @@ cards:
       - "0 seconds"
     answer: "30 seconds"
 
-  - id: "x-logs-previous"
+  - id: "x-logs-previous-f02"
     type: multiple_choice
     prompt: "A container restarted after a crash. Which command shows the crashed instance's logs?"
     options:
@@ -589,7 +589,7 @@ cards:
       - "kubectl get events web"
     answer: "kubectl logs web --previous"
 
-  - id: "x-logs-container"
+  - id: "x-logs-container-f02"
     type: multiple_choice
     prompt: "Pod web has two containers. How do you read logs from the container named proxy?"
     options:
@@ -599,7 +599,7 @@ cards:
       - "kubectl logs web -c proxy"
     answer: "kubectl logs web -c proxy"
 
-  - id: "x-exec-shell"
+  - id: "x-exec-shell-f02"
     type: multiple_choice
     prompt: "You need an interactive shell inside a running container. Which command?"
     options:
@@ -609,11 +609,11 @@ cards:
       - "kubectl proxy web sh"
     answer: "kubectl exec -it web -- sh"
 
-  - id: "x-port-forward"
+  - id: "x-port-forward-f02"
     type: multiple_choice
     prompt: "You want to reach a ClusterIP Service from your laptop without exposing it. Which command?"
     options:
-      - "kubectl expose"
+      - kubectl expose service web --port=8080
       - "kubectl port-forward"
       - "kubectl tunnel"
       - "kubectl attach"
@@ -635,7 +635,7 @@ cards:
     options:
       - "Prometheus"
       - "kube-proxy"
-      - "CoreDNS"
+      - CoreDNS
       - "metrics-server"
     answer: "metrics-server"
 
@@ -664,7 +664,7 @@ cards:
     prompt: "How does kubectl find a plugin invoked as kubectl foo?"
     options:
       - "A foo.yaml in ~/.kube"
-      - "A CRD named foo"
+      - A plugin manifest named foo in ~/.kube
       - "An executable kubectl-foo on PATH"
       - "A Helm chart named foo"
     answer: "An executable kubectl-foo on PATH"
@@ -699,7 +699,7 @@ cards:
       - "batch/v1"
     answer: "apps/v1"
 
-  - id: "x-cronjob-apiversion"
+  - id: "x-cronjob-apiversion-f02"
     type: multiple_choice
     prompt: "Which apiVersion does a CronJob use?"
     options:
@@ -724,8 +724,8 @@ cards:
     prompt: "Which apiVersion does a Role use?"
     options:
       - "rbac.authorization.k8s.io/v1"
-      - "v1"
-      - "auth.k8s.io/v1"
+      - auth.k8s.io/v1
+      - v1
       - "apps/v1"
     answer: "rbac.authorization.k8s.io/v1"
 
@@ -789,7 +789,7 @@ cards:
       - "kubeadm upgrade"
     answer: "kubectl convert"
 
-  - id: "x-apiserver-port"
+  - id: "x-apiserver-port-f02"
     type: multiple_choice
     prompt: "Which port does kube-apiserver listen on in a default kubeadm cluster?"
     options:
@@ -809,7 +809,7 @@ cards:
       - "8080 and 8443"
     answer: "2379 and 2380"
 
-  - id: "x-kubelet-port"
+  - id: "x-kubelet-port-f02"
     type: multiple_choice
     prompt: "Which default port serves the kubelet API?"
     options:
@@ -906,7 +906,7 @@ cards:
       - "kubeadm join --new-token"
       - "kubectl get token"
       - "kubeadm token create --print-join-command"
-      - "kubeadm reset"
+      - kubeadm join --discovery-token-refresh
     answer: "kubeadm token create --print-join-command"
 
   - id: "x-admin-conf"
@@ -936,7 +936,7 @@ cards:
       - "kubectl top node"
       - "kubeadm certs check-expiration"
       - "etcdctl member list"
-      - "kubectl get csr"
+      - kubectl get certificatesigningrequests
     answer: "kubeadm certs check-expiration"
 
   - id: "x-cert-validity"
@@ -994,7 +994,7 @@ cards:
     prompt: "After restoring an etcd snapshot, what is NOT recovered?"
     options:
       - "Deployments"
-      - "Secrets"
+      - Secrets stored in the cluster
       - "RoleBindings"
       - "Data inside PersistentVolumes"
     answer: "Data inside PersistentVolumes"
@@ -1109,7 +1109,7 @@ cards:
       - "As a context"
     answer: "As a group"
 
-  - id: "x-default-sa"
+  - id: "x-default-sa-f02"
     type: multiple_choice
     prompt: "A Pod spec omits serviceAccountName. Which ServiceAccount does it use?"
     options:
@@ -1159,7 +1159,7 @@ cards:
       - "kubectl auth whoami"
     answer: "kubectl auth whoami"
 
-  - id: "x-request-order"
+  - id: "x-request-order-f02"
     type: multiple_choice
     prompt: "In what order does the API server process a write request?"
     options:
@@ -1183,7 +1183,7 @@ cards:
     type: multiple_choice
     prompt: "A user's CertificateSigningRequest is Pending. Which command approves it?"
     options:
-      - "kubectl csr sign"
+      - kubectl csr sign --approve
       - "kubeadm certs approve"
       - "kubectl certificate approve"
       - "kubectl approve csr"
@@ -1223,8 +1223,8 @@ cards:
     type: multiple_choice
     prompt: "Creating a Pod in a Terminating namespace is rejected. Which admission controller does this?"
     options:
-      - "LimitRanger"
-      - "ResourceQuota"
+      - ResourceQuota
+      - LimitRanger
       - "NamespaceLifecycle"
       - "PodSecurity"
     answer: "NamespaceLifecycle"
@@ -1296,7 +1296,7 @@ cards:
       - "A ResourceQuota"
       - "A PodDisruptionBudget"
       - "A NetworkPolicy"
-      - "A LimitRange"
+      - A LimitRange in the namespace
     answer: "A PodDisruptionBudget"
 
   - id: "x-pdb-scope"
@@ -1329,7 +1329,7 @@ cards:
       - "kubectl rollout restart"
     answer: "kubectl uncordon"
 
-  - id: "x-pid-pressure"
+  - id: "x-pid-pressure-f02"
     type: multiple_choice
     prompt: "Which node condition signals that the node is running out of process IDs?"
     options:
@@ -1413,10 +1413,10 @@ cards:
     type: multiple_choice
     prompt: "Where does Helm 3 store release state by default?"
     options:
-      - "A local SQLite file"
+      - ConfigMaps in kube-system
       - "Secrets in the release namespace"
       - "A CRD in kube-system"
-      - "ConfigMaps in kube-system"
+      - A local SQLite file
     answer: "Secrets in the release namespace"
 
   - id: "x-helm-repo-update"
@@ -1455,7 +1455,7 @@ cards:
     options:
       - "To encrypt the data"
       - "To trigger rollouts on change"
-      - "To bypass RBAC"
+      - To encrypt the stored data
       - "To shorten names"
     answer: "To trigger rollouts on change"
 
@@ -1529,7 +1529,7 @@ cards:
       - "kubectl set autoscale web"
     answer: "kubectl autoscale deployment web --max=10"
 
-  - id: "x-cascade-orphan"
+  - id: "x-cascade-orphan-f02"
     type: multiple_choice
     prompt: "You must delete a ReplicaSet but keep its Pods running. Which flag?"
     options:
@@ -1544,7 +1544,7 @@ cards:
     prompt: "How does the garbage collector know which ReplicaSet owns a Pod?"
     options:
       - "metadata.labels"
-      - "spec.selector"
+      - spec.selector
       - "metadata.ownerReferences"
       - "metadata.finalizers"
     answer: "metadata.ownerReferences"
@@ -1559,13 +1559,13 @@ cards:
       - "Unresolved finalizers"
     answer: "Unresolved finalizers"
 
-  - id: "x-leader-election"
+  - id: "x-leader-election-f02"
     type: multiple_choice
     prompt: "Three kube-scheduler replicas run in an HA control plane. How many schedule Pods at once?"
     options:
       - "One, via leader election"
       - "All three"
-      - "Two"
+      - Two, with one on standby
       - "None until failover"
     answer: "One, via leader election"
 
@@ -1579,7 +1579,7 @@ cards:
       - "Kustomize"
     answer: "Velero"
 
-  - id: "x-rollout-undo"
+  - id: "x-rollout-undo-f02"
     type: multiple_choice
     prompt: "A bad image was rolled out. Which command returns Deployment web to its previous revision?"
     options:
@@ -1589,7 +1589,7 @@ cards:
       - "kubectl apply --undo"
     answer: "kubectl rollout undo deployment/web"
 
-  - id: "x-revision-history"
+  - id: "x-revision-history-f02"
     type: multiple_choice
     prompt: "Which Deployment field limits how many old ReplicaSets are kept?"
     options:
@@ -1599,12 +1599,12 @@ cards:
       - "revisionHistoryLimit"
     answer: "revisionHistoryLimit"
 
-  - id: "x-set-image"
+  - id: "x-set-image-f02"
     type: multiple_choice
     prompt: "Which command changes the nginx container image in Deployment web?"
     options:
       - "kubectl set image deployment/web nginx=nginx:1.27"
-      - "kubectl image set web nginx:1.27"
+      - kubectl patch deployment/web --image=nginx:1.27
       - "kubectl update web --image nginx:1.27"
       - "kubectl patch image web nginx:1.27"
     answer: "kubectl set image deployment/web nginx=nginx:1.27"

@@ -1,5 +1,5 @@
 cards:
-  - id: "x-rollout-history"
+  - id: "x-rollout-history-f10"
     type: multiple_choice
     prompt: "Which command lists a Deployment's revisions?"
     options:
@@ -9,7 +9,7 @@ cards:
       - "kubectl rollout history"
     answer: "kubectl rollout history"
 
-  - id: "x-dry-run-server"
+  - id: "x-dry-run-server-f10"
     type: multiple_choice
     prompt: "Which dry-run mode validates a manifest against the API server without persisting it?"
     options:
@@ -19,7 +19,7 @@ cards:
       - "--dry-run=server"
     answer: "--dry-run=server"
 
-  - id: "x-diff"
+  - id: "x-diff-f10"
     type: multiple_choice
     prompt: "Which command shows differences between local manifests and live state?"
     options:
@@ -29,7 +29,7 @@ cards:
       - "kubectl top"
     answer: "kubectl diff"
 
-  - id: "x-debug-node"
+  - id: "x-debug-node-f10"
     type: multiple_choice
     prompt: "Which kubectl debug target creates a privileged Pod on a node?"
     options:
@@ -39,7 +39,7 @@ cards:
       - "service/"
     answer: "node/"
 
-  - id: "x-logs-follow"
+  - id: "x-logs-follow-f10"
     type: multiple_choice
     prompt: "Which flag follows a Pod's logs in real time?"
     options:
@@ -59,17 +59,17 @@ cards:
       - "Node is cordoned"
     answer: "Removed"
 
-  - id: "x-port-forward"
+  - id: "x-port-forward-f10"
     type: multiple_choice
     prompt: "Which command tunnels a local port directly to a Pod?"
     options:
       - "kubectl proxy"
       - "kubectl expose"
       - "kubectl port-forward"
-      - "kubectl exec"
+      - kubectl attach
     answer: "kubectl port-forward"
 
-  - id: "x-argocd-outofsync"
+  - id: "x-argocd-outofsync-f10"
     type: multiple_choice
     prompt: "Which Argo CD status means live state differs from Git?"
     options:
@@ -134,12 +134,12 @@ cards:
     prompt: "A Pod is stuck ContainerCreating. Which command shows mount events?"
     options:
       - "kubectl describe pod"
-      - "kubectl logs"
+      - kubectl logs --previous
       - "kubectl top pod"
       - "kubectl exec"
     answer: "kubectl describe pod"
 
-  - id: "x-logs-previous"
+  - id: "x-logs-previous-f10"
     type: multiple_choice
     prompt: "A container crashed and was restarted. Which command shows the crashed instance's output?"
     options:
@@ -149,7 +149,7 @@ cards:
       - "kubectl logs web --tail=50"
     answer: "kubectl logs web --previous"
 
-  - id: "x-logs-tail"
+  - id: "x-logs-tail-f10"
     type: multiple_choice
     prompt: "A container log is huge and you only want the last 100 lines. Which flag do you add?"
     options:
@@ -179,7 +179,7 @@ cards:
       - "--every"
     answer: "--all-containers"
 
-  - id: "x-get-wide"
+  - id: "x-get-wide-f10"
     type: multiple_choice
     prompt: "Which command shows the node each Pod is running on?"
     options:
@@ -189,7 +189,7 @@ cards:
       - "kubectl get pods -o name"
     answer: "kubectl get pods -o wide"
 
-  - id: "x-explain"
+  - id: "x-explain-f10"
     type: multiple_choice
     prompt: "You forgot the exact field names of a container's livenessProbe. Which command documents them?"
     options:
@@ -199,7 +199,7 @@ cards:
       - "kubectl describe"
     answer: "kubectl explain"
 
-  - id: "x-auth-can-i"
+  - id: "x-auth-can-i-f10"
     type: multiple_choice
     prompt: "A developer gets Forbidden. Which command checks whether an identity may list Secrets?"
     options:
@@ -219,7 +219,7 @@ cards:
       - "kubectl describe events web"
     answer: "kubectl events --for pod/web"
 
-  - id: "x-event-ttl"
+  - id: "x-event-ttl-f10"
     type: multiple_choice
     prompt: "Events from yesterday's incident no longer appear. What is the most likely reason?"
     options:
@@ -239,7 +239,7 @@ cards:
       - "Critical"
     answer: "Warning"
 
-  - id: "x-ephemeral-container"
+  - id: "x-ephemeral-container-f10"
     type: multiple_choice
     prompt: "A distroless container has no shell. What is the best way to inspect it in place?"
     options:
@@ -309,17 +309,17 @@ cards:
       - "traceroute"
     answer: "nslookup"
 
-  - id: "x-service-no-endpoints"
+  - id: "x-service-no-endpoints-f10"
     type: multiple_choice
     prompt: "A Service has no endpoints but its Pods are Running and Ready. What is the most likely cause?"
     options:
-      - "Wrong ClusterIP"
+      - ClusterIP is out of range
       - "Missing Ingress"
       - "Too many replicas"
       - "Selector does not match labels"
     answer: "Selector does not match labels"
 
-  - id: "x-targetport"
+  - id: "x-targetport-f10"
     type: multiple_choice
     prompt: "A Service has endpoints but connections are refused. The app listens on 8080. Which field should you check?"
     options:
@@ -359,7 +359,7 @@ cards:
       - "ImagePullBackOff"
     answer: "InvalidImageName"
 
-  - id: "x-private-registry"
+  - id: "x-private-registry-f10"
     type: multiple_choice
     prompt: "Image pulls from a private registry fail with unauthorized. What fixes it?"
     options:
@@ -369,7 +369,7 @@ cards:
       - "Add imagePullSecrets"
     answer: "Add imagePullSecrets"
 
-  - id: "x-exit-127"
+  - id: "x-exit-127-f10"
     type: multiple_choice
     prompt: "A container exits immediately with code 127. What is the most likely cause?"
     options:
@@ -379,7 +379,7 @@ cards:
       - "Out of memory"
     answer: "Command not found"
 
-  - id: "x-exit-137"
+  - id: "x-exit-137-f10"
     type: multiple_choice
     prompt: "What does container exit code 137 most often indicate?"
     options:
@@ -389,7 +389,7 @@ cards:
       - "Clean exit"
     answer: "Killed by SIGKILL"
 
-  - id: "x-phase-succeeded"
+  - id: "x-phase-succeeded-f10"
     type: multiple_choice
     prompt: "A Job's Pod finished with exit code 0 in every container. Which Pod phase is reported?"
     options:
@@ -409,7 +409,7 @@ cards:
       - "Waiting"
     answer: "Pending"
 
-  - id: "x-phase-unknown"
+  - id: "x-phase-unknown-f10"
     type: multiple_choice
     prompt: "A node lost contact and the Pod's state cannot be obtained. Which phase is reported?"
     options:
@@ -423,13 +423,13 @@ cards:
     type: multiple_choice
     prompt: "Which terminationMessagePolicy shows the last log lines when the app writes no termination message?"
     options:
-      - "File"
+      - FallbackToMessage
       - "OnFailure"
       - "FallbackToLogsOnError"
       - "LogsOnly"
     answer: "FallbackToLogsOnError"
 
-  - id: "x-init-crash"
+  - id: "x-init-crash-f10"
     type: multiple_choice
     prompt: "kubectl get pods shows Init:CrashLoopBackOff. What should you inspect first?"
     options:
@@ -449,7 +449,7 @@ cards:
       - "ResourceQuotas"
     answer: "Finalizers"
 
-  - id: "x-grace-default"
+  - id: "x-grace-default-f10"
     type: multiple_choice
     prompt: "How long does Kubernetes wait by default after SIGTERM before sending SIGKILL?"
     options:
@@ -466,7 +466,7 @@ cards:
       - "Unhealthy"
       - "FailedScheduling"
       - "FailedMount"
-      - "BackOff"
+      - BackOff
     answer: "FailedScheduling"
 
   - id: "x-unhealthy-event"
@@ -499,7 +499,7 @@ cards:
       - "--revision=3"
     answer: "--to-revision=3"
 
-  - id: "x-rollout-pause"
+  - id: "x-rollout-pause-f10"
     type: multiple_choice
     prompt: "You will make several Deployment edits and want only one rollout. What do you run first?"
     options:
@@ -509,7 +509,7 @@ cards:
       - "kubectl rollout status"
     answer: "kubectl rollout pause"
 
-  - id: "x-rollout-restart"
+  - id: "x-rollout-restart-f10"
     type: multiple_choice
     prompt: "Which command recreates all Pods of a Deployment with a rolling update without editing the manifest?"
     options:
@@ -519,7 +519,7 @@ cards:
       - "kubectl apply --force"
     answer: "kubectl rollout restart"
 
-  - id: "x-progress-deadline"
+  - id: "x-progress-deadline-f10"
     type: multiple_choice
     prompt: "A rollout made no progress within its deadline. Which condition reason appears?"
     options:
@@ -559,7 +559,7 @@ cards:
       - "minReadySeconds"
     answer: "minReadySeconds"
 
-  - id: "x-helm-template"
+  - id: "x-helm-template-f10"
     type: multiple_choice
     prompt: "You want to inspect a chart's rendered YAML locally without installing it. Which command?"
     options:
@@ -569,7 +569,7 @@ cards:
       - "helm upgrade"
     answer: "helm template"
 
-  - id: "x-helm-lint"
+  - id: "x-helm-lint-f10"
     type: multiple_choice
     prompt: "Which command catches chart problems before you install it?"
     options:
@@ -579,7 +579,7 @@ cards:
       - "helm verify"
     answer: "helm lint"
 
-  - id: "x-helm-rollback"
+  - id: "x-helm-rollback-f10"
     type: multiple_choice
     prompt: "A helm upgrade broke the app. Which command returns the release to its previous revision?"
     options:
@@ -599,7 +599,7 @@ cards:
       - "helm show values"
     answer: "helm get values"
 
-  - id: "x-kubectl-kustomize"
+  - id: "x-kubectl-kustomize-f10"
     type: multiple_choice
     prompt: "Which command previews rendered Kustomize output without applying it?"
     options:
@@ -619,12 +619,12 @@ cards:
       - "--dry-run=server"
     answer: "--dry-run=client"
 
-  - id: "x-argocd-degraded"
+  - id: "x-argocd-degraded-f10"
     type: multiple_choice
     prompt: "Argo CD shows an app as Synced but Degraded. What does that mean?"
     options:
       - "Matches Git but is unhealthy"
-      - "Sync is in progress"
+      - Git and cluster still differ
       - "Git and cluster differ"
       - "App removed from Git"
     answer: "Matches Git but is unhealthy"
@@ -654,12 +654,12 @@ cards:
     prompt: "An HPA changes replicas and Argo CD keeps reporting OutOfSync. Which setting addresses it?"
     options:
       - "syncWave"
-      - "prune"
+      - syncWave ordering
       - "selfHeal"
       - "ignoreDifferences"
     answer: "ignoreDifferences"
 
-  - id: "x-flux-reconcile"
+  - id: "x-flux-reconcile-f10"
     type: multiple_choice
     prompt: "You pushed a fix and want Flux to apply it now instead of waiting. Which command?"
     options:
@@ -679,7 +679,7 @@ cards:
       - "flux uninstall"
     answer: "flux suspend"
 
-  - id: "x-gitops-rollback"
+  - id: "x-gitops-rollback-f10"
     type: multiple_choice
     prompt: "In a GitOps workflow, what is the preferred way to roll back a bad release?"
     options:
@@ -689,7 +689,7 @@ cards:
       - "Delete the Pods"
     answer: "Revert the Git commit"
 
-  - id: "x-readyz"
+  - id: "x-readyz-f10"
     type: multiple_choice
     prompt: "Which API server endpoint reports whether it is ready to serve traffic?"
     options:
@@ -699,7 +699,7 @@ cards:
       - "/livez"
     answer: "/readyz"
 
-  - id: "x-verbosity"
+  - id: "x-verbosity-f10"
     type: multiple_choice
     prompt: "Which kubectl flag shows HTTP request contents while debugging?"
     options:
@@ -709,7 +709,7 @@ cards:
       - "-v=2"
     answer: "-v=8"
 
-  - id: "x-top-node"
+  - id: "x-top-node-f10"
     type: multiple_choice
     prompt: "Which command shows current CPU and memory usage per node?"
     options:
@@ -729,12 +729,26 @@ cards:
       - "Never"
     answer: "Always"
 
-  - id: "x-share-process-ns"
+  - id: "x-share-process-ns-f10"
     type: multiple_choice
     prompt: "Which Pod field lets a sidecar see the main container's processes?"
     options:
       - "shareProcessNamespace"
-      - "hostIPC"
-      - "hostPID"
+      - hostPID
+      - hostIPC
       - "privileged"
     answer: "shareProcessNamespace"
+
+  - id: v2-ma-debug-cmds
+    type: multiple_choice_multiple_answer
+    prompt: Which commands help debug a failing Pod? (Choose three.)
+    options:
+    - kubectl apply
+    - kubectl logs
+    - kubectl describe pod
+    - kubectl debug
+    - kubectl scale
+    answer:
+    - kubectl logs
+    - kubectl describe pod
+    - kubectl debug

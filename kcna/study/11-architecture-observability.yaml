@@ -539,12 +539,12 @@ cards:
     prompt: "In OpenTelemetry, libraries depend only on the API, while applications install the _____ that implements it."
     answer: "SDK"
 
-  - id: "metrics-api-group"
+  - id: "metrics-api-group-f11"
     type: fill_blank
     prompt: "metrics-server serves resource metrics through the API group _____."
     answer: "metrics.k8s.io"
 
-  - id: "custom-metrics-api"
+  - id: "custom-metrics-api-f11"
     type: qa
     prompt: "Which API group serves application metrics, for example from Prometheus Adapter, to the HPA?"
     answer: "custom.metrics.k8s.io"

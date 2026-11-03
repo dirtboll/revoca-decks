@@ -143,11 +143,11 @@ cards:
   type: qa
   prompt: Besides storing state, what else can the remote backend do?
   answer: Run operations
-- id: remote-state-ds
+- id: remote-state-ds-f06
   type: qa
   prompt: Which data source reads root outputs from a remote state snapshot?
   answer: terraform_remote_state
-- id: remote-state-outputs
+- id: remote-state-outputs-f06
   type: qa
   prompt: Does terraform_remote_state expose all state attributes or only root outputs?
   answer: Root outputs only
@@ -187,11 +187,11 @@ cards:
   type: qa
   prompt: What value does the top-level version field hold in current Terraform state files? Answer with a number.
   answer: '4'
-- id: state-serial
+- id: state-serial-f06
   type: fill_blank
   prompt: The state field _____ increases each time a new state snapshot is written.
   answer: serial
-- id: state-lineage
+- id: state-lineage-f06
   type: fill_blank
   prompt: The state field _____ is a unique ID assigned when a state is first created.
   answer: lineage
@@ -207,11 +207,11 @@ cards:
   type: fill_blank
   prompt: Resource instances are stored in state under the top-level _____ key.
   answer: resources
-- id: state-mode-data
+- id: state-mode-data-f06
   type: fill_blank
   prompt: Each resource entry in state has a mode of either managed or _____.
   answer: data
-- id: state-mode-managed
+- id: state-mode-managed-f06
   type: qa
   prompt: Which state mode value marks resources declared with a resource block?
   answer: managed
@@ -223,7 +223,7 @@ cards:
   type: fill_blank
   prompt: Local state files use the file extension _____.
   answer: .tfstate
-- id: state-plaintext
+- id: state-plaintext-f06
   type: fill_blank
   prompt: Terraform stores sensitive values in state unencrypted, in _____ text.
   answer: plain
@@ -251,11 +251,11 @@ cards:
   type: fill_blank
   prompt: Ephemeral values are never persisted to state or to saved _____ files.
   answer: plan
-- id: write-only-not-stored
+- id: write-only-not-stored-f06
   type: fill_blank
   prompt: Write-only arguments accept values that Terraform never stores in _____.
   answer: state
-- id: write-only-suffix
+- id: write-only-suffix-f06
   type: qa
   prompt: Which name suffix do write-only arguments conventionally use?
   answer: _wo
@@ -335,7 +335,7 @@ cards:
   type: fill_blank
   prompt: Terraform configures the backend when you run terraform _____.
   answer: init
-- id: init-reconfigure
+- id: init-reconfigure-f06
   type: qa
   prompt: Which init flag reconfigures the backend, ignoring any saved configuration and without migrating state?
   answer: -reconfigure
@@ -343,7 +343,7 @@ cards:
   type: qa
   prompt: Which init flag suppresses prompts and answers yes to copying state during backend migration?
   answer: -force-copy
-- id: init-backend-false
+- id: init-backend-false-f06
   type: qa
   prompt: Which init flag and value skip backend initialization? Give the flag with its value.
   answer: -backend=false
@@ -607,11 +607,11 @@ cards:
   type: fill_blank
   prompt: Drift is caused by changes made _____ of Terraform, such as in a cloud console.
   answer: outside
-- id: refresh-false
+- id: refresh-false-f06
   type: qa
   prompt: Which plan flag and value skip reading remote objects before planning? Give the flag with its value.
   answer: -refresh=false
-- id: refresh-false-risk
+- id: refresh-false-risk-f06
   type: qa
   prompt: What can Terraform fail to notice when you plan with -refresh=false? Answer with one word.
   answer: Drift
@@ -655,11 +655,11 @@ cards:
   type: qa
   prompt: Which apply flag skips the approval prompt for a refresh-only run?
   answer: -auto-approve
-- id: replace-flag
+- id: replace-flag-f06
   type: qa
   prompt: Which plan and apply flag forces replacement of one resource instance?
   answer: -replace
-- id: taint-deprecated
+- id: taint-deprecated-f06
   type: qa
   prompt: Which deprecated command marked a resource for replacement before -replace existed?
   answer: terraform taint

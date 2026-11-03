@@ -3,7 +3,7 @@ cards:
   type: fill_blank
   prompt: A reusable group of Terraform files is a _____.
   answer: module
-- id: root-module
+- id: root-module-f05
   type: fill_blank
   prompt: The module in the working directory is the _____ module.
   answer: root
@@ -63,7 +63,7 @@ cards:
   type: qa
   prompt: What happens by default to a module's resources when its module block is removed and the change is applied? Answer with one word.
   answer: Destroyed
-- id: module-count
+- id: module-count-f05
   type: qa
   prompt: Which meta-argument takes a fixed whole number of instances?
   answer: count

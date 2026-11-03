@@ -74,7 +74,7 @@ cards:
     prompt: "What does DNS return for a headless Service?"
     answer: "Pod IPs"
 
-  - id: "hostnetwork-field"
+  - id: "hostnetwork-field-f05"
     type: qa
     prompt: "Which Pod setting makes a Pod use the node's network namespace?"
     answer: "hostNetwork"
@@ -139,7 +139,7 @@ cards:
     prompt: "All containers in a Pod share one Linux network _____."
     answer: "namespace"
 
-  - id: "pause-container"
+  - id: "pause-container-f05"
     type: qa
     prompt: "What is the common name of the infrastructure container that holds a Pod's network namespace?"
     answer: "pause container"
@@ -224,7 +224,7 @@ cards:
     prompt: "Which kube-apiserver flag sets the IP range for Service ClusterIPs? Give the flag including the leading dashes."
     answer: "--service-cluster-ip-range"
 
-  - id: "service-default-type"
+  - id: "service-default-type-f05"
     type: fill_blank
     prompt: "If spec.type is omitted, a Service is of type _____."
     answer: "ClusterIP"
@@ -339,12 +339,12 @@ cards:
     prompt: "For a Service named redis, the kubelet injects the environment variable _____ with its ClusterIP into Pods created later."
     answer: "REDIS_SERVICE_HOST"
 
-  - id: "kubectl-expose"
+  - id: "kubectl-expose-f05"
     type: qa
     prompt: "Which kubectl subcommand creates a Service for an existing Deployment?"
     answer: "kubectl expose"
 
-  - id: "kubectl-port-forward"
+  - id: "kubectl-port-forward-f05"
     type: qa
     prompt: "Which kubectl subcommand forwards a local port to a port on a Pod?"
     answer: "kubectl port-forward"
@@ -374,17 +374,17 @@ cards:
     prompt: "Which Service field restricts in-cluster traffic to endpoints on the same node when set to Local?"
     answer: "internalTrafficPolicy"
 
-  - id: "kube-proxy-ipvs"
+  - id: "kube-proxy-ipvs-f05"
     type: qa
     prompt: "Which kube-proxy mode uses the Linux kernel's IP Virtual Server load balancer?"
     answer: "ipvs"
 
-  - id: "kube-proxy-nftables"
+  - id: "kube-proxy-nftables-f05"
     type: qa
     prompt: "Which newer kube-proxy mode is the successor to the iptables API in the Linux kernel?"
     answer: "nftables"
 
-  - id: "kube-proxy-daemonset"
+  - id: "kube-proxy-daemonset-f05"
     type: fill_blank
     prompt: "kube-proxy usually runs on every node as a _____."
     answer: "DaemonSet"
@@ -399,7 +399,7 @@ cards:
     prompt: "A ClusterIP is a _____ IP that is not bound to any network interface."
     answer: "virtual"
 
-  - id: "cluster-domain-default"
+  - id: "cluster-domain-default-f05"
     type: fill_blank
     prompt: "The default Kubernetes cluster domain is _____."
     answer: "cluster.local"
@@ -494,7 +494,7 @@ cards:
     prompt: "Which classic command-line tool do you run inside a Pod to query DNS for a Service name?"
     answer: "nslookup"
 
-  - id: "ingress-controller-needed"
+  - id: "ingress-controller-needed-f05"
     type: fill_blank
     prompt: "An Ingress resource has no effect unless an Ingress _____ is running in the cluster."
     answer: "controller"
@@ -554,7 +554,7 @@ cards:
     prompt: "Which API does Kubernetes recommend over Ingress for new work because Ingress is feature-frozen?"
     answer: "Gateway API"
 
-  - id: "gateway-api-group"
+  - id: "gateway-api-group-f05"
     type: qa
     prompt: "Which API group do Gateway API resources use?"
     answer: "gateway.networking.k8s.io"
@@ -754,22 +754,22 @@ cards:
     prompt: "Sending 5% of requests to a new version through weighted routing is a _____ release."
     answer: "canary"
 
-  - id: "apiserver-port"
+  - id: "apiserver-port-f05"
     type: fill_blank
     prompt: "The kube-apiserver serves HTTPS on port _____ by default."
     answer: "6443"
 
-  - id: "kubelet-api-port"
+  - id: "kubelet-api-port-f05"
     type: qa
     prompt: "On which port does the kubelet API listen by default?"
     answer: "10250"
 
-  - id: "etcd-client-port"
+  - id: "etcd-client-port-f05"
     type: fill_blank
     prompt: "etcd serves client requests on port _____ by default."
     answer: "2379"
 
-  - id: "etcd-peer-port"
+  - id: "etcd-peer-port-f05"
     type: qa
     prompt: "On which port do etcd members talk to each other by default?"
     answer: "2380"

@@ -123,7 +123,7 @@ cards:
   - TF_VAR_name
   - auto.tfvars
   - terraform.tfvars
-  - -var
+  - Neither; Terraform errors
   answer: terraform.tfvars
 - id: mc-var-precedence-cli
   type: multiple_choice
@@ -152,12 +152,12 @@ cards:
   - ephemeralasnull
   - try
   answer: nonsensitive
-- id: mc-configuration-aliases
+- id: mc-configuration-aliases-f04
   type: multiple_choice
   prompt: Which argument declares alternate provider names in a child module?
   options:
-  - alias
   - providers
+  - provider_meta
   - configuration_aliases
   - required_version
   answer: configuration_aliases
@@ -211,9 +211,9 @@ cards:
   prompt: Which is the address of aws_vpc.main inside the module call network?
   options:
   - module.network.aws_vpc.main
-  - network.aws_vpc.main
+  - aws_vpc.module.network.main
   - aws_vpc.network.main
-  - module.aws_vpc.main
+  - network.aws_vpc.main
   answer: module.network.aws_vpc.main
 - id: mc-module-output-ref
   type: multiple_choice
@@ -319,7 +319,7 @@ cards:
   prompt: A resource block sets both count and for_each. What happens?
   options:
   - Configuration error
-  - count wins
+  - count wins silently
   - for_each wins
   - Both apply
   answer: Configuration error
@@ -366,7 +366,7 @@ cards:
   - aws_instance.app[*].id
   - values(aws_instance.app)[*].id
   - keys(aws_instance.app)
-  - aws_instance.app.id
+  - aws_instance.app.*.id[0]
   answer: values(aws_instance.app)[*].id
 - id: mc-implicit-dep
   type: multiple_choice
@@ -465,7 +465,7 @@ cards:
   - Environment variables
   - terraform.tfvars
   - '*.auto.tfvars'
-  - -var
+  - -var on the command line
   answer: Environment variables
 - id: mc-tfvars-json
   type: multiple_choice
@@ -512,7 +512,7 @@ cards:
   - Ignored
   - Variable created
   answer: Error
-- id: mc-input-false
+- id: mc-input-false-f04
   type: multiple_choice
   prompt: Which flag makes Terraform fail instead of prompting for unset variables?
   options:
@@ -557,7 +557,7 @@ cards:
   - terraform output -json
   - terraform state list
   answer: terraform output -json
-- id: mc-output-raw
+- id: mc-output-raw-f04
   type: multiple_choice
   prompt: A shell script needs one string output without quotes. Which flag?
   options:
@@ -571,7 +571,7 @@ cards:
   prompt: A child module defines output ip. When is it shown after apply?
   options:
   - If the root re-exports it
-  - Always
+  - Always, at any depth
   - Only with -json
   - Never stored
   answer: If the root re-exports it
@@ -588,7 +588,7 @@ cards:
   type: multiple_choice
   prompt: Which shows sensitive output values in plain text?
   options:
-  - terraform plan
+  - terraform plan -no-color
   - terraform apply
   - terraform output -json
   - terraform output
@@ -1067,7 +1067,7 @@ cards:
   options:
   - filemd5
   - base64encode
-  - sha256
+  - sha1
   - filebase64sha256
   answer: filebase64sha256
 - id: mc-override-file
@@ -1128,17 +1128,377 @@ cards:
   type: multiple_choice
   prompt: Which terraform_data argument forces replacement when its value changes?
   options:
-  - input
+  - keepers
   - triggers
   - triggers_replace
-  - keepers
+  - replace_on
   answer: triggers_replace
 - id: mc-tfdata-null
   type: multiple_choice
   prompt: Which built-in resource replaces null_resource without needing a provider?
   options:
   - local_file
-  - random_id
+  - null_data_source
   - time_sleep
   - terraform_data
   answer: terraform_data
+- id: tf-code-count-address
+  type: multiple_choice
+  prompt: |-
+    Given this configuration:
+
+    resource "terraform_data" "web" {
+      count = 3
+    }
+
+    What is the address of the second instance?
+  options:
+  - terraform_data.web.1
+  - terraform_data.web[2]
+  - terraform_data.web["1"]
+  - terraform_data.web[1]
+  answer: terraform_data.web[1]
+- id: tf-code-foreach-address
+  type: multiple_choice
+  prompt: |-
+    Given this configuration:
+
+    resource "terraform_data" "user" {
+      for_each = toset(["alice", "bob"])
+    }
+
+    What is the address of the instance for bob?
+  options:
+  - terraform_data.user[bob]
+  - terraform_data.user.bob
+  - terraform_data.user["bob"]
+  - terraform_data.user[1]
+  answer: terraform_data.user["bob"]
+- id: tf-code-foreach-list-error
+  type: multiple_choice
+  prompt: |-
+    variable "users" {
+      type = list(string)
+    }
+
+    resource "terraform_data" "u" {
+      for_each = var.users
+    }
+
+    What happens when you run terraform plan?
+  options:
+  - Instances keyed by list index
+  - 'Error: for_each needs a map or set'
+  - One instance per list element
+  - Only the first element is used
+  answer: 'Error: for_each needs a map or set'
+- id: tf-code-for-list
+  type: multiple_choice
+  prompt: |-
+    What does this expression return?
+
+    [for s in ["a", "b"] : upper(s)]
+  options:
+  - '["A", "B"]'
+  - '["a", "b"]'
+  - '{ a = "A", b = "B" }'
+  - '"AB"'
+  answer: '["A", "B"]'
+- id: tf-code-for-map
+  type: multiple_choice
+  prompt: |-
+    What does this expression return?
+
+    { for k, v in { a = 1, b = 2 } : k => v * 10 }
+  options:
+  - '{ 10 = "a", 20 = "b" }'
+  - '[10, 20]'
+  - '{ a = 1, b = 2 }'
+  - '{ a = 10, b = 20 }'
+  answer: '{ a = 10, b = 20 }'
+- id: tf-code-conditional-count
+  type: multiple_choice
+  prompt: |-
+    variable "create" {
+      type    = bool
+      default = false
+    }
+
+    resource "terraform_data" "x" {
+      count = var.create ? 1 : 0
+    }
+
+    How many instances does Terraform plan to create with the default value?
+  options:
+  - '0'
+  - '2'
+  - '1'
+  - 'Error: count must be positive'
+  answer: '0'
+- id: tf-code-splat
+  type: multiple_choice
+  prompt: |-
+    resource "aws_instance" "web" {
+      count = 3
+      # ...
+    }
+
+    What does aws_instance.web[*].private_ip return?
+  options:
+  - The first instance's private IP
+  - A list of three private IPs
+  - 'An error: splat needs for_each'
+  - A map keyed by instance index
+  answer: A list of three private IPs
+- id: tf-code-provider-default
+  type: multiple_choice
+  prompt: |-
+    provider "aws" {
+      region = "us-east-1"
+    }
+
+    provider "aws" {
+      alias  = "west"
+      region = "us-west-2"
+    }
+
+    resource "aws_s3_bucket" "logs" {
+      bucket = "acme-logs"
+    }
+
+    In which region is aws_s3_bucket.logs created?
+  options:
+  - Both regions
+  - 'Error: provider is ambiguous'
+  - us-east-1
+  - us-west-2
+  answer: us-east-1
+- id: tf-code-sensitive-output
+  type: multiple_choice
+  prompt: |-
+    variable "db_password" {
+      type      = string
+      sensitive = true
+    }
+
+    output "db_password" {
+      value = var.db_password
+    }
+
+    What happens when you run terraform plan?
+  options:
+  - The value is redacted, no error
+  - The output is skipped silently
+  - The value prints in plain text
+  - 'Error: output needs sensitive = true'
+  answer: 'Error: output needs sensitive = true'
+- id: tf-code-dynamic-block
+  type: multiple_choice
+  prompt: |-
+    variable "ports" {
+      default = [80, 443]
+    }
+
+    resource "aws_security_group" "web" {
+      dynamic "ingress" {
+        for_each = var.ports
+        content {
+          from_port = ingress.value
+          to_port   = ingress.value
+          protocol  = "tcp"
+        }
+      }
+    }
+
+    How many ingress blocks are generated?
+  options:
+  - '2'
+  - '0'
+  - '4'
+  - '1'
+  answer: '2'
+- id: tf-code-dynamic-iterator
+  type: multiple_choice
+  prompt: |-
+    dynamic "ingress" {
+      for_each = var.ports
+      content {
+        from_port = ingress.value
+      }
+    }
+
+    What does ingress.value refer to?
+  options:
+  - The previous ingress block
+  - The current element of var.ports
+  - The index of the element
+  - The whole var.ports list
+  answer: The current element of var.ports
+- id: tf-code-locals-interp
+  type: multiple_choice
+  prompt: |-
+    variable "prefix" {
+      default = "dev"
+    }
+
+    locals {
+      name = "${var.prefix}-app"
+    }
+
+    What is local.name?
+  options:
+  - '"dev-app"'
+  - '"prefix-app"'
+  - '"dev"'
+  - '"${var.prefix}-app"'
+  answer: '"dev-app"'
+- id: tf-code-lookup
+  type: multiple_choice
+  prompt: |-
+    What does this expression return?
+
+    lookup({ a = "1" }, "b", "none")
+  options:
+  - 'null'
+  - An error
+  - '"1"'
+  - '"none"'
+  answer: '"none"'
+- id: tf-code-merge
+  type: multiple_choice
+  prompt: |-
+    What does this expression return?
+
+    merge({ a = 1, b = 2 }, { b = 3 })
+  options:
+  - 'An error: duplicate key'
+  - '{ a = 1, b = [2, 3] }'
+  - '{ a = 1, b = 2 }'
+  - '{ a = 1, b = 3 }'
+  answer: '{ a = 1, b = 3 }'
+- id: tf-code-format
+  type: multiple_choice
+  prompt: |-
+    What does this expression return?
+
+    format("%s-%03d", "web", 7)
+  options:
+  - '"web-0007"'
+  - '"web-7"'
+  - '"web-007"'
+  - '"web-%03d"'
+  answer: '"web-007"'
+- id: tf-code-cidrsubnet
+  type: multiple_choice
+  prompt: |-
+    What does this expression return?
+
+    cidrsubnet("10.0.0.0/16", 8, 2)
+  options:
+  - '"10.2.0.0/16"'
+  - '"10.0.2.0/16"'
+  - '"10.0.2.0/24"'
+  - '"10.0.0.2/24"'
+  answer: '"10.0.2.0/24"'
+- id: tf-code-try
+  type: multiple_choice
+  prompt: |-
+    var.cfg is { name = "api" } and has no port attribute.
+    What does this expression return?
+
+    try(var.cfg.port, 8080)
+  options:
+  - 'null'
+  - An error
+  - '8080'
+  - '"api"'
+  answer: '8080'
+- id: tf-code-coalesce
+  type: multiple_choice
+  prompt: |-
+    What does this expression return?
+
+    coalesce("", "fallback")
+  options:
+  - An error
+  - 'null'
+  - '"fallback"'
+  - '""'
+  answer: '"fallback"'
+- id: tf-code-data-source
+  type: multiple_choice
+  prompt: |-
+    data "aws_ami" "ubuntu" {
+      most_recent = true
+      owners      = ["099720109477"]
+    }
+
+    resource "aws_instance" "web" {
+      ami = data.aws_ami.ubuntu.id
+    }
+
+    What does Terraform do with the AMI?
+  options:
+  - Copies it into state only
+  - Creates a new AMI
+  - Reads it; never creates it
+  - Deletes old AMIs
+  answer: Reads it; never creates it
+- id: tf-tf-count-foreach
+  type: multiple_choice
+  prompt: 'True or false: A resource block can use count and for_each together.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'False'
+- id: tf-ma-autoload
+  type: multiple_choice_multiple_answer
+  prompt: Which files does Terraform load variable values from automatically? (Choose two.)
+  options:
+  - terraform.tfvars
+  - variables.tfvars.bak
+  - prod.auto.tfvars
+  - prod.tfvars
+  - secrets.vars
+  answer:
+  - terraform.tfvars
+  - prod.auto.tfvars
+- id: tf-ma-complex-types
+  type: multiple_choice_multiple_answer
+  prompt: Which are complex (structural or collection) types? (Choose three.)
+  options:
+  - map(number)
+  - list(string)
+  - object({ name = string })
+  - bool
+  - string
+  answer:
+  - map(number)
+  - list(string)
+  - object({ name = string })
+- id: tf-ma-var-inputs
+  type: multiple_choice_multiple_answer
+  prompt: Which can set an input variable's value? (Choose three.)
+  options:
+  - The terraform.workspace value
+  - A TF_VAR_ environment variable
+  - The -var command-line flag
+  - A provider block
+  - A .tfvars file
+  answer:
+  - A TF_VAR_ environment variable
+  - The -var command-line flag
+  - A .tfvars file
+- id: tf-ma-list-functions
+  type: multiple_choice_multiple_answer
+  prompt: Which functions return a list? (Choose three.)
+  options:
+  - length
+  - split
+  - join
+  - keys
+  - concat
+  answer:
+  - split
+  - keys
+  - concat

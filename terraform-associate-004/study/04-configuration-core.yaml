@@ -1,9 +1,9 @@
 cards:
-- id: resource-block
+- id: resource-block-f04
   type: fill_blank
   prompt: The _____ block creates and manages an object's lifecycle.
   answer: resource
-- id: data-block
+- id: data-block-f04
   type: fill_blank
   prompt: The _____ block reads existing objects without managing them.
   answer: data
@@ -171,7 +171,7 @@ cards:
   type: qa
   prompt: Which function removes the sensitive marking from a value?
   answer: nonsensitive
-- id: configuration-aliases
+- id: configuration-aliases-f04
   type: qa
   prompt: Which required_providers argument declares alternate provider names a child module accepts?
   answer: configuration_aliases
@@ -411,7 +411,7 @@ cards:
   type: qa
   prompt: When one resource's argument references another resource's attribute, what kind of dependency does Terraform infer? Answer with one word.
   answer: implicit
-- id: dependency-graph
+- id: dependency-graph-f04
   type: fill_blank
   prompt: Terraform uses references between objects to build a dependency _____.
   answer: graph

@@ -96,14 +96,14 @@ cards:
   - State file
   - credentials.tfrc.json
   - Environment only
-  - Vault
+  - An environment variable only
   answer: credentials.tfrc.json
 - id: mc-login-ci
   type: multiple_choice
   prompt: Why is terraform login unsuitable for CI?
   options:
   - Needs workspace
-  - Deletes state
+  - Needs a workspace
   - Interactive, plaintext token
   - Disables providers
   answer: Interactive, plaintext token
@@ -170,7 +170,7 @@ cards:
   - Passwords
   - SSH keys
   answer: OIDC tokens
-- id: mc-tfe-outputs
+- id: mc-tfe-outputs-f08
   type: multiple_choice
   prompt: Which data source reads outputs without state access?
   options:
@@ -179,7 +179,7 @@ cards:
   - tfe_outputs
   - hcp_outputs
   answer: tfe_outputs
-- id: mc-private-registry
+- id: mc-private-registry-f08
   type: multiple_choice
   prompt: Which hosts private modules?
   options:
@@ -219,7 +219,7 @@ cards:
   type: multiple_choice
   prompt: What is a plan-only run that cannot apply?
   options:
-  - Saved plan
+  - Refresh-only run
   - Destroy run
   - Policy check
   - Speculative plan
@@ -242,7 +242,7 @@ cards:
   - Workspace
   - Run queue
   answer: Agent pool
-- id: mc-former-name
+- id: mc-former-name-f08
   type: multiple_choice
   prompt: A runbook still says "Terraform Cloud". What is the product's current name?
   options:
@@ -302,7 +302,7 @@ cards:
   options:
   - State version
   - Configuration version
-  - Policy set
+  - Workspace snapshot
   - Run trigger
   answer: Configuration version
 - id: mc-perm-plan
@@ -456,7 +456,7 @@ cards:
   - The cloud block
   - A variable set
   - Organization settings
-  - A policy set
+  - The provider block
   answer: Organization settings
 - id: mc-local-mode-vars
   type: multiple_choice
@@ -474,7 +474,7 @@ cards:
   - TF_TOKEN_app_terraform_io
   - TF_CLOUD_TOKEN
   - TFE_PARALLELISM
-  - TF_WORKSPACE
+  - TFE_TOKEN_DEFAULT
   answer: TF_TOKEN_app_terraform_io
 - id: mc-cloud-org-env
   type: multiple_choice
@@ -485,7 +485,7 @@ cards:
   - TFC_ORG_NAME
   - TF_CLOUD_HOSTNAME
   answer: TF_CLOUD_ORGANIZATION
-- id: mc-cloud-hostname
+- id: mc-cloud-hostname-f08
   type: multiple_choice
   prompt: The CLI must use a Terraform Enterprise server at tfe.example.com. Which cloud block argument?
   options:
@@ -508,7 +508,7 @@ cards:
   prompt: A configuration has backend "s3" and you add a cloud block. What happens?
   options:
   - 'Error: only one allowed'
-  - Both are used
+  - Both backends are used
   - cloud overrides s3
   - s3 overrides cloud
   answer: 'Error: only one allowed'
@@ -516,7 +516,7 @@ cards:
   type: multiple_choice
   prompt: Which workspaces configuration in a cloud block is invalid?
   options:
-  - name only
+  - hostname omitted, name set
   - name and tags together
   - tags only
   - hostname omitted
@@ -582,13 +582,13 @@ cards:
   - Add a .terraformignore
   - Use local mode
   - Add a moved block
-  - Use -target
+  - Use local execution mode
   answer: Add a .terraformignore
 - id: mc-cli-plan-where
   type: multiple_choice
   prompt: In a CLI-driven workspace with remote execution, where does terraform plan run?
   options:
-  - On the laptop
+  - On the local laptop
   - On HCP Terraform workers
   - In the VCS provider
   - In the browser
@@ -600,7 +600,7 @@ cards:
   - Saved plan
   - Destroy plan
   - Speculative plan
-  - Apply run
+  - Refresh-only apply
   answer: Speculative plan
 - id: mc-logout
   type: multiple_choice
@@ -644,7 +644,7 @@ cards:
   options:
   - Applies the change
   - Queues a destroy
-  - Nothing
+  - Locks the workspace
   - Runs a speculative plan
   answer: Runs a speculative plan
 - id: mc-vcs-pr-results
@@ -652,9 +652,9 @@ cards:
   prompt: Where do speculative plan results for a pull request appear in the VCS provider?
   options:
   - As a commit status check
-  - In email only
-  - In the state file
   - In the Sentinel log
+  - In the state file
+  - As a Slack-only alert
   answer: As a commit status check
 - id: mc-vcs-monorepo
   type: multiple_choice
@@ -663,7 +663,7 @@ cards:
   - Execution mode
   - Terraform working directory
   - Remote state sharing
-  - Agent pool
+  - VCS branch filter only
   answer: Terraform working directory
 - id: mc-vcs-events
   type: multiple_choice
@@ -715,7 +715,7 @@ cards:
   prompt: In the API-driven workflow, what do you create before uploading the Terraform files?
   options:
   - State version
-  - Policy set
+  - Agent pool token
   - Agent pool
   - Configuration version
   answer: Configuration version
@@ -777,7 +777,7 @@ cards:
   type: multiple_choice
   prompt: A plan finds no changes. What is the run's final status?
   options:
-  - Applied
+  - Applied with no changes
   - Discarded
   - Planned and finished
   - Errored
@@ -816,7 +816,7 @@ cards:
   - Run in parallel
   - Merged into one
   - Queued one at a time
-  - Both rejected
+  - Merged into one combined run
   answer: Queued one at a time
 - id: mc-lock-maintenance
   type: multiple_choice
@@ -845,7 +845,7 @@ cards:
   - TFE_RUN
   - RUN_ID
   answer: TFC_RUN_ID
-- id: mc-parallelism
+- id: mc-parallelism-f08
   type: multiple_choice
   prompt: Remote runs must use higher parallelism. Which workspace environment variable?
   options:
@@ -914,7 +914,7 @@ cards:
   options:
   - Variable set
   - Workspace variable
-  - Older value
+  - Most recently edited value
   - Neither; error
   answer: Workspace variable
 - id: mc-varset-priority
@@ -960,7 +960,7 @@ cards:
   - Creation date
   - Random choice
   - Lexical order of names
-  - Run fails
+  - Most recently updated set
   answer: Lexical order of names
 - id: mc-trigger-where
   type: multiple_choice
@@ -994,7 +994,7 @@ cards:
   prompt: Only two named workspaces may read this workspace's state. Which setting?
   options:
   - Run triggers
-  - Agent pools
+  - Workspace team access
   - Remote state sharing
   - Notifications
   answer: Remote state sharing
@@ -1085,14 +1085,14 @@ cards:
   options:
   - A user with override rights
   - Any workspace reader
-  - Nobody
+  - Only the run's author
   - The VCS provider
   answer: A user with override rights
 - id: mc-advisory-fail
   type: multiple_choice
   prompt: An advisory policy fails. What happens to the run?
   options:
-  - It stops
+  - It stops immediately
   - It continues with a warning
   - It needs an override
   - The workspace locks
@@ -1156,7 +1156,7 @@ cards:
   prompt: When are policy checks evaluated in a run?
   options:
   - After plan, before apply
-  - Before plan
+  - Before plan, after init
   - After apply
   - During init
   answer: After plan, before apply
@@ -1164,7 +1164,7 @@ cards:
   type: multiple_choice
   prompt: Why download Sentinel mock data from a run?
   options:
-  - To seed state
+  - To seed state files
   - To test policies locally
   - To estimate cost
   - To import resources
@@ -1241,7 +1241,7 @@ cards:
   - Speculative plans
   - Cost estimation
   answer: Drift detection
-- id: mc-drift-accept
+- id: mc-drift-accept-f08
   type: multiple_choice
   prompt: Detected drift is intended and should be kept. What do you run?
   options:
@@ -1250,7 +1250,7 @@ cards:
   - Refresh-only apply
   - Speculative plan
   answer: Refresh-only apply
-- id: mc-drift-revert
+- id: mc-drift-revert-f08
   type: multiple_choice
   prompt: Detected drift is unwanted. How do you restore the intended configuration?
   options:
@@ -1344,7 +1344,7 @@ cards:
   type: multiple_choice
   prompt: What is the main benefit of dynamic provider credentials?
   options:
-  - Faster plans
+  - Faster plan execution
   - No stored static secrets
   - Free cost estimates
   - Fewer workspaces
@@ -1392,7 +1392,7 @@ cards:
   - acme/vpc/aws/app
   - registry/acme/vpc
   - app.terraform.io/acme/vpc/aws
-  - git::acme/vpc
+  - tfe://acme/modules/vpc/aws
   answer: app.terraform.io/acme/vpc/aws
 - id: mc-registry-401
   type: multiple_choice
@@ -1403,13 +1403,13 @@ cards:
   - Delete the lock file
   - Run terraform login
   answer: Run terraform login
-- id: mc-no-code
+- id: mc-no-code-f08
   type: multiple_choice
   prompt: Non-Terraform users must deploy approved modules from the UI without writing code. Which feature?
   options:
   - No-code provisioning
   - Run triggers
-  - Explorer
+  - Change requests
   - Sentinel
   answer: No-code provisioning
 - id: mc-explorer-old
@@ -1445,6 +1445,141 @@ cards:
   options:
   - Needs attention
   - Completed
-  - Created
+  - Awaiting policy check
   - Errored
   answer: Needs attention
+- id: tf-code-cloud-tags
+  type: multiple_choice
+  prompt: |-
+    terraform {
+      cloud {
+        organization = "acme"
+        workspaces {
+          tags = ["app"]
+        }
+      }
+    }
+
+    What does the tags setting do?
+  options:
+  - Uses workspaces carrying the app tag
+  - Tags every state version
+  - Adds the app tag to resources
+  - Creates one workspace named app
+  answer: Uses workspaces carrying the app tag
+- id: tf-code-cloud-backend-both
+  type: multiple_choice
+  prompt: |-
+    terraform {
+      cloud {
+        organization = "acme"
+        workspaces { name = "app" }
+      }
+      backend "s3" {
+        bucket = "acme-state"
+      }
+    }
+
+    What happens on terraform init?
+  options:
+  - The s3 backend wins
+  - 'Error: only one may be set'
+  - The cloud block wins
+  - State is written to both
+  answer: 'Error: only one may be set'
+- id: tf-tf-project-many
+  type: multiple_choice
+  prompt: 'True or false: An HCP Terraform workspace can belong to more than one project.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'False'
+- id: tf-tf-varset-project
+  type: multiple_choice
+  prompt: 'True or false: An HCP Terraform variable set can be applied to a project.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'True'
+- id: tf-tf-sentinel-opa
+  type: multiple_choice
+  prompt: 'True or false: HCP Terraform can enforce both Sentinel and OPA policies.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'True'
+- id: tf-tf-dynamic-creds-static
+  type: multiple_choice
+  prompt: 'True or false: Dynamic provider credentials require static cloud keys stored in the workspace.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'False'
+- id: tf-tf-run-trigger
+  type: multiple_choice
+  prompt: 'True or false: A run trigger can queue a run after another workspace applies.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'True'
+- id: tf-ma-workflows
+  type: multiple_choice_multiple_answer
+  prompt: Which are HCP Terraform run workflows? (Choose three.)
+  options:
+  - CLI-driven
+  - VCS-driven
+  - Email-driven
+  - Cron-driven
+  - API-driven
+  answer:
+  - CLI-driven
+  - VCS-driven
+  - API-driven
+- id: tf-ma-governance
+  type: multiple_choice_multiple_answer
+  prompt: Which are HCP Terraform governance features? (Choose three.)
+  options:
+  - Sentinel policy sets
+  - OPA policy sets
+  - The local backend
+  - terraform fmt
+  - Team permissions
+  answer:
+  - Sentinel policy sets
+  - OPA policy sets
+  - Team permissions
+- id: tf-ma-projects
+  type: multiple_choice_multiple_answer
+  prompt: Which statements about HCP Terraform projects are true? (Choose two.)
+  options:
+  - A project groups related workspaces
+  - Teams can be granted access per project
+  - Projects store the state files
+  - A workspace can be in several projects
+  answer:
+  - A project groups related workspaces
+  - Teams can be granted access per project
+- id: tf-ma-varset-scope
+  type: multiple_choice_multiple_answer
+  prompt: To which can an HCP Terraform variable set be applied? (Choose three.)
+  options:
+  - Specific projects
+  - Specific modules
+  - Specific workspaces
+  - Specific providers
+  - All workspaces in the organization
+  answer:
+  - Specific projects
+  - Specific workspaces
+  - All workspaces in the organization
+- id: tf-ma-dynamic-creds
+  type: multiple_choice_multiple_answer
+  prompt: Which statements about HCP Terraform dynamic provider credentials are true? (Choose two.)
+  options:
+  - They need terraform login on each run
+  - The keys are stored in state
+  - They use workload identity (OIDC) tokens
+  - They avoid long-lived static keys
+  answer:
+  - They use workload identity (OIDC) tokens
+  - They avoid long-lived static keys

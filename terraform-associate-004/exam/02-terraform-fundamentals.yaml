@@ -6,7 +6,7 @@ cards:
   - Plugin downloads
   - Sources and versions
   - Credentials
-  - Aliases
+  - Provider credentials
   answer: Sources and versions
 - id: mc-lock-file
   type: multiple_choice
@@ -204,7 +204,7 @@ cards:
   - terraform_data
   - external
   - terraform_remote_state
-  - http
+  - terraform_outputs
   answer: terraform_remote_state
 - id: mc-terraform-data
   type: multiple_choice
@@ -220,8 +220,8 @@ cards:
   prompt: Which provider needs no installation from a registry?
   options:
   - terraform.io/builtin/terraform
-  - hashicorp/null
   - hashicorp/random
+  - registry.terraform.io/hashicorp/terraform
   - hashicorp/local
   answer: terraform.io/builtin/terraform
 - id: mc-no-constraint
@@ -274,7 +274,7 @@ cards:
   prompt: How should a reusable module constrain provider versions?
   options:
   - Exact pin with =
-  - No constraint
+  - Lock file pinning only
   - Minimum version with >=
   - Upper bound only
   answer: Minimum version with >=
@@ -336,10 +336,10 @@ cards:
   type: multiple_choice
   prompt: CI must fail if the lock file would change. Which init option?
   options:
-  - -upgrade
+  - -lock=false
   - -lockfile=readonly
   - -reconfigure
-  - -lock=false
+  - -lockfile=strict
   answer: -lockfile=readonly
 - id: mc-platform-flag
   type: multiple_choice
@@ -446,7 +446,7 @@ cards:
   options:
   - terraform state mv
   - terraform state replace-provider
-  - terraform import
+  - terraform providers mirror
   - terraform init -upgrade
   answer: terraform state replace-provider
 - id: mc-module-providers-map
@@ -454,7 +454,7 @@ cards:
   prompt: How does a module block pass aws.west as the child's default aws provider?
   options:
   - provider = aws.west
-  - alias = aws.west
+  - providers = [aws.west]
   - providers = { aws = aws.west }
   - region = aws.west
   answer: providers = { aws = aws.west }
@@ -463,7 +463,7 @@ cards:
   prompt: How does a child module declare that it expects an aliased provider?
   options:
   - provider_aliases
-  - alias_required
+  - required_providers_alias
   - providers_meta
   - configuration_aliases
   answer: configuration_aliases
@@ -618,7 +618,7 @@ cards:
   - Not all resources support tags
   - Tags are too slow
   - Tags are encrypted
-  - Tags expire
+  - State is required by AWS only
   answer: Not all resources support tags
 - id: mc-show-state
   type: multiple_choice
@@ -662,7 +662,7 @@ cards:
   options:
   - tf-plugin-NAME
   - terraform-provider-NAME
-  - provider-NAME
+  - terraform-plugin-NAME-sdk
   - hashicorp-NAME
   answer: terraform-provider-NAME
 - id: mc-lock-location
@@ -719,3 +719,103 @@ cards:
   - source = aws.west
   - provider = aws.west
   answer: provider = aws.west
+- id: tf-code-constraint-patch
+  type: multiple_choice
+  prompt: |-
+    A provider is constrained with:
+
+    version = "~> 1.4.0"
+
+    Which version is allowed?
+  options:
+  - 1.4.7
+  - 2.0.0
+  - 1.3.9
+  - 1.5.0
+  answer: 1.4.7
+- id: tf-code-constraint-minor
+  type: multiple_choice
+  prompt: |-
+    A provider is constrained with:
+
+    version = "~> 1.4"
+
+    Which version is allowed?
+  options:
+  - 1.3.9
+  - 2.0.0
+  - 2.1.0
+  - 1.9.2
+  answer: 1.9.2
+- id: tf-code-required-version
+  type: multiple_choice
+  prompt: |-
+    terraform {
+      required_version = ">= 1.12.0"
+    }
+
+    What happens when you run terraform init with Terraform 1.11?
+  options:
+  - It fails with a version error
+  - It warns and continues
+  - It downloads Terraform 1.12
+  - It ignores the setting
+  answer: It fails with a version error
+- id: tf-tf-lock-modules
+  type: multiple_choice
+  prompt: 'True or false: The dependency lock file records module versions.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'False'
+- id: tf-tf-lock-commit
+  type: multiple_choice
+  prompt: 'True or false: You should commit .terraform.lock.hcl to version control.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'True'
+- id: tf-tf-providers-separate
+  type: multiple_choice
+  prompt: 'True or false: Providers are distributed separately from the Terraform binary.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'True'
+- id: tf-ma-lock-file
+  type: multiple_choice_multiple_answer
+  prompt: Which statements about .terraform.lock.hcl are true? (Choose two.)
+  options:
+  - It should be committed to version control
+  - It records module versions
+  - It records selected provider versions and hashes
+  - terraform plan rewrites it on every run
+  answer:
+  - It should be committed to version control
+  - It records selected provider versions and hashes
+- id: tf-ma-state-contents
+  type: multiple_choice_multiple_answer
+  prompt: What does Terraform state contain? (Choose three.)
+  options:
+  - Real resource IDs
+  - Dependency metadata
+  - Ephemeral values
+  - Resource attribute values
+  - Provider plugin binaries
+  answer:
+  - Real resource IDs
+  - Dependency metadata
+  - Resource attribute values
+- id: tf-ma-constraint-ops
+  type: multiple_choice_multiple_answer
+  prompt: Which are valid version constraint operators? (Choose three.)
+  options:
+  - ~>
+  - '!='
+  - =>
+  - ^
+  - '>='
+  answer:
+  - ~>
+  - '!='
+  - '>='

@@ -179,7 +179,7 @@ cards:
   type: qa
   prompt: Which directory created by init should be excluded from version control?
   answer: .terraform
-- id: init-upgrade
+- id: init-upgrade-f03
   type: fill_blank
   prompt: The init flag _____ upgrades providers and modules to the newest versions allowed by constraints.
   answer: -upgrade
@@ -579,7 +579,7 @@ cards:
   type: qa
   prompt: Besides type, which argument does the style guide say every variable should declare?
   answer: description
-- id: graph-command
+- id: graph-command-f03
   type: qa
   prompt: Which command outputs Terraform's dependency graph?
   answer: terraform graph

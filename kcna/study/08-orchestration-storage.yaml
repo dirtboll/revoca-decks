@@ -79,7 +79,7 @@ cards:
     prompt: "Which StorageClass field must be true before a PVC can be expanded?"
     answer: "allowVolumeExpansion"
 
-  - id: "hostpath-risk"
+  - id: "hostpath-risk-f08"
     type: qa
     prompt: "Which volume type mounts a directory from the node's filesystem and is risky in multi-tenant clusters?"
     answer: "hostPath"
@@ -144,12 +144,12 @@ cards:
     prompt: "Which volume type combines Secret, ConfigMap, downwardAPI and serviceAccountToken sources into one directory?"
     answer: "projected"
 
-  - id: "secret-volume-tmpfs"
+  - id: "secret-volume-tmpfs-f08"
     type: fill_blank
     prompt: "Secret volumes are backed by _____, so their files are not written to the node's disk."
     answer: "tmpfs"
 
-  - id: "sa-token-path"
+  - id: "sa-token-path-f08"
     type: fill_blank
     prompt: "A Pod's default API access token is mounted under /var/run/secrets/kubernetes.io/_____."
     answer: "serviceaccount"
@@ -169,7 +169,7 @@ cards:
     prompt: "Which Secret or ConfigMap volume field sets the default permission bits on the projected files?"
     answer: "defaultMode"
 
-  - id: "subpath-no-update"
+  - id: "subpath-no-update-f08"
     type: qa
     prompt: "Does a ConfigMap file mounted with subPath receive updates when the ConfigMap changes? Answer Yes or No."
     answer: "No"
@@ -239,7 +239,7 @@ cards:
     prompt: "In a Pod's persistentVolumeClaim volume source, which field names the PVC to use?"
     answer: "claimName"
 
-  - id: "fsgroup-field"
+  - id: "fsgroup-field-f08"
     type: fill_blank
     prompt: "The Pod securityContext field that sets group ownership of mounted volumes so non-root containers can write is _____."
     answer: "fsGroup"
@@ -249,12 +249,12 @@ cards:
     prompt: "Which fsGroupChangePolicy value skips the recursive ownership change when the volume root already has the right ownership?"
     answer: "OnRootMismatch"
 
-  - id: "pv-scope"
+  - id: "pv-scope-f08"
     type: fill_blank
     prompt: "A PersistentVolume is not namespaced; it is _____-scoped."
     answer: "cluster"
 
-  - id: "pvc-scope"
+  - id: "pvc-scope-f08"
     type: qa
     prompt: "Is a PersistentVolumeClaim cluster-scoped or namespaced? Answer with one word."
     answer: "namespaced"
@@ -564,7 +564,7 @@ cards:
     prompt: "Which object lets the scheduler consider how much capacity a CSI driver has left in a topology segment?"
     answer: "CSIStorageCapacity"
 
-  - id: "storage-api-group"
+  - id: "storage-api-group-f08"
     type: fill_blank
     prompt: "StorageClass, CSIDriver and VolumeAttachment belong to the API group _____."
     answer: "storage.k8s.io"

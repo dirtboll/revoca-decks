@@ -19,7 +19,7 @@ cards:
       - "Immutable infrastructure"
     answer: "Least privilege"
 
-  - id: "x-encryption-at-rest"
+  - id: "x-encryption-at-rest-f06"
     type: multiple_choice
     prompt: "Which feature protects Secret data stored in etcd?"
     options:
@@ -49,7 +49,7 @@ cards:
       - "pod-security.kubernetes.io/audit-only"
     answer: "pod-security.kubernetes.io/enforce"
 
-  - id: "x-runasnonroot"
+  - id: "x-runasnonroot-f06"
     type: multiple_choice
     prompt: "Which securityContext field requires a non-root user?"
     options:
@@ -116,7 +116,7 @@ cards:
       - "automountServiceAccountToken"
       - "serviceAccountName"
       - "imagePullSecrets"
-      - "hostNetwork"
+      - hostNetwork
     answer: "automountServiceAccountToken"
 
   - id: "x-falco"
@@ -136,7 +136,7 @@ cards:
       - "Falco"
       - "Harbor"
       - "Gatekeeper"
-      - "KEDA"
+      - KEDA
     answer: "Gatekeeper"
 
   - id: "x-cert-manager"
@@ -145,8 +145,8 @@ cards:
     options:
       - "cosign"
       - "cert-manager"
-      - "Trivy"
-      - "Kyverno"
+      - Kyverno
+      - Trivy
     answer: "cert-manager"
 
   - id: "x-defense-depth"
@@ -195,7 +195,7 @@ cards:
     options:
       - "Mutating admission"
       - "Authentication"
-      - "etcd write"
+      - Validating admission
       - "Scheduling"
     answer: "Mutating admission"
 
@@ -219,7 +219,7 @@ cards:
       - "NodePort login page"
     answer: "OIDC tokens"
 
-  - id: "x-system-masters"
+  - id: "x-system-masters-f06"
     type: multiple_choice
     prompt: "A client certificate has organization system:masters. What is the effect?"
     options:
@@ -253,7 +253,7 @@ cards:
     type: multiple_choice
     prompt: "Which username does ServiceAccount app in namespace shop authenticate as?"
     options:
-      - "shop:app"
+      - system:serviceaccounts:shop
       - "serviceaccount/app"
       - "system:serviceaccount:shop:app"
       - "system:sa:app:shop"
@@ -265,7 +265,7 @@ cards:
     options:
       - "Legacy token Secret"
       - "Static token file"
-      - "Bootstrap token"
+      - Legacy long-lived token Secret
       - "Bound token via TokenRequest"
     answer: "Bound token via TokenRequest"
 
@@ -316,14 +316,14 @@ cards:
       - "ClusterRole with a ClusterRoleBinding"
       - "Role in kube-system"
       - "RoleBinding to a Role"
-      - "A NetworkPolicy"
+      - Role with a RoleBinding in kube-system
     answer: "ClusterRole with a ClusterRoleBinding"
 
-  - id: "x-rbac-deny"
+  - id: "x-rbac-deny-f06"
     type: multiple_choice
     prompt: "How do you deny one verb that another binding allows in RBAC?"
     options:
-      - "Add a deny rule"
+      - Add a deny rule to a Role
       - "Remove or narrow the grant"
       - "Set verbs to none"
       - "Use a negative Role"
@@ -399,7 +399,7 @@ cards:
       - "patch"
     answer: "escalate"
 
-  - id: "x-impersonate"
+  - id: "x-impersonate-f06"
     type: multiple_choice
     prompt: "Which RBAC verb is needed to run kubectl --as=jane?"
     options:
@@ -413,7 +413,7 @@ cards:
     type: multiple_choice
     prompt: "Which flag makes kubectl auth can-i create deployments -n build check as ServiceAccount ci in namespace build?"
     options:
-      - "--as=ci"
+      - --as=ci --as-group=system:serviceaccounts
       - "--sa=build/ci"
       - "--user=build:ci"
       - "--as=system:serviceaccount:build:ci"
@@ -439,7 +439,7 @@ cards:
       - "They are stored in Vault"
     answer: "They are only base64-encoded"
 
-  - id: "x-secret-tls-type"
+  - id: "x-secret-tls-type-f06"
     type: multiple_choice
     prompt: "Which Secret type should store an Ingress certificate and key?"
     options:
@@ -483,7 +483,7 @@ cards:
     type: multiple_choice
     prompt: "A GitOps team must store Secrets in Git safely. Which tool encrypts them for the cluster only?"
     options:
-      - "ConfigMap"
+      - kube-bench CIS scanner
       - "Sealed Secrets"
       - "Kustomize"
       - "kube-bench"
@@ -546,7 +546,7 @@ cards:
       - "NetworkPolicy"
       - "RuntimeClass"
       - "Pod Security Admission"
-      - "LimitRange"
+      - LimitRange
     answer: "Pod Security Admission"
 
   - id: "x-psa-scope"
@@ -575,7 +575,7 @@ cards:
     options:
       - "allowPrivilegeEscalation: false"
       - "privileged: true"
-      - "runAsUser: 0"
+      - "readOnlyRootFilesystem: true"
       - "hostPID: true"
     answer: "allowPrivilegeEscalation: false"
 
@@ -596,7 +596,7 @@ cards:
       - "SYS_ADMIN"
       - "NET_ADMIN"
       - "NET_BIND_SERVICE"
-      - "CHOWN"
+      - CHOWN
     answer: "NET_BIND_SERVICE"
 
   - id: "x-seccomp-default"
@@ -606,7 +606,7 @@ cards:
       - "Unconfined"
       - "RuntimeDefault"
       - "Localhost"
-      - "Disabled"
+      - Disabled
     answer: "RuntimeDefault"
 
   - id: "x-fsgroup"
@@ -639,7 +639,7 @@ cards:
       - "seccompProfile RuntimeDefault"
     answer: "hostNetwork: true"
 
-  - id: "x-vap"
+  - id: "x-vap-f06"
     type: multiple_choice
     prompt: "A team wants in-process admission rules in CEL without running a webhook server. Which feature?"
     options:
@@ -739,7 +739,7 @@ cards:
       - "CoreDNS"
     answer: "Trivy"
 
-  - id: "x-runtimeclass"
+  - id: "x-runtimeclass-f06"
     type: multiple_choice
     prompt: "Untrusted workloads must run under gVisor. Which resource selects that runtime?"
     options:
@@ -749,13 +749,13 @@ cards:
       - "RuntimeClass"
     answer: "RuntimeClass"
 
-  - id: "x-kata"
+  - id: "x-kata-f06"
     type: multiple_choice
     prompt: "Which runtime gives each Pod its own lightweight VM?"
     options:
       - "Kata Containers"
-      - "runc"
-      - "gVisor"
+      - gVisor
+      - runsc only
       - "crun"
     answer: "Kata Containers"
 
@@ -816,7 +816,7 @@ cards:
       - "CertificateSigningRequest"
       - "ServiceAccount"
       - "TokenReview"
-      - "ConfigMap"
+      - TokenRequest API
     answer: "CertificateSigningRequest"
 
   - id: "x-clusterissuer"
@@ -828,3 +828,41 @@ cards:
       - "IngressClass"
       - "ClusterIssuer"
     answer: "ClusterIssuer"
+
+  - id: v2-tf-secret-encrypted
+    type: multiple_choice
+    prompt: 'True or false: Secrets are encrypted at rest in etcd by default.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'False'
+
+  - id: v2-ma-pss-levels
+    type: multiple_choice_multiple_answer
+    prompt: Which are Pod Security Standards levels? (Choose three.)
+    options:
+    - Restricted
+    - Privileged
+    - Hardened
+    - Baseline
+    - Permissive
+    answer:
+    - Restricted
+    - Privileged
+    - Baseline
+
+  - id: v2-ma-rbac
+    type: multiple_choice_multiple_answer
+    prompt: Which are RBAC API objects? (Choose four.)
+    options:
+    - RoleBinding
+    - ClusterRoleBinding
+    - ClusterRole
+    - ServiceAccountBinding
+    - NetworkPolicy
+    - Role
+    answer:
+    - RoleBinding
+    - ClusterRoleBinding
+    - ClusterRole
+    - Role

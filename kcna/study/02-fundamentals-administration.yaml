@@ -139,12 +139,12 @@ cards:
     prompt: "Which kubectl command changes a Deployment's replica count?"
     answer: "kubectl scale"
 
-  - id: "kubectl-api-resources"
+  - id: "kubectl-api-resources-f02"
     type: qa
     prompt: "Which kubectl command lists the resource types the API server supports?"
     answer: "kubectl api-resources"
 
-  - id: "configmap-volume"
+  - id: "configmap-volume-f02"
     type: qa
     prompt: "Which volume source mounts ConfigMap keys as files in a Pod?"
     answer: "ConfigMap"
@@ -164,7 +164,7 @@ cards:
     prompt: "Which command applies a Kustomize directory?"
     answer: "kubectl apply -k"
 
-  - id: "kubectl-explain"
+  - id: "kubectl-explain-f02"
     type: qa
     prompt: "Which kubectl command shows documentation for a resource field?"
     answer: "kubectl explain"
@@ -179,7 +179,7 @@ cards:
     prompt: "Which kubectl flag filters Events by a field such as involvedObject.name?"
     answer: "--field-selector"
 
-  - id: "rollout-restart"
+  - id: "rollout-restart-f02"
     type: qa
     prompt: "Which kubectl command restarts a Deployment's Pods without changing its manifest?"
     answer: "kubectl rollout restart"
@@ -189,7 +189,7 @@ cards:
     prompt: "Which kubectl command shows CPU and memory use by node?"
     answer: "kubectl top node"
 
-  - id: "kubeconfig-default-path"
+  - id: "kubeconfig-default-path-f02"
     type: qa
     prompt: "What is the default kubeconfig file path for kubectl? Give the path starting with ~."
     answer: "~/.kube/config"
@@ -199,7 +199,7 @@ cards:
     prompt: "The environment variable that points kubectl at one or more client config files is _____."
     answer: "KUBECONFIG"
 
-  - id: "kubeconfig-flag"
+  - id: "kubeconfig-flag-f02"
     type: qa
     prompt: "Which kubectl flag, including the leading dashes, selects a specific kubeconfig file for one command?"
     answer: "--kubeconfig"
@@ -214,12 +214,12 @@ cards:
     prompt: "Which kubectl command lists all contexts in your kubeconfig?"
     answer: "kubectl config get-contexts"
 
-  - id: "config-view"
+  - id: "config-view-f02"
     type: fill_blank
     prompt: "The command kubectl config _____ displays the merged kubeconfig settings."
     answer: "view"
 
-  - id: "set-context-namespace"
+  - id: "set-context-namespace-f02"
     type: fill_blank
     prompt: "To make dev the default for the current context, run kubectl config set-context --current --_____=dev."
     answer: "namespace"
@@ -269,22 +269,22 @@ cards:
     prompt: "Which kubectl command imperatively creates a namespace named dev?"
     answer: "kubectl create namespace dev"
 
-  - id: "api-resources-cluster-scoped"
+  - id: "api-resources-cluster-scoped-f02"
     type: qa
     prompt: "Which kubectl command lists only cluster-scoped resource types? Give the full command with its flag."
     answer: "kubectl api-resources --namespaced=false"
 
-  - id: "node-scope"
+  - id: "node-scope-f02"
     type: qa
     prompt: "Is the Node resource namespaced or cluster-scoped? Answer namespaced or cluster-scoped."
     answer: "cluster-scoped"
 
-  - id: "pv-scope"
+  - id: "pv-scope-f02"
     type: qa
     prompt: "Is a PersistentVolume namespaced or cluster-scoped? Answer namespaced or cluster-scoped."
     answer: "cluster-scoped"
 
-  - id: "pvc-scope"
+  - id: "pvc-scope-f02"
     type: qa
     prompt: "Is a PersistentVolumeClaim namespaced or cluster-scoped? Answer namespaced or cluster-scoped."
     answer: "namespaced"
@@ -324,7 +324,7 @@ cards:
     prompt: "Which short kubectl flag, including the dash, filters resources by label selector?"
     answer: "-l"
 
-  - id: "show-labels-flag"
+  - id: "show-labels-flag-f02"
     type: qa
     prompt: "Which kubectl get flag, including the dashes, adds a column showing each object's labels?"
     answer: "--show-labels"
@@ -344,7 +344,7 @@ cards:
     prompt: "Which key prefix do the Kubernetes recommended labels such as name and version use? Omit the trailing slash."
     answer: "app.kubernetes.io"
 
-  - id: "output-wide"
+  - id: "output-wide-f02"
     type: qa
     prompt: "Which kubectl output flag adds extra columns such as the node name and Pod IP?"
     answer: "-o wide"
@@ -354,17 +354,17 @@ cards:
     prompt: "Which kubectl output flag prints an object as JSON?"
     answer: "-o json"
 
-  - id: "output-jsonpath"
+  - id: "output-jsonpath-f02"
     type: fill_blank
     prompt: "The kubectl output format _____ extracts specific fields with an expression like {.status.podIP}."
     answer: "jsonpath"
 
-  - id: "output-name"
+  - id: "output-name-f02"
     type: qa
     prompt: "Which kubectl output flag prints only resource/name pairs?"
     answer: "-o name"
 
-  - id: "watch-flag"
+  - id: "watch-flag-f02"
     type: qa
     prompt: "Which short kubectl get flag, including the dash, keeps watching for changes?"
     answer: "-w"
@@ -379,7 +379,7 @@ cards:
     prompt: "The kubectl output format _____ lets you define your own table headings mapped to JSONPath fields."
     answer: "custom-columns"
 
-  - id: "dry-run-client"
+  - id: "dry-run-client-f02"
     type: fill_blank
     prompt: "To generate a manifest without creating anything, add --dry-run=_____ -o yaml to a kubectl create command."
     answer: "client"
@@ -409,12 +409,12 @@ cards:
     prompt: "Which kubectl command updates a Deployment's container image without editing YAML? Give the first three words."
     answer: "kubectl set image"
 
-  - id: "last-applied-annotation"
+  - id: "last-applied-annotation-f02"
     type: fill_blank
     prompt: "Client-side kubectl apply stores the previous configuration in the kubectl.kubernetes.io/_____ annotation."
     answer: "last-applied-configuration"
 
-  - id: "server-side-apply-flag"
+  - id: "server-side-apply-flag-f02"
     type: qa
     prompt: "Which kubectl apply flag, including the dashes, makes the API server compute the merge and track field ownership?"
     answer: "--server-side"
@@ -474,7 +474,7 @@ cards:
     prompt: "What is the default Pod termination grace period in seconds?"
     answer: "30"
 
-  - id: "kubectl-api-versions"
+  - id: "kubectl-api-versions-f02"
     type: fill_blank
     prompt: "The kubectl command that lists group/version pairs such as apps/v1 is kubectl _____."
     answer: "api-versions"
@@ -484,7 +484,7 @@ cards:
     prompt: "Which kubectl command shows the client and server versions?"
     answer: "kubectl version"
 
-  - id: "kubectl-cluster-info"
+  - id: "kubectl-cluster-info-f02"
     type: qa
     prompt: "Which kubectl command prints the control plane address and core add-on endpoints?"
     answer: "kubectl cluster-info"
@@ -499,7 +499,7 @@ cards:
     prompt: "Which kubectl command lists recent Events in the current namespace?"
     answer: "kubectl get events"
 
-  - id: "logs-previous-flag"
+  - id: "logs-previous-flag-f02"
     type: qa
     prompt: "Which kubectl logs flag, including the dashes, shows logs from the previous, crashed container instance?"
     answer: "--previous"
@@ -509,7 +509,7 @@ cards:
     prompt: "Which short kubectl logs flag, including the dash, streams new log lines as they arrive?"
     answer: "-f"
 
-  - id: "logs-container-flag"
+  - id: "logs-container-flag-f02"
     type: qa
     prompt: "Which short kubectl logs flag, including the dash, selects a container in a multi-container Pod?"
     answer: "-c"
@@ -519,7 +519,7 @@ cards:
     prompt: "The kubectl command that runs a command inside a running container is kubectl _____."
     answer: "exec"
 
-  - id: "kubectl-port-forward"
+  - id: "kubectl-port-forward-f02"
     type: qa
     prompt: "Which kubectl command forwards a local port to a Pod or Service?"
     answer: "kubectl port-forward"
@@ -674,17 +674,17 @@ cards:
     prompt: "Which kubectl plugin command rewrites manifests from an old API version to a newer one? Give two words."
     answer: "kubectl convert"
 
-  - id: "apiserver-port"
+  - id: "apiserver-port-f02"
     type: fill_blank
     prompt: "In kubeadm clusters, kube-apiserver serves its secure port on _____ by default."
     answer: "6443"
 
-  - id: "etcd-client-port"
+  - id: "etcd-client-port-f02"
     type: fill_blank
     prompt: "etcd serves client requests, such as those from kube-apiserver, on port _____ by default."
     answer: "2379"
 
-  - id: "etcd-peer-port"
+  - id: "etcd-peer-port-f02"
     type: fill_blank
     prompt: "etcd members talk to each other on port _____ by default."
     answer: "2380"
@@ -819,7 +819,7 @@ cards:
     prompt: "Which command shows the kubelet service logs on a systemd node?"
     answer: "journalctl -u kubelet"
 
-  - id: "etcd-raft"
+  - id: "etcd-raft-f02"
     type: fill_blank
     prompt: "etcd keeps its members consistent with the _____ consensus algorithm."
     answer: "Raft"
@@ -829,7 +829,7 @@ cards:
     prompt: "etcd clusters should have an _____ number of members."
     answer: "odd"
 
-  - id: "etcd-five-tolerance"
+  - id: "etcd-five-tolerance-f02"
     type: qa
     prompt: "How many member failures can a five-member etcd cluster tolerate?"
     answer: "2"
@@ -924,7 +924,7 @@ cards:
     prompt: "What username prefix identifies ServiceAccounts to the API server? Include the trailing colon."
     answer: "system:serviceaccount:"
 
-  - id: "default-serviceaccount"
+  - id: "default-serviceaccount-f02"
     type: fill_blank
     prompt: "A Pod that does not set serviceAccountName uses the ServiceAccount named _____."
     answer: "default"
@@ -1009,7 +1009,7 @@ cards:
     prompt: "Which expression language does ValidatingAdmissionPolicy use? Give the acronym."
     answer: "CEL"
 
-  - id: "cel-expansion"
+  - id: "cel-expansion-f02"
     type: fill_blank
     prompt: "CEL stands for Common _____ Language."
     answer: "Expression"
@@ -1099,12 +1099,12 @@ cards:
     prompt: "Is draining a node a voluntary or involuntary disruption? Answer voluntary or involuntary."
     answer: "voluntary"
 
-  - id: "node-ready-condition"
+  - id: "node-ready-condition-f02"
     type: qa
     prompt: "Which node condition reports whether the kubelet is healthy and the node can accept Pods?"
     answer: "Ready"
 
-  - id: "node-pid-pressure"
+  - id: "node-pid-pressure-f02"
     type: fill_blank
     prompt: "The node conditions MemoryPressure, DiskPressure, and _____ signal resource exhaustion."
     answer: "PIDPressure"
@@ -1334,12 +1334,12 @@ cards:
     prompt: "A dependent object points to the object that owns it through metadata._____."
     answer: "ownerReferences"
 
-  - id: "cascade-orphan"
+  - id: "cascade-orphan-f02"
     type: qa
     prompt: "Which kubectl delete --cascade value deletes an owner but leaves its dependents running?"
     answer: "orphan"
 
-  - id: "cascade-foreground"
+  - id: "cascade-foreground-f02"
     type: qa
     prompt: "Which --cascade value deletes dependents before the owner itself is removed?"
     answer: "foreground"
@@ -1354,7 +1354,7 @@ cards:
     prompt: "When an object with finalizers is deleted, the API server sets metadata._____ instead of removing it at once."
     answer: "deletionTimestamp"
 
-  - id: "leader-election"
+  - id: "leader-election-f02"
     type: qa
     prompt: "With several kube-controller-manager replicas, which mechanism ensures only one is active at a time?"
     answer: "leader election"

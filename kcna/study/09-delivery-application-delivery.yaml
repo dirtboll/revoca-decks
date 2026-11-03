@@ -74,7 +74,7 @@ cards:
     prompt: "A deployment must be reproducible even if a tag moves. What should the manifest reference?"
     answer: "image digest"
 
-  - id: "rollout-undo"
+  - id: "rollout-undo-f09"
     type: qa
     prompt: "Which kubectl command reverts a Deployment to its previous revision?"
     answer: "kubectl rollout undo"
@@ -119,7 +119,7 @@ cards:
     prompt: "Which Flux object declares a Helm chart release?"
     answer: "HelmRelease"
 
-  - id: "kustomize-overlay"
+  - id: "kustomize-overlay-f09"
     type: qa
     prompt: "Which Kustomize layer patches a base for a specific environment?"
     answer: "overlay"
@@ -129,7 +129,7 @@ cards:
     prompt: "Which pipeline stage checks a built image for known vulnerabilities before deployment?"
     answer: "image scanning"
 
-  - id: "revision-history-limit"
+  - id: "revision-history-limit-f09"
     type: qa
     prompt: "Which Deployment field limits how many old ReplicaSets are retained for rollback?"
     answer: "revisionHistoryLimit"
@@ -209,7 +209,7 @@ cards:
     prompt: "A core delivery principle is to build an artifact _____ and deploy that same artifact to every environment."
     answer: "once"
 
-  - id: "shift-left"
+  - id: "shift-left-f09"
     type: qa
     prompt: "What two-word term describes moving testing and security checks earlier in the delivery pipeline?"
     answer: "shift left"
@@ -524,7 +524,7 @@ cards:
     prompt: "Which Flux-family operator automates canary, A/B, and blue-green releases using service mesh or ingress metrics?"
     answer: "Flagger"
 
-  - id: "helm-maturity"
+  - id: "helm-maturity-f09"
     type: qa
     prompt: "What is Helm's CNCF maturity level?"
     answer: "Graduated"
@@ -604,7 +604,7 @@ cards:
     prompt: "Helm 3 removed the in-cluster server component called _____."
     answer: "Tiller"
 
-  - id: "helm-release-storage"
+  - id: "helm-release-storage-f09"
     type: qa
     prompt: "By default, which resource kind does Helm 3 use to store release records in the cluster? Answer with the resource kind."
     answer: "Secret"
@@ -619,7 +619,7 @@ cards:
     prompt: "Which helm command applies a new chart version or new values to an existing release? Give two words."
     answer: "helm upgrade"
 
-  - id: "helm-upgrade-install"
+  - id: "helm-upgrade-install-f09"
     type: fill_blank
     prompt: "helm upgrade _____ installs the release if it does not exist yet. Give the flag including the leading dashes."
     answer: "--install"
@@ -634,7 +634,7 @@ cards:
     prompt: "Which helm command removes a release from the cluster? Give two words."
     answer: "helm uninstall"
 
-  - id: "helm-template-cmd"
+  - id: "helm-template-cmd-f09"
     type: qa
     prompt: "Which helm command renders chart templates locally without installing anything? Give two words."
     answer: "helm template"
@@ -649,7 +649,7 @@ cards:
     prompt: "Which helm command bundles a chart directory into a versioned .tgz archive? Give two words."
     answer: "helm package"
 
-  - id: "helm-repo-add"
+  - id: "helm-repo-add-f09"
     type: qa
     prompt: "Which helm command registers a chart repository under a local name? Give three words."
     answer: "helm repo add"
@@ -664,7 +664,7 @@ cards:
     prompt: "Which helm command lists installed releases? Give two words."
     answer: "helm list"
 
-  - id: "helm-show-values"
+  - id: "helm-show-values-f09"
     type: qa
     prompt: "Which helm command prints a chart's default values? Give three words."
     answer: "helm show values"
@@ -674,7 +674,7 @@ cards:
     prompt: "Which helm command downloads the dependencies declared in Chart.yaml into charts/? Give three words."
     answer: "helm dependency update"
 
-  - id: "helm-set-flag"
+  - id: "helm-set-flag-f09"
     type: fill_blank
     prompt: "To override a single chart value on the command line, pass the _____ flag. Include the leading dashes."
     answer: "--set"
@@ -694,7 +694,7 @@ cards:
     prompt: "Which helm install flag creates the target namespace if it does not exist? Include the leading dashes."
     answer: "--create-namespace"
 
-  - id: "helm-oci"
+  - id: "helm-oci-f09"
     type: fill_blank
     prompt: "Besides classic chart repositories, Helm 3 can push and pull charts from _____ registries. Give the acronym."
     answer: "OCI"
@@ -729,17 +729,17 @@ cards:
     prompt: "Since which kubectl minor version has Kustomize been built into kubectl? Answer like 1.xx."
     answer: "1.14"
 
-  - id: "kustomize-base"
+  - id: "kustomize-base-f09"
     type: fill_blank
     prompt: "In Kustomize, the shared set of resources that environment overlays build on is called the _____."
     answer: "base"
 
-  - id: "kustomize-no-templates"
+  - id: "kustomize-no-templates-f09"
     type: qa
     prompt: "Does Kustomize use templates with placeholders? Answer Yes or No."
     answer: "No"
 
-  - id: "kustomize-nameprefix"
+  - id: "kustomize-nameprefix-f09"
     type: fill_blank
     prompt: "The kustomization field _____ adds a string in front of every resource name."
     answer: "namePrefix"
@@ -764,12 +764,12 @@ cards:
     prompt: "Kustomize generators append a content _____ suffix to generated names so that data changes trigger a rollout."
     answer: "hash"
 
-  - id: "kustomize-images"
+  - id: "kustomize-images-f09"
     type: qa
     prompt: "Which kustomization field overrides image names and tags without editing the manifests?"
     answer: "images"
 
-  - id: "kustomize-patches"
+  - id: "kustomize-patches-f09"
     type: qa
     prompt: "Which kustomization field lists strategic merge or JSON 6902 patches to apply?"
     answer: "patches"
@@ -794,22 +794,22 @@ cards:
     prompt: "If maxSurge is 0, which other rolling update field must be greater than 0?"
     answer: "maxUnavailable"
 
-  - id: "rollout-status"
+  - id: "rollout-status-f09"
     type: qa
     prompt: "Which kubectl command watches a Deployment rollout until it completes? Give the command without arguments."
     answer: "kubectl rollout status"
 
-  - id: "rollout-history"
+  - id: "rollout-history-f09"
     type: qa
     prompt: "Which kubectl command lists a Deployment's rollout revisions? Give the command without arguments."
     answer: "kubectl rollout history"
 
-  - id: "rollout-to-revision"
+  - id: "rollout-to-revision-f09"
     type: fill_blank
     prompt: "kubectl rollout undo deployment/web _____=2 rolls back to revision 2. Give the flag including the leading dashes."
     answer: "--to-revision"
 
-  - id: "rollout-pause"
+  - id: "rollout-pause-f09"
     type: qa
     prompt: "Which kubectl command stops a Deployment from rolling out while you make several changes? Give the command without arguments."
     answer: "kubectl rollout pause"
@@ -819,17 +819,17 @@ cards:
     prompt: "Which kubectl command lets a paused Deployment roll out again? Give the command without arguments."
     answer: "kubectl rollout resume"
 
-  - id: "rollout-restart"
+  - id: "rollout-restart-f09"
     type: qa
     prompt: "Which kubectl command replaces all Pods of a Deployment by triggering a new rollout without changing the image? Give the command without arguments."
     answer: "kubectl rollout restart"
 
-  - id: "kubectl-set-image"
+  - id: "kubectl-set-image-f09"
     type: qa
     prompt: "Which kubectl command updates a container image in a Deployment imperatively? Give three words."
     answer: "kubectl set image"
 
-  - id: "kubectl-scale"
+  - id: "kubectl-scale-f09"
     type: qa
     prompt: "Which kubectl command changes a Deployment's replica count imperatively? Give two words."
     answer: "kubectl scale"
@@ -844,7 +844,7 @@ cards:
     prompt: "Does scaling a Deployment's replicas create a new rollout revision? Answer Yes or No."
     answer: "No"
 
-  - id: "pod-template-hash"
+  - id: "pod-template-hash-f09"
     type: fill_blank
     prompt: "The Deployment controller adds the _____ label to ReplicaSets and Pods to tell revisions apart."
     answer: "pod-template-hash"
@@ -859,12 +859,12 @@ cards:
     prompt: "The Deployment field that sets how long a rollout may make no progress before it is reported as failed is _____."
     answer: "progressDeadlineSeconds"
 
-  - id: "progress-deadline-default"
+  - id: "progress-deadline-default-f09"
     type: qa
     prompt: "What is the default value of progressDeadlineSeconds? Answer with a number."
     answer: "600"
 
-  - id: "progress-deadline-reason"
+  - id: "progress-deadline-reason-f09"
     type: qa
     prompt: "Which condition reason does a Deployment report when its rollout exceeds the progress deadline?"
     answer: "ProgressDeadlineExceeded"
@@ -904,12 +904,12 @@ cards:
     prompt: "What is the default update strategy for a DaemonSet?"
     answer: "RollingUpdate"
 
-  - id: "kubectl-apply"
+  - id: "kubectl-apply-f09"
     type: qa
     prompt: "Which kubectl command applies manifests declaratively and records the configuration for later updates? Give two words."
     answer: "kubectl apply"
 
-  - id: "kubectl-diff"
+  - id: "kubectl-diff-f09"
     type: qa
     prompt: "Which kubectl command shows how a manifest differs from the live object before applying it? Give two words."
     answer: "kubectl diff"
@@ -1004,12 +1004,12 @@ cards:
     prompt: "Which Twelve-Factor principle keeps development, staging, and production as similar as possible?"
     answer: "dev/prod parity"
 
-  - id: "configmap-size-limit"
+  - id: "configmap-size-limit-f09"
     type: qa
     prompt: "What is the maximum size of the data in a single ConfigMap?"
     answer: "1 MiB"
 
-  - id: "secret-base64"
+  - id: "secret-base64-f09"
     type: fill_blank
     prompt: "Secret values under the data field are _____-encoded, not encrypted."
     answer: "base64"
@@ -1029,12 +1029,12 @@ cards:
     prompt: "When a ConfigMap changes, are environment variables in already-running containers updated? Answer Yes or No."
     answer: "No"
 
-  - id: "external-secrets"
+  - id: "external-secrets-f09"
     type: qa
     prompt: "Which operator syncs secrets from external stores such as Vault into Kubernetes Secrets?"
     answer: "External Secrets Operator"
 
-  - id: "sealed-secrets"
+  - id: "sealed-secrets-f09"
     type: qa
     prompt: "Which tool encrypts Secrets into a custom resource that can be committed safely to Git and is decrypted only in-cluster?"
     answer: "Sealed Secrets"
@@ -1074,7 +1074,7 @@ cards:
     prompt: "An image digest reference looks like nginx@_____:<hash>. Give the algorithm name."
     answer: "sha256"
 
-  - id: "operator-pattern"
+  - id: "operator-pattern-f09"
     type: qa
     prompt: "Which pattern encodes operational knowledge in a custom controller that manages a custom resource? Answer with two words."
     answer: "operator pattern"
@@ -1104,7 +1104,7 @@ cards:
     prompt: "Which Knative component routes CloudEvents between producers and consumers? Answer with one word."
     answer: "Eventing"
 
-  - id: "keda-scaledobject"
+  - id: "keda-scaledobject-f09"
     type: qa
     prompt: "Which KEDA custom resource connects a Deployment to an event-source trigger?"
     answer: "ScaledObject"

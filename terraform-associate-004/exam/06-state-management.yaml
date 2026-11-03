@@ -15,7 +15,7 @@ cards:
   - System API locking
   - DynamoDB lock
   - Consul session
-  - No locking
+  - Consul session lock
   answer: System API locking
 - id: mc-default-state-file
   type: multiple_choice
@@ -122,7 +122,7 @@ cards:
   options:
   - Destroy and remove
   - Remove only
-  - Keep both
+  - Plan an import of the object
   - Move workspace
   answer: Destroy and remove
 - id: mc-removed-orphan
@@ -152,7 +152,7 @@ cards:
   - -upgrade
   - -backend-config
   answer: -backend-config
-- id: mc-remote-state-ds
+- id: mc-remote-state-ds-f06
   type: multiple_choice
   prompt: Which built-in data source reads root outputs from any backend?
   options:
@@ -170,7 +170,7 @@ cards:
   - import
   - terraform state rm
   answer: moved
-- id: mc-removed-module
+- id: mc-removed-module-f06
   type: multiple_choice
   prompt: A team stops managing an entire module but keeps its objects. Which block should it add?
   options:
@@ -188,7 +188,7 @@ cards:
   - -state=-
   - -backup=-
   answer: -backup=-
-- id: mc-state-format
+- id: mc-state-format-f06
   type: multiple_choice
   prompt: In what format does Terraform write state files?
   options:
@@ -267,7 +267,7 @@ cards:
   - Edit the JSON by hand
   - Use terraform state commands
   - Delete the state file
-  - Run terraform fmt
+  - Restore from the plan file
   answer: Use terraform state commands
 - id: mc-ephemeral-state
   type: multiple_choice
@@ -278,7 +278,7 @@ cards:
   - Ephemeral values
   - Data source results
   answer: Ephemeral values
-- id: mc-write-only
+- id: mc-write-only-f06
   type: multiple_choice
   prompt: A provider offers password_wo. What is special about this argument?
   options:
@@ -292,9 +292,9 @@ cards:
   prompt: Which file records the working directory's current backend settings?
   options:
   - .terraform/terraform.tfstate
-  - terraform.tfstate
+  - terraform.tfstate.backup
   - .terraform.lock.hcl
-  - terraform.tfvars
+  - terraform.tfstate
   answer: .terraform/terraform.tfstate
 - id: mc-backend-creds-plan
   type: multiple_choice
@@ -310,7 +310,7 @@ cards:
   prompt: A configuration has no backend or cloud block. Where is state stored?
   options:
   - HCP Terraform
-  - An S3 bucket
+  - A temp directory
   - Local terraform.tfstate
   - In memory only
   answer: Local terraform.tfstate
@@ -320,7 +320,7 @@ cards:
   options:
   - In HCP Terraform
   - On an agent pool
-  - In the provider
+  - In the VCS provider
   - On the local machine
   answer: On the local machine
 - id: mc-local-path
@@ -339,7 +339,7 @@ cards:
   - .terraform/staging
   - terraform.tfstate.d/staging
   - staging.tfstate
-  - env:/staging
+  - workspaces/staging.tfstate
   answer: terraform.tfstate.d/staging
 - id: mc-local-team
   type: multiple_choice
@@ -404,7 +404,7 @@ cards:
   - backend takes priority
   - State is written to both
   answer: Terraform reports an error
-- id: mc-init-reconfigure
+- id: mc-init-reconfigure-f06
   type: multiple_choice
   prompt: A team wants a new backend configuration but must NOT copy existing state. Which init flag?
   options:
@@ -413,7 +413,7 @@ cards:
   - -force-copy
   - -upgrade
   answer: -reconfigure
-- id: mc-init-migrate
+- id: mc-init-migrate-f06
   type: multiple_choice
   prompt: A team moves from local state to S3 and wants existing state copied. Which init flag?
   options:
@@ -431,7 +431,7 @@ cards:
   - -lock=false
   - -force-copy
   answer: -force-copy
-- id: mc-init-backend-false
+- id: mc-init-backend-false-f06
   type: multiple_choice
   prompt: A lint job only needs modules and providers, not backend access. Which init option?
   options:
@@ -593,7 +593,7 @@ cards:
   - With a Job
   - It cannot lock
   answer: With a Lease
-- id: mc-lock-timeout
+- id: mc-lock-timeout-f06
   type: multiple_choice
   prompt: Pipelines often collide on the state lock. Which flag makes Terraform wait and retry?
   options:
@@ -626,7 +626,7 @@ cards:
   options:
   - Run force-unlock
   - Wait for it to finish
-  - Use -lock=false
+  - Delete the state and retry
   - Delete the state
   answer: Wait for it to finish
 - id: mc-force-unlock-effect
@@ -644,7 +644,7 @@ cards:
   options:
   - Only with -lock=true
   - Only in HCP Terraform
-  - Only during init
+  - Only during terraform init
   - On any state-writing operation
   answer: On any state-writing operation
 - id: mc-lock-not-supported
@@ -724,7 +724,7 @@ cards:
   prompt: You try to delete the workspace you are in. What must you do first?
   options:
   - Select another workspace
-  - Run force-unlock
+  - Destroy all its resources
   - Run init -upgrade
   - Destroy the default
   answer: Select another workspace
@@ -761,7 +761,7 @@ cards:
   options:
   - Configuration and backend
   - State files
-  - Lock IDs
+  - Saved plan files
   - Saved plans
   answer: Configuration and backend
 - id: mc-drift-cause
@@ -770,7 +770,7 @@ cards:
   options:
   - Running terraform fmt
   - Editing a resource in the console
-  - Adding an output
+  - Adding a new output value
   - Upgrading Terraform
   answer: Editing a resource in the console
 - id: mc-drift-detect
@@ -778,7 +778,7 @@ cards:
   prompt: You want to see drift without proposing any infrastructure changes. Which command?
   options:
   - terraform validate
-  - terraform show
+  - terraform apply -refresh=false
   - terraform plan -refresh-only
   - terraform state list
   answer: terraform plan -refresh-only
@@ -809,7 +809,7 @@ cards:
   - create_before_destroy
   - depends_on
   answer: lifecycle ignore_changes
-- id: mc-refresh-false
+- id: mc-refresh-false-f06
   type: multiple_choice
   prompt: Planning is slow on a huge config and you accept missing drift. Which option?
   options:
@@ -823,7 +823,7 @@ cards:
   prompt: Which option cannot be combined with -refresh-only?
   options:
   - -target
-  - -var
+  - -var-file
   - -out
   - -refresh=false
   answer: -refresh=false
@@ -852,7 +852,7 @@ cards:
   - It destroys resources
   - It needs HCP Terraform
   - It updates state without review
-  - It ignores providers
+  - It destroys all resources
   answer: It updates state without review
 - id: mc-refresh-creds
   type: multiple_choice
@@ -896,7 +896,7 @@ cards:
   options:
   - Run triggers
   - Variable sets
-  - Sentinel
+  - Policy sets
   - Health assessments
   answer: Health assessments
 - id: mc-moved-rename
@@ -1032,7 +1032,7 @@ cards:
   - Mark it sensitive
   - Add a moved block
   - Expose it as a root output
-  - Use a data block
+  - Mark it as sensitive
   answer: Expose it as a root output
 - id: mc-remote-state-risk
   type: multiple_choice
@@ -1040,7 +1040,7 @@ cards:
   options:
   - It writes to state
   - It disables locking
-  - It skips refresh
+  - It writes to the source state
   - Consumers can read the full snapshot
   answer: Consumers can read the full snapshot
 - id: mc-tfe-outputs
@@ -1095,7 +1095,7 @@ cards:
   - Delete local state
   - Migrate state to HCP Terraform
   - Recreate all resources
-  - Disable locking
+  - Delete the local state file
   answer: Migrate state to HCP Terraform
 - id: mc-cloud-hostname
   type: multiple_choice
@@ -1115,3 +1115,115 @@ cards:
   - project
   - tags
   answer: tags
+- id: tf-code-backend-var
+  type: multiple_choice
+  prompt: |-
+    terraform {
+      backend "s3" {
+        bucket = var.state_bucket
+        key    = "app.tfstate"
+      }
+    }
+
+    What happens on terraform init?
+  options:
+  - The variable is prompted for
+  - State stays local
+  - The default bucket is used
+  - 'Error: variables not allowed here'
+  answer: 'Error: variables not allowed here'
+- id: tf-code-moved
+  type: multiple_choice
+  prompt: |-
+    You rename resource "aws_instance" "web" to "app" and add:
+
+    moved {
+      from = aws_instance.web
+      to   = aws_instance.app
+    }
+
+    What does the next plan show?
+  options:
+  - Create app, keep web
+  - web has moved to app; no replace
+  - 'Error: duplicate object'
+  - Destroy web, create app
+  answer: web has moved to app; no replace
+- id: tf-code-removed
+  type: multiple_choice
+  prompt: |-
+    You delete the resource block for aws_s3_bucket.logs and add:
+
+    removed {
+      from = aws_s3_bucket.logs
+      lifecycle {
+        destroy = false
+      }
+    }
+
+    What happens on apply?
+  options:
+  - Removed from state; bucket kept
+  - Bucket imported again
+  - 'Error: block still needed'
+  - Bucket destroyed and removed
+  answer: Removed from state; bucket kept
+- id: tf-code-remote-state-ref
+  type: multiple_choice
+  prompt: |-
+    data "terraform_remote_state" "net" {
+      backend = "s3"
+      config = {
+        bucket = "acme-state"
+        key    = "net.tfstate"
+        region = "us-east-1"
+      }
+    }
+
+    How do you reference the root output vpc_id from that state?
+  options:
+  - module.net.outputs.vpc_id
+  - terraform_remote_state.net.outputs.vpc_id
+  - data.terraform_remote_state.net.outputs.vpc_id
+  - data.terraform_remote_state.net.vpc_id
+  answer: data.terraform_remote_state.net.outputs.vpc_id
+- id: tf-tf-refresh-only-infra
+  type: multiple_choice
+  prompt: 'True or false: terraform plan -refresh-only proposes changes to real infrastructure.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'False'
+- id: tf-tf-local-locking
+  type: multiple_choice
+  prompt: 'True or false: The local backend locks state using system APIs.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'True'
+- id: tf-ma-refactor-blocks
+  type: multiple_choice_multiple_answer
+  prompt: Which configuration blocks change how state maps to resources without CLI state commands? (Choose three.)
+  options:
+  - removed
+  - replace
+  - import
+  - moved
+  - migrate
+  answer:
+  - removed
+  - import
+  - moved
+- id: tf-ma-remote-backends
+  type: multiple_choice_multiple_answer
+  prompt: Which are remote state backends built into Terraform? (Choose three.)
+  options:
+  - azurerm
+  - gcs
+  - s3
+  - ftp
+  - dropbox
+  answer:
+  - azurerm
+  - gcs
+  - s3

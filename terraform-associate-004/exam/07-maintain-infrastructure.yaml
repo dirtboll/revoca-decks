@@ -21,7 +21,7 @@ cards:
   type: multiple_choice
   prompt: Which flag generates import configuration?
   options:
-  - -out
+  - -import-config
   - -import
   - -generate-config-out
   - -config-out
@@ -219,7 +219,7 @@ cards:
   type: multiple_choice
   prompt: How do you import into a resource that uses provider aws.west?
   options:
-  - alias = west
+  - -provider=aws.west on the CLI
   - provider = aws.west
   - region = west
   - -provider=west
@@ -346,8 +346,8 @@ cards:
   prompt: You have import blocks but no resource blocks yet. How do you get starter HCL?
   options:
   - plan -generate-config-out
-  - terraform fmt
   - terraform show -json
+  - terraform console -generate
   - terraform console
   answer: plan -generate-config-out
 - id: mc-genconfig-needs
@@ -383,7 +383,7 @@ cards:
   options:
   - Its resource block
   - A lock file
-  - A backend
+  - A saved plan file
   - An output
   answer: Its resource block
 - id: mc-genconfig-review
@@ -593,7 +593,7 @@ cards:
   - check block
   - removed block
   answer: removed block
-- id: mc-state-dry-run
+- id: mc-state-dry-run-f07
   type: multiple_choice
   prompt: Which flag previews state mv or rm?
   options:
@@ -638,7 +638,7 @@ cards:
   - -auto-approve
   - -ignore
   answer: -force
-- id: mc-state-lineage
+- id: mc-state-lineage-f07
   type: multiple_choice
   prompt: Which state field identifies one state's history?
   options:
@@ -647,7 +647,7 @@ cards:
   - version
   - terraform_version
   answer: lineage
-- id: mc-state-serial
+- id: mc-state-serial-f07
   type: multiple_choice
   prompt: Which state field increments on every write?
   options:
@@ -665,7 +665,7 @@ cards:
   - terraform state mv
   - terraform state replace-provider
   answer: terraform state replace-provider
-- id: mc-state-backup
+- id: mc-state-backup-f07
   type: multiple_choice
   prompt: State subcommands that modify local state also write what?
   options:
@@ -674,7 +674,7 @@ cards:
   - A lock file
   - A log file
   answer: A backup file
-- id: mc-output-raw
+- id: mc-output-raw-f07
   type: multiple_choice
   prompt: A shell script needs a string output without quotes. Which flag?
   options:
@@ -701,7 +701,7 @@ cards:
   - 'null'
   - <sensitive>
   answer: <sensitive>
-- id: mc-output-source
+- id: mc-output-source-f07
   type: multiple_choice
   prompt: terraform output reads values from where?
   options:
@@ -890,13 +890,13 @@ cards:
   - TF_CLI_ARGS
   - TF_PROMPT
   answer: TF_INPUT
-- id: mc-tf-cli-args-plan
+- id: mc-tf-cli-args-plan-f07
   type: multiple_choice
   prompt: Which variable adds default flags only to terraform plan?
   options:
-  - TF_CLI_ARGS
-  - TF_CLI_ARGS_plan
   - TF_PLAN_ARGS
+  - TF_CLI_ARGS_plan
+  - TF_PLAN_FLAGS_DEFAULT
   - TF_ARGS_plan
   answer: TF_CLI_ARGS_plan
 - id: mc-tf-data-dir
@@ -908,3 +908,65 @@ cards:
   - TF_DATA_DIR
   - TF_CLI_CONFIG_FILE
   answer: TF_DATA_DIR
+- id: tf-code-import-block
+  type: multiple_choice
+  prompt: |-
+    import {
+      to = aws_s3_bucket.logs
+      id = "acme-logs"
+    }
+
+    No resource block for aws_s3_bucket.logs exists yet. Which command writes starter HCL for it?
+  options:
+  - terraform fmt -write=gen.tf
+  - terraform plan -generate-config-out=gen.tf
+  - terraform show -config-out=gen.tf
+  - terraform import -generate gen.tf
+  answer: terraform plan -generate-config-out=gen.tf
+- id: tf-tf-import-block-remove
+  type: multiple_choice
+  prompt: 'True or false: After a successful import, you may delete the import block.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'True'
+- id: tf-tf-state-rm-destroys
+  type: multiple_choice
+  prompt: 'True or false: terraform state rm destroys the real infrastructure object.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'False'
+- id: tf-tf-log-json
+  type: multiple_choice
+  prompt: 'True or false: Setting TF_LOG=JSON writes TRACE-level logs in JSON format.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'True'
+- id: tf-ma-state-writers
+  type: multiple_choice_multiple_answer
+  prompt: Which commands can change the state file? (Choose three.)
+  options:
+  - terraform state mv
+  - terraform fmt
+  - terraform validate
+  - terraform import
+  - terraform apply
+  answer:
+  - terraform state mv
+  - terraform import
+  - terraform apply
+- id: tf-ma-log-vars
+  type: multiple_choice_multiple_answer
+  prompt: Which environment variables control Terraform logging? (Choose three.)
+  options:
+  - TF_DEBUG
+  - TF_LOG_PATH
+  - TF_LOG_PROVIDER
+  - TF_VERBOSE
+  - TF_LOG
+  answer:
+  - TF_LOG_PATH
+  - TF_LOG_PROVIDER
+  - TF_LOG

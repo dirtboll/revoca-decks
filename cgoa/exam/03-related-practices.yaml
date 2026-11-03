@@ -145,7 +145,7 @@ cards:
     options:
       - Source authoring
       - Unit testing
-      - Postmortems
+      - Source code authoring
       - Delivery and operations
     answer: Delivery and operations
 
@@ -263,7 +263,7 @@ cards:
     type: multiple_choice
     prompt: Which IaC service is native to AWS?
     options:
-      - Pulumi
+      - Terraform Cloud
       - Crossplane
       - CloudFormation
       - OpenTofu
@@ -273,7 +273,7 @@ cards:
     type: multiple_choice
     prompt: What is OpenTofu?
     options:
-      - A Helm plugin
+      - A commercial Pulumi edition
       - An open-source Terraform fork
       - A policy engine
       - A Flux controller
@@ -293,7 +293,7 @@ cards:
     type: multiple_choice
     prompt: Why does Crossplane pair naturally with GitOps?
     options:
-      - It replaces Git
+      - It runs only inside CI jobs
       - It reconciles continuously
       - It runs only in CI
       - It is imperative
@@ -335,7 +335,7 @@ cards:
     options:
       - A golden image
       - A snowflake server
-      - A canary
+      - A golden machine image
       - A bastion host
     answer: A snowflake server
 
@@ -383,7 +383,7 @@ cards:
     type: multiple_choice
     prompt: Ansible playbooks are stored in Git but run by hand. What is missing for GitOps?
     options:
-      - YAML files
+      - A Git-hosted YAML inventory
       - Version control
       - Code review
       - Automated pull and reconciliation
@@ -624,7 +624,7 @@ cards:
     prompt: Which practice finds vulnerable open-source dependencies?
     options:
       - Dynamic testing
-      - Load testing
+      - Dynamic application testing
       - Unit testing
       - Software composition analysis
     answer: Software composition analysis
@@ -666,7 +666,7 @@ cards:
       - Service uptime
       - Cost allocation
       - Supply chain integrity
-      - Log retention
+      - Uptime of running services
     answer: Supply chain integrity
 
   - id: ex-opa-rego
@@ -806,7 +806,7 @@ cards:
       - Trunk-based development
       - Release branching
       - Forking workflow
-      - Gitflow
+      - Gitflow with long-lived forks
     answer: Trunk-based development
 
   - id: ex-build-once
@@ -876,7 +876,7 @@ cards:
       - Argo CD Image Updater
       - Argo Rollouts
       - Argo Workflows
-      - Argo Events
+      - Argo Events sensor triggers
     answer: Argo CD Image Updater
 
   - id: ex-tekton
@@ -913,7 +913,7 @@ cards:
     type: multiple_choice
     prompt: What is the main benefit of integrating changes frequently?
     options:
-      - Fewer tests
+      - Fewer automated test runs
       - Larger releases
       - Early conflict detection
       - No code review
@@ -925,7 +925,7 @@ cards:
     options:
       - At canary analysis
       - At the config repo commit
-      - At pod health
+      - At the production cluster apply
       - At the cluster apply
     answer: At the config repo commit
 
@@ -973,8 +973,22 @@ cards:
     type: multiple_choice
     prompt: In GitOps, how is a release promoted to production?
     options:
-      - An SSH session
+      - A CI job running kubectl apply
       - A commit to prod config
       - A CI kubectl apply
       - A ticket comment
     answer: A commit to prod config
+
+  - id: v2-ma-devsecops
+    type: multiple_choice_multiple_answer
+    prompt: Which are DevSecOps practices? (Choose three.)
+    options:
+    - Signing container images
+    - Dependency vulnerability scanning
+    - Deploying by hand
+    - Skipping code review
+    - Static code analysis in CI
+    answer:
+    - Signing container images
+    - Dependency vulnerability scanning
+    - Static code analysis in CI

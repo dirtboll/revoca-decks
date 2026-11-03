@@ -2028,3 +2028,18 @@ cards:
     type: fill_blank
     prompt: "Node capacity lists CPU, memory, and the maximum number of _____ the node can run."
     answer: "pods"
+
+  - id: v2-fb-resize-subresource
+    type: fill_blank
+    prompt: In-place Pod resize changes CPU and memory through the Pod's _____ subresource.
+    answer: resize
+
+  - id: v2-qa-resize-resources
+    type: qa
+    prompt: Which two resources can be resized in place on a running Pod?
+    answer: CPU and memory
+
+  - id: v2-fb-resize-policy
+    type: fill_blank
+    prompt: A container's resizePolicy restartPolicy of _____ applies a resize without restarting it.
+    answer: NotRequired

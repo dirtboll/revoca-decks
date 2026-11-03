@@ -6,7 +6,7 @@ cards:
       - Manual approval
       - Analysis and automated promotion
       - Fixed surge limits
-      - Downtime
+      - Ticket-based sign-off per stage
     answer: Analysis and automated promotion
 
   - id: ex-pd-techniques
@@ -34,7 +34,7 @@ cards:
     prompt: How do you promote an indefinitely paused Rollout?
     options:
       - kubectl argo rollouts promote
-      - git revert
+      - kubectl rollout resume
       - Enable autoPromotion
       - Delete the Rollout
     answer: kubectl argo rollouts promote
@@ -53,7 +53,7 @@ cards:
     type: multiple_choice
     prompt: Why can't Argo Rollouts manage external clusters centrally?
     options:
-      - It needs Argo CD
+      - It requires a hosted Argo service
       - It uses cluster Secrets
       - Each cluster needs the controller
       - It is a hosted service
@@ -196,7 +196,7 @@ cards:
       - Readiness probes
       - Metric-based analysis
       - Replica scaling
-      - Pod templates
+      - Liveness probes on each pod
     answer: Metric-based analysis
 
   - id: ex-pd-gateway-api
@@ -245,7 +245,7 @@ cards:
     options:
       - Replica names
       - Error rate and latency
-      - Image size
+      - Pod names and node labels
       - Commit count
     answer: Error rate and latency
 
@@ -294,8 +294,8 @@ cards:
     prompt: Where are reusable Argo Rollouts metrics defined within a namespace?
     options:
       - AnalysisTemplate
-      - ConfigMap
       - AnalysisRun
+      - ConfigMap
       - Experiment
     answer: AnalysisTemplate
 
@@ -303,7 +303,7 @@ cards:
     type: multiple_choice
     prompt: A platform team wants analysis templates shared across all namespaces. Which kind?
     options:
-      - ClusterRole
+      - ClusterRoleTemplate
       - AnalysisTemplate
       - AnalysisRun
       - ClusterAnalysisTemplate
@@ -354,7 +354,7 @@ cards:
     prompt: Where does the expression 'result[0] >= 0.95' belong in an Argo Rollouts metric?
     options:
       - successCondition
-      - interval
+      - failureCondition
       - failureLimit
       - provider
     answer: successCondition
@@ -635,7 +635,7 @@ cards:
     options:
       - confirm-promotion
       - pre-rollout
-      - rollback
+      - confirm-rollout
       - post-rollout
     answer: confirm-promotion
 
@@ -656,7 +656,7 @@ cards:
       - A referenced ConfigMap edit
       - A namespace label
       - A Git tag push
-      - A node reboot
+      - A node reboot in the pool
     answer: A referenced ConfigMap edit
 
   - id: ex-pd-fl-failed
@@ -668,3 +668,17 @@ cards:
       - Failed
       - Promoting
     answer: Failed
+
+  - id: v2-ma-progressive
+    type: multiple_choice_multiple_answer
+    prompt: Which are progressive delivery techniques? (Choose three.)
+    options:
+    - Feature flags
+    - Canary release with analysis
+    - Big-bang release
+    - Blue-green with automated checks
+    - Recreate deployment
+    answer:
+    - Feature flags
+    - Canary release with analysis
+    - Blue-green with automated checks

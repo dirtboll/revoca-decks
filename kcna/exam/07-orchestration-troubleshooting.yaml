@@ -5,11 +5,11 @@ cards:
     options:
       - "Container logs"
       - "Readiness probes"
-      - "DNS records"
+      - Container stdout logs
       - "Scheduling constraints"
     answer: "Scheduling constraints"
 
-  - id: "x-imagepullbackoff"
+  - id: "x-imagepullbackoff-f07"
     type: multiple_choice
     prompt: "What does ImagePullBackOff indicate?"
     options:
@@ -19,7 +19,7 @@ cards:
       - "Readiness failure"
     answer: "Image pull failure"
 
-  - id: "x-crashloop"
+  - id: "x-crashloop-f07"
     type: multiple_choice
     prompt: "What does CrashLoopBackOff indicate?"
     options:
@@ -39,7 +39,7 @@ cards:
       - "Readiness timeout"
     answer: "Memory limit exceeded"
 
-  - id: "x-exit-137"
+  - id: "x-exit-137-f07"
     type: multiple_choice
     prompt: "Which exit code usually indicates SIGKILL, often from an OOM kill?"
     options:
@@ -49,7 +49,7 @@ cards:
       - "0"
     answer: "137"
 
-  - id: "x-logs-previous"
+  - id: "x-logs-previous-f07"
     type: multiple_choice
     prompt: "Which kubectl logs flag shows output from a previous container instance?"
     options:
@@ -89,7 +89,7 @@ cards:
       - "cert-manager"
     answer: "metrics-server"
 
-  - id: "x-rollout-status"
+  - id: "x-rollout-status-f07"
     type: multiple_choice
     prompt: "Which command reports whether a Deployment rollout has completed?"
     options:
@@ -116,7 +116,7 @@ cards:
       - "kubectl logs --since=1h"
       - "kubectl get events --sort-by=.metadata.creationTimestamp"
       - "kubectl describe nodes"
-      - "kubectl top pods"
+      - kubectl describe events --sort=timestamp --all-namespaces
     answer: "kubectl get events --sort-by=.metadata.creationTimestamp"
 
   - id: "x-liveness-probe"
@@ -193,7 +193,7 @@ cards:
     type: multiple_choice
     prompt: "A Pod is stuck ContainerCreating with a mount error. What should you check?"
     options:
-      - "Node CPU"
+      - Node CPU usage graph
       - "PVC status and events"
       - "Service selector"
       - "Image tag"
@@ -223,7 +223,7 @@ cards:
     type: multiple_choice
     prompt: "A Pod shows CreateContainerConfigError. What is the likely cause?"
     options:
-      - "Image not found"
+      - Image not found in registry
       - "Node out of disk"
       - "Missing ConfigMap or Secret"
       - "No Service endpoints"
@@ -369,13 +369,13 @@ cards:
       - "--delete-daemonsets"
     answer: "--ignore-daemonsets"
 
-  - id: "x-drain-pdb"
+  - id: "x-drain-pdb-f07"
     type: multiple_choice
     prompt: "kubectl drain keeps retrying one Pod's eviction. Which object most likely blocks it?"
     options:
       - "ResourceQuota"
       - "PodDisruptionBudget"
-      - "LimitRange"
+      - LimitRange
       - "NetworkPolicy"
     answer: "PodDisruptionBudget"
 
@@ -424,7 +424,7 @@ cards:
     prompt: "Which node condition reports that the node's network is not configured correctly?"
     options:
       - "DiskPressure"
-      - "PIDPressure"
+      - PIDPressure
       - "NetworkUnavailable"
       - "MemoryPressure"
     answer: "NetworkUnavailable"
@@ -445,7 +445,7 @@ cards:
     options:
       - "Removed from Service endpoints"
       - "Container is restarted"
-      - "Pod is evicted"
+      - Pod is evicted
       - "Node is cordoned"
     answer: "Removed from Service endpoints"
 
@@ -489,7 +489,7 @@ cards:
       - "exec"
     answer: "grpc"
 
-  - id: "x-progress-deadline"
+  - id: "x-progress-deadline-f07"
     type: multiple_choice
     prompt: "A rollout stalls and the Deployment shows ProgressDeadlineExceeded. What is the default deadline?"
     options:
@@ -499,7 +499,7 @@ cards:
       - "3600 seconds"
     answer: "600 seconds"
 
-  - id: "x-rollout-undo"
+  - id: "x-rollout-undo-f07"
     type: multiple_choice
     prompt: "A new Deployment version is crashing. Which command returns to the previous revision?"
     options:
@@ -519,7 +519,7 @@ cards:
       - "kubectl rollout history"
     answer: "kubectl rollout history"
 
-  - id: "x-rollout-restart"
+  - id: "x-rollout-restart-f07"
     type: multiple_choice
     prompt: "Which command recreates all of a Deployment's Pods without editing its manifest?"
     options:
@@ -529,7 +529,7 @@ cards:
       - "kubectl replace"
     answer: "kubectl rollout restart"
 
-  - id: "x-logs-container"
+  - id: "x-logs-container-f07"
     type: multiple_choice
     prompt: "kubectl logs errors because the Pod has several containers. Which flag selects one?"
     options:
@@ -566,10 +566,10 @@ cards:
       - "kubectl get events --field-selector type=Warning"
       - "kubectl logs --warnings"
       - "kubectl describe events"
-      - "kubectl top events"
+      - kubectl logs --level=warning -A
     answer: "kubectl get events --field-selector type=Warning"
 
-  - id: "x-event-ttl"
+  - id: "x-event-ttl-f07"
     type: multiple_choice
     prompt: "An incident happened three hours ago, but kubectl get events shows nothing about it. Why?"
     options:
@@ -609,7 +609,7 @@ cards:
       - "kubectl proxy node/<node>"
     answer: "kubectl debug node/<node>"
 
-  - id: "x-crictl"
+  - id: "x-crictl-f07"
     type: multiple_choice
     prompt: "The API server is down. Which tool lists containers directly on a node?"
     options:
@@ -623,13 +623,13 @@ cards:
     type: multiple_choice
     prompt: "On a kubeadm control-plane node, where do you fix a broken kube-apiserver manifest?"
     options:
-      - "/var/lib/etcd"
+      - /var/lib/kubelet/config
       - "/etc/cni/net.d"
       - "/etc/kubernetes/manifests"
       - "/var/log/pods"
     answer: "/etc/kubernetes/manifests"
 
-  - id: "x-kubelet-logs"
+  - id: "x-kubelet-logs-f07"
     type: multiple_choice
     prompt: "The kubelet runs as a systemd service. Which command reads its logs?"
     options:
@@ -659,7 +659,7 @@ cards:
       - "/openapi/v2"
     answer: "/livez"
 
-  - id: "x-etcd-quorum"
+  - id: "x-etcd-quorum-f07"
     type: multiple_choice
     prompt: "How many failed members can a 3-member etcd cluster tolerate while keeping quorum?"
     options:
@@ -679,7 +679,7 @@ cards:
       - "etcdctl endpoint health"
     answer: "etcdctl endpoint health"
 
-  - id: "x-etcd-client-port"
+  - id: "x-etcd-client-port-f07"
     type: multiple_choice
     prompt: "Which port does the API server use to reach etcd?"
     options:
@@ -689,7 +689,7 @@ cards:
       - "10250"
     answer: "2379"
 
-  - id: "x-apiserver-port"
+  - id: "x-apiserver-port-f07"
     type: multiple_choice
     prompt: "kubectl cannot reach a kubeadm cluster's API server on its default secure port. Which port is that?"
     options:
@@ -699,7 +699,7 @@ cards:
       - "10256"
     answer: "6443"
 
-  - id: "x-kubelet-port"
+  - id: "x-kubelet-port-f07"
     type: multiple_choice
     prompt: "The API server cannot fetch logs from a node. Which kubelet API port should be reachable?"
     options:
@@ -714,7 +714,7 @@ cards:
     prompt: "kubectl reports 'x509: certificate has expired' on a kubeadm cluster. Which command confirms certificate expiry dates?"
     options:
       - "kubeadm token list"
-      - "kubectl get csr"
+      - kubectl get csr --show-expiry
       - "kubeadm upgrade plan"
       - "kubeadm certs check-expiration"
     answer: "kubeadm certs check-expiration"
@@ -725,11 +725,11 @@ cards:
     options:
       - "No kubeconfig loaded"
       - "kubelet stopped"
-      - "CoreDNS down"
+      - kubelet service is stopped
       - "etcd lost quorum"
     answer: "No kubeconfig loaded"
 
-  - id: "x-current-context"
+  - id: "x-current-context-f07"
     type: multiple_choice
     prompt: "kubectl shows resources from the wrong cluster. Which command shows the active context?"
     options:
@@ -759,7 +759,7 @@ cards:
       - "Authentication"
     answer: "Authentication"
 
-  - id: "x-auth-can-i"
+  - id: "x-auth-can-i-f07"
     type: multiple_choice
     prompt: "Which command checks whether a ServiceAccount is allowed to list Pods?"
     options:
@@ -779,7 +779,7 @@ cards:
       - "PriorityClass"
     answer: "ResourceQuota"
 
-  - id: "x-limitrange"
+  - id: "x-limitrange-f07"
     type: multiple_choice
     prompt: "A Pod is rejected because its memory limit exceeds the namespace's per-container maximum. Which object sets that maximum?"
     options:
@@ -806,10 +806,10 @@ cards:
       - "CustomResourceDefinition"
       - "ServiceAccount"
       - "StorageClass"
-      - "ClusterRole"
+      - A ServiceAccount token
     answer: "CustomResourceDefinition"
 
-  - id: "x-hpa-unknown"
+  - id: "x-hpa-unknown-f07"
     type: multiple_choice
     prompt: "An HPA shows <unknown> CPU targets while metrics-server is healthy. What is a likely cause?"
     options:
@@ -819,7 +819,7 @@ cards:
       - "No Ingress"
     answer: "No CPU requests set"
 
-  - id: "x-targetport"
+  - id: "x-targetport-f07"
     type: multiple_choice
     prompt: "A Service has endpoints, but connections are refused. The app listens on 8080 and the Service uses targetPort 80. What should you fix?"
     options:
@@ -835,7 +835,7 @@ cards:
     options:
       - "kubectl get ingress"
       - "kubectl get nodes"
-      - "kubectl top pods"
+      - kubectl describe ingress web
       - "kubectl get endpointslices"
     answer: "kubectl get endpointslices"
 
@@ -849,7 +849,7 @@ cards:
       - "etcd"
     answer: "kube-proxy"
 
-  - id: "x-dnspolicy-default"
+  - id: "x-dnspolicy-default-f07"
     type: multiple_choice
     prompt: "A Pod with dnsPolicy Default cannot resolve Service names. Why?"
     options:
@@ -914,7 +914,7 @@ cards:
     prompt: "A Pod is evicted for writing too much to local disk. Which resource limit applies?"
     options:
       - "storage"
-      - "memory"
+      - memory
       - "hugepages-2Mi"
       - "ephemeral-storage"
     answer: "ephemeral-storage"
@@ -949,12 +949,12 @@ cards:
       - "kubectl logs setup"
     answer: "kubectl logs app -c setup"
 
-  - id: "x-force-delete"
+  - id: "x-force-delete-f07"
     type: multiple_choice
     prompt: "A Pod is stuck Terminating on a node that was permanently removed. Which command removes it?"
     options:
       - "kubectl delete pod app --now"
-      - "kubectl drain app"
+      - kubectl drain node-gone --delete-emptydir-data
       - "kubectl rollout undo app"
       - "kubectl delete pod app --grace-period=0 --force"
     answer: "kubectl delete pod app --grace-period=0 --force"
@@ -983,7 +983,7 @@ cards:
     type: multiple_choice
     prompt: "A Pod never started any container. Which command is most useful first?"
     options:
-      - "kubectl logs"
+      - kubectl logs --previous
       - "kubectl top pod"
       - "kubectl describe pod"
       - "kubectl exec"
@@ -999,7 +999,7 @@ cards:
       - "kubectl get pods -o wide"
     answer: "kubectl get pods -o wide"
 
-  - id: "x-show-labels"
+  - id: "x-show-labels-f07"
     type: multiple_choice
     prompt: "You suspect a Service selector typo. Which kubectl get flag reveals Pod labels?"
     options:
@@ -1009,11 +1009,11 @@ cards:
       - "--output-labels"
     answer: "--show-labels"
 
-  - id: "x-port-forward"
+  - id: "x-port-forward-f07"
     type: multiple_choice
     prompt: "You want to test one Pod directly, bypassing its Service. Which command?"
     options:
-      - "kubectl proxy"
+      - kubectl attach -it
       - "kubectl port-forward"
       - "kubectl expose"
       - "kubectl attach"
@@ -1023,7 +1023,7 @@ cards:
     type: multiple_choice
     prompt: "Which source tells you who deleted a ConfigMap and when?"
     options:
-      - "kubelet log"
+      - The kubelet's journal log
       - "CoreDNS log"
       - "API server audit log"
       - "container log"
@@ -1039,7 +1039,7 @@ cards:
       - "-v=6"
     answer: "-v=6"
 
-  - id: "x-api-resources"
+  - id: "x-api-resources-f07"
     type: multiple_choice
     prompt: "Which command lists the resource kinds the API server supports?"
     options:
@@ -1049,7 +1049,7 @@ cards:
       - "kubectl get all"
     answer: "kubectl api-resources"
 
-  - id: "x-phase-unknown"
+  - id: "x-phase-unknown-f07"
     type: multiple_choice
     prompt: "A Pod's phase is Unknown. What does that indicate?"
     options:
@@ -1089,7 +1089,7 @@ cards:
       - "5 minutes"
     answer: "30 seconds"
 
-  - id: "x-backoff-cap"
+  - id: "x-backoff-cap-f07"
     type: multiple_choice
     prompt: "What is the maximum CrashLoopBackOff restart delay by default?"
     options:
@@ -1108,3 +1108,17 @@ cards:
       - "PodScheduled"
       - "Ready"
     answer: "PodScheduled"
+
+  - id: v2-ma-pending-causes
+    type: multiple_choice_multiple_answer
+    prompt: Which can leave a Pod stuck in Pending? (Choose three.)
+    options:
+    - A taint the Pod does not tolerate
+    - An application crash on start
+    - An unbound PersistentVolumeClaim
+    - A failing liveness probe
+    - Not enough CPU or memory on any node
+    answer:
+    - A taint the Pod does not tolerate
+    - An unbound PersistentVolumeClaim
+    - Not enough CPU or memory on any node

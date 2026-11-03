@@ -85,7 +85,7 @@ cards:
     options:
       - Resources within a sync
       - Allowed sync times
-      - Target clusters
+      - Clusters targeted by a sync
       - Tracked branches
     answer: Resources within a sync
 
@@ -96,7 +96,7 @@ cards:
       - Resource order
       - Allowed sync times
       - Replica counts
-      - Helm values
+      - Order of resources in a sync
     answer: Allowed sync times
 
   - id: ex-pat-prune-order
@@ -155,7 +155,7 @@ cards:
     options:
       - All old pods deleted first
       - The rollout cannot start
-      - Traffic is mirrored
+      - All old pods are deleted first
       - New pod ready before an old one goes
     answer: New pod ready before an old one goes
 
@@ -244,7 +244,7 @@ cards:
     prompt: What is the main cost of blue-green deployment?
     options:
       - Double capacity during the switch
-      - Slow rollback
+      - Slow rollback to the old version
       - Mixed versions serving
       - No pre-release testing
     answer: Double capacity during the switch
@@ -314,7 +314,7 @@ cards:
     prompt: What does A/B testing mainly evaluate?
     options:
       - Pod startup time
-      - Image size
+      - Pod startup time between versions
       - Node capacity
       - User behaviour between variants
     answer: User behaviour between variants
@@ -343,7 +343,7 @@ cards:
     type: multiple_choice
     prompt: A new feature misbehaves. What disables it fastest without a deployment?
     options:
-      - A git revert
+      - A git revert and redeploy
       - A Recreate rollout
       - A feature flag kill switch
       - A node drain
@@ -474,7 +474,7 @@ cards:
     prompt: Which tool automatically updates image versions for Argo CD applications?
     options:
       - Argo Workflows
-      - Argo Events
+      - Argo Events sensor triggers
       - Argo Rollouts
       - Argo CD Image Updater
     answer: Argo CD Image Updater
@@ -495,7 +495,7 @@ cards:
     options:
       - A breaking change
       - A backward-compatible fix
-      - A new feature
+      - A new backward-compatible feature
       - A pre-release
     answer: A backward-compatible fix
 
@@ -503,7 +503,7 @@ cards:
     type: multiple_choice
     prompt: Which branching model favours short-lived branches merged often to main?
     options:
-      - Gitflow
+      - Gitflow with release branches
       - Release branching
       - Trunk-based development
       - Forking workflow
@@ -698,3 +698,43 @@ cards:
       - Image size
       - Pod names
     answer: Error rate and latency
+
+  - id: v2-tf-env-branches
+    type: multiple_choice
+    prompt: 'True or false: Many GitOps practitioners discourage branch-per-environment in favour of one directory per environment on a single branch.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-ma-environments
+    type: multiple_choice_multiple_answer
+    prompt: Which are recommended ways to model environments in GitOps? (Choose two.)
+    options:
+    - Promotion by pull request to the target env
+    - A directory per environment with overlays
+    - A long-lived branch per env with cherry-picks
+    - Editing each live cluster directly
+    answer:
+    - Promotion by pull request to the target env
+    - A directory per environment with overlays
+
+  - id: v2-mc-env-branch-problem
+    type: multiple_choice
+    prompt: Why is branch-per-environment often discouraged?
+    options:
+    - Agents cannot track branches
+    - Branches drift apart over time
+    - It forces push deployments
+    - Git cannot store YAML
+    answer: Branches drift apart over time
+
+  - id: v2-mc-env-promotion
+    type: multiple_choice
+    prompt: Environments live in overlays/dev and overlays/prod on one branch. How is a release promoted?
+    options:
+    - Merge dev branch into prod
+    - Retag the image as prod
+    - A PR updates overlays/prod
+    - kubectl apply to prod
+    answer: A PR updates overlays/prod

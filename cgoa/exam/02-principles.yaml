@@ -133,7 +133,7 @@ cards:
     type: multiple_choice
     prompt: What is the role of triggers in pull-based GitOps?
     options:
-      - Replace polling
+      - Replace periodic polling entirely
       - Make it push-based
       - They are forbidden
       - Accelerate observation only
@@ -184,7 +184,7 @@ cards:
     prompt: Which statement about Git is correct?
     options:
       - Canonical, not mandatory
-      - Mandatory
+      - Required, and GitHub only
       - Only GitHub works
       - No VCS can store
     answer: Canonical, not mandatory
@@ -224,7 +224,7 @@ cards:
     prompt: YAML in Git with no automated pull or reconcile is what?
     options:
       - Versioned config, not GitOps
-      - Full GitOps
+      - A full pull-based setup
       - Continuous deployment
       - Event-driven GitOps
     answer: Versioned config, not GitOps
@@ -293,7 +293,7 @@ cards:
     type: multiple_choice
     prompt: A new commit triggers a sync. Which divergence caused it?
     options:
-      - Drift
+      - A failed nightly backup
       - A failed build
       - A manual edit
       - A new desired state
@@ -305,7 +305,7 @@ cards:
     options:
       - Complete version history
       - Encryption at rest
-      - Low latency
+      - Encryption of data at rest
       - Public access
     answer: Complete version history
 
@@ -386,7 +386,7 @@ cards:
       - Kubernetes SIG Apps
       - OpenSSF
       - CNCF GitOps Working Group
-      - IETF
+      - The Linux Foundation board
     answer: CNCF GitOps Working Group
 
   - id: ex-prin-coined
@@ -535,7 +535,7 @@ cards:
     options:
       - Code from tests
       - Configuration from implementation
-      - Dev from Ops
+      - Source code from unit tests
       - Secrets from config
     answer: Configuration from implementation
 
@@ -543,7 +543,7 @@ cards:
     type: multiple_choice
     prompt: Why does declarative state make reconciliation possible?
     options:
-      - Builds run faster
+      - Agents can rebuild images quickly
       - No storage is needed
       - Agents can diff desired vs actual
       - RBAC is unnecessary
@@ -566,14 +566,14 @@ cards:
       - Declarative manifests
       - Shell scripts
       - Container images
-      - Git commits
+      - Imperative shell commands
     answer: Declarative manifests
 
   - id: ex-prin-decl-secrets
     type: multiple_choice
     prompt: How should secrets appear in declarative desired state?
     options:
-      - Plaintext in Git
+      - Plaintext in a private repo
       - Encrypted or referenced
       - Typed in by hand
       - Baked into images
@@ -624,7 +624,7 @@ cards:
     prompt: Which item is generally NOT part of desired state?
     options:
       - Ingress rules
-      - RBAC roles
+      - Kubernetes RBAC Role objects
       - Database contents
       - ConfigMaps
     answer: Database contents
@@ -633,7 +633,7 @@ cards:
     type: multiple_choice
     prompt: For a database, what does desired state often include?
     options:
-      - Table rows
+      - Rows in the main tables
       - Query logs
       - Cache entries
       - Access credentials
@@ -695,7 +695,7 @@ cards:
     options:
       - Restore database rows
       - Rebuild from the state store
-      - Skip testing
+      - Restore all database rows
       - Avoid all backups
     answer: Rebuild from the state store
 
@@ -715,7 +715,7 @@ cards:
     options:
       - Via kubectl exec
       - Via cron scripts
-      - Via SSH loops
+      - Through nightly cron jobs
       - Via CRDs and controllers
     answer: Via CRDs and controllers
 
@@ -855,7 +855,7 @@ cards:
     options:
       - Identical images
       - Possibly different images
-      - No images
+      - Always the identical image
       - Only signed images
     answer: Possibly different images
 
@@ -906,7 +906,7 @@ cards:
       - The undo persists
       - Git updates itself
       - The agent restores Git state
-      - The agent stops
+      - The manual undo persists
     answer: The agent restores Git state
 
   - id: ex-prin-ver-bad-store
@@ -924,7 +924,7 @@ cards:
     prompt: Besides immutable versions, what should a state store provide?
     options:
       - Access control and auditing
-      - High CPU
+      - Unlimited anonymous writes
       - Public write access
       - Built-in CI
     answer: Access control and auditing
@@ -946,7 +946,7 @@ cards:
       - Declarative format
       - Pull direction
       - Complete version history
-      - Agent health
+      - The declarative file format
     answer: Complete version history
 
   - id: ex-prin-ver-history-builtin
@@ -1034,7 +1034,7 @@ cards:
     prompt: Which argocd-cm key changes the Git polling interval?
     options:
       - sync.interval
-      - poll.period
+      - reconcile.poll.interval
       - repo.refresh
       - timeout.reconciliation
     answer: timeout.reconciliation
@@ -1093,7 +1093,7 @@ cards:
     type: multiple_choice
     prompt: What is a main security benefit of the pull model?
     options:
-      - Builds run faster
+      - Images build much faster
       - CI holds no cluster credentials
       - No RBAC is needed
       - Images are smaller
@@ -1106,7 +1106,7 @@ cards:
       - kubectl apply
       - helm upgrade
       - Update the config repo
-      - SSH deploy
+      - SSH into each cluster node
     answer: Update the config repo
 
   - id: ex-prin-pull-manual-fetch
@@ -1135,7 +1135,7 @@ cards:
     options:
       - Webhooks break pull
       - Missed webhooks still get caught
-      - Polling is faster
+      - Webhooks need cluster creds
       - Webhooks need CI creds
     answer: Missed webhooks still get caught
 
@@ -1166,7 +1166,7 @@ cards:
       - Detects new image versions
       - Encrypts secrets
       - Renders Helm charts
-      - Runs unit tests
+      - Builds images from source code
     answer: Detects new image versions
 
   - id: ex-prin-pull-flux-now
@@ -1194,7 +1194,7 @@ cards:
     prompt: 'What does "automatically" mean in principle 3?'
     options:
       - Fetch only at install
-      - CI fetches on build
+      - A human must click to fetch
       - Fetch on each login
       - No human must trigger the fetch
     answer: No human must trigger the fetch
@@ -1253,7 +1253,7 @@ cards:
     type: multiple_choice
     prompt: What does flux suspend do to a resource?
     options:
-      - Deletes it
+      - Deletes the resource from Git
       - Pauses reconciliation
       - Rolls it back
       - Forces a sync
@@ -1273,7 +1273,7 @@ cards:
     type: multiple_choice
     prompt: An HPA and Git keep fighting over replica count. What is the usual fix?
     options:
-      - Disable the HPA
+      - Disable the HPA controller
       - Disable reconciliation
       - Set replicas to 0
       - Drop replicas from the manifest
@@ -1326,7 +1326,7 @@ cards:
       - Later reconcile attempts
       - Image build steps
       - Git branch names
-      - RBAC role names
+      - Names of feature branches
     answer: Later reconcile attempts
 
   - id: ex-prin-rec-loop-type
@@ -1364,7 +1364,7 @@ cards:
     prompt: Argo CD uses manual sync and shows OutOfSync. What is happening?
     options:
       - Drift detected, not corrected
-      - Git is unreachable
+      - Drift detected and auto-fixed
       - A rollback is running
       - The app is converged
     answer: Drift detected, not corrected
@@ -1386,14 +1386,14 @@ cards:
       - Git differs from live
       - Auto-sync is disabled
       - A resource failed health checks
-      - Pruning is pending
+      - Live state differs from Git
     answer: A resource failed health checks
 
   - id: ex-prin-rec-observe-what
     type: multiple_choice
     prompt: What must agents observe under principle 4?
     options:
-      - CI logs
+      - CI pipeline job logs
       - Commit messages
       - Ticket queues
       - Actual system state
@@ -1405,7 +1405,7 @@ cards:
     options:
       - Commit it to the state store
       - Disable the agent
-      - Edit it faster
+      - Restart the agent pod first
       - Restart the pod
     answer: Commit it to the state store
 
@@ -1434,7 +1434,7 @@ cards:
     prompt: What separates principle 4 from a scheduled monthly sync?
     options:
       - Use of YAML
-      - Use of Git
+      - Manual change ticket sign-off
       - Human approval
       - Ongoing observation
     answer: Ongoing observation
@@ -1504,7 +1504,7 @@ cards:
     prompt: What does a GitOps managed software system include?
     options:
       - Only Git repositories
-      - Only CI pipelines
+      - Only the CI build servers
       - Runtimes, agents and policies
       - Only cluster nodes
     answer: Runtimes, agents and policies
@@ -1554,7 +1554,7 @@ cards:
     prompt: Applying the same versioned declarations to every cluster mainly improves what?
     options:
       - Build speed
-      - Image size
+      - Faster container image pulls
       - Network latency
       - Environment consistency
     answer: Environment consistency
@@ -1578,3 +1578,35 @@ cards:
       - Attempts may fail
       - Drift triggers action
     answer: It guarantees convergence
+
+  - id: v2-tf-webhook-pull
+    type: multiple_choice
+    prompt: 'True or false: A webhook that prompts an agent to fetch from the state store still fits the Pulled Automatically principle.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-tf-latest-tag
+    type: multiple_choice
+    prompt: 'True or false: Deploying a mutable latest image tag weakens the Versioned and Immutable principle.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-ma-principles
+    type: multiple_choice_multiple_answer
+    prompt: Which are OpenGitOps principles? (Choose four.)
+    options:
+    - Pulled Automatically
+    - Versioned and Immutable
+    - Continuously Reconciled
+    - Declarative
+    - Stored only in Git
+    - Pushed by CI
+    answer:
+    - Pulled Automatically
+    - Versioned and Immutable
+    - Continuously Reconciled
+    - Declarative

@@ -76,7 +76,7 @@ cards:
       - "Storage from the scheduler"
       - "Container runtimes from the kubelet"
       - "Network policy from the CNI"
-      - "DNS from CoreDNS"
+      - Storage plugins from the scheduler
     answer: "Container runtimes from the kubelet"
 
   - id: "x-dockershim-removed"
@@ -94,7 +94,7 @@ cards:
     prompt: "When do init containers run?"
     options:
       - "After app containers"
-      - "In parallel"
+      - Only once at node boot time
       - "Only at node boot"
       - "Before app containers, ordered"
     answer: "Before app containers, ordered"
@@ -177,7 +177,7 @@ cards:
       - "It is a compressed image"
       - "It is an image registry"
       - "It is a running instance of the image"
-      - "It is an image tag"
+      - It is a compressed copy of the image
     answer: "It is a running instance of the image"
 
   - id: "x-uts-namespace"
@@ -210,17 +210,17 @@ cards:
       - "Use systemd for both"
     answer: "Use systemd for both"
 
-  - id: "x-pause-container"
+  - id: "x-pause-container-f04"
     type: multiple_choice
     prompt: "What does the pause container in a Pod do?"
     options:
       - "Holds the shared namespaces"
       - "Runs health checks"
-      - "Pulls images"
+      - Runs the Pod's health checks
       - "Collects logs"
     answer: "Holds the shared namespaces"
 
-  - id: "x-pod-localhost"
+  - id: "x-pod-localhost-f04"
     type: multiple_choice
     prompt: "Two containers in one Pod need to talk over the network. What address can they use?"
     options:
@@ -236,7 +236,7 @@ cards:
     options:
       - "hostNetwork"
       - "shareProcessNamespace"
-      - "hostIPC"
+      - hostPID
       - "privileged"
     answer: "shareProcessNamespace"
 
@@ -420,7 +420,7 @@ cards:
       - "USER"
     answer: "ARG"
 
-  - id: "x-expose"
+  - id: "x-expose-f04"
     type: multiple_choice
     prompt: "What does the EXPOSE instruction do?"
     options:
@@ -456,7 +456,7 @@ cards:
     options:
       - "Copy dependency files before source code"
       - "Use ADD instead of COPY"
-      - "Add more RUN lines"
+      - Combine all steps into one RUN line
       - "Use the latest tag"
     answer: "Copy dependency files before source code"
 
@@ -466,7 +466,7 @@ cards:
     options:
       - "Use shell form for CMD"
       - "Use exec form for ENTRYPOINT"
-      - "Add EXPOSE"
+      - Use shell form for ENTRYPOINT
       - "Add a LABEL"
     answer: "Use exec form for ENTRYPOINT"
 
@@ -497,7 +497,7 @@ cards:
       - "Only the args as a command"
       - "The image CMD unchanged"
       - "The image ENTRYPOINT with the new args"
-      - "A shell"
+      - Only the args as the full command
     answer: "The image ENTRYPOINT with the new args"
 
   - id: "x-healthcheck"
@@ -516,7 +516,7 @@ cards:
     options:
       - "Harbor"
       - "containerd"
-      - "Falco"
+      - Falco runtime security
       - "Cloud Native Buildpacks"
     answer: "Cloud Native Buildpacks"
 
@@ -544,7 +544,7 @@ cards:
     type: multiple_choice
     prompt: "Which is a high-level container runtime?"
     options:
-      - "runc"
+      - runc
       - "crun"
       - "containerd"
       - "runsc"
@@ -560,7 +560,7 @@ cards:
       - "SNMP"
     answer: "gRPC"
 
-  - id: "x-cri-o"
+  - id: "x-cri-o-f04"
     type: multiple_choice
     prompt: "Which runtime implements CRI and was built exclusively for Kubernetes?"
     options:
@@ -645,7 +645,7 @@ cards:
     prompt: "A team wants each Pod in its own lightweight VM. Which project fits?"
     options:
       - "Kata Containers"
-      - "Podman"
+      - gVisor sandbox
       - "Buildah"
       - "CoreDNS"
     answer: "Kata Containers"
@@ -690,7 +690,7 @@ cards:
       - "imagePullSecrets"
     answer: "imagePullSecrets"
 
-  - id: "x-imagepullbackoff"
+  - id: "x-imagepullbackoff-f04"
     type: multiple_choice
     prompt: "A Pod shows ImagePullBackOff. Which cause is most likely?"
     options:
@@ -710,7 +710,7 @@ cards:
       - "kube-proxy"
     answer: "kubelet"
 
-  - id: "x-crashloop"
+  - id: "x-crashloop-f04"
     type: multiple_choice
     prompt: "A container exits immediately on every start. Which status will the Pod show?"
     options:
@@ -737,10 +737,10 @@ cards:
       - "preStop, SIGTERM, then SIGKILL"
       - "SIGKILL, then SIGTERM"
       - "SIGTERM, then preStop"
-      - "SIGKILL only"
+      - SIGKILL, then preStop hook
     answer: "preStop, SIGTERM, then SIGKILL"
 
-  - id: "x-grace-default"
+  - id: "x-grace-default-f04"
     type: multiple_choice
     prompt: "How long does the kubelet wait after SIGTERM before SIGKILL by default?"
     options:
@@ -750,7 +750,7 @@ cards:
       - "5 minutes"
     answer: "30 seconds"
 
-  - id: "x-liveness"
+  - id: "x-liveness-f04"
     type: multiple_choice
     prompt: "A web app deadlocks but its process stays alive. Which probe lets Kubernetes restart it?"
     options:
@@ -760,7 +760,7 @@ cards:
       - "Liveness probe"
     answer: "Liveness probe"
 
-  - id: "x-readiness"
+  - id: "x-readiness-f04"
     type: multiple_choice
     prompt: "A Pod should stop receiving traffic while its cache warms. Which probe fits?"
     options:
@@ -770,7 +770,7 @@ cards:
       - "postStart hook"
     answer: "Readiness probe"
 
-  - id: "x-startup"
+  - id: "x-startup-f04"
     type: multiple_choice
     prompt: "A legacy app takes three minutes to boot and liveness kills it early. Which probe fits?"
     options:
@@ -810,7 +810,7 @@ cards:
       - "kubectl cp"
     answer: "kubectl debug"
 
-  - id: "x-logs-previous"
+  - id: "x-logs-previous-f04"
     type: multiple_choice
     prompt: "A container restarted after a crash. Which command shows the crashed instance's logs?"
     options:
@@ -834,8 +834,77 @@ cards:
     type: multiple_choice
     prompt: "Which securityContext pattern follows least privilege for Linux capabilities?"
     options:
-      - "Add ALL"
+      - Add ALL, drop risky ones
       - "Add SYS_ADMIN"
       - "Leave defaults"
       - "Drop ALL, add needed ones"
     answer: "Drop ALL, add needed ones"
+
+  - id: v2-tf-pod-netns
+    type: multiple_choice
+    prompt: 'True or false: Containers in the same Pod share one network namespace.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-tf-wasm-runtimeclass
+    type: multiple_choice
+    prompt: 'True or false: WebAssembly workloads can run on Kubernetes through containerd shims chosen with a RuntimeClass.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-tf-native-sidecar
+    type: multiple_choice
+    prompt: 'True or false: A native sidecar is an init container with restartPolicy: Always.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-ma-cri
+    type: multiple_choice_multiple_answer
+    prompt: Which container runtimes implement the CRI directly? (Choose two.)
+    options:
+    - Docker Compose
+    - CRI-O
+    - Buildah
+    - runc
+    - containerd
+    answer:
+    - CRI-O
+    - containerd
+
+  - id: v2-ma-wasm
+    type: multiple_choice_multiple_answer
+    prompt: Which are part of running WebAssembly workloads on Kubernetes? (Choose two.)
+    options:
+    - A containerd shim such as runwasi
+    - A RuntimeClass that selects that shim
+    - Replacing the kubelet
+    - A kube-proxy plugin
+    answer:
+    - A containerd shim such as runwasi
+    - A RuntimeClass that selects that shim
+
+  - id: v2-mc-wasm-benefit
+    type: multiple_choice
+    prompt: Why consider WebAssembly instead of a container image for a small function?
+    options:
+    - It needs no runtime at all
+    - Fast startup and a small sandbox
+    - It runs only on Windows
+    - It replaces the kubelet
+    answer: Fast startup and a small sandbox
+
+  - id: v2-mc-native-sidecar
+    type: multiple_choice
+    prompt: How do you declare a native sidecar container?
+    options:
+    - Init container with restartPolicy Always
+    - An ephemeral container
+    - A second Pod in a Service
+    - A container named sidecar
+    answer: Init container with restartPolicy Always

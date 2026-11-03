@@ -159,7 +159,7 @@ cards:
   type: qa
   prompt: Terraform orders operations with a DAG. What does DAG stand for?
   answer: Directed acyclic graph
-- id: graph-command
+- id: graph-command-f04b
   type: fill_blank
   prompt: The terraform subcommand _____ visualizes resource dependencies as DOT output.
   answer: graph
@@ -171,7 +171,7 @@ cards:
   type: fill_blank
   prompt: Two resources that reference each other's attributes cause a dependency _____ error.
   answer: cycle
-- id: destroy-order
+- id: destroy-order-f04b
   type: qa
   prompt: During terraform destroy, are dependent resources destroyed before or after the resources they depend on?
   answer: Before
@@ -267,7 +267,7 @@ cards:
   type: fill_blank
   prompt: The command terraform apply _____=aws_instance.web forces replacement of that instance. Give the option with its leading dash.
   answer: -replace
-- id: taint-deprecated
+- id: taint-deprecated-f04b
   type: qa
   prompt: Which deprecated command marked a resource for replacement on the next apply?
   answer: terraform taint
@@ -483,7 +483,7 @@ cards:
   type: fill_blank
   prompt: Because it can contain secrets in plain text, the _____ file should be treated as sensitive data.
   answer: state
-- id: plan-file-secrets
+- id: plan-file-secrets-f04b
   type: qa
   prompt: Which artifact written by terraform plan -out should be protected because it can contain secrets in plain text?
   answer: Plan file

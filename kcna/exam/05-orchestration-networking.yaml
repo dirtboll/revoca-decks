@@ -19,7 +19,7 @@ cards:
       - "Cluster DNS resolution"
     answer: "Cluster DNS resolution"
 
-  - id: "x-endpointslice"
+  - id: "x-endpointslice-f05"
     type: multiple_choice
     prompt: "What does an EndpointSlice track?"
     options:
@@ -106,7 +106,7 @@ cards:
       - "Service VIP and load balancing"
       - "Pod IP allocation"
       - "DNS resolution"
-      - "TLS rotation"
+      - Pod IP address allocation
     answer: "Service VIP and load balancing"
 
   - id: "x-headless-dns"
@@ -189,7 +189,7 @@ cards:
       - "Each Pod gets a cluster-unique IP"
     answer: "Each Pod gets a cluster-unique IP"
 
-  - id: "x-pause-container"
+  - id: "x-pause-container-f05"
     type: multiple_choice
     prompt: "Which container holds a Pod's network namespace while app containers restart?"
     options:
@@ -329,7 +329,7 @@ cards:
       - "clusterIP: None"
     answer: "clusterIP: None"
 
-  - id: "x-targetport"
+  - id: "x-targetport-f05"
     type: multiple_choice
     prompt: "A Service listens on 80 but the app container listens on 8080. Which field is 8080?"
     options:
@@ -339,7 +339,7 @@ cards:
       - "hostPort"
     answer: "targetPort"
 
-  - id: "x-nodeport-range"
+  - id: "x-nodeport-range-f05"
     type: multiple_choice
     prompt: "Which value is a valid default NodePort?"
     options:
@@ -349,7 +349,7 @@ cards:
       - "40000"
     answer: "30080"
 
-  - id: "x-session-affinity"
+  - id: "x-session-affinity-f05"
     type: multiple_choice
     prompt: "Users must stick to the same backend Pod by client IP. Which setting?"
     options:
@@ -385,7 +385,7 @@ cards:
     options:
       - "kube-scheduler"
       - "cloud-controller-manager"
-      - "CoreDNS"
+      - CoreDNS
       - "kubelet"
     answer: "cloud-controller-manager"
 
@@ -414,7 +414,7 @@ cards:
     prompt: "A Pod is Running but its readiness probe fails. What happens to Service traffic?"
     options:
       - "Pod is removed from endpoints"
-      - "Pod is restarted"
+      - The Pod is restarted by kubelet
       - "Pod is rescheduled"
       - "Service is deleted"
     answer: "Pod is removed from endpoints"
@@ -436,7 +436,7 @@ cards:
       - "Single Deployment"
       - "DaemonSet on each node"
       - "StatefulSet"
-      - "CronJob"
+      - Single cluster-wide Deployment
     answer: "DaemonSet on each node"
 
   - id: "x-clusterip-ping"
@@ -469,13 +469,13 @@ cards:
       - "kubectl run web --port=80"
     answer: "kubectl expose deployment web --port=80"
 
-  - id: "x-port-forward"
+  - id: "x-port-forward-f05"
     type: multiple_choice
     prompt: "A developer wants local access to a Pod without creating a Service. Which command?"
     options:
       - "kubectl port-forward"
       - "kubectl expose"
-      - "kubectl proxy"
+      - kubectl attach -it
       - "kubectl attach"
     answer: "kubectl port-forward"
 
@@ -544,7 +544,7 @@ cards:
     prompt: "A hostNetwork Pod cannot resolve Service names. Which dnsPolicy fixes it?"
     options:
       - "Default"
-      - "None"
+      - None with nameservers
       - "ClusterFirstWithHostNet"
       - "ClusterFirst"
     answer: "ClusterFirstWithHostNet"
@@ -579,7 +579,7 @@ cards:
       - "10250"
     answer: "53"
 
-  - id: "x-ingress-controller"
+  - id: "x-ingress-controller-f05"
     type: multiple_choice
     prompt: "An Ingress was created but nothing routes traffic. What is most likely missing?"
     options:
@@ -723,7 +723,7 @@ cards:
     type: multiple_choice
     prompt: "How do you block one Pod's traffic with standard NetworkPolicy?"
     options:
-      - "Add a deny rule"
+      - Add an explicit deny rule
       - "Set action: Drop"
       - "Use priority: 0"
       - "Select it and allow nothing"
@@ -756,7 +756,7 @@ cards:
       - "Standard NetworkPolicy is L3/L4 only"
       - "Use ipBlock with a path"
       - "Use podSelector with verbs"
-      - "Use policyTypes: HTTP"
+      - Use ipBlock rules with an HTTP path
     answer: "Standard NetworkPolicy is L3/L4 only"
 
   - id: "x-netpol-stateful"
@@ -823,7 +823,7 @@ cards:
     type: multiple_choice
     prompt: "Which is NOT a typical service mesh feature?"
     options:
-      - "Mutual TLS"
+      - Automatic mutual TLS rotation
       - "Retries and timeouts"
       - "Persistent volume provisioning"
       - "Traffic splitting"
@@ -839,7 +839,7 @@ cards:
       - "Kuma"
     answer: "Linkerd"
 
-  - id: "x-apiserver-port"
+  - id: "x-apiserver-port-f05"
     type: multiple_choice
     prompt: "Which port does kube-apiserver listen on by default?"
     options:
@@ -849,7 +849,7 @@ cards:
       - "6443"
     answer: "6443"
 
-  - id: "x-kubelet-port"
+  - id: "x-kubelet-port-f05"
     type: multiple_choice
     prompt: "Which port serves the kubelet API?"
     options:
@@ -878,3 +878,41 @@ cards:
       - "hostNetwork"
       - "subdomain"
     answer: "hostAliases"
+
+  - id: v2-tf-netpol-kubeproxy
+    type: multiple_choice
+    prompt: 'True or false: kube-proxy enforces NetworkPolicy rules.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'False'
+
+  - id: v2-ma-service-types
+    type: multiple_choice_multiple_answer
+    prompt: Which are Kubernetes Service types? (Choose four.)
+    options:
+    - HostPort
+    - NodePort
+    - LoadBalancer
+    - ExternalName
+    - Ingress
+    - ClusterIP
+    answer:
+    - NodePort
+    - LoadBalancer
+    - ExternalName
+    - ClusterIP
+
+  - id: v2-ma-mesh
+    type: multiple_choice_multiple_answer
+    prompt: Which are typical service mesh features? (Choose three.)
+    options:
+    - Container image builds
+    - Traffic splitting
+    - Volume provisioning
+    - Retries and timeouts
+    - Mutual TLS between services
+    answer:
+    - Traffic splitting
+    - Retries and timeouts
+    - Mutual TLS between services

@@ -26,7 +26,7 @@ cards:
   - ignore_changes
   - replace_triggered_by
   answer: create_before_destroy
-- id: mc-prevent-destroy
+- id: mc-prevent-destroy-f04b
   type: multiple_choice
   prompt: What does prevent_destroy do?
   options:
@@ -60,7 +60,7 @@ cards:
   - Variable validation
   - Preconditions
   - Postconditions
-  - Checks
+  - Check blocks
   answer: Variable validation
 - id: mc-check-failure
   type: multiple_choice
@@ -80,7 +80,7 @@ cards:
   - error_message
   - condition_text
   answer: error_message
-- id: mc-sensitive-state
+- id: mc-sensitive-state-f04b
   type: multiple_choice
   prompt: Does sensitive = true keep a value out of state?
   options:
@@ -95,7 +95,7 @@ cards:
   options:
   - State and plan storage
   - Resource use
-  - Validation
+  - Module output passing
   - Module passing
   answer: State and plan storage
 - id: mc-write-only-suffix
@@ -125,7 +125,7 @@ cards:
   - Root token
   - Dynamic secret
   answer: Dynamic secret
-- id: mc-implicit-dep
+- id: mc-implicit-dep-f04b
   type: multiple_choice
   prompt: aws_eip.ip sets instance = aws_instance.web.id. What dependency exists?
   options:
@@ -156,7 +156,7 @@ cards:
   type: multiple_choice
   prompt: Which block types accept depends_on?
   options:
-  - Resources only
+  - Variables and outputs only
   - Resources and providers
   - Variables and outputs
   - Resources, data, modules, outputs
@@ -206,7 +206,7 @@ cards:
   - Requires depends_on
   - Creates them one at a time
   answer: Creates them in parallel
-- id: mc-destroy-order
+- id: mc-destroy-order-f04b
   type: multiple_choice
   prompt: A subnet depends on a VPC. In what order does destroy proceed?
   options:
@@ -240,7 +240,7 @@ cards:
   - create_before_destroy
   - prevent_destroy
   - ignore_changes
-  - depends_on
+  - replace_triggered_by
   answer: create_before_destroy
 - id: mc-cbd-unique-name
   type: multiple_choice
@@ -269,7 +269,7 @@ cards:
   - replace_triggered_by
   - prevent_destroy
   answer: prevent_destroy
-- id: mc-prevent-destroy-removed
+- id: mc-prevent-destroy-removed-f04b
   type: multiple_choice
   prompt: A resource with prevent_destroy = true has its block deleted. What happens on apply?
   options:
@@ -338,7 +338,7 @@ cards:
   options:
   - Manual console edit
   - prevent_destroy
-  - Drift detected
+  - A terraform fmt run
   - Failed creation provisioner
   answer: Failed creation provisioner
 - id: mc-lifecycle-literals
@@ -347,7 +347,7 @@ cards:
   options:
   - Processed before evaluation
   - Providers forbid it
-  - They are sensitive
+  - Providers forbid variables there
   - They are ephemeral
   answer: Processed before evaluation
 - id: mc-lifecycle-where
@@ -364,7 +364,7 @@ cards:
   prompt: An input must be an AMI ID starting with ami-. Which feature rejects bad values earliest?
   options:
   - Postcondition
-  - Check block
+  - Check block assertion
   - Variable validation
   - Sentinel policy
   answer: Variable validation
@@ -384,7 +384,7 @@ cards:
   - Other variables and objects
   - Only its own variable
   - Only literals
-  - Only locals
+  - Only literal constant values
   answer: Other variables and objects
 - id: mc-validation-multi
   type: multiple_choice
@@ -498,7 +498,7 @@ cards:
   type: multiple_choice
   prompt: When do check blocks run?
   options:
-  - Before init
+  - First step of plan/apply
   - Last step of plan/apply
   - Before validation
   - Only on destroy
@@ -546,7 +546,7 @@ cards:
   - '*****'
   - <redacted>
   - (sensitive value)
-  - 'null'
+  - (known after apply)
   answer: (sensitive value)
 - id: mc-sensitive-output-err
   type: multiple_choice
@@ -616,7 +616,7 @@ cards:
   prompt: Which is NOT an ephemeral context?
   options:
   - provider block
-  - locals block
+  - Ephemeral child-module output
   - Normal resource argument
   - Write-only argument
   answer: Normal resource argument
@@ -625,7 +625,7 @@ cards:
   prompt: How do you reference an ephemeral resource?
   options:
   - data.TYPE.NAME
-  - TYPE.NAME
+  - var.TYPE.NAME
   - local.TYPE.NAME
   - ephemeral.TYPE.NAME
   answer: ephemeral.TYPE.NAME
@@ -661,7 +661,7 @@ cards:
   prompt: Which is stored in state for a write-only pair?
   options:
   - The _wo value
-  - Both values
+  - A hash of the _wo value
   - Neither value
   - The _wo_version value
   answer: The _wo_version value
@@ -717,7 +717,7 @@ cards:
   - vault_kv_secret_v2
   - vault_aws_access_credentials
   - vault_generic_secret
-  - vault_token
+  - vault_aws_secret_backend_role
   answer: vault_aws_access_credentials
 - id: mc-vault-why
   type: multiple_choice
@@ -737,3 +737,186 @@ cards:
   - It becomes ephemeral
   - It becomes write-only
   answer: It becomes write-only
+- id: tf-code-ignore-changes
+  type: multiple_choice
+  prompt: |-
+    resource "aws_instance" "web" {
+      # ...
+      lifecycle {
+        ignore_changes = [tags]
+      }
+    }
+
+    Someone edits this instance's tags in the console. What does the next plan propose for tags?
+  options:
+  - Replace the instance
+  - Revert the tags to config
+  - No change to the tags
+  - Copy the tags into config
+  answer: No change to the tags
+- id: tf-code-precondition
+  type: multiple_choice
+  prompt: |-
+    resource "aws_instance" "web" {
+      ami = data.aws_ami.app.id
+      lifecycle {
+        precondition {
+          condition     = data.aws_ami.app.architecture == "x86_64"
+          error_message = "AMI must be x86_64."
+        }
+      }
+    }
+
+    The AMI is arm64. What happens?
+  options:
+  - Terraform errors before changing web
+  - A warning, then web is created
+  - web is created, then destroyed
+  - The precondition is skipped
+  answer: Terraform errors before changing web
+- id: tf-code-check-block
+  type: multiple_choice
+  prompt: |-
+    check "site_up" {
+      data "http" "site" {
+        url = "https://example.com"
+      }
+      assert {
+        condition     = data.http.site.status_code == 200
+        error_message = "Site is down."
+      }
+    }
+
+    The site returns 503 during terraform apply. What happens?
+  options:
+  - The apply fails and rolls back
+  - A warning; the apply still completes
+  - The run is blocked before plan
+  - Terraform retries until 200
+  answer: A warning; the apply still completes
+- id: tf-code-validation
+  type: multiple_choice
+  prompt: |-
+    variable "env" {
+      type = string
+      validation {
+        condition     = contains(["dev", "prod"], var.env)
+        error_message = "env must be dev or prod."
+      }
+    }
+
+    You run terraform plan -var env=qa. What happens?
+  options:
+  - env falls back to dev
+  - Only apply fails later
+  - Plan fails with the error message
+  - Plan succeeds with a warning
+  answer: Plan fails with the error message
+- id: tf-code-ephemeral-var
+  type: multiple_choice
+  prompt: |-
+    variable "api_token" {
+      type      = string
+      ephemeral = true
+    }
+
+    Where can var.api_token NOT be used?
+  options:
+  - A local value
+  - A write-only argument
+  - A normal resource argument
+  - A provider block
+  answer: A normal resource argument
+- id: tf-code-write-only-rotate
+  type: multiple_choice
+  prompt: |-
+    resource "aws_db_instance" "db" {
+      # ...
+      password_wo         = ephemeral.random_password.db.result
+      password_wo_version = 1
+    }
+
+    You want Terraform to send a new password to the provider. What should you change?
+  options:
+  - Rename the resource block
+  - Taint the random_password
+  - Run terraform apply -refresh-only
+  - Increase password_wo_version
+  answer: Increase password_wo_version
+- id: tf-code-depends-on-module
+  type: multiple_choice
+  prompt: |-
+    module "app" {
+      source     = "./app"
+      depends_on = [aws_iam_role_policy.app]
+    }
+
+    What does depends_on do here?
+  options:
+  - The policy waits for the module
+  - Every object in app waits for the policy
+  - Nothing; modules ignore it
+  - Only the module outputs wait
+  answer: Every object in app waits for the policy
+- id: tf-tf-sensitive-state
+  type: multiple_choice
+  prompt: 'True or false: Marking a variable sensitive keeps its value out of the state file.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'False'
+- id: tf-tf-ephemeral-state
+  type: multiple_choice
+  prompt: 'True or false: Ephemeral values are never written to the plan or the state.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'True'
+- id: tf-tf-check-blocks-apply
+  type: multiple_choice
+  prompt: 'True or false: A failed check block assertion stops terraform apply.'
+  options:
+  - 'True'
+  - 'False'
+  answer: 'False'
+- id: tf-ma-lifecycle
+  type: multiple_choice_multiple_answer
+  prompt: Which are lifecycle meta-arguments? (Choose four.)
+  options:
+  - ignore_changes
+  - replace_triggered_by
+  - retain_on_delete
+  - skip_destroy
+  - create_before_destroy
+  - prevent_destroy
+  answer:
+  - ignore_changes
+  - replace_triggered_by
+  - create_before_destroy
+  - prevent_destroy
+- id: tf-ma-custom-conditions
+  type: multiple_choice_multiple_answer
+  prompt: Which features validate configuration with custom conditions? (Choose three.)
+  options:
+  - terraform fmt -check
+  - Variable validation blocks
+  - check blocks
+  - Resource preconditions
+  - Provider aliases
+  answer:
+  - Variable validation blocks
+  - check blocks
+  - Resource preconditions
+- id: tf-ma-secrets-practice
+  type: multiple_choice_multiple_answer
+  prompt: Which are good practices for sensitive data? (Choose three.)
+  options:
+  - Commit secret .tfvars files to Git
+  - Rely on sensitive to encrypt state
+  - Read secrets from Vault at run time
+  - Mark secret variables sensitive
+  - Restrict access to the state backend
+  answer:
+  - Read secrets from Vault at run time
+  - Mark secret variables sensitive
+  - Restrict access to the state backend

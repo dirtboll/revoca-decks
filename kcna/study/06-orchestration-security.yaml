@@ -34,7 +34,7 @@ cards:
     prompt: "Which namespace label enforces a Pod Security Standards level?"
     answer: "pod-security.kubernetes.io/enforce"
 
-  - id: "runasnonroot-field"
+  - id: "runasnonroot-field-f06"
     type: qa
     prompt: "Which securityContext field requires a container to run as a non-root user?"
     answer: "runAsNonRoot"
@@ -149,12 +149,12 @@ cards:
     prompt: "Which stage runs after authorization and before the object is persisted to etcd?"
     answer: "admission"
 
-  - id: "mutating-before-validating"
+  - id: "mutating-before-validating-f06"
     type: qa
     prompt: "Which admission phase runs first: mutating or validating?"
     answer: "mutating"
 
-  - id: "no-user-object"
+  - id: "no-user-object-f06"
     type: qa
     prompt: "Does Kubernetes have a User API object for normal users? Answer Yes or No."
     answer: "No"
@@ -169,7 +169,7 @@ cards:
     prompt: "Which identity protocol lets the API server trust tokens from an external identity provider? Give the acronym."
     answer: "OIDC"
 
-  - id: "kubeconfig-default-path"
+  - id: "kubeconfig-default-path-f06"
     type: qa
     prompt: "What is the default path of the kubeconfig file? Use ~ for the home directory."
     answer: "~/.kube/config"
@@ -259,7 +259,7 @@ cards:
     prompt: "What does RBAC stand for?"
     answer: "Role-Based Access Control"
 
-  - id: "rbac-api-group"
+  - id: "rbac-api-group-f06"
     type: fill_blank
     prompt: "RBAC objects belong to the API group _____."
     answer: "rbac.authorization.k8s.io"
@@ -289,17 +289,17 @@ cards:
     prompt: "Can a RoleBinding reference a ClusterRole to grant its permissions in one namespace? Answer Yes or No."
     answer: "Yes"
 
-  - id: "rbac-additive"
+  - id: "rbac-additive-f06"
     type: fill_blank
     prompt: "RBAC rules are purely _____; there are no deny rules."
     answer: "additive"
 
-  - id: "rbac-subject-kinds"
+  - id: "rbac-subject-kinds-f06"
     type: qa
     prompt: "Besides User and Group, which subject kind can a RoleBinding name?"
     answer: "ServiceAccount"
 
-  - id: "roleref-immutable"
+  - id: "roleref-immutable-f06"
     type: fill_blank
     prompt: "After a binding is created, its _____ field cannot be changed."
     answer: "roleRef"
@@ -374,7 +374,7 @@ cards:
     prompt: "Which kubectl flag runs a request as another user, for example with auth can-i? Give the flag including the leading dashes."
     answer: "--as"
 
-  - id: "can-i-list-flag"
+  - id: "can-i-list-flag-f06"
     type: fill_blank
     prompt: "kubectl auth can-i _____ shows every action you may perform in the namespace."
     answer: "--list"
@@ -384,7 +384,7 @@ cards:
     prompt: "Can a namespaced Role grant access to Nodes? Answer Yes or No."
     answer: "No"
 
-  - id: "secret-base64"
+  - id: "secret-base64-f06"
     type: fill_blank
     prompt: "Values in a Secret's data field are _____-encoded, not encrypted."
     answer: "base64"
@@ -399,7 +399,7 @@ cards:
     prompt: "A Secret created without a type has type _____."
     answer: "Opaque"
 
-  - id: "secret-tls-type"
+  - id: "secret-tls-type-f06"
     type: qa
     prompt: "Which Secret type holds a TLS certificate and private key?"
     answer: "kubernetes.io/tls"
@@ -519,7 +519,7 @@ cards:
     prompt: "Which securityContext field, when false, stops a process from gaining more privileges than its parent?"
     answer: "allowPrivilegeEscalation"
 
-  - id: "privileged-field"
+  - id: "privileged-field-f06"
     type: fill_blank
     prompt: "Setting securityContext _____: true gives a container nearly all host capabilities and devices."
     answer: "privileged"
@@ -599,22 +599,22 @@ cards:
     prompt: "Which kube-apiserver flag turns on extra admission plugins? Give the flag including the leading dashes."
     answer: "--enable-admission-plugins"
 
-  - id: "mutating-webhook-kind"
+  - id: "mutating-webhook-kind-f06"
     type: fill_blank
     prompt: "A _____ registers an external webhook that can modify objects during admission."
     answer: "MutatingWebhookConfiguration"
 
-  - id: "validating-webhook-kind"
+  - id: "validating-webhook-kind-f06"
     type: qa
     prompt: "Which resource kind registers a webhook that can only accept or reject objects?"
     answer: "ValidatingWebhookConfiguration"
 
-  - id: "vap-cel"
+  - id: "vap-cel-f06"
     type: qa
     prompt: "Which built-in resource validates objects with CEL expressions without running a webhook?"
     answer: "ValidatingAdmissionPolicy"
 
-  - id: "cel-expansion"
+  - id: "cel-expansion-f06"
     type: fill_blank
     prompt: "ValidatingAdmissionPolicy rules are written in the Common Expression _____."
     answer: "Language"
@@ -699,7 +699,7 @@ cards:
     prompt: "Which kind of minimal base image contains only the app and its runtime dependencies, with no shell or package manager?"
     answer: "distroless"
 
-  - id: "harbor-registry"
+  - id: "harbor-registry-f06"
     type: qa
     prompt: "Which CNCF graduated container registry adds scanning, signing, and RBAC?"
     answer: "Harbor"
@@ -709,17 +709,17 @@ cards:
     prompt: "Avoid the _____ image tag because it is mutable and makes deployments unpredictable."
     answer: "latest"
 
-  - id: "runtimeclass-kind"
+  - id: "runtimeclass-kind-f06"
     type: qa
     prompt: "Which resource kind lets a Pod choose a different container runtime handler, such as gVisor?"
     answer: "RuntimeClass"
 
-  - id: "gvisor-sandbox"
+  - id: "gvisor-sandbox-f06"
     type: fill_blank
     prompt: "_____ is a sandbox that intercepts syscalls with a user-space kernel."
     answer: "gVisor"
 
-  - id: "kata-containers"
+  - id: "kata-containers-f06"
     type: qa
     prompt: "Which project runs each Pod inside a lightweight virtual machine for stronger isolation?"
     answer: "Kata Containers"

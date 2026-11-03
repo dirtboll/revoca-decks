@@ -109,7 +109,7 @@ cards:
     prompt: "Kubernetes was inspired by Google's internal cluster manager called _____."
     answer: "Borg"
 
-  - id: "k8s-first-graduated"
+  - id: "k8s-first-graduated-f13"
     type: qa
     prompt: "Which project was the first to graduate in the CNCF?"
     answer: "Kubernetes"
@@ -119,7 +119,7 @@ cards:
     prompt: "The name Kubernetes comes from the Greek word for helmsman or _____."
     answer: "pilot"
 
-  - id: "k8s-numeronym"
+  - id: "k8s-numeronym-f13"
     type: fill_blank
     prompt: "In the abbreviation K8s, the 8 counts the _____ between the K and the s."
     answer: "letters"
@@ -189,7 +189,7 @@ cards:
     prompt: "Which best-practices badge must a CNCF project earn to graduate? Give its current name."
     answer: "OpenSSF Best Practices"
 
-  - id: "graduation-audit"
+  - id: "graduation-audit-f13"
     type: fill_blank
     prompt: "To graduate, a CNCF project must complete an independent _____-party security audit."
     answer: "third"
@@ -559,17 +559,17 @@ cards:
     prompt: "Which role builds internal developer platforms that give app teams self-service infrastructure? Answer in two words."
     answer: "platform engineer"
 
-  - id: "devsecops"
+  - id: "devsecops-f13"
     type: qa
     prompt: "Which practice builds security into DevOps workflows from the start?"
     answer: "DevSecOps"
 
-  - id: "finops"
+  - id: "finops-f13"
     type: qa
     prompt: "Which practice brings financial accountability to cloud spending across teams?"
     answer: "FinOps"
 
-  - id: "shift-left"
+  - id: "shift-left-f13"
     type: fill_blank
     prompt: "Moving testing and security earlier in the development lifecycle is called shifting _____."
     answer: "left"
@@ -578,3 +578,38 @@ cards:
     type: fill_blank
     prompt: "A _____ postmortem focuses on systems and processes rather than on individual fault."
     answer: "blameless"
+
+  - id: v2-qa-kubelet-skew
+    type: qa
+    prompt: How many minor versions older than the kube-apiserver may a kubelet be?
+    answer: three
+
+  - id: v2-qa-kubectl-skew
+    type: qa
+    prompt: Within how many minor versions of the kube-apiserver is kubectl supported?
+    answer: one
+
+  - id: v2-fb-kcm-skew
+    type: fill_blank
+    prompt: kube-controller-manager and kube-scheduler must not be newer than the kube-apiserver and may be at most _____ minor version older.
+    answer: one
+
+  - id: v2-qa-upgrade-first
+    type: qa
+    prompt: Which component do you upgrade first in a cluster upgrade?
+    answer: kube-apiserver
+
+  - id: v2-qa-releases-year
+    type: qa
+    prompt: About how many Kubernetes minor releases ship each year?
+    answer: three
+
+  - id: v2-qa-maintained
+    type: qa
+    prompt: How many of the most recent minor releases receive patch releases?
+    answer: three
+
+  - id: v2-fb-patch-window
+    type: fill_blank
+    prompt: Each Kubernetes minor release gets about one _____ of patch support.
+    answer: year

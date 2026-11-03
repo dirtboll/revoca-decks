@@ -5,7 +5,7 @@ cards:
     options:
       - Repo server
       - API server
-      - Redis
+      - Repository server
       - Application controller
     answer: Application controller
 
@@ -185,7 +185,7 @@ cards:
     options:
       - Grafana
       - Alertmanager
-      - Loki
+      - Jaeger collector
       - Jaeger
     answer: Alertmanager
 
@@ -426,7 +426,7 @@ cards:
       - Every 10 seconds
       - About every 3 minutes
       - Every hour
-      - Never
+      - About every 30 seconds
     answer: About every 3 minutes
 
   - id: ex-tool-webhook
@@ -444,7 +444,7 @@ cards:
     prompt: A sync fails because the destination namespace does not exist. Which option fixes it?
     options:
       - PruneLast=true
-      - Replace=true
+      - ServerSideApply=true
       - Validate=false
       - CreateNamespace=true
     answer: CreateNamespace=true
@@ -483,7 +483,7 @@ cards:
     type: multiple_choice
     prompt: One ConfigMap must never be pruned by Argo CD. What should it carry?
     options:
-      - Sync wave -1
+      - A PreSync hook annotation
       - PostSync hook
       - "selfHeal: false"
       - Prune=false sync option
@@ -494,7 +494,7 @@ cards:
     prompt: An HPA changes replicas and Argo CD keeps reporting OutOfSync. Which field fixes this?
     options:
       - ignoreDifferences
-      - prune
+      - syncPolicy.prune
       - syncWindows
       - allowEmpty
     answer: ignoreDifferences
@@ -503,7 +503,7 @@ cards:
     type: multiple_choice
     prompt: What does allowEmpty permit in automated sync?
     options:
-      - Empty commits
+      - Syncing empty commits
       - Pruning all resources
       - Empty namespaces
       - Skipping hooks
@@ -596,7 +596,7 @@ cards:
       - HookFailed
       - PruneLast
       - BeforeHookCreation
-      - Skip
+      - HookSucceeded
     answer: BeforeHookCreation
 
   - id: ex-tool-tracking-label
@@ -654,7 +654,7 @@ cards:
     prompt: A team wants Argo CD apps to follow new image tags automatically. Which tool fits?
     options:
       - Argo CD Image Updater
-      - Argo Events
+      - Argo Events sensors
       - Argo Workflows
       - Argo Rollouts
     answer: Argo CD Image Updater
@@ -696,7 +696,7 @@ cards:
       - Pull Request
       - Cluster
       - Matrix
-      - List
+      - List generator
     answer: Pull Request
 
   - id: ex-tool-appset-matrix
@@ -845,7 +845,7 @@ cards:
     options:
       - flux get kustomizations
       - flux check --pre
-      - flux logs
+      - flux resume kustomization --all
       - flux reconcile kustomization --with-source
     answer: flux reconcile kustomization --with-source
 
@@ -905,7 +905,7 @@ cards:
     options:
       - A dependsOn entry
       - "A prune: disabled annotation"
-      - A suspend flag
+      - "A suspend: true field"
       - A health check
     answer: "A prune: disabled annotation"
 
@@ -975,7 +975,7 @@ cards:
     options:
       - upgrade.remediation
       - install.crds
-      - test.enable
+      - install.remediation
       - driftDetection
     answer: upgrade.remediation
 
@@ -1105,7 +1105,7 @@ cards:
     options:
       - CI linter
       - Admission policy engine
-      - Git hook
+      - CI manifest linter
       - Helm test
     answer: Admission policy engine
 
@@ -1113,7 +1113,7 @@ cards:
     type: multiple_choice
     prompt: A CI bot's manifest commit retriggers the pipeline endlessly. What is a quick fix?
     options:
-      - Disable prune
+      - Switch to a mutable tag
       - Use a mutable tag
       - Add [skip ci] to the commit
       - Enable selfHeal
@@ -1258,3 +1258,36 @@ cards:
       - webhook
       - email
     answer: github
+
+  - id: v2-tf-manual-sync-drift
+    type: multiple_choice
+    prompt: 'True or false: With a manual sync policy, Argo CD stops detecting drift.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'False'
+
+  - id: v2-ma-engines
+    type: multiple_choice_multiple_answer
+    prompt: Which are GitOps reconciliation engines? (Choose two.)
+    options:
+    - Helm
+    - Argo CD
+    - Jenkins
+    - Flux
+    - Kustomize
+    answer:
+    - Argo CD
+    - Flux
+
+  - id: v2-ma-notifications
+    type: multiple_choice_multiple_answer
+    prompt: Which send GitOps sync and health notifications? (Choose two.)
+    options:
+    - Flux notification-controller
+    - kube-proxy
+    - Argo CD Notifications
+    - CoreDNS
+    answer:
+    - Flux notification-controller
+    - Argo CD Notifications

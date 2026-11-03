@@ -116,7 +116,7 @@ cards:
       - Fast, replicated, encrypted
       - Git-based and public
       - Immutable, versioned, audited, access-controlled
-      - Signed and scanned
+      - Fast, replicated, and encrypted only
     answer: Immutable, versioned, audited, access-controlled
 
   - id: ex-tool-kustomization-file
@@ -204,7 +204,7 @@ cards:
     prompt: Helm templates are based on which template engine?
     options:
       - Go templates
-      - Jinja2
+      - Jinja2 templates
       - Jsonnet
       - Mustache
     answer: Go templates
@@ -224,7 +224,7 @@ cards:
     prompt: A chart deployed by Argo CD does not appear in helm list. Why?
     options:
       - The release failed
-      - Helm 3 hides it
+      - Helm 3 hides managed releases
       - Argo CD uses helm template
       - Tiller is missing
     answer: Argo CD uses helm template
@@ -296,7 +296,7 @@ cards:
       - Chart.lock
       - values.schema.json
       - _helpers.tpl
-      - NOTES.txt
+      - values.yaml
     answer: values.schema.json
 
   - id: ex-tool-helm-charts-dir
@@ -375,7 +375,7 @@ cards:
     options:
       - An ApplicationSet
       - A config management plugin
-      - A sync wave
+      - A new sync wave annotation
       - A Bucket source
     answer: A config management plugin
 
@@ -473,7 +473,7 @@ cards:
     type: multiple_choice
     prompt: Flux must replace ${cluster_name} in manifests differently per cluster. Which field?
     options:
-      - dependsOn
+      - spec.dependsOn
       - healthChecks
       - decryption
       - postBuild.substitute
@@ -526,7 +526,7 @@ cards:
       - External Secrets Operator
       - Sealed Secrets
       - Kustomize
-      - cosign
+      - cert-manager issuer
     answer: External Secrets Operator
 
   - id: ex-tool-base64
@@ -535,7 +535,7 @@ cards:
     options:
       - They are too large
       - Base64 is not encryption
-      - Git rejects them
+      - Git rejects Secret manifests
       - They break pruning
     answer: Base64 is not encryption
 
@@ -555,7 +555,7 @@ cards:
     options:
       - Live cluster state
       - Application data
-      - Build logs
+      - Container runtime logs
       - Immutable versions of desired state
     answer: Immutable versions of desired state
 
@@ -606,7 +606,7 @@ cards:
       - AppProject signatureKeys
       - ignoreDifferences
       - argocd-rbac-cm
-      - Sync windows
+      - ignoreDifferences in app
     answer: AppProject signatureKeys
 
   - id: ex-tool-flux-cosign
@@ -668,3 +668,61 @@ cards:
       - The default branch
       - A fixed SHA
     answer: The default branch
+
+  - id: v2-tf-git-required
+    type: multiple_choice
+    prompt: 'True or false: GitOps requires Git specifically as the state store.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'False'
+
+  - id: v2-tf-flux-oci
+    type: multiple_choice
+    prompt: 'True or false: Flux can reconcile desired state from an OCI artifact instead of a Git repository.'
+    options:
+    - 'True'
+    - 'False'
+    answer: 'True'
+
+  - id: v2-ma-state-stores
+    type: multiple_choice_multiple_answer
+    prompt: Which can serve as a GitOps state store? (Choose three.)
+    options:
+    - A Git repository
+    - A team wiki page
+    - An S3-compatible bucket
+    - The cluster's etcd
+    - An OCI registry
+    answer:
+    - A Git repository
+    - An S3-compatible bucket
+    - An OCI registry
+
+  - id: v2-ma-manifest-tools
+    type: multiple_choice_multiple_answer
+    prompt: Which are manifest formats or packaging tools? (Choose three.)
+    options:
+    - Prometheus
+    - Kustomize
+    - Jsonnet
+    - Flagger
+    - Helm
+    answer:
+    - Kustomize
+    - Jsonnet
+    - Helm
+
+  - id: v2-ma-secrets
+    type: multiple_choice_multiple_answer
+    prompt: Which keep secret values out of plaintext Git? (Choose three.)
+    options:
+    - SOPS
+    - Sealed Secrets
+    - Storing it in a ConfigMap
+    - Base64-encoding the Secret
+    - External Secrets Operator
+    answer:
+    - SOPS
+    - Sealed Secrets
+    - External Secrets Operator
