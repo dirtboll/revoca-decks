@@ -7,7 +7,8 @@ cards:
       - "Guest OS"
       - "Hypervisor"
       - "Virtual BIOS"
-    answer: "Host kernel"
+    answer:
+      - "Host kernel"
 
   - id: "x-namespaces-isolation"
     type: multiple_choice
@@ -17,7 +18,8 @@ cards:
       - "cgroups"
       - "seccomp"
       - "capabilities"
-    answer: "namespaces"
+    answer:
+      - "namespaces"
 
   - id: "x-cgroups-control"
     type: multiple_choice
@@ -27,7 +29,8 @@ cards:
       - "SELinux"
       - "cgroups"
       - "AppArmor"
-    answer: "cgroups"
+    answer:
+      - "cgroups"
 
   - id: "x-entrypoint-cmd"
     type: multiple_choice
@@ -37,7 +40,8 @@ cards:
       - "ENTRYPOINT executable, CMD args"
       - "Both set env vars"
       - "ENTRYPOINT exposes ports"
-    answer: "ENTRYPOINT executable, CMD args"
+    answer:
+      - "ENTRYPOINT executable, CMD args"
 
   - id: "x-multistage"
     type: multiple_choice
@@ -47,7 +51,8 @@ cards:
       - "Automatic image signing"
       - "A smaller final image"
       - "Built-in vulnerability scanning"
-    answer: "A smaller final image"
+    answer:
+      - "A smaller final image"
 
   - id: "x-image-digest"
     type: multiple_choice
@@ -57,7 +62,8 @@ cards:
       - "tag"
       - "label"
       - "annotation"
-    answer: "digest"
+    answer:
+      - "digest"
 
   - id: "x-latest-policy"
     type: multiple_choice
@@ -67,7 +73,8 @@ cards:
       - "Never"
       - "Always"
       - "OnFailure"
-    answer: "Always"
+    answer:
+      - "Always"
 
   - id: "x-cri-purpose"
     type: multiple_choice
@@ -77,7 +84,8 @@ cards:
       - "Container runtimes from the kubelet"
       - "Network policy from the CNI"
       - Storage plugins from the scheduler
-    answer: "Container runtimes from the kubelet"
+    answer:
+      - "Container runtimes from the kubelet"
 
   - id: "x-dockershim-removed"
     type: multiple_choice
@@ -87,7 +95,8 @@ cards:
       - "1.28"
       - "1.24"
       - "1.30"
-    answer: "1.24"
+    answer:
+      - "1.24"
 
   - id: "x-init-containers"
     type: multiple_choice
@@ -97,7 +106,8 @@ cards:
       - Only once at node boot time
       - "Only at node boot"
       - "Before app containers, ordered"
-    answer: "Before app containers, ordered"
+    answer:
+      - "Before app containers, ordered"
 
   - id: "x-ephemeral-container"
     type: multiple_choice
@@ -107,7 +117,8 @@ cards:
       - "Debugging a running Pod"
       - "Running a DaemonSet"
       - "Scheduling a node"
-    answer: "Debugging a running Pod"
+    answer:
+      - "Debugging a running Pod"
 
   - id: "x-imagepullsecrets"
     type: multiple_choice
@@ -117,7 +128,8 @@ cards:
       - "securityContext"
       - "restartPolicy"
       - "imagePullSecrets"
-    answer: "imagePullSecrets"
+    answer:
+      - "imagePullSecrets"
 
   - id: "x-restartpolicy-onfailure"
     type: multiple_choice
@@ -127,7 +139,8 @@ cards:
       - "Always"
       - "Never"
       - "IfNotPresent"
-    answer: "OnFailure"
+    answer:
+      - "OnFailure"
 
   - id: "x-poststart"
     type: multiple_choice
@@ -137,7 +150,8 @@ cards:
       - "postStart"
       - "livenessProbe"
       - "readinessProbe"
-    answer: "postStart"
+    answer:
+      - "postStart"
 
   - id: "x-native-sidecar"
     type: multiple_choice
@@ -147,7 +161,8 @@ cards:
       - "Static Pod"
       - "Init job"
       - "Native sidecar"
-    answer: "Native sidecar"
+    answer:
+      - "Native sidecar"
 
   - id: "x-restartpolicy-always"
     type: multiple_choice
@@ -157,7 +172,8 @@ cards:
       - "Never"
       - "IfNotPresent"
       - "Always"
-    answer: "Always"
+    answer:
+      - "Always"
 
 
   - id: "x-container-vs-vm"
@@ -168,7 +184,8 @@ cards:
       - "Faster hypervisors"
       - "Pre-allocated memory"
       - "No guest kernel to boot"
-    answer: "No guest kernel to boot"
+    answer:
+      - "No guest kernel to boot"
 
   - id: "x-image-vs-container"
     type: multiple_choice
@@ -178,7 +195,8 @@ cards:
       - "It is an image registry"
       - "It is a running instance of the image"
       - It is a compressed copy of the image
-    answer: "It is a running instance of the image"
+    answer:
+      - "It is a running instance of the image"
 
   - id: "x-uts-namespace"
     type: multiple_choice
@@ -188,7 +206,8 @@ cards:
       - "uts"
       - "ipc"
       - "mnt"
-    answer: "uts"
+    answer:
+      - "uts"
 
   - id: "x-user-namespace"
     type: multiple_choice
@@ -198,7 +217,8 @@ cards:
       - "net"
       - "pid"
       - "cgroup"
-    answer: "user"
+    answer:
+      - "user"
 
   - id: "x-cgroup-driver"
     type: multiple_choice
@@ -208,7 +228,8 @@ cards:
       - "Disable cgroups"
       - "Switch to cgroup v1"
       - "Use systemd for both"
-    answer: "Use systemd for both"
+    answer:
+      - "Use systemd for both"
 
   - id: "x-pause-container-f04"
     type: multiple_choice
@@ -218,7 +239,8 @@ cards:
       - "Runs health checks"
       - Runs the Pod's health checks
       - "Collects logs"
-    answer: "Holds the shared namespaces"
+    answer:
+      - "Holds the shared namespaces"
 
   - id: "x-pod-localhost-f04"
     type: multiple_choice
@@ -228,7 +250,8 @@ cards:
       - "The Service ClusterIP only"
       - "localhost"
       - "The registry host"
-    answer: "localhost"
+    answer:
+      - "localhost"
 
   - id: "x-share-process-ns"
     type: multiple_choice
@@ -238,7 +261,8 @@ cards:
       - "shareProcessNamespace"
       - hostPID
       - "privileged"
-    answer: "shareProcessNamespace"
+    answer:
+      - "shareProcessNamespace"
 
   - id: "x-emptydir-share"
     type: multiple_choice
@@ -248,7 +272,8 @@ cards:
       - "hostPath"
       - "PersistentVolume"
       - "ConfigMap"
-    answer: "emptyDir"
+    answer:
+      - "emptyDir"
 
   - id: "x-hostnetwork-risk"
     type: multiple_choice
@@ -258,7 +283,8 @@ cards:
       - "hostNetwork"
       - "dnsPolicy"
       - "hostAliases"
-    answer: "hostNetwork"
+    answer:
+      - "hostNetwork"
 
   - id: "x-default-registry"
     type: multiple_choice
@@ -268,7 +294,8 @@ cards:
       - "ghcr.io"
       - "quay.io"
       - "docker.io"
-    answer: "docker.io"
+    answer:
+      - "docker.io"
 
   - id: "x-omitted-tag"
     type: multiple_choice
@@ -278,7 +305,8 @@ cards:
       - "main"
       - "latest"
       - "v1"
-    answer: "latest"
+    answer:
+      - "latest"
 
   - id: "x-tag-vs-digest"
     type: multiple_choice
@@ -288,7 +316,8 @@ cards:
       - "Digests are immutable"
       - "Tags cannot be pushed"
       - "Digests skip registries"
-    answer: "Digests are immutable"
+    answer:
+      - "Digests are immutable"
 
   - id: "x-digest-pull-policy"
     type: multiple_choice
@@ -298,7 +327,8 @@ cards:
       - "Always"
       - "Never"
       - "OnFailure"
-    answer: "IfNotPresent"
+    answer:
+      - "IfNotPresent"
 
   - id: "x-version-tag-policy"
     type: multiple_choice
@@ -308,7 +338,8 @@ cards:
       - "Never"
       - "IfNotPresent"
       - "OnFailure"
-    answer: "IfNotPresent"
+    answer:
+      - "IfNotPresent"
 
   - id: "x-never-policy"
     type: multiple_choice
@@ -318,7 +349,8 @@ cards:
       - "Always"
       - "Local"
       - "Never"
-    answer: "Never"
+    answer:
+      - "Never"
 
   - id: "x-image-index"
     type: multiple_choice
@@ -328,7 +360,8 @@ cards:
       - "A RuntimeClass"
       - "A nodeSelector"
       - "A larger base image"
-    answer: "An image index"
+    answer:
+      - "An image index"
 
   - id: "x-writable-layer"
     type: multiple_choice
@@ -338,7 +371,8 @@ cards:
       - "A writable layer on top"
       - "The registry"
       - "The image manifest"
-    answer: "A writable layer on top"
+    answer:
+      - "A writable layer on top"
 
   - id: "x-copy-on-write"
     type: multiple_choice
@@ -348,7 +382,8 @@ cards:
       - "Image signing"
       - "Garbage collection"
       - "Copy-on-write"
-    answer: "Copy-on-write"
+    answer:
+      - "Copy-on-write"
 
   - id: "x-overlay2"
     type: multiple_choice
@@ -358,7 +393,8 @@ cards:
       - "tmpfs"
       - "overlay2"
       - "NFS"
-    answer: "overlay2"
+    answer:
+      - "overlay2"
 
   - id: "x-container-data-loss"
     type: multiple_choice
@@ -368,7 +404,8 @@ cards:
       - "They upload to the registry"
       - "They stay in the image"
       - "They are lost"
-    answer: "They are lost"
+    answer:
+      - "They are lost"
 
   - id: "x-scratch"
     type: multiple_choice
@@ -378,7 +415,8 @@ cards:
       - "busybox"
       - "scratch"
       - "ubuntu"
-    answer: "scratch"
+    answer:
+      - "scratch"
 
   - id: "x-distroless-benefit"
     type: multiple_choice
@@ -388,7 +426,8 @@ cards:
       - "Built-in debugging shell"
       - "Faster package installs"
       - "Automatic TLS"
-    answer: "Smaller attack surface"
+    answer:
+      - "Smaller attack surface"
 
   - id: "x-dockerfile-run"
     type: multiple_choice
@@ -398,7 +437,8 @@ cards:
       - "RUN"
       - "ENTRYPOINT"
       - "EXPOSE"
-    answer: "RUN"
+    answer:
+      - "RUN"
 
   - id: "x-copy-vs-add"
     type: multiple_choice
@@ -408,7 +448,8 @@ cards:
       - "COPY"
       - "RUN"
       - "VOLUME"
-    answer: "COPY"
+    answer:
+      - "COPY"
 
   - id: "x-arg-vs-env"
     type: multiple_choice
@@ -418,7 +459,8 @@ cards:
       - "LABEL"
       - "ARG"
       - "USER"
-    answer: "ARG"
+    answer:
+      - "ARG"
 
   - id: "x-expose-f04"
     type: multiple_choice
@@ -428,7 +470,8 @@ cards:
       - "Publishes a port on the host"
       - "Opens a firewall rule"
       - "Creates a Service"
-    answer: "Documents a port"
+    answer:
+      - "Documents a port"
 
   - id: "x-user-instruction"
     type: multiple_choice
@@ -438,7 +481,8 @@ cards:
       - "SHELL"
       - "ONBUILD"
       - "USER"
-    answer: "USER"
+    answer:
+      - "USER"
 
   - id: "x-dockerignore"
     type: multiple_choice
@@ -448,7 +492,8 @@ cards:
       - "Dockerfile"
       - ".buildignore"
       - ".dockerignore"
-    answer: ".dockerignore"
+    answer:
+      - ".dockerignore"
 
   - id: "x-layer-cache"
     type: multiple_choice
@@ -458,7 +503,8 @@ cards:
       - "Use ADD instead of COPY"
       - Combine all steps into one RUN line
       - "Use the latest tag"
-    answer: "Copy dependency files before source code"
+    answer:
+      - "Copy dependency files before source code"
 
   - id: "x-exec-form"
     type: multiple_choice
@@ -468,7 +514,8 @@ cards:
       - "Use exec form for ENTRYPOINT"
       - Use shell form for ENTRYPOINT
       - "Add a LABEL"
-    answer: "Use exec form for ENTRYPOINT"
+    answer:
+      - "Use exec form for ENTRYPOINT"
 
   - id: "x-multistage-copy"
     type: multiple_choice
@@ -478,7 +525,8 @@ cards:
       - "RUN --copy"
       - "COPY --from"
       - "FROM --artifact"
-    answer: "COPY --from"
+    answer:
+      - "COPY --from"
 
   - id: "x-k8s-command"
     type: multiple_choice
@@ -488,7 +536,8 @@ cards:
       - "ENTRYPOINT"
       - "WORKDIR"
       - "USER"
-    answer: "ENTRYPOINT"
+    answer:
+      - "ENTRYPOINT"
 
   - id: "x-k8s-args"
     type: multiple_choice
@@ -498,7 +547,8 @@ cards:
       - "The image CMD unchanged"
       - "The image ENTRYPOINT with the new args"
       - Only the args as the full command
-    answer: "The image ENTRYPOINT with the new args"
+    answer:
+      - "The image ENTRYPOINT with the new args"
 
   - id: "x-healthcheck"
     type: multiple_choice
@@ -508,7 +558,8 @@ cards:
       - "It maps it to a liveness probe"
       - "It maps it to a readiness probe"
       - "It fails the Pod"
-    answer: "It ignores it and uses probes"
+    answer:
+      - "It ignores it and uses probes"
 
   - id: "x-buildpacks"
     type: multiple_choice
@@ -518,7 +569,8 @@ cards:
       - "containerd"
       - Falco runtime security
       - "Cloud Native Buildpacks"
-    answer: "Cloud Native Buildpacks"
+    answer:
+      - "Cloud Native Buildpacks"
 
   - id: "x-oci-specs"
     type: multiple_choice
@@ -528,7 +580,8 @@ cards:
       - "Network specification"
       - "Image specification"
       - "Distribution specification"
-    answer: "Network specification"
+    answer:
+      - "Network specification"
 
   - id: "x-runc"
     type: multiple_choice
@@ -538,7 +591,8 @@ cards:
       - "kube-scheduler"
       - "etcd"
       - "runc"
-    answer: "runc"
+    answer:
+      - "runc"
 
   - id: "x-low-vs-high"
     type: multiple_choice
@@ -548,7 +602,8 @@ cards:
       - "crun"
       - "containerd"
       - "runsc"
-    answer: "containerd"
+    answer:
+      - "containerd"
 
   - id: "x-cri-transport"
     type: multiple_choice
@@ -558,7 +613,8 @@ cards:
       - "REST over HTTP/1.1"
       - "SSH"
       - "SNMP"
-    answer: "gRPC"
+    answer:
+      - "gRPC"
 
   - id: "x-cri-o-f04"
     type: multiple_choice
@@ -568,7 +624,8 @@ cards:
       - "Docker Engine"
       - "LXC"
       - "Firecracker"
-    answer: "CRI-O"
+    answer:
+      - "CRI-O"
 
   - id: "x-dockershim-impact"
     type: multiple_choice
@@ -578,7 +635,8 @@ cards:
       - "Docker Engine as runtime without an adapter"
       - "Images built with Docker"
       - "docker ps on nodes for Pod containers"
-    answer: "Images built with Docker"
+    answer:
+      - "Images built with Docker"
 
   - id: "x-cri-dockerd"
     type: multiple_choice
@@ -588,7 +646,8 @@ cards:
       - "cri-dockerd"
       - "runc only"
       - "kube-proxy"
-    answer: "cri-dockerd"
+    answer:
+      - "cri-dockerd"
 
   - id: "x-crictl"
     type: multiple_choice
@@ -598,7 +657,8 @@ cards:
       - "kubectl top"
       - "helm"
       - "crictl"
-    answer: "crictl"
+    answer:
+      - "crictl"
 
   - id: "x-ctr-namespace"
     type: multiple_choice
@@ -608,7 +668,8 @@ cards:
       - "default"
       - "kube-system"
       - "moby"
-    answer: "k8s.io"
+    answer:
+      - "k8s.io"
 
   - id: "x-podman"
     type: multiple_choice
@@ -618,7 +679,8 @@ cards:
       - "containerd"
       - "dockerd"
       - "Podman"
-    answer: "Podman"
+    answer:
+      - "Podman"
 
   - id: "x-skopeo"
     type: multiple_choice
@@ -628,7 +690,8 @@ cards:
       - "Skopeo"
       - "crictl"
       - "kubectl"
-    answer: "Skopeo"
+    answer:
+      - "Skopeo"
 
   - id: "x-gvisor"
     type: multiple_choice
@@ -638,7 +701,8 @@ cards:
       - "crun"
       - "gVisor"
       - "cri-dockerd"
-    answer: "gVisor"
+    answer:
+      - "gVisor"
 
   - id: "x-kata"
     type: multiple_choice
@@ -648,7 +712,8 @@ cards:
       - gVisor sandbox
       - "Buildah"
       - "CoreDNS"
-    answer: "Kata Containers"
+    answer:
+      - "Kata Containers"
 
   - id: "x-runtimeclass"
     type: multiple_choice
@@ -658,7 +723,8 @@ cards:
       - "imagePullPolicy"
       - "runtimeClassName"
       - "priorityClassName"
-    answer: "runtimeClassName"
+    answer:
+      - "runtimeClassName"
 
   - id: "x-runtimeclass-overhead"
     type: multiple_choice
@@ -668,7 +734,8 @@ cards:
       - "A PriorityClass"
       - "A LimitRange"
       - "RuntimeClass overhead"
-    answer: "RuntimeClass overhead"
+    answer:
+      - "RuntimeClass overhead"
 
   - id: "x-harbor"
     type: multiple_choice
@@ -678,7 +745,8 @@ cards:
       - "Harbor"
       - "Envoy"
       - "Jaeger"
-    answer: "Harbor"
+    answer:
+      - "Harbor"
 
   - id: "x-pull-secret"
     type: multiple_choice
@@ -688,7 +756,8 @@ cards:
       - "A RuntimeClass"
       - "A PriorityClass"
       - "imagePullSecrets"
-    answer: "imagePullSecrets"
+    answer:
+      - "imagePullSecrets"
 
   - id: "x-imagepullbackoff-f04"
     type: multiple_choice
@@ -698,7 +767,8 @@ cards:
       - "Failing liveness probe"
       - "Wrong image tag"
       - "Missing PDB"
-    answer: "Wrong image tag"
+    answer:
+      - "Wrong image tag"
 
   - id: "x-image-gc"
     type: multiple_choice
@@ -708,7 +778,8 @@ cards:
       - "kubelet"
       - "etcd"
       - "kube-proxy"
-    answer: "kubelet"
+    answer:
+      - "kubelet"
 
   - id: "x-crashloop-f04"
     type: multiple_choice
@@ -718,7 +789,8 @@ cards:
       - "ImagePullBackOff"
       - "Pending"
       - "ContainerCreating"
-    answer: "CrashLoopBackOff"
+    answer:
+      - "CrashLoopBackOff"
 
   - id: "x-exit-137"
     type: multiple_choice
@@ -728,7 +800,8 @@ cards:
       - "It exceeded its memory limit"
       - "It failed a readiness probe"
       - "It received SIGTERM"
-    answer: "It exceeded its memory limit"
+    answer:
+      - "It exceeded its memory limit"
 
   - id: "x-graceful-order"
     type: multiple_choice
@@ -738,7 +811,8 @@ cards:
       - "SIGKILL, then SIGTERM"
       - "SIGTERM, then preStop"
       - SIGKILL, then preStop hook
-    answer: "preStop, SIGTERM, then SIGKILL"
+    answer:
+      - "preStop, SIGTERM, then SIGKILL"
 
   - id: "x-grace-default-f04"
     type: multiple_choice
@@ -748,7 +822,8 @@ cards:
       - "60 seconds"
       - "30 seconds"
       - "5 minutes"
-    answer: "30 seconds"
+    answer:
+      - "30 seconds"
 
   - id: "x-liveness-f04"
     type: multiple_choice
@@ -758,7 +833,8 @@ cards:
       - "Startup probe"
       - "preStop hook"
       - "Liveness probe"
-    answer: "Liveness probe"
+    answer:
+      - "Liveness probe"
 
   - id: "x-readiness-f04"
     type: multiple_choice
@@ -768,7 +844,8 @@ cards:
       - "Liveness probe"
       - "Startup probe"
       - "postStart hook"
-    answer: "Readiness probe"
+    answer:
+      - "Readiness probe"
 
   - id: "x-startup-f04"
     type: multiple_choice
@@ -778,7 +855,8 @@ cards:
       - "preStop hook"
       - "Startup probe"
       - "Exec liveness probe with lower timeout"
-    answer: "Startup probe"
+    answer:
+      - "Startup probe"
 
   - id: "x-init-use"
     type: multiple_choice
@@ -788,7 +866,8 @@ cards:
       - "Init container"
       - "preStop hook"
       - "Static Pod"
-    answer: "Init container"
+    answer:
+      - "Init container"
 
   - id: "x-sidecar-log"
     type: multiple_choice
@@ -798,7 +877,8 @@ cards:
       - "Init container that exits"
       - "Static Pod"
       - "Native sidecar container"
-    answer: "Native sidecar container"
+    answer:
+      - "Native sidecar container"
 
   - id: "x-kubectl-debug"
     type: multiple_choice
@@ -808,7 +888,8 @@ cards:
       - "kubectl exec"
       - "kubectl attach"
       - "kubectl cp"
-    answer: "kubectl debug"
+    answer:
+      - "kubectl debug"
 
   - id: "x-logs-previous-f04"
     type: multiple_choice
@@ -818,7 +899,8 @@ cards:
       - "kubectl logs --follow"
       - "kubectl logs --previous"
       - "kubectl logs --since"
-    answer: "kubectl logs --previous"
+    answer:
+      - "kubectl logs --previous"
 
   - id: "x-runasnonroot"
     type: multiple_choice
@@ -828,7 +910,8 @@ cards:
       - "runAsNonRoot: true"
       - "readOnlyRootFilesystem: true"
       - "hostUsers: true"
-    answer: "runAsNonRoot: true"
+    answer:
+      - "runAsNonRoot: true"
 
   - id: "x-drop-capabilities"
     type: multiple_choice
@@ -838,7 +921,8 @@ cards:
       - "Add SYS_ADMIN"
       - "Leave defaults"
       - "Drop ALL, add needed ones"
-    answer: "Drop ALL, add needed ones"
+    answer:
+      - "Drop ALL, add needed ones"
 
   - id: v2-tf-pod-netns
     type: multiple_choice
@@ -846,7 +930,8 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'True'
+    answer:
+    - 'True'
 
   - id: v2-tf-wasm-runtimeclass
     type: multiple_choice
@@ -854,7 +939,8 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'True'
+    answer:
+    - 'True'
 
   - id: v2-tf-native-sidecar
     type: multiple_choice
@@ -862,10 +948,11 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'True'
+    answer:
+    - 'True'
 
   - id: v2-ma-cri
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which container runtimes implement the CRI directly? (Choose two.)
     options:
     - Docker Compose
@@ -878,7 +965,7 @@ cards:
     - containerd
 
   - id: v2-ma-wasm
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which are part of running WebAssembly workloads on Kubernetes? (Choose two.)
     options:
     - A containerd shim such as runwasi
@@ -897,7 +984,8 @@ cards:
     - Fast startup and a small sandbox
     - It runs only on Windows
     - It replaces the kubelet
-    answer: Fast startup and a small sandbox
+    answer:
+    - Fast startup and a small sandbox
 
   - id: v2-mc-native-sidecar
     type: multiple_choice
@@ -907,4 +995,5 @@ cards:
     - An ephemeral container
     - A second Pod in a Service
     - A container named sidecar
-    answer: Init container with restartPolicy Always
+    answer:
+    - Init container with restartPolicy Always

@@ -7,7 +7,8 @@ cards:
   - data
   - module
   - output
-  answer: data
+  answer:
+  - data
 - id: mc-data-destroy
   type: multiple_choice
   prompt: What happens to data-source objects on destroy?
@@ -16,7 +17,8 @@ cards:
   - Imported
   - Not destroyed
   - Moved to state
-  answer: Not destroyed
+  answer:
+  - Not destroyed
 - id: mc-resource-reference
   type: multiple_choice
   prompt: Which expression references the id of aws_instance.web?
@@ -25,7 +27,8 @@ cards:
   - var.aws_instance.web.id
   - module.aws_instance.web.id
   - aws_instance.web.id
-  answer: aws_instance.web.id
+  answer:
+  - aws_instance.web.id
 - id: mc-data-reference
   type: multiple_choice
   prompt: Which expression references the id of data.aws_ami.ubuntu?
@@ -34,7 +37,8 @@ cards:
   - aws_ami.ubuntu.id
   - var.aws_ami.ubuntu.id
   - local.aws_ami.ubuntu.id
-  answer: data.aws_ami.ubuntu.id
+  answer:
+  - data.aws_ami.ubuntu.id
 - id: mc-count-index
   type: multiple_choice
   prompt: Which value is a count instance's position?
@@ -43,7 +47,8 @@ cards:
   - count.index
   - each.value
   - self.index
-  answer: count.index
+  answer:
+  - count.index
 - id: mc-each-key
   type: multiple_choice
   prompt: Which value is a for_each instance's key?
@@ -52,7 +57,8 @@ cards:
   - self.key
   - each.key
   - index.key
-  answer: each.key
+  answer:
+  - each.key
 - id: mc-variable-validation
   type: multiple_choice
   prompt: Which block rejects invalid variable values?
@@ -61,7 +67,8 @@ cards:
   - check
   - lifecycle
   - validation
-  answer: validation
+  answer:
+  - validation
 - id: mc-set-type
   type: multiple_choice
   prompt: Which collection is unordered and unique?
@@ -70,7 +77,8 @@ cards:
   - list
   - tuple
   - map
-  answer: set
+  answer:
+  - set
 - id: mc-tuple-type
   type: multiple_choice
   prompt: Which type is ordered with mixed element types?
@@ -79,7 +87,8 @@ cards:
   - tuple
   - set
   - map
-  answer: tuple
+  answer:
+  - tuple
 - id: mc-optional-modifier
   type: multiple_choice
   prompt: Which modifier makes an object attribute optional?
@@ -88,7 +97,8 @@ cards:
   - default
   - optional
   - sensitive
-  answer: optional
+  answer:
+  - optional
 - id: mc-lookup-function
   type: multiple_choice
   prompt: Which function reads a map key with a fallback?
@@ -97,7 +107,8 @@ cards:
   - try
   - coalesce
   - lookup
-  answer: lookup
+  answer:
+  - lookup
 - id: mc-try-function
   type: multiple_choice
   prompt: Which function returns the first successful expression?
@@ -106,7 +117,8 @@ cards:
   - can
   - coalesce
   - lookup
-  answer: try
+  answer:
+  - try
 - id: mc-custom-functions
   type: multiple_choice
   prompt: Can users define custom functions?
@@ -115,7 +127,8 @@ cards:
   - 'No'
   - Yes, tfvars
   - Yes, locals
-  answer: 'No'
+  answer:
+  - 'No'
 - id: mc-var-precedence-env
   type: multiple_choice
   prompt: 'Which wins: TF_VAR_name or terraform.tfvars?'
@@ -124,7 +137,8 @@ cards:
   - auto.tfvars
   - terraform.tfvars
   - Neither; Terraform errors
-  answer: terraform.tfvars
+  answer:
+  - terraform.tfvars
 - id: mc-var-precedence-cli
   type: multiple_choice
   prompt: Which variable source has highest precedence?
@@ -133,7 +147,8 @@ cards:
   - terraform.tfvars
   - '*.auto.tfvars'
   - -var
-  answer: -var
+  answer:
+  - -var
 - id: mc-nullable-default
   type: multiple_choice
   prompt: What is nullable's default?
@@ -142,7 +157,8 @@ cards:
   - 'false'
   - 'null'
   - unset
-  answer: 'true'
+  answer:
+  - 'true'
 - id: mc-nonsensitive
   type: multiple_choice
   prompt: Which function removes sensitive marking?
@@ -151,7 +167,8 @@ cards:
   - nonsensitive
   - ephemeralasnull
   - try
-  answer: nonsensitive
+  answer:
+  - nonsensitive
 - id: mc-configuration-aliases-f04
   type: multiple_choice
   prompt: Which argument declares alternate provider names in a child module?
@@ -160,7 +177,8 @@ cards:
   - provider_meta
   - configuration_aliases
   - required_version
-  answer: configuration_aliases
+  answer:
+  - configuration_aliases
 - id: mc-count-unknown
   type: multiple_choice
   prompt: Can count depend on an unknown after-apply value?
@@ -169,7 +187,8 @@ cards:
   - Only with for_each
   - Only in modules
   - 'No'
-  answer: 'No'
+  answer:
+  - 'No'
 - id: mc-splat-map
   type: multiple_choice
   prompt: Can splat iterate over a map?
@@ -178,7 +197,8 @@ cards:
   - 'Yes'
   - Only objects
   - Only tuples
-  answer: 'No'
+  answer:
+  - 'No'
 - id: mc-conditional-result
   type: multiple_choice
   prompt: What must both conditional results share?
@@ -187,7 +207,8 @@ cards:
   - Same type
   - Same name
   - Same module
-  answer: Same type
+  answer:
+  - Same type
 - id: mc-res-local-name
   type: multiple_choice
   prompt: In resource "aws_s3_bucket" "logs", what is logs?
@@ -196,7 +217,8 @@ cards:
   - Provider alias
   - Local name
   - Bucket ID
-  answer: Local name
+  answer:
+  - Local name
 - id: mc-res-type-provider
   type: multiple_choice
   prompt: Which provider does the resource type azurerm_resource_group use by default?
@@ -205,7 +227,8 @@ cards:
   - hashicorp
   - resource
   - azurerm
-  answer: azurerm
+  answer:
+  - azurerm
 - id: mc-module-resource-address
   type: multiple_choice
   prompt: Which is the address of aws_vpc.main inside the module call network?
@@ -214,7 +237,8 @@ cards:
   - aws_vpc.module.network.main
   - aws_vpc.network.main
   - network.aws_vpc.main
-  answer: module.network.aws_vpc.main
+  answer:
+  - module.network.aws_vpc.main
 - id: mc-module-output-ref
   type: multiple_choice
   prompt: The root module needs output vpc_id from module "network". Which reference?
@@ -223,7 +247,8 @@ cards:
   - module.network.vpc_id
   - output.network.vpc_id
   - var.network.vpc_id
-  answer: module.network.vpc_id
+  answer:
+  - module.network.vpc_id
 - id: mc-local-ref
   type: multiple_choice
   prompt: Which expression reads the local value env_name?
@@ -232,7 +257,8 @@ cards:
   - var.env_name
   - local.env_name
   - env_name
-  answer: local.env_name
+  answer:
+  - local.env_name
 - id: mc-path-root
   type: multiple_choice
   prompt: Which value returns the root module's directory?
@@ -241,7 +267,8 @@ cards:
   - path.cwd
   - terraform.root
   - path.root
-  answer: path.root
+  answer:
+  - path.root
 - id: mc-path-module-file
   type: multiple_choice
   prompt: A module reads a file stored next to its own .tf files. Which path prefix should it use?
@@ -250,7 +277,8 @@ cards:
   - path.root
   - path.cwd
   - terraform.workspace
-  answer: path.module
+  answer:
+  - path.module
 - id: mc-data-scenario
   type: multiple_choice
   prompt: A team needs the latest vendor AMI ID without managing the image. What should they use?
@@ -259,7 +287,8 @@ cards:
   - A data source
   - A local value
   - An output block
-  answer: A data source
+  answer:
+  - A data source
 - id: mc-data-deferred
   type: multiple_choice
   prompt: A data source argument depends on a value shown as (known after apply). When is it read?
@@ -268,7 +297,8 @@ cards:
   - During validate
   - During apply
   - Never
-  answer: During apply
+  answer:
+  - During apply
 - id: mc-data-meta
   type: multiple_choice
   prompt: Which meta-argument can a data block use?
@@ -277,7 +307,8 @@ cards:
   - backend
   - required_providers
   - count
-  answer: count
+  answer:
+  - count
 - id: mc-data-in-state
   type: multiple_choice
   prompt: Where does Terraform record the results of data sources?
@@ -286,7 +317,8 @@ cards:
   - Nowhere
   - In the lock file
   - In .terraform
-  answer: In state
+  answer:
+  - In state
 - id: mc-foreach-list
   type: multiple_choice
   prompt: Variable names is list(string). How do you pass it to for_each?
@@ -295,7 +327,8 @@ cards:
   - toset(var.names)
   - var.names[*]
   - keys(var.names)
-  answer: toset(var.names)
+  answer:
+  - toset(var.names)
 - id: mc-count-churn
   type: multiple_choice
   prompt: Instances come from a list with count. An item in the middle is removed. What happens?
@@ -304,7 +337,8 @@ cards:
   - Nothing changes
   - Later instances shift
   - Plan fails
-  answer: Later instances shift
+  answer:
+  - Later instances shift
 - id: mc-foreach-stable
   type: multiple_choice
   prompt: Which meta-argument keeps instance addresses stable when items are removed?
@@ -313,7 +347,8 @@ cards:
   - depends_on
   - provider
   - for_each
-  answer: for_each
+  answer:
+  - for_each
 - id: mc-count-and-foreach
   type: multiple_choice
   prompt: A resource block sets both count and for_each. What happens?
@@ -322,7 +357,8 @@ cards:
   - count wins silently
   - for_each wins
   - Both apply
-  answer: Configuration error
+  answer:
+  - Configuration error
 - id: mc-count-conditional
   type: multiple_choice
   prompt: Which creates a resource only when var.enabled is true?
@@ -331,7 +367,8 @@ cards:
   - 'count = var.enabled ? 1 : 0'
   - for_each = var.enabled
   - enabled = var.enabled
-  answer: 'count = var.enabled ? 1 : 0'
+  answer:
+  - 'count = var.enabled ? 1 : 0'
 - id: mc-each-value
   type: multiple_choice
   prompt: In for_each over a map, which expression is the current element's value?
@@ -340,7 +377,8 @@ cards:
   - count.index
   - each.value
   - self.value
-  answer: each.value
+  answer:
+  - each.value
 - id: mc-foreach-address
   type: multiple_choice
   prompt: Which address refers to the "prod" instance of a for_each resource?
@@ -349,7 +387,8 @@ cards:
   - aws_instance.app.prod
   - aws_instance.app[*].prod
   - aws_instance.app["prod"]
-  answer: aws_instance.app["prod"]
+  answer:
+  - aws_instance.app["prod"]
 - id: mc-splat-ids
   type: multiple_choice
   prompt: Which returns all IDs of aws_instance.web, which uses count?
@@ -358,7 +397,8 @@ cards:
   - aws_instance.web.id
   - aws_instance.web[id]
   - aws_instance.web.*
-  answer: aws_instance.web[*].id
+  answer:
+  - aws_instance.web[*].id
 - id: mc-foreach-values
   type: multiple_choice
   prompt: aws_instance.app uses for_each. Which returns a list of all its IDs?
@@ -367,7 +407,8 @@ cards:
   - values(aws_instance.app)[*].id
   - keys(aws_instance.app)
   - aws_instance.app.*.id[0]
-  answer: values(aws_instance.app)[*].id
+  answer:
+  - values(aws_instance.app)[*].id
 - id: mc-implicit-dep
   type: multiple_choice
   prompt: A subnet argument references aws_vpc.main.id. What does Terraform infer?
@@ -376,7 +417,8 @@ cards:
   - A data source
   - An implicit dependency
   - A cycle
-  answer: An implicit dependency
+  answer:
+  - An implicit dependency
 - id: mc-count-name
   type: multiple_choice
   prompt: Which name gives instances web-0 and web-1 with count = 2?
@@ -385,7 +427,8 @@ cards:
   - '"web-${self.index}"'
   - '"web-${count}"'
   - '"web-${count.index}"'
-  answer: '"web-${count.index}"'
+  answer:
+  - '"web-${count.index}"'
 - id: mc-provider-meta
   type: multiple_choice
   prompt: Which argument makes a resource use the aws.west provider configuration?
@@ -394,7 +437,8 @@ cards:
   - alias = west
   - region = west
   - providers = aws.west
-  answer: provider = aws.west
+  answer:
+  - provider = aws.west
 - id: mc-identifier
   type: multiple_choice
   prompt: Which is NOT a valid resource local name?
@@ -403,7 +447,8 @@ cards:
   - 1web
   - web-1
   - _web
-  answer: 1web
+  answer:
+  - 1web
 - id: mc-timeouts
   type: multiple_choice
   prompt: Which nested block customizes create and delete time limits for supported resources?
@@ -412,7 +457,8 @@ cards:
   - provisioner
   - timeouts
   - retry
-  answer: timeouts
+  answer:
+  - timeouts
 - id: mc-in-place
   type: multiple_choice
   prompt: Changing only a tag on an existing VM usually plans which action?
@@ -421,7 +467,8 @@ cards:
   - No-op
   - Destroy only
   - Update in-place
-  answer: Update in-place
+  answer:
+  - Update in-place
 - id: mc-force-new
   type: multiple_choice
   prompt: An argument that cannot be updated in place changes. What does the plan show?
@@ -430,7 +477,8 @@ cards:
   - Update in-place
   - No-op
   - Import
-  answer: Replacement
+  answer:
+  - Replacement
 - id: mc-var-no-default
   type: multiple_choice
   prompt: A root variable has no default, no value is supplied, and -input=false is set. Result?
@@ -439,7 +487,8 @@ cards:
   - Error
   - Uses empty string
   - Prompts anyway
-  answer: Error
+  answer:
+  - Error
 - id: mc-var-default-literal
   type: multiple_choice
   prompt: Which is a valid default for a variable?
@@ -448,7 +497,8 @@ cards:
   - local.region
   - '"us-east-1"'
   - aws_vpc.main.id
-  answer: '"us-east-1"'
+  answer:
+  - '"us-east-1"'
 - id: mc-var-reserved
   type: multiple_choice
   prompt: Which name cannot be used for an input variable?
@@ -457,7 +507,8 @@ cards:
   - size
   - tags
   - count
-  answer: count
+  answer:
+  - count
 - id: mc-var-precedence-lowest
   type: multiple_choice
   prompt: Which variable source has the lowest precedence?
@@ -466,7 +517,8 @@ cards:
   - terraform.tfvars
   - '*.auto.tfvars'
   - -var on the command line
-  answer: Environment variables
+  answer:
+  - Environment variables
 - id: mc-tfvars-json
   type: multiple_choice
   prompt: Which file loads automatically without -var-file?
@@ -475,7 +527,8 @@ cards:
   - terraform.tfvars.json
   - prod.tfvars
   - terraform.vars
-  answer: terraform.tfvars.json
+  answer:
+  - terraform.tfvars.json
 - id: mc-env-var-name
   type: multiple_choice
   prompt: Which environment variable sets input variable db_name?
@@ -484,7 +537,8 @@ cards:
   - TERRAFORM_db_name
   - TF_VAR_db_name
   - VAR_db_name
-  answer: TF_VAR_db_name
+  answer:
+  - TF_VAR_db_name
 - id: mc-var-file-order
   type: multiple_choice
   prompt: plan -var-file=a.tfvars -var-file=b.tfvars; both set region. Which wins?
@@ -493,7 +547,8 @@ cards:
   - Neither
   - Error
   - b.tfvars
-  answer: b.tfvars
+  answer:
+  - b.tfvars
 - id: mc-undeclared-tfvars
   type: multiple_choice
   prompt: terraform.tfvars sets a variable not declared in configuration. Result?
@@ -502,7 +557,8 @@ cards:
   - Error
   - Silently used
   - Variable created
-  answer: Warning
+  answer:
+  - Warning
 - id: mc-undeclared-cli
   type: multiple_choice
   prompt: -var sets a variable not declared in configuration. Result?
@@ -511,7 +567,8 @@ cards:
   - Error
   - Ignored
   - Variable created
-  answer: Error
+  answer:
+  - Error
 - id: mc-input-false-f04
   type: multiple_choice
   prompt: Which flag makes Terraform fail instead of prompting for unset variables?
@@ -520,7 +577,8 @@ cards:
   - -no-prompt
   - -input=false
   - -compact-warnings
-  answer: -input=false
+  answer:
+  - -input=false
 - id: mc-var-type-omitted
   type: multiple_choice
   prompt: A variable block has no type argument. Which type constraint applies?
@@ -529,7 +587,8 @@ cards:
   - map
   - object
   - any
-  answer: any
+  answer:
+  - any
 - id: mc-output-required
   type: multiple_choice
   prompt: Which output argument is required?
@@ -538,7 +597,8 @@ cards:
   - description
   - sensitive
   - depends_on
-  answer: value
+  answer:
+  - value
 - id: mc-output-sensitive-error
   type: multiple_choice
   prompt: A root output references a sensitive variable without sensitive = true. Result?
@@ -547,7 +607,8 @@ cards:
   - Error
   - Warning only
   - Output omitted
-  answer: Error
+  answer:
+  - Error
 - id: mc-output-json
   type: multiple_choice
   prompt: A CI script needs all outputs as JSON. Which command?
@@ -556,7 +617,8 @@ cards:
   - terraform output -raw
   - terraform output -json
   - terraform state list
-  answer: terraform output -json
+  answer:
+  - terraform output -json
 - id: mc-output-raw-f04
   type: multiple_choice
   prompt: A shell script needs one string output without quotes. Which flag?
@@ -565,7 +627,8 @@ cards:
   - -no-color
   - -plain
   - -raw
-  answer: -raw
+  answer:
+  - -raw
 - id: mc-child-outputs
   type: multiple_choice
   prompt: A child module defines output ip. When is it shown after apply?
@@ -574,7 +637,8 @@ cards:
   - Always, at any depth
   - Only with -json
   - Never stored
-  answer: If the root re-exports it
+  answer:
+  - If the root re-exports it
 - id: mc-output-sensitive-display
   type: multiple_choice
   prompt: How does terraform output show a sensitive value when listing all outputs?
@@ -583,7 +647,8 @@ cards:
   - <sensitive>
   - (hidden)
   - In plaintext
-  answer: <sensitive>
+  answer:
+  - <sensitive>
 - id: mc-output-json-plain
   type: multiple_choice
   prompt: Which shows sensitive output values in plain text?
@@ -592,7 +657,8 @@ cards:
   - terraform apply
   - terraform output -json
   - terraform output
-  answer: terraform output -json
+  answer:
+  - terraform output -json
 - id: mc-locals-purpose
   type: multiple_choice
   prompt: A long tag map is repeated in 10 resources in one module. Best approach?
@@ -601,7 +667,8 @@ cards:
   - Use a data source
   - Use a provider alias
   - Define it in locals
-  answer: Define it in locals
+  answer:
+  - Define it in locals
 - id: mc-locals-override
   type: multiple_choice
   prompt: How can a local value be set from the command line?
@@ -610,7 +677,8 @@ cards:
   - -var
   - TF_LOCAL_name
   - -local
-  answer: It cannot
+  answer:
+  - It cannot
 - id: mc-locals-keyword
   type: multiple_choice
   prompt: Which block declares local values?
@@ -619,7 +687,8 @@ cards:
   - locals
   - variable
   - values
-  answer: locals
+  answer:
+  - locals
 - id: mc-locals-scope
   type: multiple_choice
   prompt: Module A declares local.prefix. Where can it be referenced?
@@ -628,7 +697,8 @@ cards:
   - Only the root
   - Only in module A
   - Only in outputs
-  answer: Only in module A
+  answer:
+  - Only in module A
 - id: mc-primitive
   type: multiple_choice
   prompt: Which is a primitive type?
@@ -637,7 +707,8 @@ cards:
   - object
   - map
   - bool
-  answer: bool
+  answer:
+  - bool
 - id: mc-structural
   type: multiple_choice
   prompt: Which is a structural type?
@@ -646,7 +717,8 @@ cards:
   - map
   - set
   - list
-  answer: object
+  answer:
+  - object
 - id: mc-map-keys
   type: multiple_choice
   prompt: What type are map keys?
@@ -655,7 +727,8 @@ cards:
   - string
   - any
   - bool
-  answer: string
+  answer:
+  - string
 - id: mc-object-type
   type: multiple_choice
   prompt: A variable needs name (a string) and port (a number). Which type?
@@ -664,7 +737,8 @@ cards:
   - list
   - object
   - set
-  answer: object
+  answer:
+  - object
 - id: mc-optional-default
   type: multiple_choice
   prompt: In object({size = optional(number, 10)}), what is size when omitted?
@@ -673,7 +747,8 @@ cards:
   - '0'
   - Error
   - '10'
-  answer: '10'
+  answer:
+  - '10'
 - id: mc-set-index
   type: multiple_choice
   prompt: Why does var.zones[0] fail when var.zones is set(string)?
@@ -682,7 +757,8 @@ cards:
   - Sets need keys
   - Index must be a string
   - Sets are empty
-  answer: Sets are unordered
+  answer:
+  - Sets are unordered
 - id: mc-number-type
   type: multiple_choice
   prompt: Which type keyword covers both 3 and 3.14?
@@ -691,7 +767,8 @@ cards:
   - number
   - int
   - decimal
-  answer: number
+  answer:
+  - number
 - id: mc-null-arg
   type: multiple_choice
   prompt: Setting an optional resource argument to null does what?
@@ -700,7 +777,8 @@ cards:
   - Causes an error
   - Treats it as omitted
   - Sets it to 0
-  answer: Treats it as omitted
+  answer:
+  - Treats it as omitted
 - id: mc-list-string
   type: multiple_choice
   prompt: Which type constraint is a list of strings?
@@ -709,7 +787,8 @@ cards:
   - '[]string'
   - string[]
   - list(string)
-  answer: list(string)
+  answer:
+  - list(string)
 - id: mc-string-concat
   type: multiple_choice
   prompt: Which builds "web-1" when var.n is 1?
@@ -718,7 +797,8 @@ cards:
   - '"web-" + var.n'
   - concat("web-", var.n)
   - '"web-%{var.n}"'
-  answer: '"web-${var.n}"'
+  answer:
+  - '"web-${var.n}"'
 - id: mc-for-list
   type: multiple_choice
   prompt: Which returns a list of uppercased names?
@@ -727,7 +807,8 @@ cards:
   - '[for n in var.names : upper(n)]'
   - for(var.names, upper)
   - upper(var.names)
-  answer: '[for n in var.names : upper(n)]'
+  answer:
+  - '[for n in var.names : upper(n)]'
 - id: mc-for-map
   type: multiple_choice
   prompt: Which for expression produces a map?
@@ -736,7 +817,8 @@ cards:
   - '[for k in var.m : k]'
   - '{for k, v in var.m : k => v}'
   - var.m[*]
-  answer: '{for k, v in var.m : k => v}'
+  answer:
+  - '{for k, v in var.m : k => v}'
 - id: mc-for-filter
   type: multiple_choice
   prompt: Which keyword filters elements in a for expression?
@@ -745,7 +827,8 @@ cards:
   - when
   - filter
   - if
-  answer: if
+  answer:
+  - if
 - id: mc-for-grouping
   type: multiple_choice
   prompt: Which symbol groups duplicate keys in a map for expression?
@@ -754,7 +837,8 @@ cards:
   - =>
   - '[*]'
   - '?'
-  answer: '...'
+  answer:
+  - '...'
 - id: mc-for-index
   type: multiple_choice
   prompt: 'In [for i, v in var.list : v], what is i?'
@@ -763,7 +847,8 @@ cards:
   - The index
   - The key
   - The length
-  answer: The index
+  answer:
+  - The index
 - id: mc-splat-null
   type: multiple_choice
   prompt: What does a [*] splat return when applied to null?
@@ -772,7 +857,8 @@ cards:
   - An error
   - An empty list
   - A list with null
-  answer: An empty list
+  answer:
+  - An empty list
 - id: mc-dynamic-content
   type: multiple_choice
   prompt: Inside a dynamic block, where do the generated block's arguments go?
@@ -781,7 +867,8 @@ cards:
   - block
   - values
   - content
-  answer: content
+  answer:
+  - content
 - id: mc-dynamic-iterator
   type: multiple_choice
   prompt: In dynamic "setting" with iterator = s, which is the current value?
@@ -790,7 +877,8 @@ cards:
   - setting.value
   - each.value
   - iterator.value
-  answer: s.value
+  answer:
+  - s.value
 - id: mc-dynamic-lifecycle
   type: multiple_choice
   prompt: Which nested block can a dynamic block NOT generate?
@@ -799,7 +887,8 @@ cards:
   - lifecycle
   - ebs_block_device
   - setting
-  answer: lifecycle
+  answer:
+  - lifecycle
 - id: mc-modulo
   type: multiple_choice
   prompt: What does 7 % 3 evaluate to?
@@ -808,7 +897,8 @@ cards:
   - '0'
   - '1'
   - '2.33'
-  answer: '1'
+  answer:
+  - '1'
 - id: mc-logical-or
   type: multiple_choice
   prompt: Which operator is logical OR?
@@ -817,7 +907,8 @@ cards:
   - '|'
   - ??
   - '||'
-  answer: '||'
+  answer:
+  - '||'
 - id: mc-heredoc-indent
   type: multiple_choice
   prompt: Which heredoc form strips leading indentation?
@@ -826,7 +917,8 @@ cards:
   - <<EOT
   - <<~EOT
   - <<<EOT
-  answer: <<-EOT
+  answer:
+  - <<-EOT
 - id: mc-escape
   type: multiple_choice
   prompt: How do you write a literal ${ in a Terraform string?
@@ -835,7 +927,8 @@ cards:
   - $${
   - ${{
   - '%{'
-  answer: $${
+  answer:
+  - $${
 - id: mc-template-directive
   type: multiple_choice
   prompt: Which sequence starts a template directive?
@@ -844,7 +937,8 @@ cards:
   - '{{'
   - '%{'
   - <%
-  answer: '%{'
+  answer:
+  - '%{'
 - id: mc-ellipsis-args
   type: multiple_choice
   prompt: Which call returns the largest number in the list var.nums?
@@ -853,7 +947,8 @@ cards:
   - max[var.nums]
   - max(var.nums[*])
   - max(var.nums...)
-  answer: max(var.nums...)
+  answer:
+  - max(var.nums...)
 - id: mc-element-wrap
   type: multiple_choice
   prompt: What does element(["a","b","c"], 4) return?
@@ -862,7 +957,8 @@ cards:
   - c
   - a
   - Error
-  answer: b
+  answer:
+  - b
 - id: mc-coalesce
   type: multiple_choice
   prompt: What does coalesce("", "x", "y") return?
@@ -871,7 +967,8 @@ cards:
   - x
   - 'null'
   - Error
-  answer: x
+  answer:
+  - x
 - id: mc-merge-dup
   type: multiple_choice
   prompt: merge({a = 1}, {a = 2}) returns what?
@@ -880,7 +977,8 @@ cards:
   - Error
   - '{a = 2}'
   - '{a = [1, 2]}'
-  answer: '{a = 2}'
+  answer:
+  - '{a = 2}'
 - id: mc-lookup-default
   type: multiple_choice
   prompt: lookup({env = "dev"}, "team", "ops") returns what?
@@ -889,7 +987,8 @@ cards:
   - 'null'
   - Error
   - ops
-  answer: ops
+  answer:
+  - ops
 - id: mc-flatten
   type: multiple_choice
   prompt: flatten([[1, 2], [3]]) returns what?
@@ -898,7 +997,8 @@ cards:
   - '[[1, 2], [3]]'
   - '[1, 2]'
   - '3'
-  answer: '[1, 2, 3]'
+  answer:
+  - '[1, 2, 3]'
 - id: mc-cidrhost
   type: multiple_choice
   prompt: What does cidrhost("10.0.1.0/24", 10) return?
@@ -907,7 +1007,8 @@ cards:
   - 10.0.1.10
   - 10.0.1.0/10
   - 10.10.1.0
-  answer: 10.0.1.10
+  answer:
+  - 10.0.1.10
 - id: mc-cidrsubnet
   type: multiple_choice
   prompt: What does cidrsubnet("10.0.0.0/16", 8, 1) return?
@@ -916,7 +1017,8 @@ cards:
   - 10.0.0.1/16
   - 10.0.1.0/24
   - 10.0.8.0/24
-  answer: 10.0.1.0/24
+  answer:
+  - 10.0.1.0/24
 - id: mc-file-func
   type: multiple_choice
   prompt: Which function reads an SSH public key file into a string?
@@ -925,7 +1027,8 @@ cards:
   - filebase64
   - fileexists
   - file
-  answer: file
+  answer:
+  - file
 - id: mc-templatefile
   type: multiple_choice
   prompt: user_data needs a script file with variables substituted. Which function?
@@ -934,7 +1037,8 @@ cards:
   - file
   - format
   - jsonencode
-  answer: templatefile
+  answer:
+  - templatefile
 - id: mc-jsonencode-policy
   type: multiple_choice
   prompt: Which function turns an HCL map into a JSON policy string?
@@ -943,7 +1047,8 @@ cards:
   - jsonencode
   - tostring
   - yamlencode
-  answer: jsonencode
+  answer:
+  - jsonencode
 - id: mc-yamldecode
   type: multiple_choice
   prompt: Which function parses a YAML string into a Terraform value?
@@ -952,7 +1057,8 @@ cards:
   - jsondecode
   - yamldecode
   - file
-  answer: yamldecode
+  answer:
+  - yamldecode
 - id: mc-timestamp-diff
   type: multiple_choice
   prompt: Why does timestamp() in a tag cause a change on every plan?
@@ -961,7 +1067,8 @@ cards:
   - It is never known
   - It reads state
   - It changes every run
-  answer: It changes every run
+  answer:
+  - It changes every run
 - id: mc-zipmap
   type: multiple_choice
   prompt: Which function builds a map from separate key and value lists?
@@ -970,7 +1077,8 @@ cards:
   - merge
   - tomap
   - transpose
-  answer: zipmap
+  answer:
+  - zipmap
 - id: mc-toset-dedup
   type: multiple_choice
   prompt: What does length(toset(["a","b","a"])) return?
@@ -979,7 +1087,8 @@ cards:
   - '2'
   - '1'
   - Error
-  answer: '2'
+  answer:
+  - '2'
 - id: mc-compact
   type: multiple_choice
   prompt: Which function removes empty strings from a list of strings?
@@ -988,7 +1097,8 @@ cards:
   - trimspace
   - compact
   - flatten
-  answer: compact
+  answer:
+  - compact
 - id: mc-distinct
   type: multiple_choice
   prompt: Which function removes duplicates and still returns a list in original order?
@@ -997,7 +1107,8 @@ cards:
   - toset
   - sort
   - distinct
-  answer: distinct
+  answer:
+  - distinct
 - id: mc-file-runtime
   type: multiple_choice
   prompt: A resource writes out.txt during apply. Can file("out.txt") read it in the same run?
@@ -1006,7 +1117,8 @@ cards:
   - 'Yes'
   - Only with depends_on
   - Only in outputs
-  answer: 'No'
+  answer:
+  - 'No'
 - id: mc-provider-function
   type: multiple_choice
   prompt: Which syntax calls a provider-defined function?
@@ -1015,7 +1127,8 @@ cards:
   - provider::NAME::FUNC()
   - provider.NAME.FUNC()
   - func::NAME()
-  answer: provider::NAME::FUNC()
+  answer:
+  - provider::NAME::FUNC()
 - id: mc-regexall
   type: multiple_choice
   prompt: Which function returns every regex match as a list?
@@ -1024,7 +1137,8 @@ cards:
   - split
   - regexall
   - replace
-  answer: regexall
+  answer:
+  - regexall
 - id: mc-sum
   type: multiple_choice
   prompt: What does sum([2, 3, 5]) return?
@@ -1033,7 +1147,8 @@ cards:
   - '5'
   - Error
   - '10'
-  answer: '10'
+  answer:
+  - '10'
 - id: mc-one-empty
   type: multiple_choice
   prompt: What does one([]) return?
@@ -1042,7 +1157,8 @@ cards:
   - Error
   - '0'
   - '[]'
-  answer: 'null'
+  answer:
+  - 'null'
 - id: mc-keys-order
   type: multiple_choice
   prompt: What does keys({b = 1, a = 2}) return?
@@ -1051,7 +1167,8 @@ cards:
   - '["a", "b"]'
   - '[1, 2]'
   - '[2, 1]'
-  answer: '["a", "b"]'
+  answer:
+  - '["a", "b"]'
 - id: mc-can-vs-try
   type: multiple_choice
   prompt: Which function returns a bool rather than a fallback value?
@@ -1060,7 +1177,8 @@ cards:
   - coalesce
   - can
   - lookup
-  answer: can
+  answer:
+  - can
 - id: mc-filebase64sha256
   type: multiple_choice
   prompt: Which function produces a Lambda source_code_hash from a zip file?
@@ -1069,7 +1187,8 @@ cards:
   - base64encode
   - sha1
   - filebase64sha256
-  answer: filebase64sha256
+  answer:
+  - filebase64sha256
 - id: mc-override-file
   type: multiple_choice
   prompt: Which file is merged on top of the rest of the configuration?
@@ -1078,7 +1197,8 @@ cards:
   - main.tf
   - variables.tf
   - terraform.tf
-  answer: override.tf
+  answer:
+  - override.tf
 - id: mc-file-order
   type: multiple_choice
   prompt: Does the order of blocks across .tf files change the result?
@@ -1087,7 +1207,8 @@ cards:
   - 'No'
   - Only for resources
   - Only for variables
-  answer: 'No'
+  answer:
+  - 'No'
 - id: mc-workspace-name
   type: multiple_choice
   prompt: Which expression gives the current CLI workspace name?
@@ -1096,7 +1217,8 @@ cards:
   - path.workspace
   - terraform.workspace
   - local.workspace
-  answer: terraform.workspace
+  answer:
+  - terraform.workspace
 - id: mc-provisioner-last
   type: multiple_choice
   prompt: How does HashiCorp position provisioners?
@@ -1105,7 +1227,8 @@ cards:
   - As required for VMs
   - As removed in 1.x
   - As a last resort
-  answer: As a last resort
+  answer:
+  - As a last resort
 - id: mc-local-exec
   type: multiple_choice
   prompt: Which provisioner runs a script on the machine running Terraform?
@@ -1114,7 +1237,8 @@ cards:
   - remote-exec
   - file
   - connection
-  answer: local-exec
+  answer:
+  - local-exec
 - id: mc-provisioner-fail
   type: multiple_choice
   prompt: A creation-time provisioner fails. What happens to the resource?
@@ -1123,7 +1247,8 @@ cards:
   - Marked tainted
   - Ignored
   - Imported
-  answer: Marked tainted
+  answer:
+  - Marked tainted
 - id: mc-tfdata-triggers
   type: multiple_choice
   prompt: Which terraform_data argument forces replacement when its value changes?
@@ -1132,7 +1257,8 @@ cards:
   - triggers
   - triggers_replace
   - replace_on
-  answer: triggers_replace
+  answer:
+  - triggers_replace
 - id: mc-tfdata-null
   type: multiple_choice
   prompt: Which built-in resource replaces null_resource without needing a provider?
@@ -1141,7 +1267,8 @@ cards:
   - null_data_source
   - time_sleep
   - terraform_data
-  answer: terraform_data
+  answer:
+  - terraform_data
 - id: tf-code-count-address
   type: multiple_choice
   prompt: |-
@@ -1157,7 +1284,8 @@ cards:
   - terraform_data.web[2]
   - terraform_data.web["1"]
   - terraform_data.web[1]
-  answer: terraform_data.web[1]
+  answer:
+  - terraform_data.web[1]
 - id: tf-code-foreach-address
   type: multiple_choice
   prompt: |-
@@ -1173,7 +1301,8 @@ cards:
   - terraform_data.user.bob
   - terraform_data.user["bob"]
   - terraform_data.user[1]
-  answer: terraform_data.user["bob"]
+  answer:
+  - terraform_data.user["bob"]
 - id: tf-code-foreach-list-error
   type: multiple_choice
   prompt: |-
@@ -1191,7 +1320,8 @@ cards:
   - 'Error: for_each needs a map or set'
   - One instance per list element
   - Only the first element is used
-  answer: 'Error: for_each needs a map or set'
+  answer:
+  - 'Error: for_each needs a map or set'
 - id: tf-code-for-list
   type: multiple_choice
   prompt: |-
@@ -1203,7 +1333,8 @@ cards:
   - '["a", "b"]'
   - '{ a = "A", b = "B" }'
   - '"AB"'
-  answer: '["A", "B"]'
+  answer:
+  - '["A", "B"]'
 - id: tf-code-for-map
   type: multiple_choice
   prompt: |-
@@ -1215,7 +1346,8 @@ cards:
   - '[10, 20]'
   - '{ a = 1, b = 2 }'
   - '{ a = 10, b = 20 }'
-  answer: '{ a = 10, b = 20 }'
+  answer:
+  - '{ a = 10, b = 20 }'
 - id: tf-code-conditional-count
   type: multiple_choice
   prompt: |-
@@ -1234,7 +1366,8 @@ cards:
   - '2'
   - '1'
   - 'Error: count must be positive'
-  answer: '0'
+  answer:
+  - '0'
 - id: tf-code-splat
   type: multiple_choice
   prompt: |-
@@ -1249,7 +1382,8 @@ cards:
   - A list of three private IPs
   - 'An error: splat needs for_each'
   - A map keyed by instance index
-  answer: A list of three private IPs
+  answer:
+  - A list of three private IPs
 - id: tf-code-provider-default
   type: multiple_choice
   prompt: |-
@@ -1272,7 +1406,8 @@ cards:
   - 'Error: provider is ambiguous'
   - us-east-1
   - us-west-2
-  answer: us-east-1
+  answer:
+  - us-east-1
 - id: tf-code-sensitive-output
   type: multiple_choice
   prompt: |-
@@ -1291,7 +1426,8 @@ cards:
   - The output is skipped silently
   - The value prints in plain text
   - 'Error: output needs sensitive = true'
-  answer: 'Error: output needs sensitive = true'
+  answer:
+  - 'Error: output needs sensitive = true'
 - id: tf-code-dynamic-block
   type: multiple_choice
   prompt: |-
@@ -1316,7 +1452,8 @@ cards:
   - '0'
   - '4'
   - '1'
-  answer: '2'
+  answer:
+  - '2'
 - id: tf-code-dynamic-iterator
   type: multiple_choice
   prompt: |-
@@ -1333,7 +1470,8 @@ cards:
   - The current element of var.ports
   - The index of the element
   - The whole var.ports list
-  answer: The current element of var.ports
+  answer:
+  - The current element of var.ports
 - id: tf-code-locals-interp
   type: multiple_choice
   prompt: |-
@@ -1351,7 +1489,8 @@ cards:
   - '"prefix-app"'
   - '"dev"'
   - '"${var.prefix}-app"'
-  answer: '"dev-app"'
+  answer:
+  - '"dev-app"'
 - id: tf-code-lookup
   type: multiple_choice
   prompt: |-
@@ -1363,7 +1502,8 @@ cards:
   - An error
   - '"1"'
   - '"none"'
-  answer: '"none"'
+  answer:
+  - '"none"'
 - id: tf-code-merge
   type: multiple_choice
   prompt: |-
@@ -1375,7 +1515,8 @@ cards:
   - '{ a = 1, b = [2, 3] }'
   - '{ a = 1, b = 2 }'
   - '{ a = 1, b = 3 }'
-  answer: '{ a = 1, b = 3 }'
+  answer:
+  - '{ a = 1, b = 3 }'
 - id: tf-code-format
   type: multiple_choice
   prompt: |-
@@ -1387,7 +1528,8 @@ cards:
   - '"web-7"'
   - '"web-007"'
   - '"web-%03d"'
-  answer: '"web-007"'
+  answer:
+  - '"web-007"'
 - id: tf-code-cidrsubnet
   type: multiple_choice
   prompt: |-
@@ -1399,7 +1541,8 @@ cards:
   - '"10.0.2.0/16"'
   - '"10.0.2.0/24"'
   - '"10.0.0.2/24"'
-  answer: '"10.0.2.0/24"'
+  answer:
+  - '"10.0.2.0/24"'
 - id: tf-code-try
   type: multiple_choice
   prompt: |-
@@ -1412,7 +1555,8 @@ cards:
   - An error
   - '8080'
   - '"api"'
-  answer: '8080'
+  answer:
+  - '8080'
 - id: tf-code-coalesce
   type: multiple_choice
   prompt: |-
@@ -1424,7 +1568,8 @@ cards:
   - 'null'
   - '"fallback"'
   - '""'
-  answer: '"fallback"'
+  answer:
+  - '"fallback"'
 - id: tf-code-data-source
   type: multiple_choice
   prompt: |-
@@ -1443,16 +1588,18 @@ cards:
   - Creates a new AMI
   - Reads it; never creates it
   - Deletes old AMIs
-  answer: Reads it; never creates it
+  answer:
+  - Reads it; never creates it
 - id: tf-tf-count-foreach
   type: multiple_choice
   prompt: 'True or false: A resource block can use count and for_each together.'
   options:
   - 'True'
   - 'False'
-  answer: 'False'
+  answer:
+  - 'False'
 - id: tf-ma-autoload
-  type: multiple_choice_multiple_answer
+  type: multiple_choice
   prompt: Which files does Terraform load variable values from automatically? (Choose two.)
   options:
   - terraform.tfvars
@@ -1464,7 +1611,7 @@ cards:
   - terraform.tfvars
   - prod.auto.tfvars
 - id: tf-ma-complex-types
-  type: multiple_choice_multiple_answer
+  type: multiple_choice
   prompt: Which are complex (structural or collection) types? (Choose three.)
   options:
   - map(number)
@@ -1477,7 +1624,7 @@ cards:
   - list(string)
   - object({ name = string })
 - id: tf-ma-var-inputs
-  type: multiple_choice_multiple_answer
+  type: multiple_choice
   prompt: Which can set an input variable's value? (Choose three.)
   options:
   - The terraform.workspace value
@@ -1490,7 +1637,7 @@ cards:
   - The -var command-line flag
   - A .tfvars file
 - id: tf-ma-list-functions
-  type: multiple_choice_multiple_answer
+  type: multiple_choice
   prompt: Which functions return a list? (Choose three.)
   options:
   - length

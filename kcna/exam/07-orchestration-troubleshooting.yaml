@@ -7,7 +7,8 @@ cards:
       - "Readiness probes"
       - Container stdout logs
       - "Scheduling constraints"
-    answer: "Scheduling constraints"
+    answer:
+      - "Scheduling constraints"
 
   - id: "x-imagepullbackoff-f07"
     type: multiple_choice
@@ -17,7 +18,8 @@ cards:
       - "Container crash"
       - "Memory limit exceeded"
       - "Readiness failure"
-    answer: "Image pull failure"
+    answer:
+      - "Image pull failure"
 
   - id: "x-crashloop-f07"
     type: multiple_choice
@@ -27,7 +29,8 @@ cards:
       - "Node unschedulable"
       - "Restarts with backoff"
       - "No Service endpoints"
-    answer: "Restarts with backoff"
+    answer:
+      - "Restarts with backoff"
 
   - id: "x-oomkilled"
     type: multiple_choice
@@ -37,7 +40,8 @@ cards:
       - "Image missing"
       - "Node disk full"
       - "Readiness timeout"
-    answer: "Memory limit exceeded"
+    answer:
+      - "Memory limit exceeded"
 
   - id: "x-exit-137-f07"
     type: multiple_choice
@@ -47,7 +51,8 @@ cards:
       - "137"
       - "1"
       - "0"
-    answer: "137"
+    answer:
+      - "137"
 
   - id: "x-logs-previous-f07"
     type: multiple_choice
@@ -57,7 +62,8 @@ cards:
       - "--follow"
       - "--tail"
       - "--timestamps"
-    answer: "--previous"
+    answer:
+      - "--previous"
 
   - id: "x-service-no-endpoints"
     type: multiple_choice
@@ -67,7 +73,8 @@ cards:
       - "Node cordoned"
       - "Latest image tag"
       - "Selector mismatch"
-    answer: "Selector mismatch"
+    answer:
+      - "Selector mismatch"
 
   - id: "x-dns-coredns"
     type: multiple_choice
@@ -77,7 +84,8 @@ cards:
       - "kube-proxy"
       - "etcd"
       - "kube-scheduler"
-    answer: "CoreDNS"
+    answer:
+      - "CoreDNS"
 
   - id: "x-metrics-server"
     type: multiple_choice
@@ -87,7 +95,8 @@ cards:
       - "Calico"
       - "metrics-server"
       - "cert-manager"
-    answer: "metrics-server"
+    answer:
+      - "metrics-server"
 
   - id: "x-rollout-status-f07"
     type: multiple_choice
@@ -97,7 +106,8 @@ cards:
       - "kubectl rollout undo"
       - "kubectl rollout history"
       - "kubectl get events"
-    answer: "kubectl rollout status"
+    answer:
+      - "kubectl rollout status"
 
   - id: "x-node-notready"
     type: multiple_choice
@@ -107,7 +117,8 @@ cards:
       - "CoreDNS"
       - "kube-scheduler"
       - "kubelet"
-    answer: "kubelet"
+    answer:
+      - "kubelet"
 
   - id: "x-events-sorted"
     type: multiple_choice
@@ -117,7 +128,8 @@ cards:
       - "kubectl get events --sort-by=.metadata.creationTimestamp"
       - "kubectl describe nodes"
       - kubectl describe events --sort=timestamp --all-namespaces
-    answer: "kubectl get events --sort-by=.metadata.creationTimestamp"
+    answer:
+      - "kubectl get events --sort-by=.metadata.creationTimestamp"
 
   - id: "x-liveness-probe"
     type: multiple_choice
@@ -127,7 +139,8 @@ cards:
       - "Startup probe"
       - "Liveness probe"
       - "PreStop hook"
-    answer: "Liveness probe"
+    answer:
+      - "Liveness probe"
 
   - id: "x-readiness-probe"
     type: multiple_choice
@@ -137,7 +150,8 @@ cards:
       - "Startup probe"
       - "PostStart hook"
       - "Readiness probe"
-    answer: "Readiness probe"
+    answer:
+      - "Readiness probe"
 
   - id: "x-startup-probe"
     type: multiple_choice
@@ -147,7 +161,8 @@ cards:
       - "Liveness probe"
       - "Startup probe"
       - "PreStop hook"
-    answer: "Startup probe"
+    answer:
+      - "Startup probe"
 
   - id: "x-diskpressure"
     type: multiple_choice
@@ -157,7 +172,8 @@ cards:
       - "DiskPressure"
       - "PIDPressure"
       - "NetworkUnavailable"
-    answer: "DiskPressure"
+    answer:
+      - "DiskPressure"
 
   - id: "x-evicted"
     type: multiple_choice
@@ -167,7 +183,8 @@ cards:
       - "Node resource pressure"
       - "Readiness failure"
       - "Missing ConfigMap"
-    answer: "Node resource pressure"
+    answer:
+      - "Node resource pressure"
 
   - id: "x-apiserver-failure"
     type: multiple_choice
@@ -177,7 +194,8 @@ cards:
       - "kubelet"
       - "kube-apiserver"
       - "kube-proxy"
-    answer: "kube-apiserver"
+    answer:
+      - "kube-apiserver"
 
   - id: "x-scheduler-failure"
     type: multiple_choice
@@ -187,7 +205,8 @@ cards:
       - "kubelet"
       - "etcd"
       - "kube-scheduler"
-    answer: "kube-scheduler"
+    answer:
+      - "kube-scheduler"
 
   - id: "x-pvc-mount"
     type: multiple_choice
@@ -197,7 +216,8 @@ cards:
       - "PVC status and events"
       - "Service selector"
       - "Image tag"
-    answer: "PVC status and events"
+    answer:
+      - "PVC status and events"
 
   - id: "x-errimagepull-typo"
     type: multiple_choice
@@ -207,7 +227,8 @@ cards:
       - "Missing toleration"
       - "CPU limit too low"
       - "Readiness probe failing"
-    answer: "Image name typo"
+    answer:
+      - "Image name typo"
 
   - id: "x-private-registry"
     type: multiple_choice
@@ -217,7 +238,8 @@ cards:
       - "imagePullSecrets"
       - "nodeSelector"
       - "tolerations"
-    answer: "imagePullSecrets"
+    answer:
+      - "imagePullSecrets"
 
   - id: "x-createcontainerconfigerror"
     type: multiple_choice
@@ -227,7 +249,8 @@ cards:
       - "Node out of disk"
       - "Missing ConfigMap or Secret"
       - "No Service endpoints"
-    answer: "Missing ConfigMap or Secret"
+    answer:
+      - "Missing ConfigMap or Secret"
 
   - id: "x-errimageneverpull"
     type: multiple_choice
@@ -237,7 +260,8 @@ cards:
       - "InvalidImageName"
       - "CrashLoopBackOff"
       - "ErrImageNeverPull"
-    answer: "ErrImageNeverPull"
+    answer:
+      - "ErrImageNeverPull"
 
   - id: "x-pull-policy-latest"
     type: multiple_choice
@@ -247,7 +271,8 @@ cards:
       - "IfNotPresent"
       - "Never"
       - "OnFailure"
-    answer: "Always"
+    answer:
+      - "Always"
 
   - id: "x-exit-143"
     type: multiple_choice
@@ -257,7 +282,8 @@ cards:
       - "SIGTERM"
       - "SIGSEGV"
       - "SIGHUP"
-    answer: "SIGTERM"
+    answer:
+      - "SIGTERM"
 
   - id: "x-exit-127"
     type: multiple_choice
@@ -267,7 +293,8 @@ cards:
       - "Image pull failure"
       - "Command not found"
       - "Probe timeout"
-    answer: "Command not found"
+    answer:
+      - "Command not found"
 
   - id: "x-exit-139"
     type: multiple_choice
@@ -277,7 +304,8 @@ cards:
       - "SIGKILL"
       - "SIGINT"
       - "SIGSEGV"
-    answer: "SIGSEGV"
+    answer:
+      - "SIGSEGV"
 
   - id: "x-exit-zero-crashloop"
     type: multiple_choice
@@ -287,7 +315,8 @@ cards:
       - "Liveness probe failed"
       - "Image is missing"
       - "Node is cordoned"
-    answer: "restartPolicy is Always"
+    answer:
+      - "restartPolicy is Always"
 
   - id: "x-oom-limit"
     type: multiple_choice
@@ -297,7 +326,8 @@ cards:
       - "Memory limit"
       - "CPU request"
       - "Probe timeout"
-    answer: "Memory limit"
+    answer:
+      - "Memory limit"
 
   - id: "x-cpu-limit"
     type: multiple_choice
@@ -307,7 +337,8 @@ cards:
       - "It is evicted"
       - "It is throttled"
       - "It is rescheduled"
-    answer: "It is throttled"
+    answer:
+      - "It is throttled"
 
   - id: "x-insufficient-memory"
     type: multiple_choice
@@ -317,7 +348,8 @@ cards:
       - "Add a readiness probe"
       - "Change the Service type"
       - "Lower memory requests"
-    answer: "Lower memory requests"
+    answer:
+      - "Lower memory requests"
 
   - id: "x-untolerated-taint"
     type: multiple_choice
@@ -327,7 +359,8 @@ cards:
       - "A PriorityClass"
       - "A larger memory limit"
       - "A hostPort"
-    answer: "A matching toleration"
+    answer:
+      - "A matching toleration"
 
   - id: "x-unbound-pvc"
     type: multiple_choice
@@ -337,7 +370,8 @@ cards:
       - "The PVC and its events"
       - "The Service selector"
       - "The Ingress rules"
-    answer: "The PVC and its events"
+    answer:
+      - "The PVC and its events"
 
   - id: "x-hostport-conflict"
     type: multiple_choice
@@ -347,7 +381,8 @@ cards:
       - "DNS failure"
       - "Host port conflict"
       - "RBAC denial"
-    answer: "Host port conflict"
+    answer:
+      - "Host port conflict"
 
   - id: "x-cordoned"
     type: multiple_choice
@@ -357,7 +392,8 @@ cards:
       - "kubectl label"
       - "kubectl uncordon"
       - "kubectl cordon"
-    answer: "kubectl cordon"
+    answer:
+      - "kubectl cordon"
 
   - id: "x-drain-daemonset"
     type: multiple_choice
@@ -367,7 +403,8 @@ cards:
       - "--force-daemonsets"
       - "--skip-daemonsets"
       - "--delete-daemonsets"
-    answer: "--ignore-daemonsets"
+    answer:
+      - "--ignore-daemonsets"
 
   - id: "x-drain-pdb-f07"
     type: multiple_choice
@@ -377,7 +414,8 @@ cards:
       - "PodDisruptionBudget"
       - LimitRange
       - "NetworkPolicy"
-    answer: "PodDisruptionBudget"
+    answer:
+      - "PodDisruptionBudget"
 
   - id: "x-uncordon"
     type: multiple_choice
@@ -387,7 +425,8 @@ cards:
       - "kubectl cordon"
       - "kubectl uncordon"
       - "kubectl taint"
-    answer: "kubectl uncordon"
+    answer:
+      - "kubectl uncordon"
 
   - id: "x-unreachable-eviction"
     type: multiple_choice
@@ -397,7 +436,8 @@ cards:
       - "1 minute"
       - "1 hour"
       - "5 minutes"
-    answer: "5 minutes"
+    answer:
+      - "5 minutes"
 
   - id: "x-node-lease"
     type: multiple_choice
@@ -407,7 +447,8 @@ cards:
       - "kube-system namespace"
       - "default namespace"
       - "kube-public namespace"
-    answer: "kube-node-lease namespace"
+    answer:
+      - "kube-node-lease namespace"
 
   - id: "x-notready-cni"
     type: multiple_choice
@@ -417,7 +458,8 @@ cards:
       - "CNI plugin"
       - "Ingress controller"
       - "metrics-server"
-    answer: "CNI plugin"
+    answer:
+      - "CNI plugin"
 
   - id: "x-node-condition-network"
     type: multiple_choice
@@ -427,7 +469,8 @@ cards:
       - PIDPressure
       - "NetworkUnavailable"
       - "MemoryPressure"
-    answer: "NetworkUnavailable"
+    answer:
+      - "NetworkUnavailable"
 
   - id: "x-pidpressure"
     type: multiple_choice
@@ -437,7 +480,8 @@ cards:
       - "DiskPressure"
       - "NetworkUnavailable"
       - "PIDPressure"
-    answer: "PIDPressure"
+    answer:
+      - "PIDPressure"
 
   - id: "x-readiness-fail-effect"
     type: multiple_choice
@@ -447,7 +491,8 @@ cards:
       - "Container is restarted"
       - Pod is evicted
       - "Node is cordoned"
-    answer: "Removed from Service endpoints"
+    answer:
+      - "Removed from Service endpoints"
 
   - id: "x-liveness-fail-effect"
     type: multiple_choice
@@ -457,7 +502,8 @@ cards:
       - "Restarts the container"
       - "Deletes the Pod"
       - "Reschedules the Pod"
-    answer: "Restarts the container"
+    answer:
+      - "Restarts the container"
 
   - id: "x-probe-failure-threshold"
     type: multiple_choice
@@ -467,7 +513,8 @@ cards:
       - "5"
       - "3"
       - "10"
-    answer: "3"
+    answer:
+      - "3"
 
   - id: "x-probe-period"
     type: multiple_choice
@@ -477,7 +524,8 @@ cards:
       - "5"
       - "30"
       - "10"
-    answer: "10"
+    answer:
+      - "10"
 
   - id: "x-probe-grpc"
     type: multiple_choice
@@ -487,7 +535,8 @@ cards:
       - "httpGet"
       - "tcpSocket"
       - "exec"
-    answer: "grpc"
+    answer:
+      - "grpc"
 
   - id: "x-progress-deadline-f07"
     type: multiple_choice
@@ -497,7 +546,8 @@ cards:
       - "600 seconds"
       - "300 seconds"
       - "3600 seconds"
-    answer: "600 seconds"
+    answer:
+      - "600 seconds"
 
   - id: "x-rollout-undo-f07"
     type: multiple_choice
@@ -507,7 +557,8 @@ cards:
       - "kubectl rollout status"
       - "kubectl rollout undo"
       - "kubectl rollout restart"
-    answer: "kubectl rollout undo"
+    answer:
+      - "kubectl rollout undo"
 
   - id: "x-rollout-history"
     type: multiple_choice
@@ -517,7 +568,8 @@ cards:
       - "kubectl get events"
       - "kubectl describe rs"
       - "kubectl rollout history"
-    answer: "kubectl rollout history"
+    answer:
+      - "kubectl rollout history"
 
   - id: "x-rollout-restart-f07"
     type: multiple_choice
@@ -527,7 +579,8 @@ cards:
       - "kubectl rollout undo"
       - "kubectl rollout resume"
       - "kubectl replace"
-    answer: "kubectl rollout restart"
+    answer:
+      - "kubectl rollout restart"
 
   - id: "x-logs-container-f07"
     type: multiple_choice
@@ -537,7 +590,8 @@ cards:
       - "-c"
       - "-f"
       - "-l"
-    answer: "-c"
+    answer:
+      - "-c"
 
   - id: "x-logs-follow"
     type: multiple_choice
@@ -547,7 +601,8 @@ cards:
       - "-c"
       - "-f"
       - "-w"
-    answer: "-f"
+    answer:
+      - "-f"
 
   - id: "x-logs-tail"
     type: multiple_choice
@@ -557,7 +612,8 @@ cards:
       - "--limit=50"
       - "--lines=50"
       - "--tail=50"
-    answer: "--tail=50"
+    answer:
+      - "--tail=50"
 
   - id: "x-events-warning"
     type: multiple_choice
@@ -567,7 +623,8 @@ cards:
       - "kubectl logs --warnings"
       - "kubectl describe events"
       - kubectl logs --level=warning -A
-    answer: "kubectl get events --field-selector type=Warning"
+    answer:
+      - "kubectl get events --field-selector type=Warning"
 
   - id: "x-event-ttl-f07"
     type: multiple_choice
@@ -577,7 +634,8 @@ cards:
       - "Events expire after 1 hour"
       - "Events need metrics-server"
       - "Events are never stored"
-    answer: "Events expire after 1 hour"
+    answer:
+      - "Events expire after 1 hour"
 
   - id: "x-ephemeral-debug"
     type: multiple_choice
@@ -587,7 +645,8 @@ cards:
       - "kubectl attach"
       - "kubectl debug"
       - "kubectl cp"
-    answer: "kubectl debug"
+    answer:
+      - "kubectl debug"
 
   - id: "x-debug-copy"
     type: multiple_choice
@@ -597,7 +656,8 @@ cards:
       - "--image"
       - "--attach"
       - "--copy-to"
-    answer: "--copy-to"
+    answer:
+      - "--copy-to"
 
   - id: "x-debug-node"
     type: multiple_choice
@@ -607,7 +667,8 @@ cards:
       - "kubectl exec node/<node>"
       - "kubectl attach node/<node>"
       - "kubectl proxy node/<node>"
-    answer: "kubectl debug node/<node>"
+    answer:
+      - "kubectl debug node/<node>"
 
   - id: "x-crictl-f07"
     type: multiple_choice
@@ -617,7 +678,8 @@ cards:
       - "crictl"
       - "kubeadm"
       - "etcdctl"
-    answer: "crictl"
+    answer:
+      - "crictl"
 
   - id: "x-static-pod-path"
     type: multiple_choice
@@ -627,7 +689,8 @@ cards:
       - "/etc/cni/net.d"
       - "/etc/kubernetes/manifests"
       - "/var/log/pods"
-    answer: "/etc/kubernetes/manifests"
+    answer:
+      - "/etc/kubernetes/manifests"
 
   - id: "x-kubelet-logs-f07"
     type: multiple_choice
@@ -637,7 +700,8 @@ cards:
       - "crictl logs kubelet"
       - "systemctl logs kubelet"
       - "journalctl -u kubelet"
-    answer: "journalctl -u kubelet"
+    answer:
+      - "journalctl -u kubelet"
 
   - id: "x-readyz"
     type: multiple_choice
@@ -647,7 +711,8 @@ cards:
       - "/livez"
       - "/metrics"
       - "/version"
-    answer: "/readyz"
+    answer:
+      - "/readyz"
 
   - id: "x-livez"
     type: multiple_choice
@@ -657,7 +722,8 @@ cards:
       - "/livez"
       - "/metrics"
       - "/openapi/v2"
-    answer: "/livez"
+    answer:
+      - "/livez"
 
   - id: "x-etcd-quorum-f07"
     type: multiple_choice
@@ -667,7 +733,8 @@ cards:
       - "2"
       - "1"
       - "3"
-    answer: "1"
+    answer:
+      - "1"
 
   - id: "x-etcd-health"
     type: multiple_choice
@@ -677,7 +744,8 @@ cards:
       - "kubectl get etcd"
       - "etcdctl snapshot save"
       - "etcdctl endpoint health"
-    answer: "etcdctl endpoint health"
+    answer:
+      - "etcdctl endpoint health"
 
   - id: "x-etcd-client-port-f07"
     type: multiple_choice
@@ -687,7 +755,8 @@ cards:
       - "2380"
       - "6443"
       - "10250"
-    answer: "2379"
+    answer:
+      - "2379"
 
   - id: "x-apiserver-port-f07"
     type: multiple_choice
@@ -697,7 +766,8 @@ cards:
       - "6443"
       - "10250"
       - "10256"
-    answer: "6443"
+    answer:
+      - "6443"
 
   - id: "x-kubelet-port-f07"
     type: multiple_choice
@@ -707,7 +777,8 @@ cards:
       - "2379"
       - "10250"
       - "10259"
-    answer: "10250"
+    answer:
+      - "10250"
 
   - id: "x-cert-expired"
     type: multiple_choice
@@ -717,7 +788,8 @@ cards:
       - kubectl get csr --show-expiry
       - "kubeadm upgrade plan"
       - "kubeadm certs check-expiration"
-    answer: "kubeadm certs check-expiration"
+    answer:
+      - "kubeadm certs check-expiration"
 
   - id: "x-localhost-8080"
     type: multiple_choice
@@ -727,7 +799,8 @@ cards:
       - "kubelet stopped"
       - kubelet service is stopped
       - "etcd lost quorum"
-    answer: "No kubeconfig loaded"
+    answer:
+      - "No kubeconfig loaded"
 
   - id: "x-current-context-f07"
     type: multiple_choice
@@ -737,7 +810,8 @@ cards:
       - "kubectl config current-context"
       - "kubectl get contexts"
       - "kubectl config view-context"
-    answer: "kubectl config current-context"
+    answer:
+      - "kubectl config current-context"
 
   - id: "x-403-forbidden"
     type: multiple_choice
@@ -747,7 +821,8 @@ cards:
       - "Scheduling"
       - "Authorization"
       - "Networking"
-    answer: "Authorization"
+    answer:
+      - "Authorization"
 
   - id: "x-401-unauthorized"
     type: multiple_choice
@@ -757,7 +832,8 @@ cards:
       - "Admission"
       - "Scheduling"
       - "Authentication"
-    answer: "Authentication"
+    answer:
+      - "Authentication"
 
   - id: "x-auth-can-i-f07"
     type: multiple_choice
@@ -767,7 +843,8 @@ cards:
       - "kubectl auth whoami"
       - "kubectl get rolebindings"
       - "kubectl describe sa"
-    answer: "kubectl auth can-i"
+    answer:
+      - "kubectl auth can-i"
 
   - id: "x-quota"
     type: multiple_choice
@@ -777,7 +854,8 @@ cards:
       - "ResourceQuota"
       - "PodDisruptionBudget"
       - "PriorityClass"
-    answer: "ResourceQuota"
+    answer:
+      - "ResourceQuota"
 
   - id: "x-limitrange-f07"
     type: multiple_choice
@@ -787,7 +865,8 @@ cards:
       - "StorageClass"
       - "LimitRange"
       - "RuntimeClass"
-    answer: "LimitRange"
+    answer:
+      - "LimitRange"
 
   - id: "x-ns-terminating"
     type: multiple_choice
@@ -797,7 +876,8 @@ cards:
       - "Annotations"
       - "Selectors"
       - "Finalizers"
-    answer: "Finalizers"
+    answer:
+      - "Finalizers"
 
   - id: "x-no-matches-kind"
     type: multiple_choice
@@ -807,7 +887,8 @@ cards:
       - "ServiceAccount"
       - "StorageClass"
       - A ServiceAccount token
-    answer: "CustomResourceDefinition"
+    answer:
+      - "CustomResourceDefinition"
 
   - id: "x-hpa-unknown-f07"
     type: multiple_choice
@@ -817,7 +898,8 @@ cards:
       - "No CPU requests set"
       - "No readiness probe"
       - "No Ingress"
-    answer: "No CPU requests set"
+    answer:
+      - "No CPU requests set"
 
   - id: "x-targetport-f07"
     type: multiple_choice
@@ -827,7 +909,8 @@ cards:
       - "selector"
       - "targetPort"
       - "clusterIP"
-    answer: "targetPort"
+    answer:
+      - "targetPort"
 
   - id: "x-endpointslices"
     type: multiple_choice
@@ -837,7 +920,8 @@ cards:
       - "kubectl get nodes"
       - kubectl describe ingress web
       - "kubectl get endpointslices"
-    answer: "kubectl get endpointslices"
+    answer:
+      - "kubectl get endpointslices"
 
   - id: "x-kube-proxy"
     type: multiple_choice
@@ -847,7 +931,8 @@ cards:
       - "kube-scheduler"
       - "CoreDNS"
       - "etcd"
-    answer: "kube-proxy"
+    answer:
+      - "kube-proxy"
 
   - id: "x-dnspolicy-default-f07"
     type: multiple_choice
@@ -857,7 +942,8 @@ cards:
       - "It uses the node's DNS"
       - "The Service has no selector"
       - "Its readiness probe fails"
-    answer: "It uses the node's DNS"
+    answer:
+      - "It uses the node's DNS"
 
   - id: "x-resolv-conf"
     type: multiple_choice
@@ -867,7 +953,8 @@ cards:
       - "/etc/nsswitch.conf"
       - "/etc/resolv.conf"
       - "/etc/hostname"
-    answer: "/etc/resolv.conf"
+    answer:
+      - "/etc/resolv.conf"
 
   - id: "x-dns-test"
     type: multiple_choice
@@ -877,7 +964,8 @@ cards:
       - "node.local"
       - "apiserver.internal"
       - "kubernetes.default"
-    answer: "kubernetes.default"
+    answer:
+      - "kubernetes.default"
 
   - id: "x-coredns-config"
     type: multiple_choice
@@ -887,7 +975,8 @@ cards:
       - "kube-dns Service"
       - "kube-proxy ConfigMap"
       - "kubelet config file"
-    answer: "coredns ConfigMap"
+    answer:
+      - "coredns ConfigMap"
 
   - id: "x-netpol-deny"
     type: multiple_choice
@@ -897,7 +986,8 @@ cards:
       - "NetworkPolicy"
       - "Ingress"
       - "EndpointSlice"
-    answer: "NetworkPolicy"
+    answer:
+      - "NetworkPolicy"
 
   - id: "x-qos-evict"
     type: multiple_choice
@@ -907,7 +997,8 @@ cards:
       - "Guaranteed"
       - "BestEffort"
       - "Critical"
-    answer: "BestEffort"
+    answer:
+      - "BestEffort"
 
   - id: "x-ephemeral-storage-evict"
     type: multiple_choice
@@ -917,7 +1008,8 @@ cards:
       - memory
       - "hugepages-2Mi"
       - "ephemeral-storage"
-    answer: "ephemeral-storage"
+    answer:
+      - "ephemeral-storage"
 
   - id: "x-kubelet-evicts"
     type: multiple_choice
@@ -927,7 +1019,8 @@ cards:
       - "kube-scheduler"
       - "kube-controller-manager"
       - "kube-proxy"
-    answer: "kubelet"
+    answer:
+      - "kubelet"
 
   - id: "x-init-crash"
     type: multiple_choice
@@ -937,7 +1030,8 @@ cards:
       - "An init container"
       - "The Service"
       - "The scheduler"
-    answer: "An init container"
+    answer:
+      - "An init container"
 
   - id: "x-init-logs"
     type: multiple_choice
@@ -947,7 +1041,8 @@ cards:
       - "kubectl describe setup"
       - "kubectl logs app -c setup"
       - "kubectl logs setup"
-    answer: "kubectl logs app -c setup"
+    answer:
+      - "kubectl logs app -c setup"
 
   - id: "x-force-delete-f07"
     type: multiple_choice
@@ -957,7 +1052,8 @@ cards:
       - kubectl drain node-gone --delete-emptydir-data
       - "kubectl rollout undo app"
       - "kubectl delete pod app --grace-period=0 --force"
-    answer: "kubectl delete pod app --grace-period=0 --force"
+    answer:
+      - "kubectl delete pod app --grace-period=0 --force"
 
   - id: "x-npd"
     type: multiple_choice
@@ -967,7 +1063,8 @@ cards:
       - "metrics-server"
       - "kube-state-metrics"
       - "cluster-autoscaler"
-    answer: "node-problem-detector"
+    answer:
+      - "node-problem-detector"
 
   - id: "x-metrics-api"
     type: multiple_choice
@@ -977,7 +1074,8 @@ cards:
       - "metrics.k8s.io"
       - "batch"
       - "autoscaling"
-    answer: "metrics.k8s.io"
+    answer:
+      - "metrics.k8s.io"
 
   - id: "x-describe-first"
     type: multiple_choice
@@ -987,7 +1085,8 @@ cards:
       - "kubectl top pod"
       - "kubectl describe pod"
       - "kubectl exec"
-    answer: "kubectl describe pod"
+    answer:
+      - "kubectl describe pod"
 
   - id: "x-get-wide"
     type: multiple_choice
@@ -997,7 +1096,8 @@ cards:
       - "kubectl get pods -w"
       - "kubectl get pods --show-labels"
       - "kubectl get pods -o wide"
-    answer: "kubectl get pods -o wide"
+    answer:
+      - "kubectl get pods -o wide"
 
   - id: "x-show-labels-f07"
     type: multiple_choice
@@ -1007,7 +1107,8 @@ cards:
       - "--selector"
       - "--watch"
       - "--output-labels"
-    answer: "--show-labels"
+    answer:
+      - "--show-labels"
 
   - id: "x-port-forward-f07"
     type: multiple_choice
@@ -1017,7 +1118,8 @@ cards:
       - "kubectl port-forward"
       - "kubectl expose"
       - "kubectl attach"
-    answer: "kubectl port-forward"
+    answer:
+      - "kubectl port-forward"
 
   - id: "x-audit-log"
     type: multiple_choice
@@ -1027,7 +1129,8 @@ cards:
       - "CoreDNS log"
       - "API server audit log"
       - "container log"
-    answer: "API server audit log"
+    answer:
+      - "API server audit log"
 
   - id: "x-verbosity"
     type: multiple_choice
@@ -1037,7 +1140,8 @@ cards:
       - "--trace"
       - "-o yaml"
       - "-v=6"
-    answer: "-v=6"
+    answer:
+      - "-v=6"
 
   - id: "x-api-resources-f07"
     type: multiple_choice
@@ -1047,7 +1151,8 @@ cards:
       - "kubectl explain"
       - "kubectl api-versions"
       - "kubectl get all"
-    answer: "kubectl api-resources"
+    answer:
+      - "kubectl api-resources"
 
   - id: "x-phase-unknown-f07"
     type: multiple_choice
@@ -1057,7 +1162,8 @@ cards:
       - "Node not reporting status"
       - "Probe failed"
       - "Init container failed"
-    answer: "Node not reporting status"
+    answer:
+      - "Node not reporting status"
 
   - id: "x-phase-pending-image"
     type: multiple_choice
@@ -1067,7 +1173,8 @@ cards:
       - "Unknown"
       - "Pending"
       - "Succeeded"
-    answer: "Pending"
+    answer:
+      - "Pending"
 
   - id: "x-job-restartpolicy"
     type: multiple_choice
@@ -1077,7 +1184,8 @@ cards:
       - "Never"
       - "IfNotPresent"
       - "Always"
-    answer: "Always"
+    answer:
+      - "Always"
 
   - id: "x-grace-period"
     type: multiple_choice
@@ -1087,7 +1195,8 @@ cards:
       - "10 seconds"
       - "60 seconds"
       - "5 minutes"
-    answer: "30 seconds"
+    answer:
+      - "30 seconds"
 
   - id: "x-backoff-cap-f07"
     type: multiple_choice
@@ -1097,7 +1206,8 @@ cards:
       - "5 minutes"
       - "1 minute"
       - "10 minutes"
-    answer: "5 minutes"
+    answer:
+      - "5 minutes"
 
   - id: "x-podscheduled"
     type: multiple_choice
@@ -1107,10 +1217,11 @@ cards:
       - "ContainersReady"
       - "PodScheduled"
       - "Ready"
-    answer: "PodScheduled"
+    answer:
+      - "PodScheduled"
 
   - id: v2-ma-pending-causes
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which can leave a Pod stuck in Pending? (Choose three.)
     options:
     - A taint the Pod does not tolerate

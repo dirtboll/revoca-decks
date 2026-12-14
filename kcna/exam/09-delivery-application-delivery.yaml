@@ -7,7 +7,8 @@ cards:
       - "Container isolation"
       - "Cluster installation"
       - "Continuous integration"
-    answer: "Continuous integration"
+    answer:
+      - "Continuous integration"
 
   - id: "x-continuous-delivery"
     type: multiple_choice
@@ -17,7 +18,8 @@ cards:
       - "Continuous delivery"
       - "Continuous integration"
       - "Continuous monitoring"
-    answer: "Continuous delivery"
+    answer:
+      - "Continuous delivery"
 
   - id: "x-gitops-source"
     type: multiple_choice
@@ -27,7 +29,8 @@ cards:
       - "The running cluster"
       - "A CI server's cache"
       - "A container registry"
-    answer: "Git"
+    answer:
+      - "Git"
 
   - id: "x-gitops-pull"
     type: multiple_choice
@@ -37,7 +40,8 @@ cards:
       - "Pulls from state store"
       - "Operator emails manifest"
       - "Kubelet fetches registry"
-    answer: "Pulls from state store"
+    answer:
+      - "Pulls from state store"
 
   - id: "x-argocd"
     type: multiple_choice
@@ -47,7 +51,8 @@ cards:
       - "Cilium"
       - "Argo CD"
       - "KEDA"
-    answer: "Argo CD"
+    answer:
+      - "Argo CD"
 
   - id: "x-flux"
     type: multiple_choice
@@ -57,7 +62,8 @@ cards:
       - "Argo CD"
       - "Helm"
       - "KubeVirt"
-    answer: "Flux"
+    answer:
+      - "Flux"
 
   - id: "x-rollingupdate"
     type: multiple_choice
@@ -67,7 +73,8 @@ cards:
       - "Blue-green"
       - "RollingUpdate"
       - "Canary"
-    answer: "RollingUpdate"
+    answer:
+      - "RollingUpdate"
 
   - id: "x-recreate"
     type: multiple_choice
@@ -77,7 +84,8 @@ cards:
       - "Canary"
       - "Blue-green"
       - "Recreate"
-    answer: "Recreate"
+    answer:
+      - "Recreate"
 
   - id: "x-bluegreen"
     type: multiple_choice
@@ -87,7 +95,8 @@ cards:
       - "Blue-green"
       - "RollingUpdate"
       - "Recreate"
-    answer: "Blue-green"
+    answer:
+      - "Blue-green"
 
   - id: "x-canary"
     type: multiple_choice
@@ -97,7 +106,8 @@ cards:
       - "Blue-green"
       - "Recreate"
       - "RollingUpdate"
-    answer: "Canary"
+    answer:
+      - "Canary"
 
   - id: "x-maxsurge-f09"
     type: multiple_choice
@@ -107,7 +117,8 @@ cards:
       - "maxSurge"
       - "minReadySeconds"
       - "revisionHistoryLimit"
-    answer: "maxSurge"
+    answer:
+      - "maxSurge"
 
   - id: "x-helm"
     type: multiple_choice
@@ -117,7 +128,8 @@ cards:
       - "Kustomize"
       - "Argo CD"
       - "kubeadm"
-    answer: "Helm"
+    answer:
+      - "Helm"
 
   - id: "x-rollout-undo-f09"
     type: multiple_choice
@@ -127,7 +139,8 @@ cards:
       - "kubectl rollout status"
       - "kubectl rollout history"
       - "kubectl delete deployment"
-    answer: "kubectl rollout undo"
+    answer:
+      - "kubectl rollout undo"
 
   - id: "x-progressive-delivery"
     type: multiple_choice
@@ -137,7 +150,8 @@ cards:
       - "Infrastructure as code"
       - "Progressive delivery"
       - "Service discovery"
-    answer: "Progressive delivery"
+    answer:
+      - "Progressive delivery"
 
   - id: "x-gitops-drift"
     type: multiple_choice
@@ -147,7 +161,8 @@ cards:
       - "Latency"
       - "Saturation"
       - "Preemption"
-    answer: "Drift"
+    answer:
+      - "Drift"
 
   - id: "x-feature-flag"
     type: multiple_choice
@@ -157,7 +172,8 @@ cards:
       - "NodePort"
       - "Feature flag"
       - "ResourceQuota"
-    answer: "Feature flag"
+    answer:
+      - "Feature flag"
 
   - id: "x-keda-f09"
     type: multiple_choice
@@ -167,7 +183,8 @@ cards:
       - "KEDA"
       - "Argo Rollouts"
       - "Flux"
-    answer: "KEDA"
+    answer:
+      - "KEDA"
 
   - id: "x-knative"
     type: multiple_choice
@@ -177,7 +194,8 @@ cards:
       - "KubeVirt"
       - "Knative"
       - "OpenFaaS"
-    answer: "Knative"
+    answer:
+      - "Knative"
 
   - id: "x-argo-rollouts"
     type: multiple_choice
@@ -187,7 +205,8 @@ cards:
       - Flux
       - "KEDA"
       - "Argo Rollouts"
-    answer: "Argo Rollouts"
+    answer:
+      - "Argo Rollouts"
 
   - id: "x-argocd-sync-policy"
     type: multiple_choice
@@ -197,7 +216,8 @@ cards:
       - "Automated"
       - "Prune"
       - "Self-heal"
-    answer: "Automated"
+    answer:
+      - "Automated"
 
   - id: "x-argocd-prune"
     type: multiple_choice
@@ -207,7 +227,8 @@ cards:
       - "Sync"
       - "Refresh"
       - "Prune"
-    answer: "Prune"
+    answer:
+      - "Prune"
 
   - id: "x-flux-kustomization"
     type: multiple_choice
@@ -217,7 +238,8 @@ cards:
       - "GitRepository"
       - "Application"
       - "Kustomization"
-    answer: "Kustomization"
+    answer:
+      - "Kustomization"
 
   - id: "x-canary-analysis"
     type: multiple_choice
@@ -227,7 +249,8 @@ cards:
       - "Rolling update"
       - "Canary analysis"
       - "Feature flag"
-    answer: "Canary analysis"
+    answer:
+      - "Canary analysis"
 
   - id: "x-bluegreen-cutover"
     type: multiple_choice
@@ -237,7 +260,8 @@ cards:
       - "Rollback"
       - "Canary"
       - "Cutover"
-    answer: "Cutover"
+    answer:
+      - "Cutover"
 
   - id: "x-continuous-deployment"
     type: multiple_choice
@@ -247,7 +271,8 @@ cards:
       - "Continuous deployment"
       - "Continuous delivery"
       - "Blue-green deployment"
-    answer: "Continuous deployment"
+    answer:
+      - "Continuous deployment"
 
   - id: "x-ci-goal"
     type: multiple_choice
@@ -257,7 +282,8 @@ cards:
       - "Encrypt build artifacts"
       - "Merge and test changes often"
       - "Release to prod automatically"
-    answer: "Merge and test changes often"
+    answer:
+      - "Merge and test changes often"
 
   - id: "x-build-once"
     type: multiple_choice
@@ -267,7 +293,8 @@ cards:
       - "Least privilege"
       - "Trunk-based development"
       - "Build once, deploy many"
-    answer: "Build once, deploy many"
+    answer:
+      - "Build once, deploy many"
 
   - id: "x-shift-left-f09"
     type: multiple_choice
@@ -277,7 +304,8 @@ cards:
       - "Cutover"
       - "Dark launch"
       - "Roll forward"
-    answer: "Shift left"
+    answer:
+      - "Shift left"
 
   - id: "x-registry"
     type: multiple_choice
@@ -287,7 +315,8 @@ cards:
       - The node's kubelet cache
       - "Kubelet cache"
       - "Git repository"
-    answer: "Container registry"
+    answer:
+      - "Container registry"
 
   - id: "x-iac"
     type: multiple_choice
@@ -297,7 +326,8 @@ cards:
       - "Continuous integration"
       - "Platform as a service"
       - "Infrastructure as code"
-    answer: "Infrastructure as code"
+    answer:
+      - "Infrastructure as code"
 
   - id: "x-tekton"
     type: multiple_choice
@@ -307,7 +337,8 @@ cards:
       - "Flux"
       - "Tekton"
       - "Kustomize"
-    answer: "Tekton"
+    answer:
+      - "Tekton"
 
   - id: "x-cdf"
     type: multiple_choice
@@ -317,7 +348,8 @@ cards:
       - "CD Foundation"
       - "CNCF"
       - "OpenSSF"
-    answer: "CD Foundation"
+    answer:
+      - "CD Foundation"
 
   - id: "x-dora-cfr"
     type: multiple_choice
@@ -327,7 +359,8 @@ cards:
       - "Lead time for changes"
       - "Error budget"
       - "Deployment frequency"
-    answer: "Change failure rate"
+    answer:
+      - "Change failure rate"
 
   - id: "x-dora-lead-time"
     type: multiple_choice
@@ -337,7 +370,8 @@ cards:
       - "Deployment frequency"
       - "Lead time for changes"
       - "Mean time between failures"
-    answer: "Lead time for changes"
+    answer:
+      - "Lead time for changes"
 
   - id: "x-roll-forward"
     type: multiple_choice
@@ -347,7 +381,8 @@ cards:
       - "Rollback"
       - "Recreate"
       - "Roll forward"
-    answer: "Roll forward"
+    answer:
+      - "Roll forward"
 
   - id: "x-opengitops-count"
     type: multiple_choice
@@ -357,7 +392,8 @@ cards:
       - "4"
       - "6"
       - "5"
-    answer: "4"
+    answer:
+      - "4"
 
   - id: "x-opengitops-not"
     type: multiple_choice
@@ -367,7 +403,8 @@ cards:
       - "Pushed by CI"
       - "Declarative"
       - "Versioned and Immutable"
-    answer: "Pushed by CI"
+    answer:
+      - "Pushed by CI"
 
   - id: "x-opengitops-pulled"
     type: multiple_choice
@@ -377,7 +414,8 @@ cards:
       - "Continuously Reconciled"
       - "Declarative"
       - "Pulled Automatically"
-    answer: "Pulled Automatically"
+    answer:
+      - "Pulled Automatically"
 
   - id: "x-opengitops-reconciled"
     type: multiple_choice
@@ -387,7 +425,8 @@ cards:
       - "Declarative"
       - "Continuously Reconciled"
       - "Pulled Automatically"
-    answer: "Continuously Reconciled"
+    answer:
+      - "Continuously Reconciled"
 
   - id: "x-opengitops-versioned"
     type: multiple_choice
@@ -397,7 +436,8 @@ cards:
       - "Continuously Reconciled"
       - "Pulled Automatically"
       - "Declarative"
-    answer: "Versioned and Immutable"
+    answer:
+      - "Versioned and Immutable"
 
   - id: "x-reconciliation"
     type: multiple_choice
@@ -407,7 +447,8 @@ cards:
       - "Admission"
       - "Preemption"
       - Pod preemption
-    answer: "Reconciliation"
+    answer:
+      - "Reconciliation"
 
   - id: "x-gitops-rollback"
     type: multiple_choice
@@ -417,7 +458,8 @@ cards:
       - "kubectl patch"
       - "kubectl scale"
       - "git revert"
-    answer: "git revert"
+    answer:
+      - "git revert"
 
   - id: "x-pull-security"
     type: multiple_choice
@@ -427,7 +469,8 @@ cards:
       - "No cluster credentials in CI"
       - "No container registry needed"
       - "No Git repository needed"
-    answer: "No cluster credentials in CI"
+    answer:
+      - "No cluster credentials in CI"
 
   - id: "x-selfheal-edit"
     type: multiple_choice
@@ -437,7 +480,8 @@ cards:
       - "Argo CD deletes the app"
       - "Argo CD reverts the change"
       - "Nothing until the next release"
-    answer: "Argo CD reverts the change"
+    answer:
+      - "Argo CD reverts the change"
 
   - id: "x-argocd-outofsync"
     type: multiple_choice
@@ -447,7 +491,8 @@ cards:
       - "Suspended"
       - "Degraded"
       - "Missing"
-    answer: "OutOfSync"
+    answer:
+      - "OutOfSync"
 
   - id: "x-argocd-degraded"
     type: multiple_choice
@@ -457,7 +502,8 @@ cards:
       - "Healthy"
       - "Progressing"
       - "Degraded"
-    answer: "Degraded"
+    answer:
+      - "Degraded"
 
   - id: "x-argocd-progressing"
     type: multiple_choice
@@ -467,7 +513,8 @@ cards:
       - "Progressing"
       - "Unknown"
       - "Degraded"
-    answer: "Progressing"
+    answer:
+      - "Progressing"
 
   - id: "x-argocd-appproject"
     type: multiple_choice
@@ -477,7 +524,8 @@ cards:
       - "ApplicationSet"
       - "AppProject"
       - "Application"
-    answer: "AppProject"
+    answer:
+      - "AppProject"
 
   - id: "x-argocd-appset"
     type: multiple_choice
@@ -487,7 +535,8 @@ cards:
       - "ApplicationSet"
       - "Application"
       - "HelmRelease"
-    answer: "ApplicationSet"
+    answer:
+      - "ApplicationSet"
 
   - id: "x-app-of-apps"
     type: multiple_choice
@@ -497,7 +546,8 @@ cards:
       - "Sidecar"
       - "App of apps"
       - "Ambassador"
-    answer: "App of apps"
+    answer:
+      - "App of apps"
 
   - id: "x-sync-wave"
     type: multiple_choice
@@ -507,7 +557,8 @@ cards:
       - "Prune"
       - "Self-heal"
       - "Sync waves"
-    answer: "Sync waves"
+    answer:
+      - "Sync waves"
 
   - id: "x-presync"
     type: multiple_choice
@@ -517,7 +568,8 @@ cards:
       - "SyncFail"
       - "PostSync"
       - "Skip"
-    answer: "PreSync"
+    answer:
+      - "PreSync"
 
   - id: "x-argocd-cli-sync"
     type: multiple_choice
@@ -527,7 +579,8 @@ cards:
       - "argocd app sync"
       - "argocd app diff"
       - "argocd repo add"
-    answer: "argocd app sync"
+    answer:
+      - "argocd app sync"
 
   - id: "x-argo-workflows"
     type: multiple_choice
@@ -537,7 +590,8 @@ cards:
       - "Argo Rollouts"
       - "Argo Events"
       - "Argo CD"
-    answer: "Argo Workflows"
+    answer:
+      - "Argo Workflows"
 
   - id: "x-argo-events"
     type: multiple_choice
@@ -547,7 +601,8 @@ cards:
       - "Argo Rollouts"
       - "Argo Workflows"
       - "Argo Events"
-    answer: "Argo Events"
+    answer:
+      - "Argo Events"
 
   - id: "x-argo-maturity"
     type: multiple_choice
@@ -557,7 +612,8 @@ cards:
       - "Archived"
       - "Graduated"
       - "Incubating"
-    answer: "Graduated"
+    answer:
+      - "Graduated"
 
   - id: "x-graduated-gitops"
     type: multiple_choice
@@ -567,7 +623,8 @@ cards:
       - "Tekton"
       - "Jenkins"
       - "Spinnaker"
-    answer: "Flux"
+    answer:
+      - "Flux"
 
   - id: "x-flux-source-controller"
     type: multiple_choice
@@ -577,7 +634,8 @@ cards:
       - "helm-controller"
       - "notification-controller"
       - "source-controller"
-    answer: "source-controller"
+    answer:
+      - "source-controller"
 
   - id: "x-flux-helmrelease"
     type: multiple_choice
@@ -587,7 +645,8 @@ cards:
       - "Kustomization"
       - "HelmRelease"
       - "HelmRepository"
-    answer: "HelmRelease"
+    answer:
+      - "HelmRelease"
 
   - id: "x-flux-ocirepository"
     type: multiple_choice
@@ -597,7 +656,8 @@ cards:
       - "OCIRepository"
       - "GitRepository"
       - "Bucket"
-    answer: "OCIRepository"
+    answer:
+      - "OCIRepository"
 
   - id: "x-flux-bootstrap"
     type: multiple_choice
@@ -607,7 +667,8 @@ cards:
       - "flux create source"
       - "flux reconcile"
       - "flux bootstrap"
-    answer: "flux bootstrap"
+    answer:
+      - "flux bootstrap"
 
   - id: "x-flux-notification"
     type: multiple_choice
@@ -617,7 +678,8 @@ cards:
       - "notification-controller"
       - "source-controller"
       - "helm-controller"
-    answer: "notification-controller"
+    answer:
+      - "notification-controller"
 
   - id: "x-flux-image-automation"
     type: multiple_choice
@@ -627,7 +689,8 @@ cards:
       - "image-reflector-controller"
       - "image-automation-controller"
       - "source-controller"
-    answer: "image-automation-controller"
+    answer:
+      - "image-automation-controller"
 
   - id: "x-flux-reconcile"
     type: multiple_choice
@@ -637,7 +700,8 @@ cards:
       - "flux suspend"
       - "flux bootstrap"
       - "flux uninstall"
-    answer: "flux reconcile"
+    answer:
+      - "flux reconcile"
 
   - id: "x-flagger"
     type: multiple_choice
@@ -647,7 +711,8 @@ cards:
       - "Flagger"
       - "KEDA"
       - "Argo Rollouts"
-    answer: "Flagger"
+    answer:
+      - "Flagger"
 
   - id: "x-argo-rollouts-kind"
     type: multiple_choice
@@ -657,7 +722,8 @@ cards:
       - "Canary"
       - "ReplicaSet"
       - "Release"
-    answer: "Rollout"
+    answer:
+      - "Rollout"
 
   - id: "x-analysistemplate"
     type: multiple_choice
@@ -667,7 +733,8 @@ cards:
       - "Experiment"
       - "AnalysisTemplate"
       - "Rollout"
-    answer: "AnalysisTemplate"
+    answer:
+      - "AnalysisTemplate"
 
   - id: "x-helm-release"
     type: multiple_choice
@@ -677,7 +744,8 @@ cards:
       - "Revision"
       - "Repository"
       - "Release"
-    answer: "Release"
+    answer:
+      - "Release"
 
   - id: "x-helm-chart-yaml"
     type: multiple_choice
@@ -687,7 +755,8 @@ cards:
       - "NOTES.txt"
       - "Chart.yaml"
       - "values.yaml"
-    answer: "Chart.yaml"
+    answer:
+      - "Chart.yaml"
 
   - id: "x-helm-values-yaml"
     type: multiple_choice
@@ -697,7 +766,8 @@ cards:
       - "values.yaml"
       - "Chart.yaml"
       - "kustomization.yaml"
-    answer: "values.yaml"
+    answer:
+      - "values.yaml"
 
   - id: "x-helm-deps"
     type: multiple_choice
@@ -707,7 +777,8 @@ cards:
       - "kustomization.yaml"
       - "values.yaml"
       - "requirements.lock.yaml"
-    answer: "Chart.yaml"
+    answer:
+      - "Chart.yaml"
 
   - id: "x-helm-upgrade-install-f09"
     type: multiple_choice
@@ -717,7 +788,8 @@ cards:
       - "helm apply"
       - "helm rollback --force"
       - "helm upgrade --install"
-    answer: "helm upgrade --install"
+    answer:
+      - "helm upgrade --install"
 
   - id: "x-helm-template-f09"
     type: multiple_choice
@@ -727,7 +799,8 @@ cards:
       - "helm status"
       - "helm template"
       - "helm get manifest"
-    answer: "helm template"
+    answer:
+      - "helm template"
 
   - id: "x-helm-rollback-f09"
     type: multiple_choice
@@ -737,7 +810,8 @@ cards:
       - "helm rollback myapp 3"
       - "helm undo myapp 3"
       - "helm revert myapp 3"
-    answer: "helm rollback myapp 3"
+    answer:
+      - "helm rollback myapp 3"
 
   - id: "x-helm-tiller"
     type: multiple_choice
@@ -747,7 +821,8 @@ cards:
       - "Chart.yaml"
       - "helm CLI"
       - "values.yaml"
-    answer: "Tiller"
+    answer:
+      - "Tiller"
 
   - id: "x-helm-storage-f09"
     type: multiple_choice
@@ -757,7 +832,8 @@ cards:
       - "ConfigMaps in kube-system"
       - "A local SQLite file"
       - "Secrets in release namespace"
-    answer: "Secrets in release namespace"
+    answer:
+      - "Secrets in release namespace"
 
   - id: "x-helm-set-f09"
     type: multiple_choice
@@ -767,7 +843,8 @@ cards:
       - "--namespace"
       - "--set"
       - "--values"
-    answer: "--set"
+    answer:
+      - "--set"
 
   - id: "x-helm-lint"
     type: multiple_choice
@@ -777,7 +854,8 @@ cards:
       - "helm test"
       - "helm status"
       - "helm lint"
-    answer: "helm lint"
+    answer:
+      - "helm lint"
 
   - id: "x-helm-language"
     type: multiple_choice
@@ -787,7 +865,8 @@ cards:
       - "Go templates"
       - "Mustache"
       - Jinja2 templates
-    answer: "Go templates"
+    answer:
+      - "Go templates"
 
   - id: "x-artifact-hub"
     type: multiple_choice
@@ -797,7 +876,8 @@ cards:
       - "OperatorHub"
       - "Docker Hub"
       - "Harbor"
-    answer: "Artifact Hub"
+    answer:
+      - "Artifact Hub"
 
   - id: "x-helm-oci"
     type: multiple_choice
@@ -807,7 +887,8 @@ cards:
       - "ConfigMaps"
       - Git LFS buckets
       - "Git LFS"
-    answer: "OCI registries"
+    answer:
+      - "OCI registries"
 
   - id: "x-kustomize-file"
     type: multiple_choice
@@ -817,7 +898,8 @@ cards:
       - "values.yaml"
       - "kustomization.yaml"
       - Kptfile
-    answer: "kustomization.yaml"
+    answer:
+      - "kustomization.yaml"
 
   - id: "x-kustomize-apply"
     type: multiple_choice
@@ -827,7 +909,8 @@ cards:
       - "-k"
       - "-R"
       - "-o"
-    answer: "-k"
+    answer:
+      - "-k"
 
   - id: "x-kustomize-vs-helm"
     type: multiple_choice
@@ -837,7 +920,8 @@ cards:
       - "Uses Go templates"
       - "Stores releases in Secrets"
       - "Patches YAML without templates"
-    answer: "Patches YAML without templates"
+    answer:
+      - "Patches YAML without templates"
 
   - id: "x-kustomize-overlay-f09"
     type: multiple_choice
@@ -847,7 +931,8 @@ cards:
       - "Chart"
       - "Hook"
       - "Overlay"
-    answer: "Overlay"
+    answer:
+      - "Overlay"
 
   - id: "x-kustomize-images-f09"
     type: multiple_choice
@@ -857,7 +942,8 @@ cards:
       - "resources"
       - "images"
       - "configMapGenerator"
-    answer: "images"
+    answer:
+      - "images"
 
   - id: "x-kustomize-hash"
     type: multiple_choice
@@ -867,7 +953,8 @@ cards:
       - To encrypt the stored data
       - "To bypass RBAC checks"
       - "To shorten the name"
-    answer: "To trigger rollouts on change"
+    answer:
+      - "To trigger rollouts on change"
 
   - id: "x-maxunavailable-default"
     type: multiple_choice
@@ -877,7 +964,8 @@ cards:
       - "25%"
       - "50%"
       - "0"
-    answer: "25%"
+    answer:
+      - "25%"
 
   - id: "x-maxsurge-default"
     type: multiple_choice
@@ -887,7 +975,8 @@ cards:
       - "100%"
       - "25%"
       - "0%"
-    answer: "25%"
+    answer:
+      - "25%"
 
   - id: "x-full-capacity"
     type: multiple_choice
@@ -897,7 +986,8 @@ cards:
       - "maxUnavailable: 0"
       - "maxSurge: 0"
       - "replicas: 0"
-    answer: "maxUnavailable: 0"
+    answer:
+      - "maxUnavailable: 0"
 
   - id: "x-rollout-status-f09"
     type: multiple_choice
@@ -907,7 +997,8 @@ cards:
       - "kubectl get events"
       - "kubectl rollout resume"
       - "kubectl rollout status"
-    answer: "kubectl rollout status"
+    answer:
+      - "kubectl rollout status"
 
   - id: "x-rollout-history-f09"
     type: multiple_choice
@@ -917,7 +1008,8 @@ cards:
       - "kubectl get rs"
       - "kubectl describe pod"
       - "kubectl rollout status"
-    answer: "kubectl rollout history"
+    answer:
+      - "kubectl rollout history"
 
   - id: "x-to-revision"
     type: multiple_choice
@@ -927,7 +1019,8 @@ cards:
       - "--to-revision"
       - "--version"
       - "--rollback-to"
-    answer: "--to-revision"
+    answer:
+      - "--to-revision"
 
   - id: "x-rollout-restart-f09"
     type: multiple_choice
@@ -937,7 +1030,8 @@ cards:
       - "kubectl scale"
       - "kubectl rollout undo"
       - "kubectl rollout pause"
-    answer: "kubectl rollout restart"
+    answer:
+      - "kubectl rollout restart"
 
   - id: "x-rollout-pause"
     type: multiple_choice
@@ -947,7 +1041,8 @@ cards:
       - "kubectl rollout undo"
       - "kubectl rollout status"
       - "kubectl rollout pause"
-    answer: "kubectl rollout pause"
+    answer:
+      - "kubectl rollout pause"
 
   - id: "x-new-revision"
     type: multiple_choice
@@ -957,7 +1052,8 @@ cards:
       - "Labeling the Deployment"
       - "Changing the container image"
       - "Scaling the replicas"
-    answer: "Changing the container image"
+    answer:
+      - "Changing the container image"
 
   - id: "x-progress-deadline-f09"
     type: multiple_choice
@@ -967,7 +1063,8 @@ cards:
       - "progressDeadlineSeconds"
       - "minReadySeconds"
       - "terminationGracePeriodSeconds"
-    answer: "progressDeadlineSeconds"
+    answer:
+      - "progressDeadlineSeconds"
 
   - id: "x-revision-limit-default"
     type: multiple_choice
@@ -977,7 +1074,8 @@ cards:
       - "Unlimited"
       - "5"
       - "10"
-    answer: "10"
+    answer:
+      - "10"
 
   - id: "x-readiness-stall"
     type: multiple_choice
@@ -987,7 +1085,8 @@ cards:
       - "It switches to Recreate"
       - "It stalls"
       - "It completes anyway"
-    answer: "It stalls"
+    answer:
+      - "It stalls"
 
   - id: "x-statefulset-ondelete"
     type: multiple_choice
@@ -997,7 +1096,8 @@ cards:
       - "Partitioned"
       - "RollingUpdate"
       - "Recreate"
-    answer: "OnDelete"
+    answer:
+      - "OnDelete"
 
   - id: "x-statefulset-partition"
     type: multiple_choice
@@ -1007,7 +1107,8 @@ cards:
       - "partition"
       - "revisionHistoryLimit"
       - "maxSurge"
-    answer: "partition"
+    answer:
+      - "partition"
 
   - id: "x-recreate-use-f09"
     type: multiple_choice
@@ -1017,7 +1118,8 @@ cards:
       - "Canary"
       - "RollingUpdate"
       - "Recreate"
-    answer: "Recreate"
+    answer:
+      - "Recreate"
 
   - id: "x-bluegreen-selector"
     type: multiple_choice
@@ -1027,7 +1129,8 @@ cards:
       - "Edit the Pod IPs"
       - "Change the Service selector"
       - "Scale up the old Deployment"
-    answer: "Change the Service selector"
+    answer:
+      - "Change the Service selector"
 
   - id: "x-traffic-mirroring"
     type: multiple_choice
@@ -1037,7 +1140,8 @@ cards:
       - A/B testing split
       - "A/B testing"
       - "Blue-green"
-    answer: "Traffic mirroring"
+    answer:
+      - "Traffic mirroring"
 
   - id: "x-ab-testing"
     type: multiple_choice
@@ -1047,7 +1151,8 @@ cards:
       - "Blue-green"
       - "Traffic mirroring"
       - "A/B testing"
-    answer: "A/B testing"
+    answer:
+      - "A/B testing"
 
   - id: "x-gateway-weight"
     type: multiple_choice
@@ -1057,7 +1162,8 @@ cards:
       - "matches"
       - "priority"
       - "timeout"
-    answer: "weight"
+    answer:
+      - "weight"
 
   - id: "x-bluegreen-capacity"
     type: multiple_choice
@@ -1067,7 +1173,8 @@ cards:
       - "Blue-green"
       - "Feature flag"
       - "Canary"
-    answer: "Blue-green"
+    answer:
+      - "Blue-green"
 
   - id: "x-canary-fail"
     type: multiple_choice
@@ -1077,7 +1184,8 @@ cards:
       - "Promote to 100%"
       - "Abort and roll back"
       - "Disable the metrics"
-    answer: "Abort and roll back"
+    answer:
+      - "Abort and roll back"
 
   - id: "x-dark-launch"
     type: multiple_choice
@@ -1087,7 +1195,8 @@ cards:
       - "Rollback"
       - "Dark launch"
       - "Cutover"
-    answer: "Dark launch"
+    answer:
+      - "Dark launch"
 
   - id: "x-openfeature"
     type: multiple_choice
@@ -1097,7 +1206,8 @@ cards:
       - "OpenFeature"
       - "Open Policy Agent"
       - "OpenCost"
-    answer: "OpenFeature"
+    answer:
+      - "OpenFeature"
 
   - id: "x-12factor-config"
     type: multiple_choice
@@ -1107,7 +1217,8 @@ cards:
       - "The source tree"
       - "Hard-coded constants"
       - "Container image layers"
-    answer: "Environment variables"
+    answer:
+      - "Environment variables"
 
   - id: "x-12factor-logs"
     type: multiple_choice
@@ -1117,7 +1228,8 @@ cards:
       - "To /var/log on the node"
       - "To local rotating files"
       - "To stdout as a stream"
-    answer: "To stdout as a stream"
+    answer:
+      - "To stdout as a stream"
 
   - id: "x-configmap-size-f09"
     type: multiple_choice
@@ -1127,7 +1239,8 @@ cards:
       - "10 MiB"
       - "1 MiB"
       - "64 KiB"
-    answer: "1 MiB"
+    answer:
+      - "1 MiB"
 
   - id: "x-secret-base64-f09"
     type: multiple_choice
@@ -1137,7 +1250,8 @@ cards:
       - "Compressed with gzip"
       - "AES-encrypted"
       - "SHA-256 hashed"
-    answer: "Base64-encoded"
+    answer:
+      - "Base64-encoded"
 
   - id: "x-sealed-secrets-f09"
     type: multiple_choice
@@ -1147,7 +1261,8 @@ cards:
       - "Sealed Secrets"
       - "Kustomize"
       - Helm
-    answer: "Sealed Secrets"
+    answer:
+      - "Sealed Secrets"
 
   - id: "x-external-secrets"
     type: multiple_choice
@@ -1157,7 +1272,8 @@ cards:
       - cert-manager issuer
       - "cert-manager"
       - "External Secrets Operator"
-    answer: "External Secrets Operator"
+    answer:
+      - "External Secrets Operator"
 
   - id: "x-env-update"
     type: multiple_choice
@@ -1167,7 +1283,8 @@ cards:
       - "Immediately"
       - "On the next kubectl get"
       - "Within 60 seconds"
-    answer: "After the Pods restart"
+    answer:
+      - "After the Pods restart"
 
   - id: "x-cosign-f09"
     type: multiple_choice
@@ -1177,7 +1294,8 @@ cards:
       - "Notary"
       - "cosign"
       - "Syft"
-    answer: "cosign"
+    answer:
+      - "cosign"
 
   - id: "x-sbom-f09"
     type: multiple_choice
@@ -1187,7 +1305,8 @@ cards:
       - "SLO"
       - "CVE"
       - "SBOM"
-    answer: "SBOM"
+    answer:
+      - "SBOM"
 
   - id: "x-digest-pin-f09"
     type: multiple_choice
@@ -1197,7 +1316,8 @@ cards:
       - "Image digest"
       - "latest tag"
       - "Semantic version tag"
-    answer: "Image digest"
+    answer:
+      - "Image digest"
 
   - id: "x-semver-minor"
     type: multiple_choice
@@ -1207,7 +1327,8 @@ cards:
       - "2.4"
       - "1"
       - "2"
-    answer: "4"
+    answer:
+      - "4"
 
   - id: "x-knative-serving"
     type: multiple_choice
@@ -1217,7 +1338,8 @@ cards:
       - "Knative Serving"
       - "Cluster Autoscaler"
       - "Knative Eventing"
-    answer: "Knative Serving"
+    answer:
+      - "Knative Serving"
 
   - id: "x-keda-scaledobject"
     type: multiple_choice
@@ -1227,7 +1349,8 @@ cards:
       - "HorizontalPodAutoscaler"
       - "ScaledObject"
       - "TriggerAuthentication"
-    answer: "ScaledObject"
+    answer:
+      - "ScaledObject"
 
   - id: "x-backstage"
     type: multiple_choice
@@ -1237,7 +1360,8 @@ cards:
       - "Argo CD"
       - "Crossplane"
       - "Backstage"
-    answer: "Backstage"
+    answer:
+      - "Backstage"
 
   - id: "x-golden-path"
     type: multiple_choice
@@ -1247,7 +1371,8 @@ cards:
       - "Golden path"
       - "Critical path"
       - "Hot path"
-    answer: "Golden path"
+    answer:
+      - "Golden path"
 
   - id: "x-crossplane"
     type: multiple_choice
@@ -1257,7 +1382,8 @@ cards:
       - "Rook"
       - "Helm"
       - "KubeVirt"
-    answer: "Crossplane"
+    answer:
+      - "Crossplane"
 
   - id: "x-operator"
     type: multiple_choice
@@ -1267,7 +1393,8 @@ cards:
       - "Init container"
       - "Ambassador"
       - "Operator"
-    answer: "Operator"
+    answer:
+      - "Operator"
 
   - id: "x-kubectl-diff"
     type: multiple_choice
@@ -1277,7 +1404,8 @@ cards:
       - "kubectl get -o yaml"
       - "kubectl diff"
       - "kubectl explain"
-    answer: "kubectl diff"
+    answer:
+      - "kubectl diff"
 
   - id: "x-server-side-apply-f09"
     type: multiple_choice
@@ -1287,4 +1415,5 @@ cards:
       - "--validate"
       - "--server-side"
       - "--force"
-    answer: "--server-side"
+    answer:
+      - "--server-side"

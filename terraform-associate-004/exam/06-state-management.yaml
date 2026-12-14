@@ -7,7 +7,8 @@ cards:
   - Variables to outputs
   - Modules to workspaces
   - Resources to objects
-  answer: Resources to objects
+  answer:
+  - Resources to objects
 - id: mc-local-locking
   type: multiple_choice
   prompt: Two local applies at once. What prevents corruption?
@@ -16,7 +17,8 @@ cards:
   - DynamoDB lock
   - Consul session
   - Consul session lock
-  answer: System API locking
+  answer:
+  - System API locking
 - id: mc-default-state-file
   type: multiple_choice
   prompt: What is the default local state filename?
@@ -25,7 +27,8 @@ cards:
   - terraform.tfstate
   - .terraform.lock.hcl
   - terraform.tfvars
-  answer: terraform.tfstate
+  answer:
+  - terraform.tfstate
 - id: mc-backend-block
   type: multiple_choice
   prompt: Which block configures state storage?
@@ -34,7 +37,8 @@ cards:
   - terraform
   - backend
   - state
-  answer: backend
+  answer:
+  - backend
 - id: mc-backend-change-init
   type: multiple_choice
   prompt: What must you run after changing the backend?
@@ -43,7 +47,8 @@ cards:
   - terraform state push
   - terraform plan -refresh-only
   - terraform init
-  answer: terraform init
+  answer:
+  - terraform init
 - id: mc-lock-error
   type: multiple_choice
   prompt: What does a state lock error mean?
@@ -52,7 +57,8 @@ cards:
   - State is corrupt
   - Backend unreachable
   - Provider missing
-  answer: Another operation running
+  answer:
+  - Another operation running
 - id: mc-force-unlock
   type: multiple_choice
   prompt: What does force-unlock require?
@@ -61,7 +67,8 @@ cards:
   - Lock ID
   - State path
   - Provider version
-  answer: Lock ID
+  answer:
+  - Lock ID
 - id: mc-lock-false
   type: multiple_choice
   prompt: Which flag disables locking?
@@ -70,7 +77,8 @@ cards:
   - -parallelism=1
   - -lock=false
   - -state=...
-  answer: -lock=false
+  answer:
+  - -lock=false
 - id: mc-default-workspace
   type: multiple_choice
   prompt: What happens if you delete the default CLI workspace?
@@ -79,7 +87,8 @@ cards:
   - Resources destroyed
   - State deleted
   - Refused
-  answer: Refused
+  answer:
+  - Refused
 - id: mc-drift-definition
   type: multiple_choice
   prompt: What is drift?
@@ -88,7 +97,8 @@ cards:
   - Provider mismatch
   - Formatting error
   - Missing output
-  answer: Real infra differs
+  answer:
+  - Real infra differs
 - id: mc-refresh-only-effect
   type: multiple_choice
   prompt: What does refresh-only apply change?
@@ -97,7 +107,8 @@ cards:
   - State and root outputs
   - Provider versions
   - Backend config
-  answer: State and root outputs
+  answer:
+  - State and root outputs
 - id: mc-refresh-deprecated
   type: multiple_choice
   prompt: Which deprecated command is equivalent to a refresh-only apply?
@@ -106,7 +117,8 @@ cards:
   - terraform state pull
   - terraform refresh
   - terraform init -upgrade
-  answer: terraform refresh
+  answer:
+  - terraform refresh
 - id: mc-moved-block
   type: multiple_choice
   prompt: What does a moved block do?
@@ -115,7 +127,8 @@ cards:
   - Imports an object
   - Removes from state
   - Renames state address
-  answer: Renames state address
+  answer:
+  - Renames state address
 - id: mc-removed-default
   type: multiple_choice
   prompt: What is the default behavior of a removed block?
@@ -124,7 +137,8 @@ cards:
   - Remove only
   - Plan an import of the object
   - Move workspace
-  answer: Destroy and remove
+  answer:
+  - Destroy and remove
 - id: mc-removed-orphan
   type: multiple_choice
   prompt: Which removed-block setting leaves the object in place?
@@ -133,7 +147,8 @@ cards:
   - destroy = false
   - prevent_destroy = true
   - create_before_destroy = true
-  answer: destroy = false
+  answer:
+  - destroy = false
 - id: mc-partial-backend
   type: multiple_choice
   prompt: What is a backend with omitted required arguments called?
@@ -142,7 +157,8 @@ cards:
   - Remote state
   - Partial configuration
   - Backend migration
-  answer: Partial configuration
+  answer:
+  - Partial configuration
 - id: mc-backend-config-flag
   type: multiple_choice
   prompt: A team keeps backend credentials out of config. Which init flag adds the missing settings?
@@ -151,7 +167,8 @@ cards:
   - -reconfigure
   - -upgrade
   - -backend-config
-  answer: -backend-config
+  answer:
+  - -backend-config
 - id: mc-remote-state-ds-f06
   type: multiple_choice
   prompt: Which built-in data source reads root outputs from any backend?
@@ -160,7 +177,8 @@ cards:
   - tfe_outputs
   - remote_state
   - terraform_state
-  answer: terraform_remote_state
+  answer:
+  - terraform_remote_state
 - id: mc-moved-module
   type: multiple_choice
   prompt: A resource moves from module.old to module.new. Which block avoids recreation?
@@ -169,7 +187,8 @@ cards:
   - moved
   - import
   - terraform state rm
-  answer: moved
+  answer:
+  - moved
 - id: mc-removed-module-f06
   type: multiple_choice
   prompt: A team stops managing an entire module but keeps its objects. Which block should it add?
@@ -178,7 +197,8 @@ cards:
   - import
   - removed
   - terraform state rm
-  answer: removed
+  answer:
+  - removed
 - id: mc-local-backup-disable
   type: multiple_choice
   prompt: Which legacy local flag value disables backups?
@@ -187,7 +207,8 @@ cards:
   - -no-backup
   - -state=-
   - -backup=-
-  answer: -backup=-
+  answer:
+  - -backup=-
 - id: mc-state-format-f06
   type: multiple_choice
   prompt: In what format does Terraform write state files?
@@ -196,7 +217,8 @@ cards:
   - YAML
   - HCL
   - TOML
-  answer: JSON
+  answer:
+  - JSON
 - id: mc-state-secrets
   type: multiple_choice
   prompt: A database password is passed to a resource argument. Where can it end up in plain text?
@@ -205,7 +227,8 @@ cards:
   - The state file
   - The .terraform.lock.hcl
   - The provider cache
-  answer: The state file
+  answer:
+  - The state file
 - id: mc-state-sensitive-output
   type: multiple_choice
   prompt: An output is marked sensitive = true. What is true of its value?
@@ -214,7 +237,8 @@ cards:
   - Omitted from state
   - Still stored in state
   - Hashed in state
-  answer: Still stored in state
+  answer:
+  - Still stored in state
 - id: mc-state-vcs
   type: multiple_choice
   prompt: Which file should a team keep out of its Git repository?
@@ -223,7 +247,8 @@ cards:
   - .terraform.lock.hcl
   - main.tf
   - versions.tf
-  answer: terraform.tfstate
+  answer:
+  - terraform.tfstate
 - id: mc-state-serial
   type: multiple_choice
   prompt: Which state field increments every time a new snapshot is written?
@@ -232,7 +257,8 @@ cards:
   - serial
   - version
   - terraform_version
-  answer: serial
+  answer:
+  - serial
 - id: mc-state-lineage
   type: multiple_choice
   prompt: Which state field identifies snapshots that descend from the same original state?
@@ -241,7 +267,8 @@ cards:
   - check_results
   - lineage
   - outputs
-  answer: lineage
+  answer:
+  - lineage
 - id: mc-state-backup
   type: multiple_choice
   prompt: A bad local apply wrote new state. Which file holds the previous local snapshot?
@@ -250,7 +277,8 @@ cards:
   - .terraform/terraform.tfstate
   - terraform.tfstate.d
   - terraform.tfstate.backup
-  answer: terraform.tfstate.backup
+  answer:
+  - terraform.tfstate.backup
 - id: mc-state-destroy-order
   type: multiple_choice
   prompt: A resource block was deleted. How does Terraform still know its dependencies for destroy ordering?
@@ -259,7 +287,8 @@ cards:
   - It re-reads the deleted file
   - It asks the provider
   - It guesses alphabetically
-  answer: They are recorded in state
+  answer:
+  - They are recorded in state
 - id: mc-state-manual-edit
   type: multiple_choice
   prompt: A resource address in state is wrong. What does HashiCorp recommend?
@@ -268,7 +297,8 @@ cards:
   - Use terraform state commands
   - Delete the state file
   - Restore from the plan file
-  answer: Use terraform state commands
+  answer:
+  - Use terraform state commands
 - id: mc-ephemeral-state
   type: multiple_choice
   prompt: Which kind of value is never written to state or plan files?
@@ -277,7 +307,8 @@ cards:
   - Local values
   - Ephemeral values
   - Data source results
-  answer: Ephemeral values
+  answer:
+  - Ephemeral values
 - id: mc-write-only-f06
   type: multiple_choice
   prompt: A provider offers password_wo. What is special about this argument?
@@ -286,7 +317,8 @@ cards:
   - Always required
   - Computed by provider
   - Not stored in state
-  answer: Not stored in state
+  answer:
+  - Not stored in state
 - id: mc-backend-config-cache
   type: multiple_choice
   prompt: Which file records the working directory's current backend settings?
@@ -295,7 +327,8 @@ cards:
   - terraform.tfstate.backup
   - .terraform.lock.hcl
   - terraform.tfstate
-  answer: .terraform/terraform.tfstate
+  answer:
+  - .terraform/terraform.tfstate
 - id: mc-backend-creds-plan
   type: multiple_choice
   prompt: Backend credentials were hard-coded in the backend block. Where else are they captured in plain text?
@@ -304,7 +337,8 @@ cards:
   - Saved plan files
   - Provider binaries
   - Module cache
-  answer: Saved plan files
+  answer:
+  - Saved plan files
 - id: mc-local-default
   type: multiple_choice
   prompt: A configuration has no backend or cloud block. Where is state stored?
@@ -313,7 +347,8 @@ cards:
   - A temp directory
   - Local terraform.tfstate
   - In memory only
-  answer: Local terraform.tfstate
+  answer:
+  - Local terraform.tfstate
 - id: mc-local-ops
   type: multiple_choice
   prompt: Where does the local backend run plan and apply operations?
@@ -322,7 +357,8 @@ cards:
   - On an agent pool
   - In the VCS provider
   - On the local machine
-  answer: On the local machine
+  answer:
+  - On the local machine
 - id: mc-local-path
   type: multiple_choice
   prompt: Which local backend argument stores state at a custom file path?
@@ -331,7 +367,8 @@ cards:
   - workspace_dir
   - key
   - prefix
-  answer: path
+  answer:
+  - path
 - id: mc-local-workspace-dir
   type: multiple_choice
   prompt: With the local backend, where is state for the staging workspace stored by default?
@@ -340,7 +377,8 @@ cards:
   - terraform.tfstate.d/staging
   - staging.tfstate
   - workspaces/staging.tfstate
-  answer: terraform.tfstate.d/staging
+  answer:
+  - terraform.tfstate.d/staging
 - id: mc-local-team
   type: multiple_choice
   prompt: Three engineers share a repo using the local backend. What is the main problem?
@@ -349,7 +387,8 @@ cards:
   - No formatting
   - No shared state
   - No modules
-  answer: No shared state
+  answer:
+  - No shared state
 - id: mc-local-backend-kind
   type: multiple_choice
   prompt: Which statement about the local backend is true?
@@ -358,7 +397,8 @@ cards:
   - It requires credentials
   - It encrypts state
   - It supports state locking
-  answer: It supports state locking
+  answer:
+  - It supports state locking
 - id: mc-backend-location
   type: multiple_choice
   prompt: Where is a backend block declared?
@@ -367,7 +407,8 @@ cards:
   - Inside a provider block
   - Inside a resource block
   - In terraform.tfvars
-  answer: Inside the terraform block
+  answer:
+  - Inside the terraform block
 - id: mc-backend-variables
   type: multiple_choice
   prompt: A backend block uses bucket = var.bucket. What happens?
@@ -376,7 +417,8 @@ cards:
   - Init returns an error
   - Terraform prompts later
   - The default is used
-  answer: Init returns an error
+  answer:
+  - Init returns an error
 - id: mc-backend-child-module
   type: multiple_choice
   prompt: In which module must a backend be configured?
@@ -385,7 +427,8 @@ cards:
   - A registry module
   - The root module
   - The provider module
-  answer: The root module
+  answer:
+  - The root module
 - id: mc-backend-count
   type: multiple_choice
   prompt: How many backend blocks can one configuration have?
@@ -394,7 +437,8 @@ cards:
   - One per provider
   - Unlimited
   - One
-  answer: One
+  answer:
+  - One
 - id: mc-backend-cloud-both
   type: multiple_choice
   prompt: A configuration has both a cloud block and a backend block. What happens?
@@ -403,7 +447,8 @@ cards:
   - cloud takes priority
   - backend takes priority
   - State is written to both
-  answer: Terraform reports an error
+  answer:
+  - Terraform reports an error
 - id: mc-init-reconfigure-f06
   type: multiple_choice
   prompt: A team wants a new backend configuration but must NOT copy existing state. Which init flag?
@@ -412,7 +457,8 @@ cards:
   - -reconfigure
   - -force-copy
   - -upgrade
-  answer: -reconfigure
+  answer:
+  - -reconfigure
 - id: mc-init-migrate-f06
   type: multiple_choice
   prompt: A team moves from local state to S3 and wants existing state copied. Which init flag?
@@ -421,7 +467,8 @@ cards:
   - -backend=false
   - -migrate-state
   - -get=false
-  answer: -migrate-state
+  answer:
+  - -migrate-state
 - id: mc-init-force-copy
   type: multiple_choice
   prompt: A CI job migrates state and must not stop at the copy confirmation. Which init flag?
@@ -430,7 +477,8 @@ cards:
   - -input=true
   - -lock=false
   - -force-copy
-  answer: -force-copy
+  answer:
+  - -force-copy
 - id: mc-init-backend-false-f06
   type: multiple_choice
   prompt: A lint job only needs modules and providers, not backend access. Which init option?
@@ -439,7 +487,8 @@ cards:
   - -reconfigure
   - -lock=false
   - -refresh=false
-  answer: -backend=false
+  answer:
+  - -backend=false
 - id: mc-tfbackend
   type: multiple_choice
   prompt: Which filename follows the convention for a -backend-config file?
@@ -448,7 +497,8 @@ cards:
   - prod.s3.tfbackend
   - prod.backend.tf
   - prod.tfstate
-  answer: prod.s3.tfbackend
+  answer:
+  - prod.s3.tfbackend
 - id: mc-backend-config-order
   type: multiple_choice
   prompt: Two -backend-config flags set different values for bucket. Which wins?
@@ -457,7 +507,8 @@ cards:
   - Neither, error
   - The last one
   - The longer value
-  answer: The last one
+  answer:
+  - The last one
 - id: mc-partial-interactive
   type: multiple_choice
   prompt: Init runs interactively with a required backend argument missing. What does Terraform do?
@@ -466,7 +517,8 @@ cards:
   - Skips the backend
   - Falls back to local
   - Prompts for it
-  answer: Prompts for it
+  answer:
+  - Prompts for it
 - id: mc-backend-change-plan
   type: multiple_choice
   prompt: The backend bucket name was edited, and terraform plan now errors. Which command is needed?
@@ -475,7 +527,8 @@ cards:
   - terraform refresh
   - terraform validate
   - terraform state push
-  answer: terraform init
+  answer:
+  - terraform init
 - id: mc-remove-backend
   type: multiple_choice
   prompt: A team deletes its backend block to return to local state. What should they run next?
@@ -484,7 +537,8 @@ cards:
   - terraform init -migrate-state
   - terraform apply -refresh-only
   - terraform workspace new
-  answer: terraform init -migrate-state
+  answer:
+  - terraform init -migrate-state
 - id: mc-backend-gcs
   type: multiple_choice
   prompt: State must live in Google Cloud Storage. Which backend type?
@@ -493,7 +547,8 @@ cards:
   - azurerm
   - gcs
   - oss
-  answer: gcs
+  answer:
+  - gcs
 - id: mc-backend-azurerm
   type: multiple_choice
   prompt: State must live in Azure Blob Storage. Which backend type?
@@ -502,7 +557,8 @@ cards:
   - azure
   - blob
   - azurerm
-  answer: azurerm
+  answer:
+  - azurerm
 - id: mc-backend-k8s
   type: multiple_choice
   prompt: A team wants state stored as a Secret in its cluster. Which backend type?
@@ -511,7 +567,8 @@ cards:
   - consul
   - pg
   - http
-  answer: kubernetes
+  answer:
+  - kubernetes
 - id: mc-backend-pg
   type: multiple_choice
   prompt: State must be kept in an existing PostgreSQL database. Which backend type?
@@ -520,7 +577,8 @@ cards:
   - pg
   - http
   - kubernetes
-  answer: pg
+  answer:
+  - pg
 - id: mc-backend-http
   type: multiple_choice
   prompt: A team stores state through its own REST service. Which backend type?
@@ -529,7 +587,8 @@ cards:
   - consul
   - http
   - local
-  answer: http
+  answer:
+  - http
 - id: mc-s3-required
   type: multiple_choice
   prompt: Which set of arguments does the s3 backend require?
@@ -538,7 +597,8 @@ cards:
   - bucket, table, key
   - name, key, region
   - bucket, key, region
-  answer: bucket, key, region
+  answer:
+  - bucket, key, region
 - id: mc-s3-native-lock
   type: multiple_choice
   prompt: A team wants S3 state locking without a DynamoDB table. Which argument?
@@ -547,7 +607,8 @@ cards:
   - dynamodb_table = ""
   - lock = true
   - encrypt = true
-  answer: use_lockfile = true
+  answer:
+  - use_lockfile = true
 - id: mc-s3-dynamodb
   type: multiple_choice
   prompt: Which s3 backend argument uses the older, deprecated DynamoDB locking method?
@@ -556,7 +617,8 @@ cards:
   - dynamodb_table
   - lock_table
   - kms_key_id
-  answer: dynamodb_table
+  answer:
+  - dynamodb_table
 - id: mc-s3-encrypt
   type: multiple_choice
   prompt: Which s3 backend argument turns on server-side encryption for the state object?
@@ -565,7 +627,8 @@ cards:
   - sse
   - encrypt
   - secure
-  answer: encrypt
+  answer:
+  - encrypt
 - id: mc-s3-workspace
   type: multiple_choice
   prompt: With the s3 backend and default settings, where is the dev workspace state key stored?
@@ -574,7 +637,8 @@ cards:
   - <key>/dev
   - terraform.tfstate.d/dev
   - env:/dev/<key>
-  answer: env:/dev/<key>
+  answer:
+  - env:/dev/<key>
 - id: mc-gcs-prefix
   type: multiple_choice
   prompt: Which gcs backend argument sets the folder path for state objects?
@@ -583,7 +647,8 @@ cards:
   - key
   - path
   - workspace_dir
-  answer: prefix
+  answer:
+  - prefix
 - id: mc-k8s-lock
   type: multiple_choice
   prompt: How does the kubernetes backend lock state?
@@ -592,7 +657,8 @@ cards:
   - With a Lease
   - With a Job
   - It cannot lock
-  answer: With a Lease
+  answer:
+  - With a Lease
 - id: mc-lock-timeout-f06
   type: multiple_choice
   prompt: Pipelines often collide on the state lock. Which flag makes Terraform wait and retry?
@@ -601,7 +667,8 @@ cards:
   - -lock=false
   - -lock-timeout
   - -refresh=false
-  answer: -lock-timeout
+  answer:
+  - -lock-timeout
 - id: mc-lock-timeout-default
   type: multiple_choice
   prompt: What is the default value of -lock-timeout?
@@ -610,7 +677,8 @@ cards:
   - 1m
   - 5m
   - 0s
-  answer: 0s
+  answer:
+  - 0s
 - id: mc-lock-crash
   type: multiple_choice
   prompt: A laptop crashed mid-apply and the remote lock remains. Nobody else is running Terraform. What next?
@@ -619,7 +687,8 @@ cards:
   - terraform state rm
   - terraform init -reconfigure
   - terraform refresh
-  answer: terraform force-unlock
+  answer:
+  - terraform force-unlock
 - id: mc-lock-active
   type: multiple_choice
   prompt: A lock error names a colleague whose apply is still running. What should you do?
@@ -628,7 +697,8 @@ cards:
   - Wait for it to finish
   - Delete the state and retry
   - Delete the state
-  answer: Wait for it to finish
+  answer:
+  - Wait for it to finish
 - id: mc-force-unlock-effect
   type: multiple_choice
   prompt: What does terraform force-unlock change?
@@ -637,7 +707,8 @@ cards:
   - Provider versions
   - Only the state lock
   - The state contents
-  answer: Only the state lock
+  answer:
+  - Only the state lock
 - id: mc-lock-auto
   type: multiple_choice
   prompt: When does Terraform acquire a state lock?
@@ -646,7 +717,8 @@ cards:
   - Only in HCP Terraform
   - Only during terraform init
   - On any state-writing operation
-  answer: On any state-writing operation
+  answer:
+  - On any state-writing operation
 - id: mc-lock-not-supported
   type: multiple_choice
   prompt: A backend does not support locking. What is the risk?
@@ -655,7 +727,8 @@ cards:
   - Slower plans
   - Larger state
   - Lost providers
-  answer: Concurrent writes
+  answer:
+  - Concurrent writes
 - id: mc-lock-false-risk
   type: multiple_choice
   prompt: Why is -lock=false risky in team pipelines?
@@ -664,7 +737,8 @@ cards:
   - Concurrent runs can corrupt state
   - Providers are not installed
   - State is deleted
-  answer: Concurrent runs can corrupt state
+  answer:
+  - Concurrent runs can corrupt state
 - id: mc-force-unlock-skip
   type: multiple_choice
   prompt: Which flag lets force-unlock run without a confirmation prompt?
@@ -673,7 +747,8 @@ cards:
   - -yes
   - -force
   - -input=false
-  answer: -force
+  answer:
+  - -force
 - id: mc-workspace-new
   type: multiple_choice
   prompt: You need a separate state for a feature test in the same config and backend. Which command?
@@ -682,7 +757,8 @@ cards:
   - terraform state push
   - terraform workspace show
   - terraform workspace new
-  answer: terraform workspace new
+  answer:
+  - terraform workspace new
 - id: mc-workspace-show
   type: multiple_choice
   prompt: Which command prints the current CLI workspace name?
@@ -691,7 +767,8 @@ cards:
   - terraform workspace list
   - terraform show
   - terraform state list
-  answer: terraform workspace show
+  answer:
+  - terraform workspace show
 - id: mc-workspace-expr
   type: multiple_choice
   prompt: Which expression lets config add the workspace name to resource names?
@@ -700,7 +777,8 @@ cards:
   - terraform.workspace
   - local.workspace
   - path.workspace
-  answer: terraform.workspace
+  answer:
+  - terraform.workspace
 - id: mc-workspace-env
   type: multiple_choice
   prompt: A CI job must run in workspace prod without calling workspace select. Which variable?
@@ -709,7 +787,8 @@ cards:
   - TF_CLI_ARGS
   - TF_WORKSPACE
   - TF_DATA_DIR
-  answer: TF_WORKSPACE
+  answer:
+  - TF_WORKSPACE
 - id: mc-workspace-isolation
   type: multiple_choice
   prompt: Prod and dev need separate credentials and access controls. What is the better approach?
@@ -718,7 +797,8 @@ cards:
   - One shared state
   - terraform.workspace
   - Separate configurations
-  answer: Separate configurations
+  answer:
+  - Separate configurations
 - id: mc-workspace-delete-current
   type: multiple_choice
   prompt: You try to delete the workspace you are in. What must you do first?
@@ -727,7 +807,8 @@ cards:
   - Destroy all its resources
   - Run init -upgrade
   - Destroy the default
-  answer: Select another workspace
+  answer:
+  - Select another workspace
 - id: mc-workspace-delete-force
   type: multiple_choice
   prompt: A workspace still tracks resources. Which delete flag removes it anyway?
@@ -736,7 +817,8 @@ cards:
   - -force
   - -lock=false
   - -destroy
-  answer: -force
+  answer:
+  - -force
 - id: mc-workspace-or-create
   type: multiple_choice
   prompt: A script should select dev and create it if missing. Which flag?
@@ -745,7 +827,8 @@ cards:
   - -new
   - -or-create
   - -init
-  answer: -or-create
+  answer:
+  - -or-create
 - id: mc-workspace-new-empty
   type: multiple_choice
   prompt: What does a brand-new CLI workspace's state contain?
@@ -754,7 +837,8 @@ cards:
   - The last plan
   - All outputs
   - Nothing
-  answer: Nothing
+  answer:
+  - Nothing
 - id: mc-workspace-share
   type: multiple_choice
   prompt: What do CLI workspaces in the same directory share?
@@ -763,7 +847,8 @@ cards:
   - State files
   - Saved plan files
   - Saved plans
-  answer: Configuration and backend
+  answer:
+  - Configuration and backend
 - id: mc-drift-cause
   type: multiple_choice
   prompt: Which action most directly causes drift?
@@ -772,7 +857,8 @@ cards:
   - Editing a resource in the console
   - Adding a new output value
   - Upgrading Terraform
-  answer: Editing a resource in the console
+  answer:
+  - Editing a resource in the console
 - id: mc-drift-detect
   type: multiple_choice
   prompt: You want to see drift without proposing any infrastructure changes. Which command?
@@ -781,7 +867,8 @@ cards:
   - terraform apply -refresh=false
   - terraform plan -refresh-only
   - terraform state list
-  answer: terraform plan -refresh-only
+  answer:
+  - terraform plan -refresh-only
 - id: mc-drift-accept
   type: multiple_choice
   prompt: A manual change should be kept. Which command records it in state?
@@ -790,7 +877,8 @@ cards:
   - terraform state rm
   - terraform init
   - terraform apply -refresh-only
-  answer: terraform apply -refresh-only
+  answer:
+  - terraform apply -refresh-only
 - id: mc-drift-revert
   type: multiple_choice
   prompt: A security group rule was changed by hand and must be undone. Which command?
@@ -799,7 +887,8 @@ cards:
   - terraform apply -refresh-only
   - terraform state pull
   - terraform force-unlock
-  answer: terraform apply
+  answer:
+  - terraform apply
 - id: mc-drift-ignore
   type: multiple_choice
   prompt: An autoscaler changes desired_capacity constantly. How do you stop Terraform reverting it?
@@ -808,7 +897,8 @@ cards:
   - lifecycle ignore_changes
   - create_before_destroy
   - depends_on
-  answer: lifecycle ignore_changes
+  answer:
+  - lifecycle ignore_changes
 - id: mc-refresh-false-f06
   type: multiple_choice
   prompt: Planning is slow on a huge config and you accept missing drift. Which option?
@@ -817,7 +907,8 @@ cards:
   - -lock=false
   - -refresh=false
   - -parallelism=1
-  answer: -refresh=false
+  answer:
+  - -refresh=false
 - id: mc-refresh-only-incompat
   type: multiple_choice
   prompt: Which option cannot be combined with -refresh-only?
@@ -826,7 +917,8 @@ cards:
   - -var-file
   - -out
   - -refresh=false
-  answer: -refresh=false
+  answer:
+  - -refresh=false
 - id: mc-detailed-exitcode
   type: multiple_choice
   prompt: A nightly drift job needs a distinct exit code when drift exists. Which flag?
@@ -835,7 +927,8 @@ cards:
   - -json
   - -compact-warnings
   - -no-color
-  answer: -detailed-exitcode
+  answer:
+  - -detailed-exitcode
 - id: mc-detailed-exitcode-value
   type: multiple_choice
   prompt: With -detailed-exitcode, which exit code means changes are present?
@@ -844,7 +937,8 @@ cards:
   - '2'
   - '1'
   - '3'
-  answer: '2'
+  answer:
+  - '2'
 - id: mc-refresh-risk
   type: multiple_choice
   prompt: Why was terraform refresh deprecated?
@@ -853,7 +947,8 @@ cards:
   - It needs HCP Terraform
   - It updates state without review
   - It destroys all resources
-  answer: It updates state without review
+  answer:
+  - It updates state without review
 - id: mc-refresh-creds
   type: multiple_choice
   prompt: A refresh runs with the wrong region. What might Terraform wrongly conclude?
@@ -862,7 +957,8 @@ cards:
   - State is locked
   - Config is invalid
   - Objects were deleted
-  answer: Objects were deleted
+  answer:
+  - Objects were deleted
 - id: mc-replace
   type: multiple_choice
   prompt: An instance is unhealthy but its config is unchanged. How do you force its recreation?
@@ -871,7 +967,8 @@ cards:
   - terraform apply -refresh-only
   - terraform state rm
   - terraform untaint
-  answer: terraform apply -replace
+  answer:
+  - terraform apply -replace
 - id: mc-taint
   type: multiple_choice
   prompt: Which command does -replace supersede?
@@ -880,7 +977,8 @@ cards:
   - terraform taint
   - terraform refresh
   - terraform state mv
-  answer: terraform taint
+  answer:
+  - terraform taint
 - id: mc-tainted
   type: multiple_choice
   prompt: A creation-time provisioner fails. How is the resource recorded?
@@ -889,7 +987,8 @@ cards:
   - Orphaned
   - Tainted
   - Locked
-  answer: Tainted
+  answer:
+  - Tainted
 - id: mc-hcp-drift
   type: multiple_choice
   prompt: Which HCP Terraform feature checks workspaces for drift on a schedule?
@@ -898,7 +997,8 @@ cards:
   - Variable sets
   - Policy sets
   - Health assessments
-  answer: Health assessments
+  answer:
+  - Health assessments
 - id: mc-moved-rename
   type: multiple_choice
   prompt: aws_instance.web is renamed to aws_instance.app. Which block avoids replacement?
@@ -907,7 +1007,8 @@ cards:
   - removed
   - import
   - lifecycle
-  answer: moved
+  answer:
+  - moved
 - id: mc-moved-args
   type: multiple_choice
   prompt: Which arguments does a moved block use?
@@ -916,7 +1017,8 @@ cards:
   - from and to
   - old and new
   - id and address
-  answer: from and to
+  answer:
+  - from and to
 - id: mc-moved-count
   type: multiple_choice
   prompt: count is added to a resource that had none. Where does Terraform move the existing object?
@@ -925,7 +1027,8 @@ cards:
   - A new resource
   - Instance [0]
   - Nowhere
-  answer: Instance [0]
+  answer:
+  - Instance [0]
 - id: mc-moved-vs-mv
   type: multiple_choice
   prompt: Why prefer a moved block over terraform state mv?
@@ -934,7 +1037,8 @@ cards:
   - It skips locking
   - It edits providers
   - Changes are reviewed in plan
-  answer: Changes are reviewed in plan
+  answer:
+  - Changes are reviewed in plan
 - id: mc-moved-foreach
   type: multiple_choice
   prompt: A resource switches from count to for_each. Which address is a valid for_each instance?
@@ -943,7 +1047,8 @@ cards:
   - aws_instance.app[web]
   - aws_instance.app.web
   - aws_instance.app("web")
-  answer: aws_instance.app["web"]
+  answer:
+  - aws_instance.app["web"]
 - id: mc-no-moved
   type: multiple_choice
   prompt: A resource block is renamed with no moved block. What does the plan show?
@@ -952,7 +1057,8 @@ cards:
   - Destroy and create
   - No changes
   - An import
-  answer: Destroy and create
+  answer:
+  - Destroy and create
 - id: mc-moved-keep
   type: multiple_choice
   prompt: A shared module renamed a resource. What should its author do with the moved block?
@@ -961,7 +1067,8 @@ cards:
   - Move it to the root
   - Keep it for callers
   - Convert it to removed
-  answer: Keep it for callers
+  answer:
+  - Keep it for callers
 - id: mc-removed-keep-object
   type: multiple_choice
   prompt: A VM must stay running but no longer be managed by Terraform. Which config achieves this?
@@ -970,7 +1077,8 @@ cards:
   - moved to module.none
   - prevent_destroy = true
   - removed with destroy = false
-  answer: removed with destroy = false
+  answer:
+  - removed with destroy = false
 - id: mc-removed-vs-rm
   type: multiple_choice
   prompt: Which command is the imperative counterpart of removed with destroy = false?
@@ -979,7 +1087,8 @@ cards:
   - terraform destroy
   - terraform state mv
   - terraform untaint
-  answer: terraform state rm
+  answer:
+  - terraform state rm
 - id: mc-removed-default-plan
   type: multiple_choice
   prompt: A removed block omits the lifecycle block. What does the plan propose?
@@ -988,7 +1097,8 @@ cards:
   - Destroying the object
   - Importing the object
   - No changes
-  answer: Destroying the object
+  answer:
+  - Destroying the object
 - id: mc-removed-resource-present
   type: multiple_choice
   prompt: A removed block's from address still has a resource block. What is required?
@@ -997,7 +1107,8 @@ cards:
   - Add depends_on
   - Delete the resource block
   - Run force-unlock
-  answer: Delete the resource block
+  answer:
+  - Delete the resource block
 - id: mc-deleted-block
   type: multiple_choice
   prompt: A resource block is simply deleted from config. What does the next plan propose?
@@ -1006,7 +1117,8 @@ cards:
   - No changes
   - Importing it again
   - Destroying the object
-  answer: Destroying the object
+  answer:
+  - Destroying the object
 - id: mc-block-versions
   type: multiple_choice
   prompt: Which block arrived in Terraform 1.7?
@@ -1015,7 +1127,8 @@ cards:
   - moved
   - import
   - check
-  answer: removed
+  answer:
+  - removed
 - id: mc-remote-state-ref
   type: multiple_choice
   prompt: Which expression reads output subnet_id from data.terraform_remote_state.net?
@@ -1024,7 +1137,8 @@ cards:
   - data.terraform_remote_state.net.outputs.subnet_id
   - module.net.outputs.subnet_id
   - remote.net.subnet_id
-  answer: data.terraform_remote_state.net.outputs.subnet_id
+  answer:
+  - data.terraform_remote_state.net.outputs.subnet_id
 - id: mc-remote-state-nested
   type: multiple_choice
   prompt: A child module output is needed via terraform_remote_state. What must the producer do?
@@ -1033,7 +1147,8 @@ cards:
   - Add a moved block
   - Expose it as a root output
   - Mark it as sensitive
-  answer: Expose it as a root output
+  answer:
+  - Expose it as a root output
 - id: mc-remote-state-risk
   type: multiple_choice
   prompt: Why can terraform_remote_state be a security concern?
@@ -1042,7 +1157,8 @@ cards:
   - It disables locking
   - It writes to the source state
   - Consumers can read the full snapshot
-  answer: Consumers can read the full snapshot
+  answer:
+  - Consumers can read the full snapshot
 - id: mc-tfe-outputs
   type: multiple_choice
   prompt: Which data source is recommended for sharing outputs between HCP Terraform workspaces?
@@ -1051,7 +1167,8 @@ cards:
   - terraform_remote_state
   - tfe_workspace
   - http
-  answer: tfe_outputs
+  answer:
+  - tfe_outputs
 - id: mc-remote-state-workspace
   type: multiple_choice
   prompt: Which terraform_remote_state argument reads a non-default workspace's state?
@@ -1060,7 +1177,8 @@ cards:
   - workspace
   - defaults
   - backend
-  answer: workspace
+  answer:
+  - workspace
 - id: mc-remote-state-defaults
   type: multiple_choice
   prompt: Which terraform_remote_state argument provides fallback output values?
@@ -1069,7 +1187,8 @@ cards:
   - workspace
   - defaults
   - outputs
-  answer: defaults
+  answer:
+  - defaults
 - id: mc-state-push-check
   type: multiple_choice
   prompt: terraform state push is refused. What is a likely cause?
@@ -1078,7 +1197,8 @@ cards:
   - Locking disabled
   - Wrong provider version
   - Lineage differs
-  answer: Lineage differs
+  answer:
+  - Lineage differs
 - id: mc-state-dry-run
   type: multiple_choice
   prompt: Before moving many addresses with terraform state mv, how can you preview the result?
@@ -1087,7 +1207,8 @@ cards:
   - -refresh-only
   - -check
   - -plan
-  answer: -dry-run
+  answer:
+  - -dry-run
 - id: mc-cloud-migrate
   type: multiple_choice
   prompt: A project with local state adds a cloud block. What does terraform init offer?
@@ -1096,7 +1217,8 @@ cards:
   - Migrate state to HCP Terraform
   - Recreate all resources
   - Delete the local state file
-  answer: Migrate state to HCP Terraform
+  answer:
+  - Migrate state to HCP Terraform
 - id: mc-cloud-hostname
   type: multiple_choice
   prompt: Which hostname does the cloud block use when hostname is omitted?
@@ -1105,7 +1227,8 @@ cards:
   - terraform.io
   - app.terraform.io
   - hcp.hashicorp.com
-  answer: app.terraform.io
+  answer:
+  - app.terraform.io
 - id: mc-cloud-tags
   type: multiple_choice
   prompt: A cloud block should map to every workspace tagged networking. Which workspaces argument?
@@ -1114,7 +1237,8 @@ cards:
   - prefix
   - project
   - tags
-  answer: tags
+  answer:
+  - tags
 - id: tf-code-backend-var
   type: multiple_choice
   prompt: |-
@@ -1131,7 +1255,8 @@ cards:
   - State stays local
   - The default bucket is used
   - 'Error: variables not allowed here'
-  answer: 'Error: variables not allowed here'
+  answer:
+  - 'Error: variables not allowed here'
 - id: tf-code-moved
   type: multiple_choice
   prompt: |-
@@ -1148,7 +1273,8 @@ cards:
   - web has moved to app; no replace
   - 'Error: duplicate object'
   - Destroy web, create app
-  answer: web has moved to app; no replace
+  answer:
+  - web has moved to app; no replace
 - id: tf-code-removed
   type: multiple_choice
   prompt: |-
@@ -1167,7 +1293,8 @@ cards:
   - Bucket imported again
   - 'Error: block still needed'
   - Bucket destroyed and removed
-  answer: Removed from state; bucket kept
+  answer:
+  - Removed from state; bucket kept
 - id: tf-code-remote-state-ref
   type: multiple_choice
   prompt: |-
@@ -1186,23 +1313,26 @@ cards:
   - terraform_remote_state.net.outputs.vpc_id
   - data.terraform_remote_state.net.outputs.vpc_id
   - data.terraform_remote_state.net.vpc_id
-  answer: data.terraform_remote_state.net.outputs.vpc_id
+  answer:
+  - data.terraform_remote_state.net.outputs.vpc_id
 - id: tf-tf-refresh-only-infra
   type: multiple_choice
   prompt: 'True or false: terraform plan -refresh-only proposes changes to real infrastructure.'
   options:
   - 'True'
   - 'False'
-  answer: 'False'
+  answer:
+  - 'False'
 - id: tf-tf-local-locking
   type: multiple_choice
   prompt: 'True or false: The local backend locks state using system APIs.'
   options:
   - 'True'
   - 'False'
-  answer: 'True'
+  answer:
+  - 'True'
 - id: tf-ma-refactor-blocks
-  type: multiple_choice_multiple_answer
+  type: multiple_choice
   prompt: Which configuration blocks change how state maps to resources without CLI state commands? (Choose three.)
   options:
   - removed
@@ -1215,7 +1345,7 @@ cards:
   - import
   - moved
 - id: tf-ma-remote-backends
-  type: multiple_choice_multiple_answer
+  type: multiple_choice
   prompt: Which are remote state backends built into Terraform? (Choose three.)
   options:
   - azurerm

@@ -7,7 +7,8 @@ cards:
   - terraform validate
   - terraform get
   - terraform init
-  answer: terraform init
+  answer:
+  - terraform init
 - id: mc-validate-scope
   type: multiple_choice
   prompt: What does terraform validate check?
@@ -16,7 +17,8 @@ cards:
   - Credentials and remote state
   - Plan applies cleanly
   - Resources match state
-  answer: Syntax and consistency
+  answer:
+  - Syntax and consistency
 - id: mc-plan-out
   type: multiple_choice
   prompt: Which flag saves a plan?
@@ -25,7 +27,8 @@ cards:
   - -out
   - -replace
   - -refresh=false
-  answer: -out
+  answer:
+  - -out
 - id: mc-exitcode-two
   type: multiple_choice
   prompt: With plan -detailed-exitcode, what does exit code 2 mean?
@@ -34,7 +37,8 @@ cards:
   - Plan errored
   - Changes pending
   - Lock held
-  answer: Changes pending
+  answer:
+  - Changes pending
 - id: mc-plan-replace
   type: multiple_choice
   prompt: Which flag forces replacement?
@@ -43,7 +47,8 @@ cards:
   - -destroy
   - -upgrade
   - -replace
-  answer: -replace
+  answer:
+  - -replace
 - id: mc-apply-saved-plan
   type: multiple_choice
   prompt: How do you apply the saved plan tfplan?
@@ -52,7 +57,8 @@ cards:
   - terraform plan tfplan
   - terraform apply -out=tfplan
   - terraform refresh tfplan
-  answer: terraform apply tfplan
+  answer:
+  - terraform apply tfplan
 - id: mc-saved-plan-flags
   type: multiple_choice
   prompt: Can -target be added to a saved-plan apply?
@@ -61,7 +67,8 @@ cards:
   - 'No'
   - With -auto-approve
   - With remote backend
-  answer: 'No'
+  answer:
+  - 'No'
 - id: mc-destroy-equivalent
   type: multiple_choice
   prompt: Which command is equivalent to terraform destroy?
@@ -70,7 +77,8 @@ cards:
   - terraform state rm
   - terraform apply -destroy
   - terraform destroy -refresh=false
-  answer: terraform apply -destroy
+  answer:
+  - terraform apply -destroy
 - id: mc-fmt-check
   type: multiple_choice
   prompt: Which fmt flag fails on unformatted files?
@@ -79,7 +87,8 @@ cards:
   - -write=false
   - -recursive
   - -check
-  answer: -check
+  answer:
+  - -check
 - id: mc-fmt-custom
   type: multiple_choice
   prompt: Can terraform fmt be configured with custom style rules?
@@ -88,7 +97,8 @@ cards:
   - Config file
   - Env vars
   - Modules only
-  answer: 'No'
+  answer:
+  - 'No'
 - id: mc-parallelism
   type: multiple_choice
   prompt: A configuration has many independent resources. How many operations run concurrently by default?
@@ -97,7 +107,8 @@ cards:
   - '10'
   - '100'
   - Unlimited
-  answer: '10'
+  answer:
+  - '10'
 - id: mc-refresh-default
   type: multiple_choice
   prompt: Which commands refresh by default?
@@ -106,7 +117,8 @@ cards:
   - Apply only
   - Plan and apply
   - Only refresh-only runs
-  answer: Plan and apply
+  answer:
+  - Plan and apply
 - id: mc-refresh-false
   type: multiple_choice
   prompt: Which flag disables refresh?
@@ -115,7 +127,8 @@ cards:
   - -lock=false
   - -compact-warnings
   - -refresh=false
-  answer: -refresh=false
+  answer:
+  - -refresh=false
 - id: mc-init-backend-false
   type: multiple_choice
   prompt: Which init flag skips backend setup?
@@ -124,7 +137,8 @@ cards:
   - -reconfigure
   - -migrate-state
   - -upgrade
-  answer: -backend=false
+  answer:
+  - -backend=false
 - id: mc-workflow-order
   type: multiple_choice
   prompt: What is the order of the core Terraform workflow?
@@ -133,7 +147,8 @@ cards:
   - Write, plan, apply
   - Init, apply, plan
   - Apply, plan, write
-  answer: Write, plan, apply
+  answer:
+  - Write, plan, apply
 - id: mc-fresh-clone
   type: multiple_choice
   prompt: You clone a Terraform repository. Which command must run before the first plan?
@@ -142,7 +157,8 @@ cards:
   - terraform apply
   - terraform init
   - terraform show
-  answer: terraform init
+  answer:
+  - terraform init
 - id: mc-init-new-provider
   type: multiple_choice
   prompt: You add a google provider to required_providers and plan fails saying it is not installed. What do you run?
@@ -151,7 +167,8 @@ cards:
   - terraform validate
   - terraform output
   - terraform providers
-  answer: terraform init
+  answer:
+  - terraform init
 - id: mc-init-upgrade-provider
   type: multiple_choice
   prompt: You relaxed a provider constraint to allow a newer release. Which command installs the newer version?
@@ -160,7 +177,8 @@ cards:
   - terraform init -upgrade
   - terraform apply -upgrade
   - terraform validate
-  answer: terraform init -upgrade
+  answer:
+  - terraform init -upgrade
 - id: mc-init-migrate
   type: multiple_choice
   prompt: You switch from the local backend to S3 and want to keep existing state. Which init flag?
@@ -169,7 +187,8 @@ cards:
   - -backend=false
   - -migrate-state
   - -upgrade
-  answer: -migrate-state
+  answer:
+  - -migrate-state
 - id: mc-init-reconfigure
   type: multiple_choice
   prompt: You changed backend settings and want to start fresh without migrating existing state. Which init flag?
@@ -178,7 +197,8 @@ cards:
   - -get=false
   - -upgrade
   - -reconfigure
-  answer: -reconfigure
+  answer:
+  - -reconfigure
 - id: mc-init-partial
   type: multiple_choice
   prompt: Backend access keys must not be committed. How do you supply them at init time?
@@ -187,7 +207,8 @@ cards:
   - -var-file
   - -var
   - -input=false
-  answer: -backend-config
+  answer:
+  - -backend-config
 - id: mc-lockfile-readonly
   type: multiple_choice
   prompt: CI must fail if init would change the dependency lock file. Which option?
@@ -196,7 +217,8 @@ cards:
   - -lockfile=readonly
   - -lock=false
   - -reconfigure
-  answer: -lockfile=readonly
+  answer:
+  - -lockfile=readonly
 - id: mc-init-dotdir
   type: multiple_choice
   prompt: Which directory does terraform init create to hold providers and modules?
@@ -205,7 +227,8 @@ cards:
   - terraform.tfstate.d
   - .terraform
   - plugins
-  answer: .terraform
+  answer:
+  - .terraform
 - id: mc-lockfile-vcs
   type: multiple_choice
   prompt: Which file produced by init should be committed to version control?
@@ -214,7 +237,8 @@ cards:
   - terraform.tfstate.backup
   - crash.log
   - .terraform.lock.hcl
-  answer: .terraform.lock.hcl
+  answer:
+  - .terraform.lock.hcl
 - id: mc-init-idempotent
   type: multiple_choice
   prompt: A teammate asks whether rerunning terraform init is safe. Which is true?
@@ -223,7 +247,8 @@ cards:
   - It deletes state
   - It destroys resources
   - It resets the lock file
-  answer: It is safe to rerun
+  answer:
+  - It is safe to rerun
 - id: mc-validate-ci
   type: multiple_choice
   prompt: A CI job must check syntax without cloud credentials or remote access. Which command runs after init -backend=false?
@@ -232,7 +257,8 @@ cards:
   - terraform validate
   - terraform apply
   - terraform refresh
-  answer: terraform validate
+  answer:
+  - terraform validate
 - id: mc-validate-not
   type: multiple_choice
   prompt: Which problem will terraform validate NOT detect?
@@ -241,7 +267,8 @@ cards:
   - Wrong argument type
   - Expired cloud credentials
   - Missing required argument
-  answer: Expired cloud credentials
+  answer:
+  - Expired cloud credentials
 - id: mc-validate-needs-init
   type: multiple_choice
   prompt: terraform validate fails because a required provider is missing. What is the likely cause?
@@ -250,7 +277,8 @@ cards:
   - State is locked
   - No credentials
   - Directory not initialized
-  answer: Directory not initialized
+  answer:
+  - Directory not initialized
 - id: mc-validate-json
   type: multiple_choice
   prompt: An editor integration needs machine-readable validate results. Which flag?
@@ -259,7 +287,8 @@ cards:
   - -check
   - -no-color
   - -diff
-  answer: -json
+  answer:
+  - -json
 - id: mc-speculative
   type: multiple_choice
   prompt: What is a plan created without the -out option called?
@@ -268,7 +297,8 @@ cards:
   - Speculative plan
   - Refresh-only plan
   - Destroy plan
-  answer: Speculative plan
+  answer:
+  - Speculative plan
 - id: mc-sym-update
   type: multiple_choice
   prompt: In plan output, what does the ~ symbol indicate?
@@ -277,7 +307,8 @@ cards:
   - Destroy
   - Update in place
   - Data source read
-  answer: Update in place
+  answer:
+  - Update in place
 - id: mc-sym-replace
   type: multiple_choice
   prompt: Which plan symbol shows a destroy-then-create replacement?
@@ -286,7 +317,8 @@ cards:
   - '~'
   - <=
   - -/+
-  answer: -/+
+  answer:
+  - -/+
 - id: mc-sym-cbd
   type: multiple_choice
   prompt: A resource with create_before_destroy = true needs replacement. Which symbol appears in the plan?
@@ -295,7 +327,8 @@ cards:
   - -/+
   - '~'
   - '-'
-  answer: +/-
+  answer:
+  - +/-
 - id: mc-sym-read
   type: multiple_choice
   prompt: What does <= mean in plan output?
@@ -304,7 +337,8 @@ cards:
   - Data source read
   - Output changed
   - Resource moved
-  answer: Data source read
+  answer:
+  - Data source read
 - id: mc-forces-replacement
   type: multiple_choice
   prompt: The plan shows '# forces replacement' next to ami. What will happen on apply?
@@ -313,7 +347,8 @@ cards:
   - Change ignored
   - Resource replaced
   - Resource imported
-  answer: Resource replaced
+  answer:
+  - Resource replaced
 - id: mc-known-after-apply
   type: multiple_choice
   prompt: Why does an attribute appear as (known after apply)?
@@ -322,7 +357,8 @@ cards:
   - The value is ephemeral
   - Refresh was disabled
   - Provider sets it at creation
-  answer: Provider sets it at creation
+  answer:
+  - Provider sets it at creation
 - id: mc-exit-one
   type: multiple_choice
   prompt: With -detailed-exitcode, what does exit code 1 mean?
@@ -331,7 +367,8 @@ cards:
   - No changes
   - Changes pending
   - Lock timeout
-  answer: Error
+  answer:
+  - Error
 - id: mc-exit-zero
   type: multiple_choice
   prompt: A pipeline runs plan -detailed-exitcode and gets exit code 0. What does that mean?
@@ -340,7 +377,8 @@ cards:
   - Success, no changes
   - Lock acquisition failed
   - Drift detected
-  answer: Success, no changes
+  answer:
+  - Success, no changes
 - id: mc-plan-show
   type: multiple_choice
   prompt: How do you review the contents of the saved plan tfplan?
@@ -349,7 +387,8 @@ cards:
   - terraform output tfplan
   - terraform show tfplan
   - terraform graph tfplan
-  answer: terraform show tfplan
+  answer:
+  - terraform show tfplan
 - id: mc-plan-json
   type: multiple_choice
   prompt: A policy tool needs a saved plan as JSON. Which command?
@@ -358,7 +397,8 @@ cards:
   - terraform graph -json
   - terraform validate -json
   - terraform show -json tfplan
-  answer: terraform show -json tfplan
+  answer:
+  - terraform show -json tfplan
 - id: mc-plan-stale
   type: multiple_choice
   prompt: You saved a plan, then a teammate applied other changes. What happens when you apply your saved plan?
@@ -367,7 +407,8 @@ cards:
   - Applies anyway
   - Merges both changes
   - Re-plans silently
-  answer: Fails as stale
+  answer:
+  - Fails as stale
 - id: mc-plan-file-secrets
   type: multiple_choice
   prompt: Why should saved plan files be protected?
@@ -376,7 +417,8 @@ cards:
   - May contain secrets
   - They hold the state lock
   - They are executable
-  answer: May contain secrets
+  answer:
+  - May contain secrets
 - id: mc-lock-timeout
   type: multiple_choice
   prompt: Plans fail because a teammate briefly holds the state lock. What helps?
@@ -385,7 +427,8 @@ cards:
   - -refresh=false
   - -lock-timeout=60s
   - -parallelism=1
-  answer: -lock-timeout=60s
+  answer:
+  - -lock-timeout=60s
 - id: mc-parallelism-rate-limit
   type: multiple_choice
   prompt: A provider API is rate-limiting requests. Which flag reduces concurrency?
@@ -394,7 +437,8 @@ cards:
   - -refresh=false
   - -compact-warnings
   - -parallelism=2
-  answer: -parallelism=2
+  answer:
+  - -parallelism=2
 - id: mc-target-when
   type: multiple_choice
   prompt: When is -target appropriate?
@@ -403,7 +447,8 @@ cards:
   - Routine deployments
   - Every CI run
   - Formatting code
-  answer: Recovering from errors
+  answer:
+  - Recovering from errors
 - id: mc-target-module
   type: multiple_choice
   prompt: Which -target value selects every resource in the module named network?
@@ -412,7 +457,8 @@ cards:
   - module.network
   - modules/network
   - module/network
-  answer: module.network
+  answer:
+  - module.network
 - id: mc-replace-over-taint
   type: multiple_choice
   prompt: Which approach is recommended instead of terraform taint?
@@ -421,7 +467,8 @@ cards:
   - terraform state rm
   - The -replace option
   - -refresh=false
-  answer: The -replace option
+  answer:
+  - The -replace option
 - id: mc-replace-rebuild
   type: multiple_choice
   prompt: A VM is degraded but its configuration is unchanged. How do you rebuild it?
@@ -430,7 +477,8 @@ cards:
   - terraform state rm aws_instance.web
   - terraform validate
   - terraform apply -replace=aws_instance.web
-  answer: terraform apply -replace=aws_instance.web
+  answer:
+  - terraform apply -replace=aws_instance.web
 - id: mc-var-precedence
   type: multiple_choice
   prompt: region is set in TF_VAR_region, terraform.tfvars, and a -var flag. Which value is used?
@@ -439,7 +487,8 @@ cards:
   - terraform.tfvars
   - TF_VAR_region
   - The variable default
-  answer: The -var flag
+  answer:
+  - The -var flag
 - id: mc-auto-tfvars
   type: multiple_choice
   prompt: Which file does Terraform load automatically?
@@ -448,7 +497,8 @@ cards:
   - prod.auto.tfvars
   - vars.tfvars
   - terraform.tfvars.prod
-  answer: prod.auto.tfvars
+  answer:
+  - prod.auto.tfvars
 - id: mc-var-file-repeat
   type: multiple_choice
   prompt: Two -var-file flags set the same variable. Which value wins?
@@ -457,7 +507,8 @@ cards:
   - An error occurs
   - The last one
   - The default
-  answer: The last one
+  answer:
+  - The last one
 - id: mc-var-prompt
   type: multiple_choice
   prompt: A required variable has no value and input is enabled. What does plan do?
@@ -466,7 +517,8 @@ cards:
   - Skips the resource
   - Uses an empty string
   - Prompts for it
-  answer: Prompts for it
+  answer:
+  - Prompts for it
 - id: mc-input-false
   type: multiple_choice
   prompt: In CI, a missing variable should fail instead of prompting. Which flag?
@@ -475,7 +527,8 @@ cards:
   - -auto-approve
   - -lock=false
   - -compact-warnings
-  answer: -input=false
+  answer:
+  - -input=false
 - id: mc-apply-approval
   type: multiple_choice
   prompt: Which response confirms an interactive terraform apply?
@@ -484,7 +537,8 @@ cards:
   - 'yes'
   - ok
   - approve
-  answer: 'yes'
+  answer:
+  - 'yes'
 - id: mc-apply-saved-noprompt
   type: multiple_choice
   prompt: What happens when you run terraform apply tfplan?
@@ -493,7 +547,8 @@ cards:
   - Creates a new plan
   - Applies without prompting
   - Requires -auto-approve
-  answer: Applies without prompting
+  answer:
+  - Applies without prompting
 - id: mc-apply-partial
   type: multiple_choice
   prompt: Apply creates 3 of 5 resources, then hits an error. What does Terraform do?
@@ -502,7 +557,8 @@ cards:
   - Deletes the state file
   - Marks all 5 tainted
   - Keeps the 3 in state
-  answer: Keeps the 3 in state
+  answer:
+  - Keeps the 3 in state
 - id: mc-provisioner-taint
   type: multiple_choice
   prompt: A creation-time provisioner fails. How is the resource marked?
@@ -511,7 +567,8 @@ cards:
   - Deposed
   - Orphaned
   - Moved
-  answer: Tainted
+  answer:
+  - Tainted
 - id: mc-apply-order
   type: multiple_choice
   prompt: A subnet references a VPC's id. In what order does apply create them?
@@ -520,7 +577,8 @@ cards:
   - VPC then subnet
   - Both at once
   - Alphabetical order
-  answer: VPC then subnet
+  answer:
+  - VPC then subnet
 - id: mc-destroy-order
   type: multiple_choice
   prompt: The same VPC and subnet are destroyed. Which is deleted first?
@@ -529,7 +587,8 @@ cards:
   - Both at once
   - The subnet
   - Alphabetical order
-  answer: The subnet
+  answer:
+  - The subnet
 - id: mc-destroy-preview
   type: multiple_choice
   prompt: How do you preview a full destroy without changing anything?
@@ -538,7 +597,8 @@ cards:
   - terraform show -destroy
   - terraform validate -destroy
   - terraform plan -destroy
-  answer: terraform plan -destroy
+  answer:
+  - terraform plan -destroy
 - id: mc-prevent-destroy
   type: multiple_choice
   prompt: Which lifecycle setting makes any destroy plan for a critical database fail?
@@ -547,7 +607,8 @@ cards:
   - create_before_destroy
   - ignore_changes
   - replace_triggered_by
-  answer: prevent_destroy
+  answer:
+  - prevent_destroy
 - id: mc-prevent-destroy-removed
   type: multiple_choice
   prompt: A resource with prevent_destroy = true has its whole block deleted. What happens on apply?
@@ -556,7 +617,8 @@ cards:
   - It is destroyed
   - It stays in state
   - It becomes read-only
-  answer: It is destroyed
+  answer:
+  - It is destroyed
 - id: mc-destroy-one
   type: multiple_choice
   prompt: How do you destroy only aws_instance.web?
@@ -565,7 +627,8 @@ cards:
   - terraform apply -replace=aws_instance.web
   - terraform destroy -target=aws_instance.web
   - terraform taint aws_instance.web
-  answer: terraform destroy -target=aws_instance.web
+  answer:
+  - terraform destroy -target=aws_instance.web
 - id: mc-default-replace-order
   type: multiple_choice
   prompt: Without lifecycle settings, how does Terraform replace a resource?
@@ -574,7 +637,8 @@ cards:
   - Update in place
   - Create in parallel
   - Destroy, then create
-  answer: Destroy, then create
+  answer:
+  - Destroy, then create
 - id: mc-fmt-ci-gate
   type: multiple_choice
   prompt: A monorepo needs a CI style gate across all directories. Which command?
@@ -583,7 +647,8 @@ cards:
   - terraform validate -recursive
   - terraform fmt -diff
   - terraform fmt -write=true
-  answer: terraform fmt -check -recursive
+  answer:
+  - terraform fmt -check -recursive
 - id: mc-fmt-changes
   type: multiple_choice
   prompt: What does terraform fmt change?
@@ -592,7 +657,8 @@ cards:
   - Whitespace and alignment
   - Provider versions
   - Variable values
-  answer: Whitespace and alignment
+  answer:
+  - Whitespace and alignment
 - id: mc-fmt-diff
   type: multiple_choice
   prompt: You want to see formatting changes as a diff. Which fmt flag?
@@ -601,7 +667,8 @@ cards:
   - -check
   - -diff
   - -recursive
-  answer: -diff
+  answer:
+  - -diff
 - id: mc-fmt-default-scope
   type: multiple_choice
   prompt: By default, which files does terraform fmt process?
@@ -610,7 +677,8 @@ cards:
   - Only main.tf
   - Installed modules
   - Current directory only
-  answer: Current directory only
+  answer:
+  - Current directory only
 - id: mc-fmt-indent
   type: multiple_choice
   prompt: What indentation does canonical Terraform style use?
@@ -619,7 +687,8 @@ cards:
   - Four spaces
   - One tab
   - Eight spaces
-  answer: Two spaces
+  answer:
+  - Two spaces
 - id: mc-style-names
   type: multiple_choice
   prompt: Which resource name follows the Terraform style guide?
@@ -628,7 +697,8 @@ cards:
   - web_server
   - web-server
   - _web_server
-  answer: web_server
+  answer:
+  - web_server
 - id: mc-style-terraform-file
   type: multiple_choice
   prompt: Where does the style guide place the terraform block with required_providers?
@@ -637,7 +707,8 @@ cards:
   - variables.tf
   - terraform.tf
   - locals.tf
-  answer: terraform.tf
+  answer:
+  - terraform.tf
 - id: mc-graph-command
   type: multiple_choice
   prompt: You need a visual of resource dependencies. Which command?
@@ -646,7 +717,8 @@ cards:
   - terraform providers
   - terraform state list
   - terraform graph
-  answer: terraform graph
+  answer:
+  - terraform graph
 - id: mc-graph-format
   type: multiple_choice
   prompt: What format does terraform graph output?
@@ -655,7 +727,8 @@ cards:
   - JSON
   - YAML
   - SVG
-  answer: DOT
+  answer:
+  - DOT
 - id: mc-depends-on-hidden
   type: multiple_choice
   prompt: An app must wait for an IAM policy it never references. What do you add?
@@ -664,7 +737,8 @@ cards:
   - depends_on
   - provider
   - for_each
-  answer: depends_on
+  answer:
+  - depends_on
 - id: mc-cycle
   type: multiple_choice
   prompt: Two resources reference each other's attributes. What happens at plan?
@@ -673,7 +747,8 @@ cards:
   - Random order
   - Cycle error
   - Implicit depends_on
-  answer: Cycle error
+  answer:
+  - Cycle error
 - id: mc-refresh-false-risk
   type: multiple_choice
   prompt: What is a risk of running plan with -refresh=false?
@@ -682,7 +757,8 @@ cards:
   - Unlocked state
   - Skipped validation
   - Missing drift
-  answer: Missing drift
+  answer:
+  - Missing drift
 - id: mc-refresh-only-scenario
   type: multiple_choice
   prompt: Someone changed a tag in the console. You want state to match without changing infrastructure. Which command?
@@ -691,7 +767,8 @@ cards:
   - terraform apply -refresh=false
   - terraform validate
   - terraform fmt
-  answer: terraform apply -refresh-only
+  answer:
+  - terraform apply -refresh-only
 - id: mc-plan-modes-not
   type: multiple_choice
   prompt: Which is NOT a Terraform planning mode?
@@ -700,7 +777,8 @@ cards:
   - Import-only
   - Destroy
   - Refresh-only
-  answer: Import-only
+  answer:
+  - Import-only
 - id: mc-tf-in-automation
   type: multiple_choice
   prompt: Which environment variable adjusts Terraform's output for CI pipelines?
@@ -709,7 +787,8 @@ cards:
   - TF_DATA_DIR
   - TF_IN_AUTOMATION
   - TF_VAR_ci
-  answer: TF_IN_AUTOMATION
+  answer:
+  - TF_IN_AUTOMATION
 - id: mc-tf-cli-args-plan
   type: multiple_choice
   prompt: Every CI plan should get -lock-timeout=30s without editing scripts. Which variable?
@@ -718,7 +797,8 @@ cards:
   - TF_PLAN_ARGS
   - TF_CLI_CONFIG_FILE
   - TF_CLI_ARGS_plan
-  answer: TF_CLI_ARGS_plan
+  answer:
+  - TF_CLI_ARGS_plan
 - id: mc-chdir
   type: multiple_choice
   prompt: How do you run plan against ./envs/prod without changing directory?
@@ -727,7 +807,8 @@ cards:
   - terraform plan -dir=envs/prod
   - terraform -path=envs/prod plan
   - terraform plan -cd envs/prod
-  answer: terraform -chdir=envs/prod plan
+  answer:
+  - terraform -chdir=envs/prod plan
 - id: mc-output-raw
   type: multiple_choice
   prompt: A shell script needs a string output without quotes. Which command?
@@ -736,7 +817,8 @@ cards:
   - terraform output -raw NAME
   - terraform show -raw
   - terraform console -raw
-  answer: terraform output -raw NAME
+  answer:
+  - terraform output -raw NAME
 - id: mc-console
   type: multiple_choice
   prompt: You want to try a cidrsubnet expression interactively. Which command?
@@ -745,7 +827,8 @@ cards:
   - terraform repl
   - terraform console
   - terraform eval
-  answer: terraform console
+  answer:
+  - terraform console
 - id: mc-test-command
   type: multiple_choice
   prompt: Which command runs .tftest.hcl test files?
@@ -754,30 +837,34 @@ cards:
   - terraform check
   - terraform verify
   - terraform test
-  answer: terraform test
+  answer:
+  - terraform test
 - id: tf-tf-fmt-writes
   type: multiple_choice
   prompt: 'True or false: terraform fmt rewrites files in place by default.'
   options:
   - 'True'
   - 'False'
-  answer: 'True'
+  answer:
+  - 'True'
 - id: tf-tf-validate-remote
   type: multiple_choice
   prompt: 'True or false: terraform validate checks that remote resources exist.'
   options:
   - 'True'
   - 'False'
-  answer: 'False'
+  answer:
+  - 'False'
 - id: tf-tf-destroy-alias
   type: multiple_choice
   prompt: 'True or false: terraform destroy is equivalent to terraform apply -destroy.'
   options:
   - 'True'
   - 'False'
-  answer: 'True'
+  answer:
+  - 'True'
 - id: tf-ma-init-does
-  type: multiple_choice_multiple_answer
+  type: multiple_choice
   prompt: What does terraform init do? (Choose three.)
   options:
   - Formats configuration files
@@ -790,7 +877,7 @@ cards:
   - Initializes the backend
   - Downloads referenced modules
 - id: tf-ma-replace-causes
-  type: multiple_choice_multiple_answer
+  type: multiple_choice
   prompt: Which can cause Terraform to replace a resource? (Choose three.)
   options:
   - Running apply with -replace

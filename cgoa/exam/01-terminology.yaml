@@ -7,7 +7,8 @@ cards:
       - It is instantaneous
       - It is scheduled nightly
       - It runs once per commit
-    answer: It keeps happening
+    answer:
+      - It keeps happening
 
   - id: ex-term-declarative-def
     type: multiple_choice
@@ -17,7 +18,8 @@ cards:
       - Desired state without procedures
       - A record of applied commands
       - A backup of runtime data
-    answer: Desired state without procedures
+    answer:
+      - Desired state without procedures
 
   - id: ex-term-declarative-separation
     type: multiple_choice
@@ -27,7 +29,8 @@ cards:
       - The state store
       - The implementation
       - The feedback loop
-    answer: The implementation
+    answer:
+      - The implementation
 
   - id: ex-term-imperative-example
     type: multiple_choice
@@ -37,7 +40,8 @@ cards:
       - A Helm values file
       - A Kustomize overlay
       - A step-by-step script
-    answer: A step-by-step script
+    answer:
+      - A step-by-step script
 
   - id: ex-term-desired-state-def
     type: multiple_choice
@@ -47,7 +51,8 @@ cards:
       - Back up all data
       - Mirror live state
       - Record build commands
-    answer: Recreate a system
+    answer:
+      - Recreate a system
 
   - id: ex-term-desired-state-excludes
     type: multiple_choice
@@ -57,7 +62,8 @@ cards:
       - Database contents
       - Recovery tool config
       - Application settings
-    answer: Database contents
+    answer:
+      - Database contents
 
   - id: ex-term-desired-state-includes
     type: multiple_choice
@@ -67,7 +73,8 @@ cards:
       - Cached query result sets
       - Data access credentials
       - Transaction logs
-    answer: Data access credentials
+    answer:
+      - Data access credentials
 
   - id: ex-term-drift-def
     type: multiple_choice
@@ -77,7 +84,8 @@ cards:
       - A sync succeeds
       - An agent polls Git
       - Actual state moves from desired
-    answer: Actual state moves from desired
+    answer:
+      - Actual state moves from desired
 
   - id: ex-term-drift-cause
     type: multiple_choice
@@ -87,7 +95,8 @@ cards:
       - Committing a manifest
       - Running reconciliation
       - Pulling from Git
-    answer: Editing a live resource
+    answer:
+      - Editing a live resource
 
   - id: ex-term-reconciliation-def
     type: multiple_choice
@@ -97,7 +106,8 @@ cards:
       - Actual matches desired
       - Pull requests merge
       - Secrets stay encrypted
-    answer: Actual matches desired
+    answer:
+      - Actual matches desired
 
   - id: ex-term-reconciliation-trigger
     type: multiple_choice
@@ -107,7 +117,8 @@ cards:
       - A change ticket
       - Divergence
       - An image build
-    answer: Divergence
+    answer:
+      - Divergence
 
   - id: ex-term-reconciliation-divergences
     type: multiple_choice
@@ -117,7 +128,8 @@ cards:
       - Image size
       - Log volume
       - Deviation
-    answer: Deviation
+    answer:
+      - Deviation
 
   - id: ex-term-software-system-parts
     type: multiple_choice
@@ -127,7 +139,8 @@ cards:
       - Source code
       - The CI pipeline
       - The observability stack
-    answer: Access policies
+    answer:
+      - Access policies
 
   - id: ex-term-state-store-requirements
     type: multiple_choice
@@ -137,7 +150,8 @@ cards:
       - Auditing
       - Load balancing
       - Log aggregation
-    answer: Auditing
+    answer:
+      - Auditing
 
   - id: ex-term-git-status
     type: multiple_choice
@@ -147,7 +161,8 @@ cards:
       - Forbidden
       - Canonical but optional
       - Sufficient alone
-    answer: Canonical but optional
+    answer:
+      - Canonical but optional
 
   - id: ex-term-feedback-def
     type: multiple_choice
@@ -157,7 +172,8 @@ cards:
       - Review comments
       - Approvals logged by reviewers
       - Effects of previous attempts
-    answer: Effects of previous attempts
+    answer:
+      - Effects of previous attempts
 
   - id: ex-term-feedback-response
     type: multiple_choice
@@ -167,7 +183,8 @@ cards:
       - Delete the state store
       - Disable reconciliation
       - Rewrite Git history
-    answer: Alert operators
+    answer:
+      - Alert operators
 
   - id: ex-term-rollback-def
     type: multiple_choice
@@ -177,7 +194,8 @@ cards:
       - Restore a prior desired version
       - Restore a disk snapshot
       - Delete the namespace
-    answer: Restore a prior desired version
+    answer:
+      - Restore a prior desired version
 
   - id: ex-term-rollback-mechanism
     type: multiple_choice
@@ -187,7 +205,8 @@ cards:
       - git gc
       - git revert
       - git remote
-    answer: git revert
+    answer:
+      - git revert
 
   - id: ex-term-exam-label-drift
     type: multiple_choice
@@ -197,7 +216,8 @@ cards:
       - Reconciliation
       - Continuous
       - Drift
-    answer: Drift
+    answer:
+      - Drift
 
   - id: ex-term-exam-label-system
     type: multiple_choice
@@ -207,7 +227,8 @@ cards:
       - State Store
       - Desired State
       - Declarative Description
-    answer: Software System
+    answer:
+      - Software System
 
   - id: ex-term-not-in-system
     type: multiple_choice
@@ -217,7 +238,8 @@ cards:
       - The CI pipeline
       - Management agents
       - Access policies
-    answer: The CI pipeline
+    answer:
+      - The CI pipeline
 
   - id: ex-term-continuous-poll
     type: multiple_choice
@@ -227,7 +249,8 @@ cards:
       - It must be instantaneous
       - It is continuous
       - It needs a webhook
-    answer: It is continuous
+    answer:
+      - It is continuous
 
   - id: ex-term-continuous-not-implied
     type: multiple_choice
@@ -237,7 +260,8 @@ cards:
       - Repeated
       - Recurring
       - Instantaneous
-    answer: Instantaneous
+    answer:
+      - Instantaneous
 
   - id: ex-term-continuous-argocd-default
     type: multiple_choice
@@ -247,7 +271,8 @@ cards:
       - 30 seconds
       - 10 minutes
       - 1 hour
-    answer: 3 minutes
+    answer:
+      - 3 minutes
 
   - id: ex-term-continuous-flux-field
     type: multiple_choice
@@ -257,7 +282,8 @@ cards:
       - spec.interval
       - spec.cron
       - spec.period
-    answer: spec.interval
+    answer:
+      - spec.interval
 
   - id: ex-term-continuous-oneshot
     type: multiple_choice
@@ -267,7 +293,8 @@ cards:
       - Version history
       - Continuous reconciliation
       - A versioned manifest repository
-    answer: Continuous reconciliation
+    answer:
+      - Continuous reconciliation
 
   - id: ex-term-continuous-loop-name
     type: multiple_choice
@@ -277,7 +304,8 @@ cards:
       - Pipeline stage
       - Batch job
       - Control loop
-    answer: Control loop
+    answer:
+      - Control loop
 
   - id: ex-term-continuous-level
     type: multiple_choice
@@ -287,7 +315,8 @@ cards:
       - Edge-triggered
       - Event-sourced
       - Cron-driven
-    answer: Level-triggered
+    answer:
+      - Level-triggered
 
   - id: ex-term-imperative-kubectl
     type: multiple_choice
@@ -297,7 +326,8 @@ cards:
       - kubectl scale
       - kubectl diff
       - kubectl explain
-    answer: kubectl scale
+    answer:
+      - kubectl scale
 
   - id: ex-term-declarative-terraform
     type: multiple_choice
@@ -307,7 +337,8 @@ cards:
       - Procedural
       - Declarative
       - Event-driven
-    answer: Declarative
+    answer:
+      - Declarative
 
   - id: ex-term-declarative-principle
     type: multiple_choice
@@ -317,7 +348,8 @@ cards:
       - Pulled Automatically
       - Continuously Reconciled
       - Declarative
-    answer: Declarative
+    answer:
+      - Declarative
 
   - id: ex-term-implementation-example
     type: multiple_choice
@@ -327,7 +359,8 @@ cards:
       - A replica count
       - An image reference
       - A port number
-    answer: An API call
+    answer:
+      - An API call
 
   - id: ex-term-idempotent
     type: multiple_choice
@@ -337,7 +370,8 @@ cards:
       - Idempotence
       - Atomicity
       - Elasticity
-    answer: Idempotence
+    answer:
+      - Idempotence
 
   - id: ex-term-declarative-omits
     type: multiple_choice
@@ -347,7 +381,8 @@ cards:
       - The target end state itself
       - Procedures to reach the state
       - Configuration values
-    answer: Procedures to reach the state
+    answer:
+      - Procedures to reach the state
 
   - id: ex-term-desired-indistinguishable
     type: multiple_choice
@@ -357,7 +392,8 @@ cards:
       - Identical including runtime data
       - Independently versioned
       - Behaviourally indistinguishable
-    answer: Behaviourally indistinguishable
+    answer:
+      - Behaviourally indistinguishable
 
   - id: ex-term-desired-recovery
     type: multiple_choice
@@ -367,7 +403,8 @@ cards:
       - Rows in the orders table
       - Uploaded user files
       - Queued messages
-    answer: Backup tool configuration
+    answer:
+      - Backup tool configuration
 
   - id: ex-term-desired-not-pods
     type: multiple_choice
@@ -377,7 +414,8 @@ cards:
       - Generated pod names
       - Container image
       - Resource limits
-    answer: Generated pod names
+    answer:
+      - Generated pod names
 
   - id: ex-term-argocd-target
     type: multiple_choice
@@ -387,7 +425,8 @@ cards:
       - Sync state
       - Target state
       - Health state
-    answer: Target state
+    answer:
+      - Target state
 
   - id: ex-term-argocd-live
     type: multiple_choice
@@ -397,7 +436,8 @@ cards:
       - Desired state
       - Rendered state
       - Live state
-    answer: Live state
+    answer:
+      - Live state
 
   - id: ex-term-desired-secrets
     type: multiple_choice
@@ -407,7 +447,8 @@ cards:
       - Plain Secret YAML
       - Hardcoded env vars
       - Image labels
-    answer: Sealed Secrets
+    answer:
+      - Sealed Secrets
 
   - id: ex-term-k8s-spec
     type: multiple_choice
@@ -417,7 +458,8 @@ cards:
       - spec
       - metadata.uid
       - kind
-    answer: spec
+    answer:
+      - spec
 
   - id: ex-term-k8s-status
     type: multiple_choice
@@ -427,7 +469,8 @@ cards:
       - data
       - status
       - apiVersion
-    answer: status
+    answer:
+      - status
 
   - id: ex-term-generation
     type: multiple_choice
@@ -437,7 +480,8 @@ cards:
       - metadata.uid
       - spec.replicas
       - metadata.generation
-    answer: metadata.generation
+    answer:
+      - metadata.generation
 
   - id: ex-term-observed-generation
     type: multiple_choice
@@ -447,7 +491,8 @@ cards:
       - metadata.resourceVersion
       - status.conditions
       - spec.paused
-    answer: status.observedGeneration
+    answer:
+      - status.observedGeneration
 
   - id: ex-term-drift-outofsync
     type: multiple_choice
@@ -457,7 +502,8 @@ cards:
       - OutOfSync
       - Progressing
       - Suspended
-    answer: OutOfSync
+    answer:
+      - OutOfSync
 
   - id: ex-term-drift-selfheal
     type: multiple_choice
@@ -467,7 +513,8 @@ cards:
       - allowEmpty
       - selfHeal
       - Replace
-    answer: selfHeal
+    answer:
+      - selfHeal
 
   - id: ex-term-drift-hpa
     type: multiple_choice
@@ -477,7 +524,8 @@ cards:
       - revisionHistoryLimit
       - destination
       - ignoreDifferences
-    answer: ignoreDifferences
+    answer:
+      - ignoreDifferences
 
   - id: ex-term-drift-terraform
     type: multiple_choice
@@ -487,7 +535,8 @@ cards:
       - terraform apply
       - terraform init
       - terraform fmt
-    answer: terraform plan
+    answer:
+      - terraform plan
 
   - id: ex-term-drift-snowflake
     type: multiple_choice
@@ -497,7 +546,8 @@ cards:
       - Snowflake server
       - Phoenix server
       - Immutable server
-    answer: Snowflake server
+    answer:
+      - Snowflake server
 
   - id: ex-term-drift-not-cause
     type: multiple_choice
@@ -507,7 +557,8 @@ cards:
       - A console click change
       - Merging a reviewed commit
       - kubectl rollout undo
-    answer: Merging a reviewed commit
+    answer:
+      - Merging a reviewed commit
 
   - id: ex-term-drift-in-progress
     type: multiple_choice
@@ -517,7 +568,8 @@ cards:
       - Only if caused manually
       - Only in production
       - Yes, drift includes this
-    answer: Yes, drift includes this
+    answer:
+      - Yes, drift includes this
 
   - id: ex-term-drift-compare
     type: multiple_choice
@@ -527,7 +579,8 @@ cards:
       - Pod logs
       - CI output
       - Image registry
-    answer: Desired state
+    answer:
+      - Desired state
 
   - id: ex-term-drift-unknown
     type: multiple_choice
@@ -537,7 +590,8 @@ cards:
       - Unknown
       - Degraded
       - Missing
-    answer: Unknown
+    answer:
+      - Unknown
 
   - id: ex-term-flux-reconcile-cmd
     type: multiple_choice
@@ -547,7 +601,8 @@ cards:
       - flux apply
       - flux reconcile
       - flux refresh
-    answer: flux reconcile
+    answer:
+      - flux reconcile
 
   - id: ex-term-argocd-sync-def
     type: multiple_choice
@@ -557,7 +612,8 @@ cards:
       - Pulling images
       - Merging a pull request
       - Moving an app to its target state
-    answer: Moving an app to its target state
+    answer:
+      - Moving an app to its target state
 
   - id: ex-term-argocd-refresh-def
     type: multiple_choice
@@ -567,7 +623,8 @@ cards:
       - Applies manifests
       - Deletes orphans
       - Applies Git state to the cluster
-    answer: Compares Git with live state
+    answer:
+      - Compares Git with live state
 
   - id: ex-term-argocd-controller
     type: multiple_choice
@@ -577,7 +634,8 @@ cards:
       - Application controller
       - API server
       - Repository server cache
-    answer: Application controller
+    answer:
+      - Application controller
 
   - id: ex-term-flux-kustomize-controller
     type: multiple_choice
@@ -587,7 +645,8 @@ cards:
       - helm-controller
       - kustomize-controller
       - image-reflector-controller
-    answer: kustomize-controller
+    answer:
+      - kustomize-controller
 
   - id: ex-term-reconciliation-intentional
     type: multiple_choice
@@ -597,7 +656,8 @@ cards:
       - A nightly cron job
       - A scheduled weekly sync window
       - Divergence from the new desired state
-    answer: Divergence from the new desired state
+    answer:
+      - Divergence from the new desired state
 
   - id: ex-term-prune
     type: multiple_choice
@@ -607,7 +667,8 @@ cards:
       - selfHeal
       - allowEmpty
       - Validate=false
-    answer: prune
+    answer:
+      - prune
 
   - id: ex-term-flux-suspend
     type: multiple_choice
@@ -617,7 +678,8 @@ cards:
       - flux suspend
       - flux pause
       - flux disable
-    answer: flux suspend
+    answer:
+      - flux suspend
 
   - id: ex-term-flux-wait
     type: multiple_choice
@@ -627,7 +689,8 @@ cards:
       - force
       - wait
       - suspend
-    answer: wait
+    answer:
+      - wait
 
   - id: ex-term-flux-retry
     type: multiple_choice
@@ -637,7 +700,8 @@ cards:
       - reconcileTimeout
       - backoff
       - retryInterval
-    answer: retryInterval
+    answer:
+      - retryInterval
 
   - id: ex-term-reconciliation-basis
     type: multiple_choice
@@ -647,7 +711,8 @@ cards:
       - Ticket priority
       - Commit authorship
       - Who approved the last merge
-    answer: Feedback and prior attempts
+    answer:
+      - Feedback and prior attempts
 
   - id: ex-term-operator
     type: multiple_choice
@@ -657,7 +722,8 @@ cards:
       - Operator
       - Sidecar
       - Init container
-    answer: Operator
+    answer:
+      - Operator
 
   - id: ex-term-ssa
     type: multiple_choice
@@ -667,7 +733,8 @@ cards:
       - kubectl create
       - Server-side apply
       - kubectl replace
-    answer: Server-side apply
+    answer:
+      - Server-side apply
 
   - id: ex-term-runtime-consists
     type: multiple_choice
@@ -677,7 +744,8 @@ cards:
       - Developer laptops and IDEs
       - Developer laptops
       - Resources under management
-    answer: Resources under management
+    answer:
+      - Resources under management
 
   - id: ex-term-agents-role
     type: multiple_choice
@@ -687,7 +755,8 @@ cards:
       - State stores
       - Access policies
       - CI systems
-    answer: Management agents
+    answer:
+      - Management agents
 
   - id: ex-term-policy-scope
     type: multiple_choice
@@ -697,7 +766,8 @@ cards:
       - Repositories, deployments, runtimes
       - Only container image tags
       - Only container images
-    answer: Repositories, deployments, runtimes
+    answer:
+      - Repositories, deployments, runtimes
 
   - id: ex-term-runtime-count
     type: multiple_choice
@@ -707,7 +777,8 @@ cards:
       - At most two
       - One or more
       - Zero or one
-    answer: One or more
+    answer:
+      - One or more
 
   - id: ex-term-argocd-app-kind
     type: multiple_choice
@@ -717,7 +788,8 @@ cards:
       - Kustomization
       - HelmRelease
       - Application
-    answer: Application
+    answer:
+      - Application
 
   - id: ex-term-appproject
     type: multiple_choice
@@ -727,7 +799,8 @@ cards:
       - Application
       - ConfigMap
       - ClusterRole
-    answer: AppProject
+    answer:
+      - AppProject
 
   - id: ex-term-state-store-def
     type: multiple_choice
@@ -737,7 +810,8 @@ cards:
       - State store
       - Management agent
       - Container runtime
-    answer: State store
+    answer:
+      - State store
 
   - id: ex-term-state-store-oci
     type: multiple_choice
@@ -747,7 +821,8 @@ cards:
       - HelmRelease
       - OCIRepository
       - Kustomization
-    answer: OCIRepository
+    answer:
+      - OCIRepository
 
   - id: ex-term-state-store-bucket
     type: multiple_choice
@@ -757,7 +832,8 @@ cards:
       - GitRepository
       - HelmRelease
       - Bucket
-    answer: Bucket
+    answer:
+      - Bucket
 
   - id: ex-term-state-store-helmrepo
     type: multiple_choice
@@ -767,7 +843,8 @@ cards:
       - HelmRelease
       - Kustomization
       - GitRepository
-    answer: HelmRepository
+    answer:
+      - HelmRepository
 
   - id: ex-term-state-store-alternative
     type: multiple_choice
@@ -777,7 +854,8 @@ cards:
       - Any that meet the criteria
       - Only Subversion
       - None, Git is required
-    answer: Any that meet the criteria
+    answer:
+      - Any that meet the criteria
 
   - id: ex-term-state-store-unsuitable
     type: multiple_choice
@@ -787,7 +865,8 @@ cards:
       - An OCI registry
       - A mutable shared folder
       - A versioned object bucket
-    answer: A mutable shared folder
+    answer:
+      - A mutable shared folder
 
   - id: ex-term-branch-protection
     type: multiple_choice
@@ -797,7 +876,8 @@ cards:
       - Shallow clones
       - Submodules
       - Branch protection
-    answer: Branch protection
+    answer:
+      - Branch protection
 
   - id: ex-term-force-push
     type: multiple_choice
@@ -807,7 +887,8 @@ cards:
       - Reverting a commit with git revert
       - Merging a pull request
       - Tagging a release
-    answer: Force-pushing rewritten history
+    answer:
+      - Force-pushing rewritten history
 
   - id: ex-term-flux-verify
     type: multiple_choice
@@ -817,7 +898,8 @@ cards:
       - verify
       - ref
       - ignore
-    answer: verify
+    answer:
+      - verify
 
   - id: ex-term-audit-trail
     type: multiple_choice
@@ -827,7 +909,8 @@ cards:
       - Pod logs
       - Commit history
       - Node labels
-    answer: Commit history
+    answer:
+      - Commit history
 
   - id: ex-term-commit-sha
     type: multiple_choice
@@ -837,7 +920,8 @@ cards:
       - Tag name
       - Repository URL
       - Commit SHA
-    answer: Commit SHA
+    answer:
+      - Commit SHA
 
   - id: ex-term-name-origin
     type: multiple_choice
@@ -847,7 +931,8 @@ cards:
       - The GitHub company
       - Git hooks
       - Gitea
-    answer: The Git state store
+    answer:
+      - The Git state store
 
   - id: ex-term-audit-scenario
     type: multiple_choice
@@ -857,7 +942,8 @@ cards:
       - State store version history
       - Node metrics
       - Image cache
-    answer: State store version history
+    answer:
+      - State store version history
 
   - id: ex-term-monorepo
     type: multiple_choice
@@ -867,7 +953,8 @@ cards:
       - Fork
       - Monorepo
       - Submodule
-    answer: Monorepo
+    answer:
+      - Monorepo
 
   - id: ex-term-merge-request
     type: multiple_choice
@@ -877,7 +964,8 @@ cards:
       - Change list
       - Push request
       - Merge request
-    answer: Merge request
+    answer:
+      - Merge request
 
   - id: ex-term-multi-source
     type: multiple_choice
@@ -887,7 +975,8 @@ cards:
       - destinations
       - sourceRepos
       - targets
-    answer: sources
+    answer:
+      - sources
 
   - id: ex-term-control-theory
     type: multiple_choice
@@ -897,7 +986,8 @@ cards:
       - Control theory
       - Queueing theory
       - Graph theory
-    answer: Control theory
+    answer:
+      - Control theory
 
   - id: ex-term-closed-loop
     type: multiple_choice
@@ -907,7 +997,8 @@ cards:
       - Infinite loop
       - Closed loop
       - Event loop
-    answer: Closed loop
+    answer:
+      - Closed loop
 
   - id: ex-term-open-loop
     type: multiple_choice
@@ -917,7 +1008,8 @@ cards:
       - Flux reconciliation
       - A Kubernetes controller
       - A fire-and-forget deploy script
-    answer: A fire-and-forget deploy script
+    answer:
+      - A fire-and-forget deploy script
 
   - id: ex-term-feedback-actions
     type: multiple_choice
@@ -927,7 +1019,8 @@ cards:
       - Rewriting history
       - Disabling RBAC
       - Deleting logs
-    answer: Automatic rollback
+    answer:
+      - Automatic rollback
 
   - id: ex-term-degraded
     type: multiple_choice
@@ -937,7 +1030,8 @@ cards:
       - Degraded
       - Suspended
       - OutOfSync
-    answer: Degraded
+    answer:
+      - Degraded
 
   - id: ex-term-progressing
     type: multiple_choice
@@ -947,7 +1041,8 @@ cards:
       - Missing
       - Progressing
       - Healthy
-    answer: Progressing
+    answer:
+      - Progressing
 
   - id: ex-term-missing
     type: multiple_choice
@@ -957,7 +1052,8 @@ cards:
       - Degraded
       - Progressing
       - Missing
-    answer: Missing
+    answer:
+      - Missing
 
   - id: ex-term-suspended
     type: multiple_choice
@@ -967,7 +1063,8 @@ cards:
       - Missing
       - Degraded
       - Progressing
-    answer: Suspended
+    answer:
+      - Suspended
 
   - id: ex-term-flux-notif
     type: multiple_choice
@@ -977,7 +1074,8 @@ cards:
       - notification-controller
       - kustomize-controller
       - helm-controller
-    answer: notification-controller
+    answer:
+      - notification-controller
 
   - id: ex-term-flux-ready
     type: multiple_choice
@@ -987,7 +1085,8 @@ cards:
       - Healthy
       - Ready
       - Available
-    answer: Ready
+    answer:
+      - Ready
 
   - id: ex-term-prometheus
     type: multiple_choice
@@ -997,7 +1096,8 @@ cards:
       - Jaeger
       - Vault
       - Prometheus
-    answer: Prometheus
+    answer:
+      - Prometheus
 
   - id: ex-term-lua
     type: multiple_choice
@@ -1007,7 +1107,8 @@ cards:
       - Rego
       - CEL
       - Bash
-    answer: Lua
+    answer:
+      - Lua
 
   - id: ex-term-allowempty
     type: multiple_choice
@@ -1017,7 +1118,8 @@ cards:
       - allowEmpty
       - selfHeal
       - PruneLast
-    answer: allowEmpty
+    answer:
+      - allowEmpty
 
   - id: ex-term-rollback-undo-selfheal
     type: multiple_choice
@@ -1027,7 +1129,8 @@ cards:
       - The app is deleted
       - Argo CD reapplies the Git version
       - Argo CD disables sync
-    answer: Argo CD reapplies the Git version
+    answer:
+      - Argo CD reapplies the Git version
 
   - id: ex-term-rollback-auto-blocked
     type: multiple_choice
@@ -1037,7 +1140,8 @@ cards:
       - The app is Healthy
       - The app has labels
       - Automated sync is enabled
-    answer: Automated sync is enabled
+    answer:
+      - Automated sync is enabled
 
   - id: ex-term-rollback-shared-branch
     type: multiple_choice
@@ -1047,7 +1151,8 @@ cards:
       - git reset --hard
       - git rebase -i
       - git commit --amend
-    answer: git revert
+    answer:
+      - git revert
 
   - id: ex-term-rollback-latest
     type: multiple_choice
@@ -1057,7 +1162,8 @@ cards:
       - It is mutable
       - It is signed
       - It is immutable
-    answer: It is mutable
+    answer:
+      - It is mutable
 
   - id: ex-term-rollback-digest
     type: multiple_choice
@@ -1067,7 +1173,8 @@ cards:
       - Branch name
       - Image digest
       - Chart name
-    answer: Image digest
+    answer:
+      - Image digest
 
   - id: ex-term-rollback-helm
     type: multiple_choice
@@ -1077,7 +1184,8 @@ cards:
       - retry
       - ignore
       - rollback
-    answer: rollback
+    answer:
+      - rollback
 
   - id: ex-term-rollback-history-cmd
     type: multiple_choice
@@ -1087,7 +1195,8 @@ cards:
       - argocd app logs
       - argocd app list
       - argocd app wait
-    answer: argocd app history
+    answer:
+      - argocd app history
 
   - id: ex-term-rollback-converge
     type: multiple_choice
@@ -1097,7 +1206,8 @@ cards:
       - Reconciliation
       - A CI push
       - A node restart
-    answer: Reconciliation
+    answer:
+      - Reconciliation
 
   - id: ex-term-coined
     type: multiple_choice
@@ -1107,7 +1217,8 @@ cards:
       - Red Hat
       - Weaveworks
       - Docker
-    answer: Weaveworks
+    answer:
+      - Weaveworks
 
   - id: ex-term-opengitops
     type: multiple_choice
@@ -1117,7 +1228,8 @@ cards:
       - Flux
       - Tekton
       - OpenGitOps
-    answer: OpenGitOps
+    answer:
+      - OpenGitOps
 
   - id: ex-term-principle-count
     type: multiple_choice
@@ -1127,7 +1239,8 @@ cards:
       - Three
       - Five
       - Six
-    answer: Four
+    answer:
+      - Four
 
   - id: ex-term-pull-agent-location
     type: multiple_choice
@@ -1137,7 +1250,8 @@ cards:
       - Inside the target environment
       - On a developer laptop
       - On the Git server
-    answer: Inside the target environment
+    answer:
+      - Inside the target environment
 
   - id: ex-term-ci-no-creds
     type: multiple_choice
@@ -1147,7 +1261,8 @@ cards:
       - Flux
       - The CI pipeline
       - The reconciliation agent
-    answer: The CI pipeline
+    answer:
+      - The CI pipeline
 
   - id: ex-term-webhook-pull
     type: multiple_choice
@@ -1157,7 +1272,8 @@ cards:
       - Manual deployment
       - Imperative push
       - Pull, triggered by an event
-    answer: Pull, triggered by an event
+    answer:
+      - Pull, triggered by an event
 
   - id: ex-term-iac
     type: multiple_choice
@@ -1167,7 +1283,8 @@ cards:
       - Integration as Code
       - Images as Containers
       - Infrastructure and Config
-    answer: Infrastructure as Code
+    answer:
+      - Infrastructure as Code
 
   - id: ex-term-cac
     type: multiple_choice
@@ -1177,7 +1294,8 @@ cards:
       - Configuration as Code
       - Containers as Code
       - Clusters as Code
-    answer: Configuration as Code
+    answer:
+      - Configuration as Code
 
   - id: ex-term-oci
     type: multiple_choice
@@ -1187,7 +1305,8 @@ cards:
       - Open Container Interface
       - Open Container Initiative
       - Open Cluster Image
-    answer: Open Container Initiative
+    answer:
+      - Open Container Initiative
 
   - id: ex-term-immutable-infra
     type: multiple_choice
@@ -1197,7 +1316,8 @@ cards:
       - Snowflake infrastructure
       - Pet infrastructure
       - Immutable infrastructure
-    answer: Immutable infrastructure
+    answer:
+      - Immutable infrastructure
 
   - id: v2-tf-continuous-instant
     type: multiple_choice
@@ -1205,7 +1325,8 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'False'
+    answer:
+    - 'False'
 
   - id: v2-tf-db-desired
     type: multiple_choice
@@ -1213,7 +1334,8 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'False'
+    answer:
+    - 'False'
 
   - id: v2-tf-revert-rollback
     type: multiple_choice
@@ -1221,7 +1343,8 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'True'
+    answer:
+    - 'True'
 
   - id: v2-tf-drift-manual-only
     type: multiple_choice
@@ -1229,10 +1352,11 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'False'
+    answer:
+    - 'False'
 
   - id: v2-ma-desired-state
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which belong in a cluster's desired state? (Choose three.)
     options:
     - Database rows

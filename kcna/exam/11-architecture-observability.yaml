@@ -7,7 +7,8 @@ cards:
       - "Logs, events, and audits"
       - "Metrics, logs, and traces"
       - "Traces, profiles, and snapshots"
-    answer: "Metrics, logs, and traces"
+    answer:
+      - "Metrics, logs, and traces"
 
   - id: "x-prometheus-pull"
     type: multiple_choice
@@ -17,7 +18,8 @@ cards:
       - "Push from every app"
       - "Read from etcd"
       - "Kubernetes API only"
-    answer: "HTTP scrape"
+    answer:
+      - "HTTP scrape"
 
   - id: "x-promql"
     type: multiple_choice
@@ -27,7 +29,8 @@ cards:
       - "SQL"
       - "LogQL"
       - "JMESPath"
-    answer: "PromQL"
+    answer:
+      - "PromQL"
 
   - id: "x-otel-not-backend"
     type: multiple_choice
@@ -37,7 +40,8 @@ cards:
       - "Not a backend"
       - "Replaces Prometheus storage"
       - "Logs only"
-    answer: "Not a backend"
+    answer:
+      - "Not a backend"
 
   - id: "x-kube-state-metrics"
     type: multiple_choice
@@ -47,7 +51,8 @@ cards:
       - "node-exporter"
       - CoreDNS
       - "kube-state-metrics"
-    answer: "kube-state-metrics"
+    answer:
+      - "kube-state-metrics"
 
   - id: "x-grafana"
     type: multiple_choice
@@ -57,7 +62,8 @@ cards:
       - "Grafana"
       - "Loki"
       - "Fluent Bit"
-    answer: "Grafana"
+    answer:
+      - "Grafana"
 
   - id: "x-jaeger"
     type: multiple_choice
@@ -67,7 +73,8 @@ cards:
       - "Loki"
       - "Prometheus"
       - "Jaeger"
-    answer: "Jaeger"
+    answer:
+      - "Jaeger"
 
   - id: "x-error-budget"
     type: multiple_choice
@@ -77,7 +84,8 @@ cards:
       - "SLA"
       - "Error budget"
       - "Burn rate"
-    answer: "Error budget"
+    answer:
+      - "Error budget"
 
   - id: "x-otel-receivers"
     type: multiple_choice
@@ -87,7 +95,8 @@ cards:
       - "Processors"
       - "Exporters"
       - "Connectors"
-    answer: "Receivers"
+    answer:
+      - "Receivers"
 
   - id: "x-sli"
     type: multiple_choice
@@ -97,7 +106,8 @@ cards:
       - "SLA"
       - "SLI"
       - "Error budget"
-    answer: "SLA"
+    answer:
+      - "SLA"
 
   - id: "x-use"
     type: multiple_choice
@@ -107,7 +117,8 @@ cards:
       - "Four golden signals"
       - "USE"
       - "SLI"
-    answer: "USE"
+    answer:
+      - "USE"
 
   - id: "x-otel-processors"
     type: multiple_choice
@@ -117,7 +128,8 @@ cards:
       - "Exporters"
       - "Connectors"
       - "Processors"
-    answer: "Processors"
+    answer:
+      - "Processors"
 
   - id: "x-otel-exporters"
     type: multiple_choice
@@ -127,7 +139,8 @@ cards:
       - "Receivers"
       - "Processors"
       - "Connectors"
-    answer: "Exporters"
+    answer:
+      - "Exporters"
 
   - id: "x-alert-fatigue"
     type: multiple_choice
@@ -137,7 +150,8 @@ cards:
       - "Alert fatigue"
       - "Alert grouping"
       - "Alert silencing"
-    answer: "Alert fatigue"
+    answer:
+      - "Alert fatigue"
 
   - id: "x-counter-type"
     type: multiple_choice
@@ -147,7 +161,8 @@ cards:
       - "Summary"
       - "Counter"
       - "Histogram"
-    answer: "Counter"
+    answer:
+      - "Counter"
 
   - id: "x-gauge-type"
     type: multiple_choice
@@ -157,7 +172,8 @@ cards:
       - "Counter"
       - "Histogram"
       - "Gauge"
-    answer: "Gauge"
+    answer:
+      - "Gauge"
 
   - id: "x-histogram-type"
     type: multiple_choice
@@ -167,7 +183,8 @@ cards:
       - "Summary"
       - "Counter"
       - "Histogram"
-    answer: "Histogram"
+    answer:
+      - "Histogram"
 
   - id: "x-rate-counter"
     type: multiple_choice
@@ -177,7 +194,8 @@ cards:
       - "sum"
       - "rate"
       - "abs"
-    answer: "rate"
+    answer:
+      - "rate"
 
   - id: "x-histogram-quantile"
     type: multiple_choice
@@ -187,7 +205,8 @@ cards:
       - "avg"
       - "topk"
       - "quantile_over_time"
-    answer: "histogram_quantile"
+    answer:
+      - "histogram_quantile"
 
   - id: "x-up-metric"
     type: multiple_choice
@@ -197,7 +216,8 @@ cards:
       - "up == 0"
       - "target_up < 1"
       - "down == 1"
-    answer: "up == 0"
+    answer:
+      - "up == 0"
 
   - id: "x-pushgateway"
     type: multiple_choice
@@ -207,7 +227,8 @@ cards:
       - "Pushgateway"
       - "kube-state-metrics"
       - "node-exporter"
-    answer: "Pushgateway"
+    answer:
+      - "Pushgateway"
 
   - id: "x-servicemonitor"
     type: multiple_choice
@@ -217,7 +238,8 @@ cards:
       - "AlertmanagerConfig"
       - "ServiceMonitor"
       - "PodDisruptionBudget"
-    answer: "ServiceMonitor"
+    answer:
+      - "ServiceMonitor"
 
   - id: "x-prometheusrule"
     type: multiple_choice
@@ -227,7 +249,8 @@ cards:
       - "PodMonitor"
       - "ServiceMonitor"
       - "PrometheusRule"
-    answer: "PrometheusRule"
+    answer:
+      - "PrometheusRule"
 
   - id: "x-inhibition"
     type: multiple_choice
@@ -237,7 +260,8 @@ cards:
       - "Grouping"
       - "Silence"
       - "Deduplication"
-    answer: "Inhibition"
+    answer:
+      - "Inhibition"
 
   - id: "x-silence"
     type: multiple_choice
@@ -247,7 +271,8 @@ cards:
       - "Throttling"
       - "Silence"
       - "Inhibition"
-    answer: "Silence"
+    answer:
+      - "Silence"
 
   - id: "x-grouping"
     type: multiple_choice
@@ -257,7 +282,8 @@ cards:
       - "Sampling"
       - "Inhibition"
       - "Grouping"
-    answer: "Grouping"
+    answer:
+      - "Grouping"
 
   - id: "x-alert-for"
     type: multiple_choice
@@ -267,7 +293,8 @@ cards:
       - "timeout: 10m"
       - "interval: 10m"
       - "scrape_interval: 10m"
-    answer: "for: 10m"
+    answer:
+      - "for: 10m"
 
   - id: "x-pending-state"
     type: multiple_choice
@@ -277,7 +304,8 @@ cards:
       - "Pending"
       - "Resolved"
       - "Inactive"
-    answer: "Pending"
+    answer:
+      - "Pending"
 
   - id: "x-cardinality"
     type: multiple_choice
@@ -287,7 +315,8 @@ cards:
       - "High cardinality"
       - "Pull model"
       - "Scrape timeout"
-    answer: "High cardinality"
+    answer:
+      - "High cardinality"
 
   - id: "x-remote-write"
     type: multiple_choice
@@ -297,7 +326,8 @@ cards:
       - "recording rules"
       - "remote_write"
       - "Pushgateway"
-    answer: "remote_write"
+    answer:
+      - "remote_write"
 
   - id: "x-thanos"
     type: multiple_choice
@@ -307,7 +337,8 @@ cards:
       - "Fluentd"
       - "Linkerd"
       - "Jaeger"
-    answer: "Thanos"
+    answer:
+      - "Thanos"
 
   - id: "x-retention-default"
     type: multiple_choice
@@ -317,7 +348,8 @@ cards:
       - "30d"
       - "90d"
       - "15d"
-    answer: "15d"
+    answer:
+      - "15d"
 
   - id: "x-scrape-default"
     type: multiple_choice
@@ -327,7 +359,8 @@ cards:
       - "30s"
       - "15s"
       - "1m"
-    answer: "1m"
+    answer:
+      - "1m"
 
   - id: "x-recording-rule"
     type: multiple_choice
@@ -337,7 +370,8 @@ cards:
       - "Alerting rule"
       - "Silence"
       - "Exporter"
-    answer: "Recording rule"
+    answer:
+      - "Recording rule"
 
   - id: "x-loki"
     type: multiple_choice
@@ -347,7 +381,8 @@ cards:
       - "Cortex"
       - "Loki"
       - "Thanos"
-    answer: "Loki"
+    answer:
+      - "Loki"
 
   - id: "x-logql"
     type: multiple_choice
@@ -357,7 +392,8 @@ cards:
       - "LogQL"
       - "TraceQL"
       - "SQL"
-    answer: "LogQL"
+    answer:
+      - "LogQL"
 
   - id: "x-grafana-datasource"
     type: multiple_choice
@@ -367,7 +403,8 @@ cards:
       - "Exporter"
       - "Receiver"
       - "Data source"
-    answer: "Data source"
+    answer:
+      - "Data source"
 
   - id: "x-node-logging-agent"
     type: multiple_choice
@@ -377,7 +414,8 @@ cards:
       - "kubectl logs cron"
       - "App pushes directly"
       - "Sidecar per Pod"
-    answer: "DaemonSet agent"
+    answer:
+      - "DaemonSet agent"
 
   - id: "x-sidecar-logging"
     type: multiple_choice
@@ -387,7 +425,8 @@ cards:
       - "Streaming sidecar container"
       - "Init container"
       - "Higher log level"
-    answer: "Streaming sidecar container"
+    answer:
+      - "Streaming sidecar container"
 
   - id: "x-stdout"
     type: multiple_choice
@@ -397,7 +436,8 @@ cards:
       - "etcd"
       - "stdout and stderr"
       - "A ConfigMap"
-    answer: "stdout and stderr"
+    answer:
+      - "stdout and stderr"
 
   - id: "x-log-rotation"
     type: multiple_choice
@@ -407,7 +447,8 @@ cards:
       - "kube-scheduler"
       - "etcd"
       - "kube-proxy"
-    answer: "kubelet"
+    answer:
+      - "kubelet"
 
   - id: "x-logs-after-delete"
     type: multiple_choice
@@ -417,7 +458,8 @@ cards:
       - "They go to the API server"
       - "They are kept forever"
       - "They are removed"
-    answer: "They are removed"
+    answer:
+      - "They are removed"
 
   - id: "x-fluent-bit"
     type: multiple_choice
@@ -427,7 +469,8 @@ cards:
       - "Loki"
       - "Fluent Bit"
       - "Grafana"
-    answer: "Fluent Bit"
+    answer:
+      - "Fluent Bit"
 
   - id: "x-audit-level-f11"
     type: multiple_choice
@@ -437,7 +480,8 @@ cards:
       - "Metadata"
       - "None"
       - "Request"
-    answer: "Metadata"
+    answer:
+      - "Metadata"
 
   - id: "x-span"
     type: multiple_choice
@@ -447,7 +491,8 @@ cards:
       - "Log line"
       - "Metric"
       - "Event"
-    answer: "Span"
+    answer:
+      - "Span"
 
   - id: "x-traceparent"
     type: multiple_choice
@@ -457,7 +502,8 @@ cards:
       - "authorization"
       - "traceparent"
       - "x-request-id"
-    answer: "traceparent"
+    answer:
+      - "traceparent"
 
   - id: "x-tail-sampling"
     type: multiple_choice
@@ -467,7 +513,8 @@ cards:
       - "Tail-based sampling"
       - "Head-based sampling"
       - "Probabilistic sampling"
-    answer: "Tail-based sampling"
+    answer:
+      - "Tail-based sampling"
 
   - id: "x-head-sampling"
     type: multiple_choice
@@ -477,7 +524,8 @@ cards:
       - "Error sampling"
       - "Adaptive sampling"
       - "Head-based sampling"
-    answer: "Head-based sampling"
+    answer:
+      - "Head-based sampling"
 
   - id: "x-trace-use-case"
     type: multiple_choice
@@ -487,7 +535,8 @@ cards:
       - "Metrics"
       - "Events"
       - "Traces"
-    answer: "Traces"
+    answer:
+      - "Traces"
 
   - id: "x-metrics-use-case"
     type: multiple_choice
@@ -497,7 +546,8 @@ cards:
       - "Logs"
       - "Profiles"
       - "Traces"
-    answer: "Metrics"
+    answer:
+      - "Metrics"
 
   - id: "x-otlp-grpc"
     type: multiple_choice
@@ -507,7 +557,8 @@ cards:
       - "16686"
       - "4317"
       - "9090"
-    answer: "4317"
+    answer:
+      - "4317"
 
   - id: "x-otlp-http"
     type: multiple_choice
@@ -517,7 +568,8 @@ cards:
       - "4318"
       - "4317"
       - "9093"
-    answer: "4318"
+    answer:
+      - "4318"
 
   - id: "x-otel-origin"
     type: multiple_choice
@@ -527,7 +579,8 @@ cards:
       - "Prometheus and Graphite"
       - "OpenTracing and OpenCensus"
       - "Fluentd and Loki"
-    answer: "OpenTracing and OpenCensus"
+    answer:
+      - "OpenTracing and OpenCensus"
 
   - id: "x-otel-gateway"
     type: multiple_choice
@@ -537,7 +590,8 @@ cards:
       - "Alertmanager"
       - "Sidecar Collector"
       - "Pushgateway"
-    answer: "Gateway Collector"
+    answer:
+      - "Gateway Collector"
 
   - id: "x-otel-connectors"
     type: multiple_choice
@@ -547,7 +601,8 @@ cards:
       - "Connector"
       - "Receiver"
       - "Extension"
-    answer: "Connector"
+    answer:
+      - "Connector"
 
   - id: "x-otel-extension"
     type: multiple_choice
@@ -557,7 +612,8 @@ cards:
       - "Processor"
       - "Connector"
       - "Extension"
-    answer: "Extension"
+    answer:
+      - "Extension"
 
   - id: "x-otel-vendor-neutral"
     type: multiple_choice
@@ -567,7 +623,8 @@ cards:
       - "Vendor-neutral telemetry"
       - "Bundled dashboards"
       - "Replaces kubectl logs"
-    answer: "Vendor-neutral telemetry"
+    answer:
+      - "Vendor-neutral telemetry"
 
   - id: "x-zero-code"
     type: multiple_choice
@@ -577,7 +634,8 @@ cards:
       - "Log sampling"
       - "Manual instrumentation"
       - "Recording rules"
-    answer: "Zero-code instrumentation"
+    answer:
+      - "Zero-code instrumentation"
 
   - id: "x-semconv"
     type: multiple_choice
@@ -587,7 +645,8 @@ cards:
       - "Span links"
       - Exemplar mappings
       - "Semantic conventions"
-    answer: "Semantic conventions"
+    answer:
+      - "Semantic conventions"
 
   - id: "x-baggage"
     type: multiple_choice
@@ -597,7 +656,8 @@ cards:
       - "Exemplars"
       - "Baggage"
       - "Span links"
-    answer: "Baggage"
+    answer:
+      - "Baggage"
 
   - id: "x-metrics-server-hpa"
     type: multiple_choice
@@ -607,7 +667,8 @@ cards:
       - "Pushgateway"
       - "node-exporter"
       - "metrics-server"
-    answer: "metrics-server"
+    answer:
+      - "metrics-server"
 
   - id: "x-custom-metrics"
     type: multiple_choice
@@ -617,7 +678,8 @@ cards:
       - "custom.metrics.k8s.io"
       - apps/v1
       - "metrics.k8s.io"
-    answer: "custom.metrics.k8s.io"
+    answer:
+      - "custom.metrics.k8s.io"
 
   - id: "x-external-metrics"
     type: multiple_choice
@@ -627,7 +689,8 @@ cards:
       - "metrics.k8s.io"
       - "custom.metrics.k8s.io"
       - "events.k8s.io"
-    answer: "external.metrics.k8s.io"
+    answer:
+      - "external.metrics.k8s.io"
 
   - id: "x-cadvisor"
     type: multiple_choice
@@ -637,7 +700,8 @@ cards:
       - "kube-proxy"
       - "cAdvisor"
       - "containerd-shim"
-    answer: "cAdvisor"
+    answer:
+      - "cAdvisor"
 
   - id: "x-ksm-replicas"
     type: multiple_choice
@@ -647,7 +711,8 @@ cards:
       - "metrics-server"
       - cAdvisor
       - "node-exporter"
-    answer: "kube-state-metrics"
+    answer:
+      - "kube-state-metrics"
 
   - id: "x-node-exporter"
     type: multiple_choice
@@ -657,7 +722,8 @@ cards:
       - "metrics-server"
       - "kube-state-metrics"
       - "node-exporter"
-    answer: "node-exporter"
+    answer:
+      - "node-exporter"
 
   - id: "x-blackbox"
     type: multiple_choice
@@ -667,7 +733,8 @@ cards:
       - "kube-state-metrics"
       - "Blackbox exporter"
       - "cAdvisor"
-    answer: "Blackbox exporter"
+    answer:
+      - "Blackbox exporter"
 
   - id: "x-golden-signals"
     type: multiple_choice
@@ -677,7 +744,8 @@ cards:
       - "Utilization"
       - "Saturation"
       - "Latency"
-    answer: "Utilization"
+    answer:
+      - "Utilization"
 
   - id: "x-red-method"
     type: multiple_choice
@@ -687,7 +755,8 @@ cards:
       - "MTTR"
       - "USE"
       - "SLA"
-    answer: "RED"
+    answer:
+      - "RED"
 
   - id: "x-sli-example"
     type: multiple_choice
@@ -697,7 +766,8 @@ cards:
       - "SLI"
       - "SLO"
       - "SLA"
-    answer: "SLI"
+    answer:
+      - "SLI"
 
   - id: "x-slo-example"
     type: multiple_choice
@@ -707,7 +777,8 @@ cards:
       - "MTTR"
       - "SLO"
       - "SLI"
-    answer: "SLO"
+    answer:
+      - "SLO"
 
   - id: "x-error-budget-math"
     type: multiple_choice
@@ -717,7 +788,8 @@ cards:
       - "7.2 hours"
       - "4.3 minutes"
       - "43 minutes"
-    answer: "43 minutes"
+    answer:
+      - "43 minutes"
 
   - id: "x-burn-rate"
     type: multiple_choice
@@ -727,7 +799,8 @@ cards:
       - "Throughput"
       - "Burn rate"
       - "Saturation"
-    answer: "Burn rate"
+    answer:
+      - "Burn rate"
 
   - id: "x-p99"
     type: multiple_choice
@@ -737,7 +810,8 @@ cards:
       - "It hides outliers"
       - "It is cheaper to store"
       - "It needs no histogram"
-    answer: "It reveals tail latency"
+    answer:
+      - "It reveals tail latency"
 
   - id: "x-hubble"
     type: multiple_choice
@@ -747,7 +821,8 @@ cards:
       - "Hubble"
       - "Falco"
       - "Jaeger"
-    answer: "Hubble"
+    answer:
+      - "Hubble"
 
   - id: "x-mesh-observability"
     type: multiple_choice
@@ -757,7 +832,8 @@ cards:
       - "Pushgateway"
       - "kubectl top"
       - "Service mesh"
-    answer: "Service mesh"
+    answer:
+      - "Service mesh"
 
   - id: "x-pull-benefit"
     type: multiple_choice
@@ -767,7 +843,8 @@ cards:
       - "Needs no network access"
       - "Needs no service discovery"
       - "Suits very short-lived jobs"
-    answer: "Down targets show as up == 0"
+    answer:
+      - "Down targets show as up == 0"
 
   - id: "x-prometheus-maturity"
     type: multiple_choice
@@ -777,7 +854,8 @@ cards:
       - "Sandbox"
       - "Graduated"
       - "Incubating"
-    answer: "Graduated"
+    answer:
+      - "Graduated"
 
   - id: v2-tf-prometheus-pull
     type: multiple_choice
@@ -785,10 +863,11 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'True'
+    answer:
+    - 'True'
 
   - id: v2-ma-otel-signals
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which are stable OpenTelemetry signals? (Choose three.)
     options:
     - Logs

@@ -7,7 +7,8 @@ cards:
       - "Special Interest Group"
       - "Service Infrastructure Group"
       - "Security Incident Group"
-    answer: "Special Interest Group"
+    answer:
+      - "Special Interest Group"
 
   - id: "x-dco"
     type: multiple_choice
@@ -17,7 +18,8 @@ cards:
       - "Deployment Control Object"
       - "Developer Certificate of Origin"
       - "Data Compliance Officer"
-    answer: "Developer Certificate of Origin"
+    answer:
+      - "Developer Certificate of Origin"
 
   - id: "x-kep"
     type: multiple_choice
@@ -27,7 +29,8 @@ cards:
       - "Kernel Extension Package"
       - "Kubernetes Enhancement Proposal"
       - "Key Encryption Protocol"
-    answer: "Kubernetes Enhancement Proposal"
+    answer:
+      - "Kubernetes Enhancement Proposal"
 
   - id: "x-contributor-ladder"
     type: multiple_choice
@@ -37,7 +40,8 @@ cards:
       - "Release team"
       - Kubernetes Enhancement Proposal
       - "KEP process"
-    answer: "Contributor ladder"
+    answer:
+      - "Contributor ladder"
 
   - id: "x-owners"
     type: multiple_choice
@@ -47,7 +51,8 @@ cards:
       - "OWNERS"
       - "MAINTAINERS"
       - "GOVERNANCE"
-    answer: "OWNERS"
+    answer:
+      - "OWNERS"
 
   - id: "x-working-group"
     type: multiple_choice
@@ -57,7 +62,8 @@ cards:
       - "TAG"
       - "Governing Board"
       - "Working Group"
-    answer: "Working Group"
+    answer:
+      - "Working Group"
 
   - id: "x-governing-board"
     type: multiple_choice
@@ -67,7 +73,8 @@ cards:
       - "Technical Oversight Committee"
       - "End User Community"
       - "Release Team"
-    answer: "Governing Board"
+    answer:
+      - "Governing Board"
 
   - id: "x-cncf-cla"
     type: multiple_choice
@@ -77,7 +84,8 @@ cards:
       - "Apache CLA"
       - "GPL"
       - "CNCF CLA"
-    answer: "CNCF CLA"
+    answer:
+      - "CNCF CLA"
 
   - id: "x-reviewer"
     type: multiple_choice
@@ -87,7 +95,8 @@ cards:
       - "Maintainer"
       - "Reviewer"
       - "Contributor"
-    answer: "Reviewer"
+    answer:
+      - "Reviewer"
 
   - id: "x-approver"
     type: multiple_choice
@@ -97,7 +106,8 @@ cards:
       - "Contributor"
       - "Release manager"
       - "Approver"
-    answer: "Approver"
+    answer:
+      - "Approver"
 
   - id: "x-enhancement-freeze"
     type: multiple_choice
@@ -107,7 +117,8 @@ cards:
       - "Code freeze"
       - "Release candidate"
       - "Feature gate"
-    answer: "Enhancement freeze"
+    answer:
+      - "Enhancement freeze"
 
   - id: "x-kep-lifecycle"
     type: multiple_choice
@@ -117,7 +128,8 @@ cards:
       - "Beta"
       - "Stable"
       - "Deprecated"
-    answer: "Beta"
+    answer:
+      - "Beta"
 
   - id: "x-cncf-parent"
     type: multiple_choice
@@ -127,7 +139,8 @@ cards:
       - "Apache Software Foundation"
       - "OpenJS Foundation"
       - "Eclipse Foundation"
-    answer: "Linux Foundation"
+    answer:
+      - "Linux Foundation"
 
   - id: "x-k8s-donor"
     type: multiple_choice
@@ -137,7 +150,8 @@ cards:
       - "Google"
       - "Docker"
       - "Microsoft"
-    answer: "Google"
+    answer:
+      - "Google"
 
   - id: "x-borg-f13"
     type: multiple_choice
@@ -147,7 +161,8 @@ cards:
       - "Swarm"
       - "Borg"
       - "Nomad"
-    answer: "Borg"
+    answer:
+      - "Borg"
 
   - id: "x-first-graduated-f13"
     type: multiple_choice
@@ -157,7 +172,8 @@ cards:
       - "Envoy"
       - "containerd"
       - "Kubernetes"
-    answer: "Kubernetes"
+    answer:
+      - "Kubernetes"
 
   - id: "x-k8s-license"
     type: multiple_choice
@@ -167,7 +183,8 @@ cards:
       - "GPLv3"
       - "MIT"
       - "BSL 1.1"
-    answer: "Apache 2.0"
+    answer:
+      - "Apache 2.0"
 
   - id: "x-k8s-numeronym"
     type: multiple_choice
@@ -177,7 +194,8 @@ cards:
       - "Eight omitted letters"
       - "Eight components"
       - "Eight founders"
-    answer: "Eight omitted letters"
+    answer:
+      - "Eight omitted letters"
 
   - id: "x-kubecon-organizer"
     type: multiple_choice
@@ -187,7 +205,8 @@ cards:
       - "Docker"
       - "CNCF"
       - "Red Hat"
-    answer: "CNCF"
+    answer:
+      - "CNCF"
 
   - id: "x-toc-votes"
     type: multiple_choice
@@ -197,7 +216,8 @@ cards:
       - "Kubernetes Steering Committee"
       - "End User Community"
       - "Technical Oversight Committee"
-    answer: "Technical Oversight Committee"
+    answer:
+      - "Technical Oversight Committee"
 
   - id: "x-steering"
     type: multiple_choice
@@ -207,7 +227,8 @@ cards:
       - "CNCF Governing Board"
       - "SIG Architecture"
       - Release Team
-    answer: "Kubernetes Steering Committee"
+    answer:
+      - "Kubernetes Steering Committee"
 
   - id: "x-tag-meaning"
     type: multiple_choice
@@ -217,7 +238,8 @@ cards:
       - "Technical Advisory Group"
       - "Team Approval Gate"
       - "Toolkit Advisory Group"
-    answer: "Technical Advisory Group"
+    answer:
+      - "Technical Advisory Group"
 
   - id: "x-sig-owns-code"
     type: multiple_choice
@@ -227,7 +249,8 @@ cards:
       - "Governing Board"
       - "SIG"
       - "End User Community"
-    answer: "SIG"
+    answer:
+      - "SIG"
 
   - id: "x-wg-for-crosscut"
     type: multiple_choice
@@ -237,7 +260,8 @@ cards:
       - "Subproject"
       - "Committee"
       - "Working Group"
-    answer: "Working Group"
+    answer:
+      - "Working Group"
 
   - id: "x-sig-kubeadm"
     type: multiple_choice
@@ -247,7 +271,8 @@ cards:
       - "SIG Node"
       - SIG CLI
       - "SIG Apps"
-    answer: "SIG Cluster Lifecycle"
+    answer:
+      - "SIG Cluster Lifecycle"
 
   - id: "x-sig-kubectl"
     type: multiple_choice
@@ -257,7 +282,8 @@ cards:
       - "SIG CLI"
       - "SIG Node"
       - "SIG Apps"
-    answer: "SIG CLI"
+    answer:
+      - "SIG CLI"
 
   - id: "x-sig-gateway"
     type: multiple_choice
@@ -267,7 +293,8 @@ cards:
       - "SIG Auth"
       - "SIG Network"
       - "SIG Multicluster"
-    answer: "SIG Network"
+    answer:
+      - "SIG Network"
 
   - id: "x-sig-csi"
     type: multiple_choice
@@ -277,7 +304,8 @@ cards:
       - "SIG Apps"
       - "SIG Network"
       - "SIG Storage"
-    answer: "SIG Storage"
+    answer:
+      - "SIG Storage"
 
   - id: "x-sig-rbac"
     type: multiple_choice
@@ -287,7 +315,8 @@ cards:
       - "SIG Security"
       - "SIG API Machinery"
       - "SIG CLI"
-    answer: "SIG Auth"
+    answer:
+      - "SIG Auth"
 
   - id: "x-sig-kubelet"
     type: multiple_choice
@@ -297,7 +326,8 @@ cards:
       - "SIG Node"
       - "SIG Apps"
       - "SIG Autoscaling"
-    answer: "SIG Node"
+    answer:
+      - "SIG Node"
 
   - id: "x-sig-statefulset"
     type: multiple_choice
@@ -307,7 +337,8 @@ cards:
       - "SIG Node"
       - "SIG Apps"
       - "SIG Architecture"
-    answer: "SIG Apps"
+    answer:
+      - "SIG Apps"
 
   - id: "x-sig-crd"
     type: multiple_choice
@@ -317,7 +348,8 @@ cards:
       - SIG CLI
       - "SIG Auth"
       - "SIG API Machinery"
-    answer: "SIG API Machinery"
+    answer:
+      - "SIG API Machinery"
 
   - id: "x-sig-docs"
     type: multiple_choice
@@ -327,7 +359,8 @@ cards:
       - "SIG Release"
       - "SIG Contributor Experience"
       - "SIG Testing"
-    answer: "SIG Docs"
+    answer:
+      - "SIG Docs"
 
   - id: "x-sig-contribex"
     type: multiple_choice
@@ -337,7 +370,8 @@ cards:
       - "SIG Contributor Experience"
       - "SIG Release"
       - "SIG Architecture"
-    answer: "SIG Contributor Experience"
+    answer:
+      - "SIG Contributor Experience"
 
   - id: "x-sig-release-team"
     type: multiple_choice
@@ -347,7 +381,8 @@ cards:
       - "SIG Architecture"
       - "SIG Release"
       - "Steering Committee"
-    answer: "SIG Release"
+    answer:
+      - "SIG Release"
 
   - id: "x-src"
     type: multiple_choice
@@ -357,7 +392,8 @@ cards:
       - "A GitHub issue"
       - "The release team"
       - "Security Response Committee"
-    answer: "Security Response Committee"
+    answer:
+      - "Security Response Committee"
 
   - id: "x-coc-committee"
     type: multiple_choice
@@ -367,7 +403,8 @@ cards:
       - "Steering Committee"
       - "SIG Contributor Experience"
       - "Release team"
-    answer: "Code of Conduct Committee"
+    answer:
+      - "Code of Conduct Committee"
 
   - id: "x-prow"
     type: multiple_choice
@@ -377,7 +414,8 @@ cards:
       - "Prow"
       - "Dependabot"
       - "Argo Workflows"
-    answer: "Prow"
+    answer:
+      - "Prow"
 
   - id: "x-tide"
     type: multiple_choice
@@ -387,7 +425,8 @@ cards:
       - "Deck"
       - "Tide"
       - "Crier"
-    answer: "Tide"
+    answer:
+      - "Tide"
 
   - id: "x-hold"
     type: multiple_choice
@@ -397,7 +436,8 @@ cards:
       - "/assign"
       - "/retest"
       - "/hold"
-    answer: "/hold"
+    answer:
+      - "/hold"
 
   - id: "x-retest"
     type: multiple_choice
@@ -407,7 +447,8 @@ cards:
       - "/rerun"
       - "/restart"
       - "/again"
-    answer: "/retest"
+    answer:
+      - "/retest"
 
   - id: "x-lgtm"
     type: multiple_choice
@@ -417,7 +458,8 @@ cards:
       - "/lgtm"
       - "/ok-to-test"
       - "/merge"
-    answer: "/lgtm"
+    answer:
+      - "/lgtm"
 
   - id: "x-ok-to-test"
     type: multiple_choice
@@ -427,7 +469,8 @@ cards:
       - "/lgtm"
       - "/ok-to-test"
       - "/approve"
-    answer: "/ok-to-test"
+    answer:
+      - "/ok-to-test"
 
   - id: "x-owners-aliases"
     type: multiple_choice
@@ -437,7 +480,8 @@ cards:
       - "MAINTAINERS"
       - "sigs.yaml"
       - "OWNERS_ALIASES"
-    answer: "OWNERS_ALIASES"
+    answer:
+      - "OWNERS_ALIASES"
 
   - id: "x-member-sponsors"
     type: multiple_choice
@@ -447,7 +491,8 @@ cards:
       - "1"
       - "3"
       - "5"
-    answer: "2"
+    answer:
+      - "2"
 
   - id: "x-subproject-owner"
     type: multiple_choice
@@ -457,7 +502,8 @@ cards:
       - "Subproject owner"
       - "Approver"
       - Member
-    answer: "Subproject owner"
+    answer:
+      - "Subproject owner"
 
   - id: "x-dco-requirement"
     type: multiple_choice
@@ -467,7 +513,8 @@ cards:
       - A CLA link
       - "A Signed-off-by line"
       - "A ticket number"
-    answer: "A Signed-off-by line"
+    answer:
+      - "A Signed-off-by line"
 
   - id: "x-dco-flag"
     type: multiple_choice
@@ -477,7 +524,8 @@ cards:
       - "-m"
       - "--amend"
       - "-s"
-    answer: "-s"
+    answer:
+      - "-s"
 
   - id: "x-easycla"
     type: multiple_choice
@@ -487,7 +535,8 @@ cards:
       - "Tide"
       - "Dependabot"
       - "OpenSSF Scorecard"
-    answer: "EasyCLA"
+    answer:
+      - "EasyCLA"
 
   - id: "x-kep-repo"
     type: multiple_choice
@@ -497,7 +546,8 @@ cards:
       - "kubernetes/enhancements"
       - "kubernetes/kubernetes"
       - "kubernetes/website"
-    answer: "kubernetes/enhancements"
+    answer:
+      - "kubernetes/enhancements"
 
   - id: "x-prr"
     type: multiple_choice
@@ -507,7 +557,8 @@ cards:
       - "Docs review"
       - "Production Readiness Review"
       - "Release notes review"
-    answer: "Production Readiness Review"
+    answer:
+      - "Production Readiness Review"
 
   - id: "x-kep-exception"
     type: multiple_choice
@@ -517,7 +568,8 @@ cards:
       - A new KEP
       - "A feature gate"
       - "An exception request"
-    answer: "An exception request"
+    answer:
+      - "An exception request"
 
   - id: "x-after-enhancement-freeze"
     type: multiple_choice
@@ -527,7 +579,8 @@ cards:
       - "KEP creation"
       - "Sandbox review"
       - "Alpha graduation"
-    answer: "Code freeze"
+    answer:
+      - "Code freeze"
 
   - id: "x-release-cadence-f13"
     type: multiple_choice
@@ -537,7 +590,8 @@ cards:
       - "Three times a year"
       - Every month
       - "Once a year"
-    answer: "Three times a year"
+    answer:
+      - "Three times a year"
 
   - id: "x-supported-branches-f13"
     type: multiple_choice
@@ -547,7 +601,8 @@ cards:
       - "2"
       - "3"
       - "4"
-    answer: "3"
+    answer:
+      - "3"
 
   - id: "x-kubestronaut"
     type: multiple_choice
@@ -557,7 +612,8 @@ cards:
       - "Golden Badge"
       - "K8s Hero"
       - "Kubestronaut"
-    answer: "Kubestronaut"
+    answer:
+      - "Kubestronaut"
 
   - id: "x-ambassadors"
     type: multiple_choice
@@ -567,7 +623,8 @@ cards:
       - "Kubestronauts"
       - "TOC"
       - "Release Managers"
-    answer: "CNCF Ambassadors"
+    answer:
+      - "CNCF Ambassadors"
 
   - id: "x-lfx"
     type: multiple_choice
@@ -577,7 +634,8 @@ cards:
       - "LFX Mentorship"
       - "CNCF Sandbox"
       - "EasyCLA"
-    answer: "LFX Mentorship"
+    answer:
+      - "LFX Mentorship"
 
   - id: "x-graduation-orgs"
     type: multiple_choice
@@ -587,7 +645,8 @@ cards:
       - "3"
       - "2"
       - "5"
-    answer: "2"
+    answer:
+      - "2"
 
   - id: "x-graduation-badge"
     type: multiple_choice
@@ -597,7 +656,8 @@ cards:
       - "ISO 27001"
       - SOC 2
       - "OpenSSF Best Practices"
-    answer: "OpenSSF Best Practices"
+    answer:
+      - "OpenSSF Best Practices"
 
   - id: "x-graduation-audit-f13"
     type: multiple_choice
@@ -607,7 +667,8 @@ cards:
       - "Financial audit"
       - "Trademark audit"
       - No audit
-    answer: "Third-party security audit"
+    answer:
+      - "Third-party security audit"
 
   - id: "x-vendor-neutral"
     type: multiple_choice
@@ -617,7 +678,8 @@ cards:
       - "Vendor-neutral governance"
       - "Guaranteed revenue"
       - "Exclusive control"
-    answer: "Vendor-neutral governance"
+    answer:
+      - "Vendor-neutral governance"
 
   - id: "x-lazy-consensus"
     type: multiple_choice
@@ -627,7 +689,8 @@ cards:
       - "Unanimous vote"
       - "Lazy consensus"
       - "Benevolent dictator"
-    answer: "Lazy consensus"
+    answer:
+      - "Lazy consensus"
 
   - id: "x-landscape-f13"
     type: multiple_choice
@@ -637,7 +700,8 @@ cards:
       - "KEP repository"
       - "OWNERS file"
       - "CNCF Landscape"
-    answer: "CNCF Landscape"
+    answer:
+      - "CNCF Landscape"
 
   - id: "x-sre"
     type: multiple_choice
@@ -647,7 +711,8 @@ cards:
       - "Scrum master"
       - "UX designer"
       - "Product owner"
-    answer: "SRE"
+    answer:
+      - "SRE"
 
   - id: "x-platform-engineering"
     type: multiple_choice
@@ -657,7 +722,8 @@ cards:
       - "Platform engineering"
       - "Site design"
       - "QA testing"
-    answer: "Platform engineering"
+    answer:
+      - "Platform engineering"
 
   - id: "x-finops-f13"
     type: multiple_choice
@@ -667,7 +733,8 @@ cards:
       - "GitOps"
       - "FinOps"
       - "ChatOps"
-    answer: "FinOps"
+    answer:
+      - "FinOps"
 
   - id: "x-devsecops"
     type: multiple_choice
@@ -677,7 +744,8 @@ cards:
       - "ChatOps"
       - "NoOps"
       - "DevSecOps"
-    answer: "DevSecOps"
+    answer:
+      - "DevSecOps"
 
   - id: "x-blameless"
     type: multiple_choice
@@ -687,7 +755,8 @@ cards:
       - "Root cause blame"
       - "Incident freeze"
       - "Change advisory board"
-    answer: "Blameless postmortem"
+    answer:
+      - "Blameless postmortem"
 
   - id: "x-good-first-issue"
     type: multiple_choice
@@ -697,7 +766,8 @@ cards:
       - "good first issue"
       - "priority/critical-urgent"
       - "lifecycle/stale"
-    answer: "good first issue"
+    answer:
+      - "good first issue"
 
   - id: "x-community-repo"
     type: multiple_choice
@@ -707,7 +777,8 @@ cards:
       - "kubernetes/test-infra"
       - "kubernetes/community"
       - "kubernetes/website"
-    answer: "kubernetes/community"
+    answer:
+      - "kubernetes/community"
 
   - id: v2-tf-kubelet-newer
     type: multiple_choice
@@ -715,7 +786,8 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'False'
+    answer:
+    - 'False'
 
   - id: v2-tf-kubectl-skew
     type: multiple_choice
@@ -723,7 +795,8 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'True'
+    answer:
+    - 'True'
 
   - id: v2-tf-release-cadence
     type: multiple_choice
@@ -731,10 +804,11 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'True'
+    answer:
+    - 'True'
 
   - id: v2-ma-version-skew
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which follow the Kubernetes version skew policy? (Choose two.)
     options:
     - kubelet up to three minors older than the API server
@@ -753,7 +827,8 @@ cards:
     - '1.34'
     - '1.33'
     - '1.32'
-    answer: '1.32'
+    answer:
+    - '1.32'
 
   - id: v2-mc-upgrade-order
     type: multiple_choice
@@ -763,7 +838,8 @@ cards:
     - kubectl first, then nodes
     - Nodes first, then control plane
     - Control plane first, then nodes
-    answer: Control plane first, then nodes
+    answer:
+    - Control plane first, then nodes
 
   - id: v2-mc-scheduler-skew
     type: multiple_choice
@@ -773,7 +849,8 @@ cards:
     - '1.32'
     - '1.33'
     - '1.36'
-    answer: '1.34'
+    answer:
+    - '1.34'
 
   - id: v2-mc-supported-branches
     type: multiple_choice
@@ -783,7 +860,8 @@ cards:
     - One
     - Three
     - Five
-    answer: Three
+    answer:
+    - Three
 
   - id: v2-mc-patch-support
     type: multiple_choice
@@ -793,4 +871,5 @@ cards:
     - About five years
     - About three years
     - About one year
-    answer: About one year
+    answer:
+    - About one year

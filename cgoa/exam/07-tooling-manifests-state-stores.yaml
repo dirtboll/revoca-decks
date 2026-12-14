@@ -7,7 +7,8 @@ cards:
       - Tiller
       - The chart
       - Argo CD
-    answer: Argo CD
+    answer:
+      - Argo CD
 
   - id: ex-tool-flux-helm
     type: multiple_choice
@@ -17,7 +18,8 @@ cards:
       - HelmChart
       - Kustomization
       - OCIRepository
-    answer: HelmRelease
+    answer:
+      - HelmRelease
 
   - id: ex-tool-flux-oci
     type: multiple_choice
@@ -27,7 +29,8 @@ cards:
       - OCIRepository
       - HelmRepository
       - Bucket
-    answer: OCIRepository
+    answer:
+      - OCIRepository
 
   - id: ex-tool-gitless
     type: multiple_choice
@@ -37,7 +40,8 @@ cards:
       - No agent
       - State stored in OCI
       - No version control
-    answer: State stored in OCI
+    answer:
+      - State stored in OCI
 
   - id: ex-tool-oci-immutable
     type: multiple_choice
@@ -47,7 +51,8 @@ cards:
       - latest
       - A branch
       - A digest
-    answer: A digest
+    answer:
+      - A digest
 
   - id: ex-tool-argocd-directory
     type: multiple_choice
@@ -57,7 +62,8 @@ cards:
       - Kustomize
       - Helm
       - Plugin
-    answer: Directory
+    answer:
+      - Directory
 
   - id: ex-tool-kustomize-purpose
     type: multiple_choice
@@ -67,7 +73,8 @@ cards:
       - Patches a base
       - Packages OCI artifacts
       - Encrypts secrets
-    answer: Patches a base
+    answer:
+      - Patches a base
 
   - id: ex-tool-argocd-prod-revision
     type: multiple_choice
@@ -77,7 +84,8 @@ cards:
       - HEAD
       - Commit SHA
       - Semver range
-    answer: Commit SHA
+    answer:
+      - Commit SHA
 
   - id: ex-tool-semver-scope
     type: multiple_choice
@@ -87,7 +95,8 @@ cards:
       - Commit messages
       - Helm values
       - Tags
-    answer: Tags
+    answer:
+      - Tags
 
   - id: ex-tool-tagprefix
     type: multiple_choice
@@ -97,7 +106,8 @@ cards:
       - syncWave
       - ignoreDifferences
       - allowEmpty
-    answer: tagPrefix
+    answer:
+      - tagPrefix
 
   - id: ex-tool-bucket-versioning
     type: multiple_choice
@@ -107,7 +117,8 @@ cards:
       - Object versioning
       - Public reads
       - Replication only
-    answer: Object versioning
+    answer:
+      - Object versioning
 
   - id: ex-tool-store-criteria
     type: multiple_choice
@@ -117,7 +128,8 @@ cards:
       - Git-based and public
       - Immutable, versioned, audited, access-controlled
       - Fast, replicated, and encrypted only
-    answer: Immutable, versioned, audited, access-controlled
+    answer:
+      - Immutable, versioned, audited, access-controlled
 
   - id: ex-tool-kustomization-file
     type: multiple_choice
@@ -127,7 +139,8 @@ cards:
       - Chart.yaml
       - values.yaml
       - plugin.yaml
-    answer: kustomization.yaml
+    answer:
+      - kustomization.yaml
 
   - id: ex-tool-template-free
     type: multiple_choice
@@ -137,7 +150,8 @@ cards:
       - Kustomize
       - Jsonnet
       - ytt
-    answer: Kustomize
+    answer:
+      - Kustomize
 
   - id: ex-tool-helm-package-share
     type: multiple_choice
@@ -147,7 +161,8 @@ cards:
       - Plain directory
       - Helm chart
       - SealedSecret
-    answer: Helm chart
+    answer:
+      - Helm chart
 
   - id: ex-tool-kustomize-images
     type: multiple_choice
@@ -157,7 +172,8 @@ cards:
       - namePrefix
       - components
       - images
-    answer: images
+    answer:
+      - images
 
   - id: ex-tool-cm-hash
     type: multiple_choice
@@ -167,7 +183,8 @@ cards:
       - To encrypt the data
       - To avoid name length limits
       - To mark them immutable
-    answer: To trigger rollouts on change
+    answer:
+      - To trigger rollouts on change
 
   - id: ex-tool-kustomize-component
     type: multiple_choice
@@ -177,7 +194,8 @@ cards:
       - Component
       - namePrefix
       - helmCharts
-    answer: Component
+    answer:
+      - Component
 
   - id: ex-tool-enable-helm
     type: multiple_choice
@@ -187,7 +205,8 @@ cards:
       - "--load-restrictor"
       - "--enable-helm"
       - "--reorder"
-    answer: "--enable-helm"
+    answer:
+      - "--enable-helm"
 
   - id: ex-tool-chart-yaml
     type: multiple_choice
@@ -197,7 +216,8 @@ cards:
       - index.yaml
       - NOTES.txt
       - Chart.yaml
-    answer: Chart.yaml
+    answer:
+      - Chart.yaml
 
   - id: ex-tool-helm-template-lang
     type: multiple_choice
@@ -207,7 +227,8 @@ cards:
       - Jinja2 templates
       - Jsonnet
       - Mustache
-    answer: Go templates
+    answer:
+      - Go templates
 
   - id: ex-tool-tiller-removed
     type: multiple_choice
@@ -217,7 +238,8 @@ cards:
       - Tiller
       - helm template
       - values.yaml
-    answer: Tiller
+    answer:
+      - Tiller
 
   - id: ex-tool-helm-list-argocd
     type: multiple_choice
@@ -227,7 +249,8 @@ cards:
       - Helm 3 hides managed releases
       - Argo CD uses helm template
       - Tiller is missing
-    answer: Argo CD uses helm template
+    answer:
+      - Argo CD uses helm template
 
   - id: ex-tool-helm-lookup
     type: multiple_choice
@@ -237,7 +260,8 @@ cards:
       - lookup needs Tiller
       - Argo CD uses Helm 2
       - lookup is empty in helm template
-    answer: lookup is empty in helm template
+    answer:
+      - lookup is empty in helm template
 
   - id: ex-tool-flux-helm-native
     type: multiple_choice
@@ -247,7 +271,8 @@ cards:
       - Argo CD repo server
       - Kustomize
       - Tanka
-    answer: Flux helm-controller
+    answer:
+      - Flux helm-controller
 
   - id: ex-tool-presync-map
     type: multiple_choice
@@ -257,7 +282,8 @@ cards:
       - PreSync
       - Sync
       - SyncFail
-    answer: PreSync
+    answer:
+      - PreSync
 
   - id: ex-tool-helm-oci-scheme
     type: multiple_choice
@@ -267,7 +293,8 @@ cards:
       - git://
       - oci://
       - s3://
-    answer: oci://
+    answer:
+      - oci://
 
   - id: ex-tool-helm-index
     type: multiple_choice
@@ -277,7 +304,8 @@ cards:
       - repo.json
       - values.yaml
       - index.yaml
-    answer: index.yaml
+    answer:
+      - index.yaml
 
   - id: ex-tool-helm-storage
     type: multiple_choice
@@ -287,7 +315,8 @@ cards:
       - ConfigMaps in kube-system
       - A Tiller database
       - The chart archive
-    answer: Secrets in the release namespace
+    answer:
+      - Secrets in the release namespace
 
   - id: ex-tool-values-schema
     type: multiple_choice
@@ -297,7 +326,8 @@ cards:
       - values.schema.json
       - _helpers.tpl
       - values.yaml
-    answer: values.schema.json
+    answer:
+      - values.schema.json
 
   - id: ex-tool-helm-charts-dir
     type: multiple_choice
@@ -307,7 +337,8 @@ cards:
       - crds/
       - charts/
       - values/
-    answer: charts/
+    answer:
+      - charts/
 
   - id: ex-tool-jsonnet
     type: multiple_choice
@@ -317,7 +348,8 @@ cards:
       - HCL
       - Starlark
       - Jsonnet
-    answer: Jsonnet
+    answer:
+      - Jsonnet
 
   - id: ex-tool-libsonnet
     type: multiple_choice
@@ -327,7 +359,8 @@ cards:
       - .jsonnet
       - .tpl
       - .cue
-    answer: .libsonnet
+    answer:
+      - .libsonnet
 
   - id: ex-tool-tanka
     type: multiple_choice
@@ -337,7 +370,8 @@ cards:
       - Tanka
       - cdk8s
       - Kustomize
-    answer: Tanka
+    answer:
+      - Tanka
 
   - id: ex-tool-timoni
     type: multiple_choice
@@ -347,7 +381,8 @@ cards:
       - Go templates
       - CUE
       - Starlark
-    answer: CUE
+    answer:
+      - CUE
 
   - id: ex-tool-cdk8s
     type: multiple_choice
@@ -357,7 +392,8 @@ cards:
       - ytt
       - Helm
       - cdk8s
-    answer: cdk8s
+    answer:
+      - cdk8s
 
   - id: ex-tool-krm
     type: multiple_choice
@@ -367,7 +403,8 @@ cards:
       - Kubernetes Release Manager
       - Kustomize Render Mode
       - Kubernetes Registry Mirror
-    answer: Kubernetes Resource Model
+    answer:
+      - Kubernetes Resource Model
 
   - id: ex-tool-cmp
     type: multiple_choice
@@ -377,7 +414,8 @@ cards:
       - A config management plugin
       - A new sync wave annotation
       - A Bucket source
-    answer: A config management plugin
+    answer:
+      - A config management plugin
 
   - id: ex-tool-cmp-sidecar
     type: multiple_choice
@@ -387,7 +425,8 @@ cards:
       - Application controller
       - Repo server sidecar
       - Dex pod
-    answer: Repo server sidecar
+    answer:
+      - Repo server sidecar
 
   - id: ex-tool-recurse
     type: multiple_choice
@@ -397,7 +436,8 @@ cards:
       - "selfHeal: true"
       - "allowEmpty: true"
       - "recurse: true"
-    answer: "recurse: true"
+    answer:
+      - "recurse: true"
 
   - id: ex-tool-multi-source
     type: multiple_choice
@@ -407,7 +447,8 @@ cards:
       - Sync waves
       - App of apps
       - Server-side apply
-    answer: Multiple sources
+    answer:
+      - Multiple sources
 
   - id: ex-tool-rendered
     type: multiple_choice
@@ -417,7 +458,8 @@ cards:
       - Rendered manifests
       - Runtime templating
       - Mutable branches
-    answer: Rendered manifests
+    answer:
+      - Rendered manifests
 
   - id: ex-tool-flux-gitrepository
     type: multiple_choice
@@ -427,7 +469,8 @@ cards:
       - HelmRelease
       - GitRepository
       - ImagePolicy
-    answer: GitRepository
+    answer:
+      - GitRepository
 
   - id: ex-tool-source-controller
     type: multiple_choice
@@ -437,7 +480,8 @@ cards:
       - helm-controller
       - notification-controller
       - source-controller
-    answer: source-controller
+    answer:
+      - source-controller
 
   - id: ex-tool-helmrepo-oci
     type: multiple_choice
@@ -447,7 +491,8 @@ cards:
       - default
       - helm
       - registry
-    answer: oci
+    answer:
+      - oci
 
   - id: ex-tool-flux-push
     type: multiple_choice
@@ -457,7 +502,8 @@ cards:
       - flux push artifact
       - flux reconcile source
       - helm template
-    answer: flux push artifact
+    answer:
+      - flux push artifact
 
   - id: ex-tool-flux-no-kustomization
     type: multiple_choice
@@ -467,7 +513,8 @@ cards:
       - Nothing is applied
       - Flux generates one
       - Only CRDs apply
-    answer: Flux generates one
+    answer:
+      - Flux generates one
 
   - id: ex-tool-postbuild
     type: multiple_choice
@@ -477,7 +524,8 @@ cards:
       - healthChecks
       - decryption
       - postBuild.substitute
-    answer: postBuild.substitute
+    answer:
+      - postBuild.substitute
 
   - id: ex-tool-flux-decryption
     type: multiple_choice
@@ -487,7 +535,8 @@ cards:
       - postBuild
       - verify
       - wait
-    answer: decryption
+    answer:
+      - decryption
 
   - id: ex-tool-bucket-scenario
     type: multiple_choice
@@ -497,7 +546,8 @@ cards:
       - Bucket
       - OCIRepository
       - HelmRepository
-    answer: Bucket
+    answer:
+      - Bucket
 
   - id: ex-tool-bucket-generic
     type: multiple_choice
@@ -507,7 +557,8 @@ cards:
       - gcp
       - generic
       - azure
-    answer: generic
+    answer:
+      - generic
 
   - id: ex-tool-sealed
     type: multiple_choice
@@ -517,7 +568,8 @@ cards:
       - Kustomize
       - ORAS
       - Sealed Secrets
-    answer: Sealed Secrets
+    answer:
+      - Sealed Secrets
 
   - id: ex-tool-eso
     type: multiple_choice
@@ -527,7 +579,8 @@ cards:
       - Sealed Secrets
       - Kustomize
       - cert-manager issuer
-    answer: External Secrets Operator
+    answer:
+      - External Secrets Operator
 
   - id: ex-tool-base64
     type: multiple_choice
@@ -537,7 +590,8 @@ cards:
       - Base64 is not encryption
       - Git rejects Secret manifests
       - They break pruning
-    answer: Base64 is not encryption
+    answer:
+      - Base64 is not encryption
 
   - id: ex-tool-sops-values
     type: multiple_choice
@@ -547,7 +601,8 @@ cards:
       - ORAS
       - SOPS
       - cosign
-    answer: SOPS
+    answer:
+      - SOPS
 
   - id: ex-tool-store-def
     type: multiple_choice
@@ -557,7 +612,8 @@ cards:
       - Application data
       - Container runtime logs
       - Immutable versions of desired state
-    answer: Immutable versions of desired state
+    answer:
+      - Immutable versions of desired state
 
   - id: ex-tool-store-audit
     type: multiple_choice
@@ -567,7 +623,8 @@ cards:
       - Caching and replication
       - Encryption and compression
       - Templating and packaging
-    answer: Access control and auditing
+    answer:
+      - Access control and auditing
 
   - id: ex-tool-force-push
     type: multiple_choice
@@ -577,7 +634,8 @@ cards:
       - Force pushing
       - Pull requests
       - Release tags
-    answer: Force pushing
+    answer:
+      - Force pushing
 
   - id: ex-tool-revert
     type: multiple_choice
@@ -587,7 +645,8 @@ cards:
       - git reset --hard
       - git revert
       - Delete the branch
-    answer: git revert
+    answer:
+      - git revert
 
   - id: ex-tool-tag-mutable
     type: multiple_choice
@@ -597,7 +656,8 @@ cards:
       - Tags need signatures
       - Tags only work with Helm
       - Tags can be repointed
-    answer: Tags can be repointed
+    answer:
+      - Tags can be repointed
 
   - id: ex-tool-signature-keys
     type: multiple_choice
@@ -607,7 +667,8 @@ cards:
       - ignoreDifferences
       - argocd-rbac-cm
       - ignoreDifferences in app
-    answer: AppProject signatureKeys
+    answer:
+      - AppProject signatureKeys
 
   - id: ex-tool-flux-cosign
     type: multiple_choice
@@ -617,7 +678,8 @@ cards:
       - cosign
       - age
       - Tanka
-    answer: cosign
+    answer:
+      - cosign
 
   - id: ex-tool-gitsign
     type: multiple_choice
@@ -627,7 +689,8 @@ cards:
       - ORAS
       - gitsign
       - age
-    answer: gitsign
+    answer:
+      - gitsign
 
   - id: ex-tool-oci-acronym
     type: multiple_choice
@@ -637,7 +700,8 @@ cards:
       - Open Config Index
       - Online Container Image
       - Open Container Initiative
-    answer: Open Container Initiative
+    answer:
+      - Open Container Initiative
 
   - id: ex-tool-oras
     type: multiple_choice
@@ -647,7 +711,8 @@ cards:
       - cosign
       - kubeseal
       - Tanka
-    answer: ORAS
+    answer:
+      - ORAS
 
   - id: ex-tool-repo-secret
     type: multiple_choice
@@ -657,7 +722,8 @@ cards:
       - A secret-type label
       - An owner reference
       - A finalizer
-    answer: A secret-type label
+    answer:
+      - A secret-type label
 
   - id: ex-tool-head
     type: multiple_choice
@@ -667,7 +733,8 @@ cards:
       - The first commit
       - The default branch
       - A fixed SHA
-    answer: The default branch
+    answer:
+      - The default branch
 
   - id: v2-tf-git-required
     type: multiple_choice
@@ -675,7 +742,8 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'False'
+    answer:
+    - 'False'
 
   - id: v2-tf-flux-oci
     type: multiple_choice
@@ -683,10 +751,11 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'True'
+    answer:
+    - 'True'
 
   - id: v2-ma-state-stores
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which can serve as a GitOps state store? (Choose three.)
     options:
     - A Git repository
@@ -700,7 +769,7 @@ cards:
     - An OCI registry
 
   - id: v2-ma-manifest-tools
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which are manifest formats or packaging tools? (Choose three.)
     options:
     - Prometheus
@@ -714,7 +783,7 @@ cards:
     - Helm
 
   - id: v2-ma-secrets
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which keep secret values out of plaintext Git? (Choose three.)
     options:
     - SOPS

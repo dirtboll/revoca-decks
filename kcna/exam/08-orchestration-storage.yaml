@@ -7,7 +7,8 @@ cards:
       - "Yes, survives Pod deletion"
       - "No, recreated each restart"
       - "Yes, deleted with Pod"
-    answer: "Yes, deleted with Pod"
+    answer:
+      - "Yes, deleted with Pod"
 
   - id: "x-rwo"
     type: multiple_choice
@@ -17,7 +18,8 @@ cards:
       - "Read-write by a single Pod"
       - "Read-only by many nodes"
       - "Read-write by many nodes"
-    answer: "Read-write by a single node"
+    answer:
+      - "Read-write by a single node"
 
   - id: "x-rwop"
     type: multiple_choice
@@ -27,7 +29,8 @@ cards:
       - "Read-only by many Pods"
       - "Read-write by a single Pod"
       - "Read-write by many nodes"
-    answer: "Read-write by a single Pod"
+    answer:
+      - "Read-write by a single Pod"
 
   - id: "x-pvc-role"
     type: multiple_choice
@@ -37,7 +40,8 @@ cards:
       - "Storage request binding a PV"
       - "StorageClass provisioner"
       - "Volume snapshot"
-    answer: "Storage request binding a PV"
+    answer:
+      - "Storage request binding a PV"
 
   - id: "x-storageclass-role"
     type: multiple_choice
@@ -47,7 +51,8 @@ cards:
       - "Pod resource requests"
       - "Node disk capacity"
       - "Service endpoints"
-    answer: "Provisioner and parameters"
+    answer:
+      - "Provisioner and parameters"
 
   - id: "x-retain-policy"
     type: multiple_choice
@@ -57,7 +62,8 @@ cards:
       - "Recycle"
       - "Release"
       - "Retain"
-    answer: "Retain"
+    answer:
+      - "Retain"
 
   - id: "x-csi-purpose"
     type: multiple_choice
@@ -67,7 +73,8 @@ cards:
       - "Third-party network plugins"
       - "Third-party storage systems"
       - "Third-party DNS servers"
-    answer: "Third-party storage systems"
+    answer:
+      - "Third-party storage systems"
 
   - id: "x-waitforfirstconsumer"
     type: multiple_choice
@@ -77,7 +84,8 @@ cards:
       - Provisions as soon as created
       - "Expands automatically"
       - "Delays provisioning until scheduled"
-    answer: "Delays provisioning until scheduled"
+    answer:
+      - "Delays provisioning until scheduled"
 
   - id: "x-volumeclaimtemplates"
     type: multiple_choice
@@ -87,7 +95,8 @@ cards:
       - "volumeMounts"
       - "volumeClaimTemplates"
       - "storageClassName"
-    answer: "volumeClaimTemplates"
+    answer:
+      - "volumeClaimTemplates"
 
   - id: "x-pvc-pending"
     type: multiple_choice
@@ -97,7 +106,8 @@ cards:
       - "StorageClass"
       - "NetworkPolicy"
       - "PodDisruptionBudget"
-    answer: "StorageClass"
+    answer:
+      - "StorageClass"
 
   - id: "x-rook"
     type: multiple_choice
@@ -107,7 +117,8 @@ cards:
       - "Longhorn"
       - "Harbor"
       - "Velero"
-    answer: "Rook"
+    answer:
+      - "Rook"
 
   - id: "x-longhorn"
     type: multiple_choice
@@ -117,7 +128,8 @@ cards:
       - "Rook"
       - "Ceph"
       - "Portworx"
-    answer: "Longhorn"
+    answer:
+      - "Longhorn"
 
   - id: "x-volumesnapshot"
     type: multiple_choice
@@ -127,7 +139,8 @@ cards:
       - "VolumeSnapshot"
       - "StorageClass"
       - "CSI driver"
-    answer: "VolumeSnapshot"
+    answer:
+      - "VolumeSnapshot"
 
   - id: "x-emptydir-memory"
     type: multiple_choice
@@ -137,7 +150,8 @@ cards:
       - "medium: Memory"
       - "type: tmpfs"
       - "readOnly: true"
-    answer: "medium: Memory"
+    answer:
+      - "medium: Memory"
 
   - id: "x-emptydir-share-f08"
     type: multiple_choice
@@ -147,7 +161,8 @@ cards:
       - "nfs"
       - "emptyDir"
       - "local"
-    answer: "emptyDir"
+    answer:
+      - "emptyDir"
 
   - id: "x-emptydir-pod-delete"
     type: multiple_choice
@@ -157,7 +172,8 @@ cards:
       - "It is snapshotted"
       - "It moves to a PV"
       - "It is lost"
-    answer: "It is lost"
+    answer:
+      - "It is lost"
 
   - id: "x-pv-scope"
     type: multiple_choice
@@ -167,7 +183,8 @@ cards:
       - "PersistentVolumeClaim"
       - "VolumeSnapshot"
       - "ConfigMap"
-    answer: "PersistentVolume"
+    answer:
+      - "PersistentVolume"
 
   - id: "x-pvc-scope"
     type: multiple_choice
@@ -177,7 +194,8 @@ cards:
       - "PersistentVolumeClaim"
       - "StorageClass"
       - PersistentVolume
-    answer: "PersistentVolumeClaim"
+    answer:
+      - "PersistentVolumeClaim"
 
   - id: "x-released-phase"
     type: multiple_choice
@@ -187,7 +205,8 @@ cards:
       - "Bound"
       - "Released"
       - "Lost"
-    answer: "Released"
+    answer:
+      - "Released"
 
   - id: "x-reuse-retained"
     type: multiple_choice
@@ -197,7 +216,8 @@ cards:
       - "Restart the kubelet"
       - "Set binding to Immediate"
       - "Remove its claimRef"
-    answer: "Remove its claimRef"
+    answer:
+      - "Remove its claimRef"
 
   - id: "x-lost-phase"
     type: multiple_choice
@@ -207,7 +227,8 @@ cards:
       - "Released"
       - "Failed"
       - "Pending"
-    answer: "Lost"
+    answer:
+      - "Lost"
 
   - id: "x-pv-available"
     type: multiple_choice
@@ -217,7 +238,8 @@ cards:
       - "Available"
       - "Released"
       - "Bound"
-    answer: "Available"
+    answer:
+      - "Available"
 
   - id: "x-default-binding"
     type: multiple_choice
@@ -227,7 +249,8 @@ cards:
       - "Lazy"
       - "Immediate"
       - "OnDemand"
-    answer: "Immediate"
+    answer:
+      - "Immediate"
 
   - id: "x-zonal-wffc"
     type: multiple_choice
@@ -237,7 +260,8 @@ cards:
       - "reclaimPolicy: Retain"
       - "volumeMode: Block"
       - "WaitForFirstConsumer"
-    answer: "WaitForFirstConsumer"
+    answer:
+      - "WaitForFirstConsumer"
 
   - id: "x-wffc-pending"
     type: multiple_choice
@@ -247,7 +271,8 @@ cards:
       - "Provisioner failure"
       - "Quota exceeded"
       - "Missing CSI driver"
-    answer: "Expected behavior"
+    answer:
+      - "Expected behavior"
 
   - id: "x-dynamic-reclaim"
     type: multiple_choice
@@ -257,7 +282,8 @@ cards:
       - "Delete"
       - "Recycle"
       - "Archive"
-    answer: "Delete"
+    answer:
+      - "Delete"
 
   - id: "x-recycle"
     type: multiple_choice
@@ -267,7 +293,8 @@ cards:
       - "Delete"
       - "Recycle"
       - "Immediate"
-    answer: "Recycle"
+    answer:
+      - "Recycle"
 
   - id: "x-block-mode"
     type: multiple_choice
@@ -277,7 +304,8 @@ cards:
       - "medium: Block"
       - "volumeMode: Raw"
       - "volumeMode: Block"
-    answer: "volumeMode: Block"
+    answer:
+      - "volumeMode: Block"
 
   - id: "x-volumedevices"
     type: multiple_choice
@@ -287,7 +315,8 @@ cards:
       - "volumeBlocks"
       - "devices"
       - "blockMounts"
-    answer: "volumeDevices"
+    answer:
+      - "volumeDevices"
 
   - id: "x-rwx-use"
     type: multiple_choice
@@ -297,7 +326,8 @@ cards:
       - "ReadWriteMany"
       - "ReadOnlyMany"
       - "ReadWriteOncePod"
-    answer: "ReadWriteMany"
+    answer:
+      - "ReadWriteMany"
 
   - id: "x-rox-use"
     type: multiple_choice
@@ -307,7 +337,8 @@ cards:
       - "ReadWriteOncePod"
       - "ReadOnlyMany"
       - "ReadWriteMany"
-    answer: "ReadOnlyMany"
+    answer:
+      - "ReadOnlyMany"
 
   - id: "x-rwo-same-node"
     type: multiple_choice
@@ -317,7 +348,8 @@ cards:
       - "Volume becomes read-only"
       - "Volume is cloned"
       - "Both can mount it"
-    answer: "Both can mount it"
+    answer:
+      - "Both can mount it"
 
   - id: "x-rwop-enforce"
     type: multiple_choice
@@ -327,7 +359,8 @@ cards:
       - "ReadWriteOnce"
       - "ReadWriteMany"
       - "ReadOnlyMany"
-    answer: "ReadWriteOncePod"
+    answer:
+      - "ReadWriteOncePod"
 
   - id: "x-multi-attach"
     type: multiple_choice
@@ -337,7 +370,8 @@ cards:
       - "ReadWriteOnce"
       - "ReadOnlyMany"
       - "Filesystem"
-    answer: "ReadWriteOnce"
+    answer:
+      - "ReadWriteOnce"
 
   - id: "x-shrink"
     type: multiple_choice
@@ -347,7 +381,8 @@ cards:
       - "Data is truncated"
       - "The change is rejected"
       - "The PV is recreated"
-    answer: "The change is rejected"
+    answer:
+      - "The change is rejected"
 
   - id: "x-expand-howto"
     type: multiple_choice
@@ -357,7 +392,8 @@ cards:
       - "Create a new StorageClass"
       - "Scale the StatefulSet"
       - "Increase the PVC request"
-    answer: "Increase the PVC request"
+    answer:
+      - "Increase the PVC request"
 
   - id: "x-pvc-protection"
     type: multiple_choice
@@ -367,7 +403,8 @@ cards:
       - "Retain reclaim policy"
       - "Missing StorageClass"
       - "WaitForFirstConsumer"
-    answer: "pvc-protection finalizer"
+    answer:
+      - "pvc-protection finalizer"
 
   - id: "x-csi-expansion"
     type: multiple_choice
@@ -377,7 +414,8 @@ cards:
       - "Container Storage Interface"
       - "Container Service Interface"
       - "Cluster Storage Implementation"
-    answer: "Container Storage Interface"
+    answer:
+      - "Container Storage Interface"
 
   - id: "x-csi-node-ds"
     type: multiple_choice
@@ -387,7 +425,8 @@ cards:
       - "StatefulSet"
       - "DaemonSet"
       - "CronJob"
-    answer: "DaemonSet"
+    answer:
+      - "DaemonSet"
 
   - id: "x-csi-out-of-tree"
     type: multiple_choice
@@ -397,7 +436,8 @@ cards:
       - "Only supports NFS"
       - "Removes the need for PVs"
       - "Drivers ship outside Kubernetes"
-    answer: "Drivers ship outside Kubernetes"
+    answer:
+      - "Drivers ship outside Kubernetes"
 
   - id: "x-external-provisioner"
     type: multiple_choice
@@ -407,7 +447,8 @@ cards:
       - "external-attacher"
       - "node-driver-registrar"
       - "external-resizer"
-    answer: "external-provisioner"
+    answer:
+      - "external-provisioner"
 
   - id: "x-external-resizer"
     type: multiple_choice
@@ -417,7 +458,8 @@ cards:
       - "external-resizer"
       - "csi-snapshotter"
       - "external-attacher"
-    answer: "external-resizer"
+    answer:
+      - "external-resizer"
 
   - id: "x-node-driver-registrar"
     type: multiple_choice
@@ -427,7 +469,8 @@ cards:
       - "external-attacher"
       - "node-driver-registrar"
       - "livenessprobe"
-    answer: "node-driver-registrar"
+    answer:
+      - "node-driver-registrar"
 
   - id: "x-volumeattachment"
     type: multiple_choice
@@ -437,7 +480,8 @@ cards:
       - "CSIDriver"
       - "PersistentVolume"
       - "VolumeAttachment"
-    answer: "VolumeAttachment"
+    answer:
+      - "VolumeAttachment"
 
   - id: "x-storage-api-group"
     type: multiple_choice
@@ -447,7 +491,8 @@ cards:
       - "core"
       - "apps"
       - "snapshot.storage.k8s.io"
-    answer: "storage.k8s.io"
+    answer:
+      - "storage.k8s.io"
 
   - id: "x-csi-migration"
     type: multiple_choice
@@ -457,7 +502,8 @@ cards:
       - "CSI migration"
       - "Volume populators"
       - "Storage capacity tracking"
-    answer: "CSI migration"
+    answer:
+      - "CSI migration"
 
   - id: "x-flexvolume"
     type: multiple_choice
@@ -467,7 +513,8 @@ cards:
       - "CRI"
       - "FlexVolume"
       - "Device plugins"
-    answer: "FlexVolume"
+    answer:
+      - "FlexVolume"
 
   - id: "x-csistoragecapacity"
     type: multiple_choice
@@ -477,7 +524,8 @@ cards:
       - CSINode
       - "LimitRange"
       - "CSIStorageCapacity"
-    answer: "CSIStorageCapacity"
+    answer:
+      - "CSIStorageCapacity"
 
   - id: "x-restore-snapshot"
     type: multiple_choice
@@ -487,7 +535,8 @@ cards:
       - "kubectl rollout undo"
       - "Edit the PV"
       - "Patch the StorageClass"
-    answer: "New PVC with dataSource"
+    answer:
+      - "New PVC with dataSource"
 
   - id: "x-clone"
     type: multiple_choice
@@ -497,7 +546,8 @@ cards:
       - "dataSource to the PVC"
       - "reclaimPolicy: Copy"
       - "claimRef to the PVC"
-    answer: "dataSource to the PVC"
+    answer:
+      - "dataSource to the PVC"
 
   - id: "x-snapshotclass"
     type: multiple_choice
@@ -507,7 +557,8 @@ cards:
       - "VolumeSnapshotContent"
       - "VolumeSnapshotClass"
       - "CSIDriver"
-    answer: "VolumeSnapshotClass"
+    answer:
+      - "VolumeSnapshotClass"
 
   - id: "x-snapshotcontent-scope"
     type: multiple_choice
@@ -517,7 +568,8 @@ cards:
       - "PersistentVolumeClaim"
       - "Pod"
       - "VolumeSnapshotContent"
-    answer: "VolumeSnapshotContent"
+    answer:
+      - "VolumeSnapshotContent"
 
   - id: "x-sts-pvc-name"
     type: multiple_choice
@@ -527,7 +579,8 @@ cards:
       - "db-data-2"
       - "db-2-data"
       - "data-2"
-    answer: "data-db-2"
+    answer:
+      - "data-db-2"
 
   - id: "x-sts-scale-down-f08"
     type: multiple_choice
@@ -537,7 +590,8 @@ cards:
       - "They are retained"
       - "They are resized"
       - "They are snapshotted"
-    answer: "They are retained"
+    answer:
+      - "They are retained"
 
   - id: "x-sts-retention-field"
     type: multiple_choice
@@ -547,7 +601,8 @@ cards:
       - reclaimPolicy
       - "persistentVolumeClaimRetentionPolicy"
       - "updateStrategy"
-    answer: "persistentVolumeClaimRetentionPolicy"
+    answer:
+      - "persistentVolumeClaimRetentionPolicy"
 
   - id: "x-generic-ephemeral"
     type: multiple_choice
@@ -557,7 +612,8 @@ cards:
       - "Local PersistentVolume"
       - "configMap"
       - "Generic ephemeral volume"
-    answer: "Generic ephemeral volume"
+    answer:
+      - "Generic ephemeral volume"
 
   - id: "x-local-pv"
     type: multiple_choice
@@ -567,7 +623,8 @@ cards:
       - "claimRef"
       - "mountOptions"
       - "dataSource"
-    answer: "nodeAffinity"
+    answer:
+      - "nodeAffinity"
 
   - id: "x-local-provisioner"
     type: multiple_choice
@@ -577,7 +634,8 @@ cards:
       - "kubernetes.io/no-provisioner"
       - "kubernetes.io/static"
       - "kubernetes.io/local"
-    answer: "kubernetes.io/no-provisioner"
+    answer:
+      - "kubernetes.io/no-provisioner"
 
   - id: "x-hostpath-risk-f08"
     type: multiple_choice
@@ -587,7 +645,8 @@ cards:
       - "Data lost on restart"
       - "Exposes the node filesystem"
       - Data is lost on Pod restart
-    answer: "Exposes the node filesystem"
+    answer:
+      - "Exposes the node filesystem"
 
   - id: "x-hostpath-type"
     type: multiple_choice
@@ -597,7 +656,8 @@ cards:
       - "FileOrCreate"
       - Socket
       - "DirectoryOrCreate"
-    answer: "DirectoryOrCreate"
+    answer:
+      - "DirectoryOrCreate"
 
   - id: "x-subpath-updates"
     type: multiple_choice
@@ -607,7 +667,8 @@ cards:
       - "ConfigMaps are immutable"
       - "The kubelet never syncs"
       - "The Pod lacks RBAC"
-    answer: "subPath mounts don't update"
+    answer:
+      - "subPath mounts don't update"
 
   - id: "x-projected"
     type: multiple_choice
@@ -617,7 +678,8 @@ cards:
       - "projected"
       - "emptyDir"
       - "hostPath"
-    answer: "projected"
+    answer:
+      - "projected"
 
   - id: "x-downwardapi"
     type: multiple_choice
@@ -627,7 +689,8 @@ cards:
       - "configMap"
       - "downwardAPI"
       - "emptyDir"
-    answer: "downwardAPI"
+    answer:
+      - "downwardAPI"
 
   - id: "x-secret-tmpfs-f08"
     type: multiple_choice
@@ -637,7 +700,8 @@ cards:
       - "/var/log/pods"
       - "The image layer"
       - "tmpfs in memory"
-    answer: "tmpfs in memory"
+    answer:
+      - "tmpfs in memory"
 
   - id: "x-configmap-size-f08"
     type: multiple_choice
@@ -647,7 +711,8 @@ cards:
       - "64 KiB"
       - "10 MiB"
       - "1 GiB"
-    answer: "1 MiB"
+    answer:
+      - "1 MiB"
 
   - id: "x-fsgroup-f08"
     type: multiple_choice
@@ -657,7 +722,8 @@ cards:
       - "fsGroup"
       - "privileged"
       - "readOnlyRootFilesystem"
-    answer: "fsGroup"
+    answer:
+      - "fsGroup"
 
   - id: "x-ephemeral-storage"
     type: multiple_choice
@@ -667,7 +733,8 @@ cards:
       - "local-disk"
       - "ephemeral-storage"
       - "scratch"
-    answer: "ephemeral-storage"
+    answer:
+      - "ephemeral-storage"
 
   - id: "x-quota-storage"
     type: multiple_choice
@@ -677,7 +744,8 @@ cards:
       - "storage.capacity"
       - "persistentvolumes"
       - "requests.storage"
-    answer: "requests.storage"
+    answer:
+      - "requests.storage"
 
   - id: "x-default-sc-admission"
     type: multiple_choice
@@ -687,7 +755,8 @@ cards:
       - "kube-scheduler"
       - "CSI node plugin"
       - The CSI node plugin itself
-    answer: "DefaultStorageClass admission"
+    answer:
+      - "DefaultStorageClass admission"
 
   - id: "x-empty-class"
     type: multiple_choice
@@ -697,7 +766,8 @@ cards:
       - "Empty string"
       - The literal value none
       - "static"
-    answer: "Empty string"
+    answer:
+      - "Empty string"
 
   - id: "x-rook-maturity"
     type: multiple_choice
@@ -707,7 +777,8 @@ cards:
       - "Incubating"
       - "Graduated"
       - "Archived"
-    answer: "Graduated"
+    answer:
+      - "Graduated"
 
   - id: "x-vitess"
     type: multiple_choice
@@ -717,7 +788,8 @@ cards:
       - "Rook"
       - "etcd"
       - "Vitess"
-    answer: "Vitess"
+    answer:
+      - "Vitess"
 
   - id: "x-tikv"
     type: multiple_choice
@@ -727,7 +799,8 @@ cards:
       - "Vitess"
       - "Longhorn"
       - "Harbor"
-    answer: "TiKV"
+    answer:
+      - "TiKV"
 
   - id: "x-velero-f08"
     type: multiple_choice
@@ -737,7 +810,8 @@ cards:
       - "Velero"
       - "Flux"
       - "Falco"
-    answer: "Velero"
+    answer:
+      - "Velero"
 
   - id: "x-volumeattributesclass"
     type: multiple_choice
@@ -747,10 +821,11 @@ cards:
       - "VolumeSnapshotClass"
       - "VolumeAttributesClass"
       - "PriorityClass"
-    answer: "VolumeAttributesClass"
+    answer:
+      - "VolumeAttributesClass"
 
   - id: v2-ma-access-modes
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which are valid PersistentVolume access modes? (Choose three.)
     options:
     - ReadWriteOnce

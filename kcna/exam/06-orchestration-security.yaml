@@ -7,7 +7,8 @@ cards:
       - "Cloud, compute, cache, code"
       - "Cluster, container, config, credentials"
       - "Code, CI, CD, control"
-    answer: "Cloud, cluster, container, code"
+    answer:
+      - "Cloud, cluster, container, code"
 
   - id: "x-least-privilege"
     type: multiple_choice
@@ -17,7 +18,8 @@ cards:
       - "Zero downtime"
       - "Least privilege"
       - "Immutable infrastructure"
-    answer: "Least privilege"
+    answer:
+      - "Least privilege"
 
   - id: "x-encryption-at-rest-f06"
     type: multiple_choice
@@ -27,7 +29,8 @@ cards:
       - "Encryption at rest"
       - "Readiness probes"
       - "NetworkPolicy"
-    answer: "Encryption at rest"
+    answer:
+      - "Encryption at rest"
 
   - id: "x-pss-restricted"
     type: multiple_choice
@@ -37,7 +40,8 @@ cards:
       - "Baseline"
       - "Privileged"
       - "Unconfined"
-    answer: "Restricted"
+    answer:
+      - "Restricted"
 
   - id: "x-psa-enforce"
     type: multiple_choice
@@ -47,7 +51,8 @@ cards:
       - "pod-security.kubernetes.io/enforce"
       - "pss.kubernetes.io/mode"
       - "pod-security.kubernetes.io/audit-only"
-    answer: "pod-security.kubernetes.io/enforce"
+    answer:
+      - "pod-security.kubernetes.io/enforce"
 
   - id: "x-runasnonroot-f06"
     type: multiple_choice
@@ -57,7 +62,8 @@ cards:
       - "fsGroup"
       - "privileged"
       - "runAsNonRoot"
-    answer: "runAsNonRoot"
+    answer:
+      - "runAsNonRoot"
 
   - id: "x-readonly-root"
     type: multiple_choice
@@ -67,7 +73,8 @@ cards:
       - "allowPrivilegeEscalation"
       - "readOnlyRootFilesystem"
       - "procMount"
-    answer: "readOnlyRootFilesystem"
+    answer:
+      - "readOnlyRootFilesystem"
 
   - id: "x-seccomp"
     type: multiple_choice
@@ -77,7 +84,8 @@ cards:
       - "cgroups"
       - "namespaces"
       - "SELinux"
-    answer: "seccomp"
+    answer:
+      - "seccomp"
 
   - id: "x-netpol-segmentation"
     type: multiple_choice
@@ -87,7 +95,8 @@ cards:
       - "NetworkPolicy"
       - "PodDisruptionBudget"
       - "LimitRange"
-    answer: "NetworkPolicy"
+    answer:
+      - "NetworkPolicy"
 
   - id: "x-image-scanning"
     type: multiple_choice
@@ -97,7 +106,8 @@ cards:
       - "Image layering"
       - "Image tagging"
       - "Image scanning"
-    answer: "Image scanning"
+    answer:
+      - "Image scanning"
 
   - id: "x-cosign"
     type: multiple_choice
@@ -107,7 +117,8 @@ cards:
       - "kubeadm"
       - "cosign"
       - "Helm"
-    answer: "cosign"
+    answer:
+      - "cosign"
 
   - id: "x-automount-token"
     type: multiple_choice
@@ -117,7 +128,8 @@ cards:
       - "serviceAccountName"
       - "imagePullSecrets"
       - hostNetwork
-    answer: "automountServiceAccountToken"
+    answer:
+      - "automountServiceAccountToken"
 
   - id: "x-falco"
     type: multiple_choice
@@ -127,7 +139,8 @@ cards:
       - "Kyverno"
       - "cert-manager"
       - "Falco"
-    answer: "Falco"
+    answer:
+      - "Falco"
 
   - id: "x-gatekeeper"
     type: multiple_choice
@@ -137,7 +150,8 @@ cards:
       - "Harbor"
       - "Gatekeeper"
       - KEDA
-    answer: "Gatekeeper"
+    answer:
+      - "Gatekeeper"
 
   - id: "x-cert-manager"
     type: multiple_choice
@@ -147,7 +161,8 @@ cards:
       - "cert-manager"
       - Kyverno
       - Trivy
-    answer: "cert-manager"
+    answer:
+      - "cert-manager"
 
   - id: "x-defense-depth"
     type: multiple_choice
@@ -157,7 +172,8 @@ cards:
       - "Shift left"
       - "Immutability"
       - "Defense in depth"
-    answer: "Defense in depth"
+    answer:
+      - "Defense in depth"
 
   - id: "x-shift-left"
     type: multiple_choice
@@ -167,7 +183,8 @@ cards:
       - "Shifting left"
       - "Zero downtime"
       - "Blue-green"
-    answer: "Shifting left"
+    answer:
+      - "Shifting left"
 
   - id: "x-zero-trust"
     type: multiple_choice
@@ -177,7 +194,8 @@ cards:
       - "Least privilege"
       - "Defense in depth"
       - "Zero trust"
-    answer: "Zero trust"
+    answer:
+      - "Zero trust"
 
   - id: "x-api-flow-order"
     type: multiple_choice
@@ -187,7 +205,8 @@ cards:
       - "Admission, authentication, authorization"
       - "Authentication, authorization, admission"
       - "Authentication, admission, authorization"
-    answer: "Authentication, authorization, admission"
+    answer:
+      - "Authentication, authorization, admission"
 
   - id: "x-mutating-first"
     type: multiple_choice
@@ -197,7 +216,8 @@ cards:
       - "Authentication"
       - Validating admission
       - "Scheduling"
-    answer: "Mutating admission"
+    answer:
+      - "Mutating admission"
 
   - id: "x-no-user-object"
     type: multiple_choice
@@ -207,7 +227,8 @@ cards:
       - "By an external identity source"
       - "With ServiceAccounts only"
       - "With a ConfigMap of users"
-    answer: "By an external identity source"
+    answer:
+      - "By an external identity source"
 
   - id: "x-oidc"
     type: multiple_choice
@@ -217,7 +238,8 @@ cards:
       - "Static Pod tokens"
       - "ServiceAccount per user"
       - "NodePort login page"
-    answer: "OIDC tokens"
+    answer:
+      - "OIDC tokens"
 
   - id: "x-system-masters-f06"
     type: multiple_choice
@@ -227,7 +249,8 @@ cards:
       - "It is denied"
       - "It can only manage nodes"
       - "It bypasses RBAC"
-    answer: "It bypasses RBAC"
+    answer:
+      - "It bypasses RBAC"
 
   - id: "x-sa-identity"
     type: multiple_choice
@@ -237,7 +260,8 @@ cards:
       - "The cluster-admin user"
       - "Its ServiceAccount"
       - "The image's root user"
-    answer: "Its ServiceAccount"
+    answer:
+      - "Its ServiceAccount"
 
   - id: "x-sa-default"
     type: multiple_choice
@@ -247,7 +271,8 @@ cards:
       - "default"
       - "admin"
       - "None"
-    answer: "default"
+    answer:
+      - "default"
 
   - id: "x-sa-username"
     type: multiple_choice
@@ -257,7 +282,8 @@ cards:
       - "serviceaccount/app"
       - "system:serviceaccount:shop:app"
       - "system:sa:app:shop"
-    answer: "system:serviceaccount:shop:app"
+    answer:
+      - "system:serviceaccount:shop:app"
 
   - id: "x-sa-bound-tokens"
     type: multiple_choice
@@ -267,7 +293,8 @@ cards:
       - "Static token file"
       - Legacy long-lived token Secret
       - "Bound token via TokenRequest"
-    answer: "Bound token via TokenRequest"
+    answer:
+      - "Bound token via TokenRequest"
 
   - id: "x-sa-create-token"
     type: multiple_choice
@@ -277,7 +304,8 @@ cards:
       - "kubectl get secret ci"
       - "kubectl auth token ci"
       - "kubectl describe sa ci"
-    answer: "kubectl create token ci"
+    answer:
+      - "kubectl create token ci"
 
   - id: "x-authz-node"
     type: multiple_choice
@@ -287,7 +315,8 @@ cards:
       - "Node"
       - "ABAC"
       - "AlwaysAllow"
-    answer: "Node"
+    answer:
+      - "Node"
 
   - id: "x-role-vs-clusterrole"
     type: multiple_choice
@@ -297,7 +326,8 @@ cards:
       - "Add to system:masters"
       - "Bind cluster-admin in dev"
       - "Role and RoleBinding in dev"
-    answer: "Role and RoleBinding in dev"
+    answer:
+      - "Role and RoleBinding in dev"
 
   - id: "x-rb-clusterrole"
     type: multiple_choice
@@ -307,7 +337,8 @@ cards:
       - "A copy as a Role"
       - "RoleBinding to the ClusterRole"
       - "A new ServiceAccount"
-    answer: "RoleBinding to the ClusterRole"
+    answer:
+      - "RoleBinding to the ClusterRole"
 
   - id: "x-crb-nodes"
     type: multiple_choice
@@ -317,7 +348,8 @@ cards:
       - "Role in kube-system"
       - "RoleBinding to a Role"
       - Role with a RoleBinding in kube-system
-    answer: "ClusterRole with a ClusterRoleBinding"
+    answer:
+      - "ClusterRole with a ClusterRoleBinding"
 
   - id: "x-rbac-deny-f06"
     type: multiple_choice
@@ -327,7 +359,8 @@ cards:
       - "Remove or narrow the grant"
       - "Set verbs to none"
       - "Use a negative Role"
-    answer: "Remove or narrow the grant"
+    answer:
+      - "Remove or narrow the grant"
 
   - id: "x-rbac-verbs-readonly"
     type: multiple_choice
@@ -337,7 +370,8 @@ cards:
       - "get, create, delete"
       - "list, patch, update"
       - "watch, bind, escalate"
-    answer: "get, list, watch"
+    answer:
+      - "get, list, watch"
 
   - id: "x-rbac-logs"
     type: multiple_choice
@@ -347,7 +381,8 @@ cards:
       - "create on pods/exec"
       - "watch on events"
       - "get on pods/log"
-    answer: "get on pods/log"
+    answer:
+      - "get on pods/log"
 
   - id: "x-rbac-exec"
     type: multiple_choice
@@ -357,7 +392,8 @@ cards:
       - "update on pods"
       - "create on pods/exec"
       - "list on pods/attach"
-    answer: "create on pods/exec"
+    answer:
+      - "create on pods/exec"
 
   - id: "x-rbac-resourcenames"
     type: multiple_choice
@@ -367,7 +403,8 @@ cards:
       - "resourceNames"
       - "nonResourceURLs"
       - "namespaceSelector"
-    answer: "resourceNames"
+    answer:
+      - "resourceNames"
 
   - id: "x-clusterrole-view"
     type: multiple_choice
@@ -377,7 +414,8 @@ cards:
       - "admin"
       - "view"
       - "cluster-admin"
-    answer: "view"
+    answer:
+      - "view"
 
   - id: "x-clusterrole-admin-ns"
     type: multiple_choice
@@ -387,7 +425,8 @@ cards:
       - "edit"
       - "cluster-admin"
       - "admin"
-    answer: "admin"
+    answer:
+      - "admin"
 
   - id: "x-escalate-verb"
     type: multiple_choice
@@ -397,7 +436,8 @@ cards:
       - "bind"
       - "impersonate"
       - "patch"
-    answer: "escalate"
+    answer:
+      - "escalate"
 
   - id: "x-impersonate-f06"
     type: multiple_choice
@@ -407,7 +447,8 @@ cards:
       - "impersonate"
       - "bind"
       - "proxy"
-    answer: "impersonate"
+    answer:
+      - "impersonate"
 
   - id: "x-can-i"
     type: multiple_choice
@@ -417,7 +458,8 @@ cards:
       - "--sa=build/ci"
       - "--user=build:ci"
       - "--as=system:serviceaccount:build:ci"
-    answer: "--as=system:serviceaccount:build:ci"
+    answer:
+      - "--as=system:serviceaccount:build:ci"
 
   - id: "x-roleref"
     type: multiple_choice
@@ -427,7 +469,8 @@ cards:
       - "Patch subjects"
       - "Delete and recreate it"
       - "Annotate the binding"
-    answer: "Delete and recreate it"
+    answer:
+      - "Delete and recreate it"
 
   - id: "x-secret-base64"
     type: multiple_choice
@@ -437,7 +480,8 @@ cards:
       - "They use AES-GCM"
       - "They are hashed"
       - "They are stored in Vault"
-    answer: "They are only base64-encoded"
+    answer:
+      - "They are only base64-encoded"
 
   - id: "x-secret-tls-type-f06"
     type: multiple_choice
@@ -447,7 +491,8 @@ cards:
       - "kubernetes.io/tls"
       - "kubernetes.io/basic-auth"
       - "kubernetes.io/ssh-auth"
-    answer: "kubernetes.io/tls"
+    answer:
+      - "kubernetes.io/tls"
 
   - id: "x-image-pull-secret"
     type: multiple_choice
@@ -457,7 +502,8 @@ cards:
       - "serviceAccountToken"
       - "hostAliases"
       - "securityContext"
-    answer: "imagePullSecrets"
+    answer:
+      - "imagePullSecrets"
 
   - id: "x-encryption-config"
     type: multiple_choice
@@ -467,7 +513,8 @@ cards:
       - "AuditPolicy"
       - "AdmissionConfiguration"
       - "EncryptionConfiguration"
-    answer: "EncryptionConfiguration"
+    answer:
+      - "EncryptionConfiguration"
 
   - id: "x-encryption-identity"
     type: multiple_choice
@@ -477,7 +524,8 @@ cards:
       - "Writes are rejected"
       - "Data stays unencrypted"
       - "Data goes to KMS"
-    answer: "Data stays unencrypted"
+    answer:
+      - "Data stays unencrypted"
 
   - id: "x-sealed-secrets"
     type: multiple_choice
@@ -487,7 +535,8 @@ cards:
       - "Sealed Secrets"
       - "Kustomize"
       - "kube-bench"
-    answer: "Sealed Secrets"
+    answer:
+      - "Sealed Secrets"
 
   - id: "x-secret-immutable"
     type: multiple_choice
@@ -497,7 +546,8 @@ cards:
       - "type: Opaque"
       - "immutable: true"
       - "stringData"
-    answer: "immutable: true"
+    answer:
+      - "immutable: true"
 
   - id: "x-pss-baseline"
     type: multiple_choice
@@ -507,7 +557,8 @@ cards:
       - "Privileged"
       - "Hardened"
       - "Baseline"
-    answer: "Baseline"
+    answer:
+      - "Baseline"
 
   - id: "x-pss-privileged-use"
     type: multiple_choice
@@ -517,7 +568,8 @@ cards:
       - "Restricted"
       - "Baseline"
       - "Default"
-    answer: "Privileged"
+    answer:
+      - "Privileged"
 
   - id: "x-psa-warn"
     type: multiple_choice
@@ -527,7 +579,8 @@ cards:
       - "warn"
       - "deny"
       - "block"
-    answer: "warn"
+    answer:
+      - "warn"
 
   - id: "x-psa-audit"
     type: multiple_choice
@@ -537,7 +590,8 @@ cards:
       - "enforce"
       - "dryrun"
       - "audit"
-    answer: "audit"
+    answer:
+      - "audit"
 
   - id: "x-psp-replaced"
     type: multiple_choice
@@ -547,7 +601,8 @@ cards:
       - "RuntimeClass"
       - "Pod Security Admission"
       - LimitRange
-    answer: "Pod Security Admission"
+    answer:
+      - "Pod Security Admission"
 
   - id: "x-psa-scope"
     type: multiple_choice
@@ -557,7 +612,8 @@ cards:
       - "Annotations on each Pod"
       - "A ClusterRole"
       - "A kubelet flag"
-    answer: "Labels on a namespace"
+    answer:
+      - "Labels on a namespace"
 
   - id: "x-drop-all"
     type: multiple_choice
@@ -567,7 +623,8 @@ cards:
       - "drop: [\"ALL\"]"
       - "drop: [\"NET_RAW\"]"
       - "add: [\"SYS_ADMIN\"]"
-    answer: "drop: [\"ALL\"]"
+    answer:
+      - "drop: [\"ALL\"]"
 
   - id: "x-allow-priv-esc"
     type: multiple_choice
@@ -577,7 +634,8 @@ cards:
       - "privileged: true"
       - "readOnlyRootFilesystem: true"
       - "hostPID: true"
-    answer: "allowPrivilegeEscalation: false"
+    answer:
+      - "allowPrivilegeEscalation: false"
 
   - id: "x-privileged-risk"
     type: multiple_choice
@@ -587,7 +645,8 @@ cards:
       - "readOnlyRootFilesystem: true"
       - "allowPrivilegeEscalation: false"
       - "privileged: true"
-    answer: "privileged: true"
+    answer:
+      - "privileged: true"
 
   - id: "x-net-bind"
     type: multiple_choice
@@ -597,7 +656,8 @@ cards:
       - "NET_ADMIN"
       - "NET_BIND_SERVICE"
       - CHOWN
-    answer: "NET_BIND_SERVICE"
+    answer:
+      - "NET_BIND_SERVICE"
 
   - id: "x-seccomp-default"
     type: multiple_choice
@@ -607,7 +667,8 @@ cards:
       - "RuntimeDefault"
       - "Localhost"
       - Disabled
-    answer: "RuntimeDefault"
+    answer:
+      - "RuntimeDefault"
 
   - id: "x-fsgroup"
     type: multiple_choice
@@ -617,7 +678,8 @@ cards:
       - "hostUsers"
       - "fsGroup"
       - "procMount"
-    answer: "fsGroup"
+    answer:
+      - "fsGroup"
 
   - id: "x-hostpath-risk"
     type: multiple_choice
@@ -627,7 +689,8 @@ cards:
       - "configMap"
       - "projected"
       - "hostPath"
-    answer: "hostPath"
+    answer:
+      - "hostPath"
 
   - id: "x-host-ns-baseline"
     type: multiple_choice
@@ -637,7 +700,8 @@ cards:
       - "runAsNonRoot: true"
       - "readOnlyRootFilesystem: true"
       - "seccompProfile RuntimeDefault"
-    answer: "hostNetwork: true"
+    answer:
+      - "hostNetwork: true"
 
   - id: "x-vap-f06"
     type: multiple_choice
@@ -647,7 +711,8 @@ cards:
       - "ValidatingAdmissionPolicy"
       - "PodSecurityPolicy"
       - "NetworkPolicy"
-    answer: "ValidatingAdmissionPolicy"
+    answer:
+      - "ValidatingAdmissionPolicy"
 
   - id: "x-webhook-failure"
     type: multiple_choice
@@ -657,7 +722,8 @@ cards:
       - "sideEffects: None"
       - "timeoutSeconds: 30"
       - "failurePolicy: Fail"
-    answer: "failurePolicy: Fail"
+    answer:
+      - "failurePolicy: Fail"
 
   - id: "x-mutating-webhook"
     type: multiple_choice
@@ -667,7 +733,8 @@ cards:
       - "NetworkPolicy"
       - "Mutating admission webhook"
       - "RoleBinding"
-    answer: "Mutating admission webhook"
+    answer:
+      - "Mutating admission webhook"
 
   - id: "x-opa-rego"
     type: multiple_choice
@@ -677,7 +744,8 @@ cards:
       - "CEL"
       - "HCL"
       - "Lua"
-    answer: "Rego"
+    answer:
+      - "Rego"
 
   - id: "x-kyverno"
     type: multiple_choice
@@ -687,7 +755,8 @@ cards:
       - "Kyverno"
       - "Falco"
       - "Trivy"
-    answer: "Kyverno"
+    answer:
+      - "Kyverno"
 
   - id: "x-sbom"
     type: multiple_choice
@@ -697,7 +766,8 @@ cards:
       - "SLSA"
       - "CVE"
       - "CIS"
-    answer: "SBOM"
+    answer:
+      - "SBOM"
 
   - id: "x-rekor"
     type: multiple_choice
@@ -707,7 +777,8 @@ cards:
       - "cosign"
       - "Notary"
       - "Rekor"
-    answer: "Rekor"
+    answer:
+      - "Rekor"
 
   - id: "x-digest-pin"
     type: multiple_choice
@@ -717,7 +788,8 @@ cards:
       - "Set imagePullPolicy Never"
       - "Reference the image digest"
       - "Use a NodePort"
-    answer: "Reference the image digest"
+    answer:
+      - "Reference the image digest"
 
   - id: "x-distroless"
     type: multiple_choice
@@ -727,7 +799,8 @@ cards:
       - "Distroless image"
       - "Image with a shell and curl"
       - "Image with build tools"
-    answer: "Distroless image"
+    answer:
+      - "Distroless image"
 
   - id: "x-trivy"
     type: multiple_choice
@@ -737,7 +810,8 @@ cards:
       - "cert-manager"
       - "Trivy"
       - "CoreDNS"
-    answer: "Trivy"
+    answer:
+      - "Trivy"
 
   - id: "x-runtimeclass-f06"
     type: multiple_choice
@@ -747,7 +821,8 @@ cards:
       - "StorageClass"
       - "IngressClass"
       - "RuntimeClass"
-    answer: "RuntimeClass"
+    answer:
+      - "RuntimeClass"
 
   - id: "x-kata-f06"
     type: multiple_choice
@@ -757,7 +832,8 @@ cards:
       - gVisor
       - runsc only
       - "crun"
-    answer: "Kata Containers"
+    answer:
+      - "Kata Containers"
 
   - id: "x-falco-alert"
     type: multiple_choice
@@ -767,7 +843,8 @@ cards:
       - "Falco"
       - "kube-bench"
       - "Kyverno"
-    answer: "Falco"
+    answer:
+      - "Falco"
 
   - id: "x-audit-level"
     type: multiple_choice
@@ -777,7 +854,8 @@ cards:
       - "Request"
       - "None"
       - "Metadata"
-    answer: "Metadata"
+    answer:
+      - "Metadata"
 
   - id: "x-audit-flag"
     type: multiple_choice
@@ -787,7 +865,8 @@ cards:
       - "--enable-audit"
       - "--audit-policy-file"
       - "--authorization-mode"
-    answer: "--audit-policy-file"
+    answer:
+      - "--audit-policy-file"
 
   - id: "x-kube-bench"
     type: multiple_choice
@@ -797,7 +876,8 @@ cards:
       - "kube-proxy"
       - "kubeadm"
       - "Falco"
-    answer: "kube-bench"
+    answer:
+      - "kube-bench"
 
   - id: "x-spiffe"
     type: multiple_choice
@@ -807,7 +887,8 @@ cards:
       - "SPIFFE"
       - "OIDC"
       - "SBOM"
-    answer: "SPIFFE"
+    answer:
+      - "SPIFFE"
 
   - id: "x-csr"
     type: multiple_choice
@@ -817,7 +898,8 @@ cards:
       - "ServiceAccount"
       - "TokenReview"
       - TokenRequest API
-    answer: "CertificateSigningRequest"
+    answer:
+      - "CertificateSigningRequest"
 
   - id: "x-clusterissuer"
     type: multiple_choice
@@ -827,7 +909,8 @@ cards:
       - "Certificate"
       - "IngressClass"
       - "ClusterIssuer"
-    answer: "ClusterIssuer"
+    answer:
+      - "ClusterIssuer"
 
   - id: v2-tf-secret-encrypted
     type: multiple_choice
@@ -835,10 +918,11 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'False'
+    answer:
+    - 'False'
 
   - id: v2-ma-pss-levels
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which are Pod Security Standards levels? (Choose three.)
     options:
     - Restricted
@@ -852,7 +936,7 @@ cards:
     - Baseline
 
   - id: v2-ma-rbac
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which are RBAC API objects? (Choose four.)
     options:
     - RoleBinding

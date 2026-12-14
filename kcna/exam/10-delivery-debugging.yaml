@@ -7,7 +7,8 @@ cards:
       - "kubectl rollout restart"
       - "kubectl get replicasets"
       - "kubectl rollout history"
-    answer: "kubectl rollout history"
+    answer:
+      - "kubectl rollout history"
 
   - id: "x-dry-run-server-f10"
     type: multiple_choice
@@ -17,7 +18,8 @@ cards:
       - "--validate=false"
       - "--server-side=false"
       - "--dry-run=server"
-    answer: "--dry-run=server"
+    answer:
+      - "--dry-run=server"
 
   - id: "x-diff-f10"
     type: multiple_choice
@@ -27,7 +29,8 @@ cards:
       - "kubectl describe"
       - "kubectl logs"
       - "kubectl top"
-    answer: "kubectl diff"
+    answer:
+      - "kubectl diff"
 
   - id: "x-debug-node-f10"
     type: multiple_choice
@@ -37,7 +40,8 @@ cards:
       - "node/"
       - "deployment/"
       - "service/"
-    answer: "node/"
+    answer:
+      - "node/"
 
   - id: "x-logs-follow-f10"
     type: multiple_choice
@@ -47,7 +51,8 @@ cards:
       - "--tail"
       - "--follow"
       - "--since"
-    answer: "--follow"
+    answer:
+      - "--follow"
 
   - id: "x-readiness-endpoint"
     type: multiple_choice
@@ -57,7 +62,8 @@ cards:
       - "Removed"
       - "Pod is deleted"
       - "Node is cordoned"
-    answer: "Removed"
+    answer:
+      - "Removed"
 
   - id: "x-port-forward-f10"
     type: multiple_choice
@@ -67,7 +73,8 @@ cards:
       - "kubectl expose"
       - "kubectl port-forward"
       - kubectl attach
-    answer: "kubectl port-forward"
+    answer:
+      - "kubectl port-forward"
 
   - id: "x-argocd-outofsync-f10"
     type: multiple_choice
@@ -77,7 +84,8 @@ cards:
       - "Degraded"
       - "Progressing"
       - "Missing"
-    answer: "OutOfSync"
+    answer:
+      - "OutOfSync"
 
   - id: "x-argocd-selfheal"
     type: multiple_choice
@@ -87,7 +95,8 @@ cards:
       - "selfHeal"
       - "syncPolicy"
       - "autoSync"
-    answer: "selfHeal"
+    answer:
+      - "selfHeal"
 
   - id: "x-imagepull-check"
     type: multiple_choice
@@ -97,7 +106,8 @@ cards:
       - "The PodDisruptionBudget"
       - "The readiness probe"
       - "The image name and tag"
-    answer: "The image name and tag"
+    answer:
+      - "The image name and tag"
 
   - id: "x-rollback-migration"
     type: multiple_choice
@@ -107,7 +117,8 @@ cards:
       - "ReplicaSets cannot scale"
       - "Schema not reversible"
       - "Services cache schema"
-    answer: "Schema not reversible"
+    answer:
+      - "Schema not reversible"
 
   - id: "x-kubectl-cp"
     type: multiple_choice
@@ -117,7 +128,8 @@ cards:
       - "kubectl exec"
       - "kubectl logs"
       - "kubectl port-forward"
-    answer: "kubectl cp"
+    answer:
+      - "kubectl cp"
 
   - id: "x-logs-container-flag"
     type: multiple_choice
@@ -127,7 +139,8 @@ cards:
       - "-c"
       - "-p"
       - "-n"
-    answer: "-c"
+    answer:
+      - "-c"
 
   - id: "x-debug-pending-pvc"
     type: multiple_choice
@@ -137,7 +150,8 @@ cards:
       - kubectl logs --previous
       - "kubectl top pod"
       - "kubectl exec"
-    answer: "kubectl describe pod"
+    answer:
+      - "kubectl describe pod"
 
   - id: "x-logs-previous-f10"
     type: multiple_choice
@@ -147,7 +161,8 @@ cards:
       - "kubectl describe pod web"
       - "kubectl logs web --previous"
       - "kubectl logs web --tail=50"
-    answer: "kubectl logs web --previous"
+    answer:
+      - "kubectl logs web --previous"
 
   - id: "x-logs-tail-f10"
     type: multiple_choice
@@ -157,7 +172,8 @@ cards:
       - "--since=100"
       - "--limit=100"
       - "--tail=100"
-    answer: "--tail=100"
+    answer:
+      - "--tail=100"
 
   - id: "x-logs-since"
     type: multiple_choice
@@ -167,7 +183,8 @@ cards:
       - "--tail=15m"
       - "--previous=15m"
       - "--since=15m"
-    answer: "--since=15m"
+    answer:
+      - "--since=15m"
 
   - id: "x-logs-all-containers"
     type: multiple_choice
@@ -177,7 +194,8 @@ cards:
       - "--containers=*"
       - "--all-containers"
       - "--every"
-    answer: "--all-containers"
+    answer:
+      - "--all-containers"
 
   - id: "x-get-wide-f10"
     type: multiple_choice
@@ -187,7 +205,8 @@ cards:
       - "kubectl top pods"
       - "kubectl get pods --show-labels"
       - "kubectl get pods -o name"
-    answer: "kubectl get pods -o wide"
+    answer:
+      - "kubectl get pods -o wide"
 
   - id: "x-explain-f10"
     type: multiple_choice
@@ -197,7 +216,8 @@ cards:
       - "kubectl explain"
       - "kubectl get --raw"
       - "kubectl describe"
-    answer: "kubectl explain"
+    answer:
+      - "kubectl explain"
 
   - id: "x-auth-can-i-f10"
     type: multiple_choice
@@ -207,7 +227,8 @@ cards:
       - "kubectl auth can-i"
       - "kubectl get rolebindings"
       - "kubectl auth whoami"
-    answer: "kubectl auth can-i"
+    answer:
+      - "kubectl auth can-i"
 
   - id: "x-events-for"
     type: multiple_choice
@@ -217,7 +238,8 @@ cards:
       - "kubectl logs --events web"
       - "kubectl events --for pod/web"
       - "kubectl describe events web"
-    answer: "kubectl events --for pod/web"
+    answer:
+      - "kubectl events --for pod/web"
 
   - id: "x-event-ttl-f10"
     type: multiple_choice
@@ -227,7 +249,8 @@ cards:
       - "kubectl hides old events"
       - "Events are stored only in memory"
       - "Events expire after 1h by default"
-    answer: "Events expire after 1h by default"
+    answer:
+      - "Events expire after 1h by default"
 
   - id: "x-warning-events"
     type: multiple_choice
@@ -237,7 +260,8 @@ cards:
       - "Error"
       - "Normal"
       - "Critical"
-    answer: "Warning"
+    answer:
+      - "Warning"
 
   - id: "x-ephemeral-container-f10"
     type: multiple_choice
@@ -247,7 +271,8 @@ cards:
       - "kubectl cp a shell in"
       - "Ephemeral debug container"
       - "kubectl exec with sh"
-    answer: "Ephemeral debug container"
+    answer:
+      - "Ephemeral debug container"
 
   - id: "x-debug-target"
     type: multiple_choice
@@ -257,7 +282,8 @@ cards:
       - "--share"
       - "--copy-to"
       - "--target"
-    answer: "--target"
+    answer:
+      - "--target"
 
   - id: "x-debug-copy-to"
     type: multiple_choice
@@ -267,7 +293,8 @@ cards:
       - "--stdin"
       - "--target"
       - "--profile"
-    answer: "--copy-to"
+    answer:
+      - "--copy-to"
 
   - id: "x-debug-node-host"
     type: multiple_choice
@@ -277,7 +304,8 @@ cards:
       - "/host"
       - "/mnt/node"
       - "/rootfs"
-    answer: "/host"
+    answer:
+      - "/host"
 
   - id: "x-ephemeral-facts"
     type: multiple_choice
@@ -287,7 +315,8 @@ cards:
       - "Cannot be removed once added"
       - "Support readiness probes"
       - "Restart automatically"
-    answer: "Cannot be removed once added"
+    answer:
+      - "Cannot be removed once added"
 
   - id: "x-run-temp-pod"
     type: multiple_choice
@@ -297,7 +326,8 @@ cards:
       - "--overrides"
       - "--rm"
       - "--restart=Always"
-    answer: "--rm"
+    answer:
+      - "--rm"
 
   - id: "x-dns-tool"
     type: multiple_choice
@@ -307,7 +337,8 @@ cards:
       - "netstat"
       - "top"
       - "traceroute"
-    answer: "nslookup"
+    answer:
+      - "nslookup"
 
   - id: "x-service-no-endpoints-f10"
     type: multiple_choice
@@ -317,7 +348,8 @@ cards:
       - "Missing Ingress"
       - "Too many replicas"
       - "Selector does not match labels"
-    answer: "Selector does not match labels"
+    answer:
+      - "Selector does not match labels"
 
   - id: "x-targetport-f10"
     type: multiple_choice
@@ -327,7 +359,8 @@ cards:
       - "clusterIP"
       - "nodePort"
       - "targetPort"
-    answer: "targetPort"
+    answer:
+      - "targetPort"
 
   - id: "x-kubectl-proxy"
     type: multiple_choice
@@ -337,7 +370,8 @@ cards:
       - "kubectl port-forward"
       - "kubectl expose"
       - "kubectl cluster-info"
-    answer: "kubectl proxy"
+    answer:
+      - "kubectl proxy"
 
   - id: "x-create-container-config"
     type: multiple_choice
@@ -347,7 +381,8 @@ cards:
       - "Failing liveness probe"
       - "Missing ConfigMap or Secret"
       - "Node out of disk"
-    answer: "Missing ConfigMap or Secret"
+    answer:
+      - "Missing ConfigMap or Secret"
 
   - id: "x-invalid-image-name"
     type: multiple_choice
@@ -357,7 +392,8 @@ cards:
       - "InvalidImageName"
       - "CrashLoopBackOff"
       - "ImagePullBackOff"
-    answer: "InvalidImageName"
+    answer:
+      - "InvalidImageName"
 
   - id: "x-private-registry-f10"
     type: multiple_choice
@@ -367,7 +403,8 @@ cards:
       - "Set imagePullPolicy: Never"
       - "Add a readiness probe"
       - "Add imagePullSecrets"
-    answer: "Add imagePullSecrets"
+    answer:
+      - "Add imagePullSecrets"
 
   - id: "x-exit-127-f10"
     type: multiple_choice
@@ -377,7 +414,8 @@ cards:
       - "Probe failure"
       - "SIGTERM received"
       - "Out of memory"
-    answer: "Command not found"
+    answer:
+      - "Command not found"
 
   - id: "x-exit-137-f10"
     type: multiple_choice
@@ -387,7 +425,8 @@ cards:
       - "Killed by SIGKILL"
       - "Command not found"
       - "Clean exit"
-    answer: "Killed by SIGKILL"
+    answer:
+      - "Killed by SIGKILL"
 
   - id: "x-phase-succeeded-f10"
     type: multiple_choice
@@ -397,7 +436,8 @@ cards:
       - "Terminated"
       - "Succeeded"
       - "Done"
-    answer: "Succeeded"
+    answer:
+      - "Succeeded"
 
   - id: "x-phase-pending"
     type: multiple_choice
@@ -407,7 +447,8 @@ cards:
       - "Running"
       - "Unknown"
       - "Waiting"
-    answer: "Pending"
+    answer:
+      - "Pending"
 
   - id: "x-phase-unknown-f10"
     type: multiple_choice
@@ -417,7 +458,8 @@ cards:
       - "Evicted"
       - "Pending"
       - "Unknown"
-    answer: "Unknown"
+    answer:
+      - "Unknown"
 
   - id: "x-termination-message"
     type: multiple_choice
@@ -427,7 +469,8 @@ cards:
       - "OnFailure"
       - "FallbackToLogsOnError"
       - "LogsOnly"
-    answer: "FallbackToLogsOnError"
+    answer:
+      - "FallbackToLogsOnError"
 
   - id: "x-init-crash-f10"
     type: multiple_choice
@@ -437,7 +480,8 @@ cards:
       - "Init container logs"
       - "Ingress rules"
       - "Service endpoints"
-    answer: "Init container logs"
+    answer:
+      - "Init container logs"
 
   - id: "x-stuck-terminating-ns"
     type: multiple_choice
@@ -447,7 +491,8 @@ cards:
       - "Labels"
       - "NetworkPolicies"
       - "ResourceQuotas"
-    answer: "Finalizers"
+    answer:
+      - "Finalizers"
 
   - id: "x-grace-default-f10"
     type: multiple_choice
@@ -457,7 +502,8 @@ cards:
       - "5 seconds"
       - "30 seconds"
       - "10 seconds"
-    answer: "30 seconds"
+    answer:
+      - "30 seconds"
 
   - id: "x-failed-scheduling"
     type: multiple_choice
@@ -467,7 +513,8 @@ cards:
       - "FailedScheduling"
       - "FailedMount"
       - BackOff
-    answer: "FailedScheduling"
+    answer:
+      - "FailedScheduling"
 
   - id: "x-unhealthy-event"
     type: multiple_choice
@@ -477,7 +524,8 @@ cards:
       - "Created"
       - "Pulled"
       - "Unhealthy"
-    answer: "Unhealthy"
+    answer:
+      - "Unhealthy"
 
   - id: "x-failed-mount"
     type: multiple_choice
@@ -487,7 +535,8 @@ cards:
       - "FailedScheduling"
       - "Evicted"
       - "FailedMount"
-    answer: "FailedMount"
+    answer:
+      - "FailedMount"
 
   - id: "x-rollout-undo-revision"
     type: multiple_choice
@@ -497,7 +546,8 @@ cards:
       - "--rollback=3"
       - "--undo=3"
       - "--revision=3"
-    answer: "--to-revision=3"
+    answer:
+      - "--to-revision=3"
 
   - id: "x-rollout-pause-f10"
     type: multiple_choice
@@ -507,7 +557,8 @@ cards:
       - "kubectl rollout history"
       - "kubectl rollout pause"
       - "kubectl rollout status"
-    answer: "kubectl rollout pause"
+    answer:
+      - "kubectl rollout pause"
 
   - id: "x-rollout-restart-f10"
     type: multiple_choice
@@ -517,7 +568,8 @@ cards:
       - "kubectl rollout restart"
       - "kubectl rollout resume"
       - "kubectl apply --force"
-    answer: "kubectl rollout restart"
+    answer:
+      - "kubectl rollout restart"
 
   - id: "x-progress-deadline-f10"
     type: multiple_choice
@@ -527,7 +579,8 @@ cards:
       - "MinimumReplicasUnavailable"
       - "ProgressDeadlineExceeded"
       - "RolloutPaused"
-    answer: "ProgressDeadlineExceeded"
+    answer:
+      - "ProgressDeadlineExceeded"
 
   - id: "x-progress-deadline-default"
     type: multiple_choice
@@ -537,7 +590,8 @@ cards:
       - "3600"
       - "300"
       - "60"
-    answer: "600"
+    answer:
+      - "600"
 
   - id: "x-change-cause"
     type: multiple_choice
@@ -547,7 +601,8 @@ cards:
       - "kubernetes.io/change-cause"
       - "deployment.kubernetes.io/revision"
       - "kubectl.kubernetes.io/restartedAt"
-    answer: "kubernetes.io/change-cause"
+    answer:
+      - "kubernetes.io/change-cause"
 
   - id: "x-min-ready"
     type: multiple_choice
@@ -557,7 +612,8 @@ cards:
       - "initialDelaySeconds"
       - "periodSeconds"
       - "minReadySeconds"
-    answer: "minReadySeconds"
+    answer:
+      - "minReadySeconds"
 
   - id: "x-helm-template-f10"
     type: multiple_choice
@@ -567,7 +623,8 @@ cards:
       - "helm template"
       - "helm status"
       - "helm upgrade"
-    answer: "helm template"
+    answer:
+      - "helm template"
 
   - id: "x-helm-lint-f10"
     type: multiple_choice
@@ -577,7 +634,8 @@ cards:
       - "helm get"
       - "helm test"
       - "helm verify"
-    answer: "helm lint"
+    answer:
+      - "helm lint"
 
   - id: "x-helm-rollback-f10"
     type: multiple_choice
@@ -587,7 +645,8 @@ cards:
       - "helm status"
       - "helm uninstall"
       - "helm rollback"
-    answer: "helm rollback"
+    answer:
+      - "helm rollback"
 
   - id: "x-helm-get-values"
     type: multiple_choice
@@ -597,7 +656,8 @@ cards:
       - "helm template"
       - "helm get values"
       - "helm show values"
-    answer: "helm get values"
+    answer:
+      - "helm get values"
 
   - id: "x-kubectl-kustomize-f10"
     type: multiple_choice
@@ -607,7 +667,8 @@ cards:
       - "kubectl replace"
       - "kubectl edit"
       - "kubectl kustomize"
-    answer: "kubectl kustomize"
+    answer:
+      - "kubectl kustomize"
 
   - id: "x-client-dry-run"
     type: multiple_choice
@@ -617,7 +678,8 @@ cards:
       - "--dry-run=client"
       - "kubectl diff"
       - "--dry-run=server"
-    answer: "--dry-run=client"
+    answer:
+      - "--dry-run=client"
 
   - id: "x-argocd-degraded-f10"
     type: multiple_choice
@@ -627,7 +689,8 @@ cards:
       - Git and cluster still differ
       - "Git and cluster differ"
       - "App removed from Git"
-    answer: "Matches Git but is unhealthy"
+    answer:
+      - "Matches Git but is unhealthy"
 
   - id: "x-argocd-app-diff"
     type: multiple_choice
@@ -637,7 +700,8 @@ cards:
       - "argocd app get"
       - "argocd app diff"
       - "argocd app list"
-    answer: "argocd app diff"
+    answer:
+      - "argocd app diff"
 
   - id: "x-argocd-presync"
     type: multiple_choice
@@ -647,7 +711,8 @@ cards:
       - "PostSync hook"
       - "Prune option"
       - "SyncFail hook"
-    answer: "PreSync hook"
+    answer:
+      - "PreSync hook"
 
   - id: "x-argocd-ignore-diff"
     type: multiple_choice
@@ -657,7 +722,8 @@ cards:
       - syncWave ordering
       - "selfHeal"
       - "ignoreDifferences"
-    answer: "ignoreDifferences"
+    answer:
+      - "ignoreDifferences"
 
   - id: "x-flux-reconcile-f10"
     type: multiple_choice
@@ -667,7 +733,8 @@ cards:
       - "flux bootstrap"
       - "flux reconcile"
       - "flux export"
-    answer: "flux reconcile"
+    answer:
+      - "flux reconcile"
 
   - id: "x-flux-suspend"
     type: multiple_choice
@@ -677,7 +744,8 @@ cards:
       - "flux suspend"
       - "flux reconcile"
       - "flux uninstall"
-    answer: "flux suspend"
+    answer:
+      - "flux suspend"
 
   - id: "x-gitops-rollback-f10"
     type: multiple_choice
@@ -687,7 +755,8 @@ cards:
       - "Edit live objects"
       - "kubectl rollout undo"
       - "Delete the Pods"
-    answer: "Revert the Git commit"
+    answer:
+      - "Revert the Git commit"
 
   - id: "x-readyz-f10"
     type: multiple_choice
@@ -697,7 +766,8 @@ cards:
       - "/readyz"
       - "/metrics"
       - "/livez"
-    answer: "/readyz"
+    answer:
+      - "/readyz"
 
   - id: "x-verbosity-f10"
     type: multiple_choice
@@ -707,7 +777,8 @@ cards:
       - "--trace"
       - "-v=8"
       - "-v=2"
-    answer: "-v=8"
+    answer:
+      - "-v=8"
 
   - id: "x-top-node-f10"
     type: multiple_choice
@@ -717,7 +788,8 @@ cards:
       - "kubectl get node -o wide"
       - "kubectl describe node"
       - "kubectl top node"
-    answer: "kubectl top node"
+    answer:
+      - "kubectl top node"
 
   - id: "x-latest-pull-policy"
     type: multiple_choice
@@ -727,7 +799,8 @@ cards:
       - "OnFailure"
       - "Always"
       - "Never"
-    answer: "Always"
+    answer:
+      - "Always"
 
   - id: "x-share-process-ns-f10"
     type: multiple_choice
@@ -737,10 +810,11 @@ cards:
       - hostPID
       - hostIPC
       - "privileged"
-    answer: "shareProcessNamespace"
+    answer:
+      - "shareProcessNamespace"
 
   - id: v2-ma-debug-cmds
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which commands help debug a failing Pod? (Choose three.)
     options:
     - kubectl apply

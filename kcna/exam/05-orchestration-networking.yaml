@@ -7,7 +7,8 @@ cards:
       - "Container image signing"
       - "Cluster DNS records"
       - "Pod networking and IP connectivity"
-    answer: "Pod networking and IP connectivity"
+    answer:
+      - "Pod networking and IP connectivity"
 
   - id: "x-coredns-purpose"
     type: multiple_choice
@@ -17,7 +18,8 @@ cards:
       - "Network policy enforcement"
       - "Node autoscaling"
       - "Cluster DNS resolution"
-    answer: "Cluster DNS resolution"
+    answer:
+      - "Cluster DNS resolution"
 
   - id: "x-endpointslice-f05"
     type: multiple_choice
@@ -27,7 +29,8 @@ cards:
       - "Volumes on a Pod"
       - "Deployment revisions"
       - "Pod IPs behind a Service"
-    answer: "Pod IPs behind a Service"
+    answer:
+      - "Pod IPs behind a Service"
 
   - id: "x-service-dns"
     type: multiple_choice
@@ -37,7 +40,8 @@ cards:
       - "prod.api.svc.cluster.local"
       - "api.prod.svc.cluster.local"
       - "api.cluster.local.prod"
-    answer: "api.prod.svc.cluster.local"
+    answer:
+      - "api.prod.svc.cluster.local"
 
   - id: "x-netpol-default-allow"
     type: multiple_choice
@@ -47,7 +51,8 @@ cards:
       - "Same namespace only"
       - "kube-system only"
       - "All traffic"
-    answer: "All traffic"
+    answer:
+      - "All traffic"
 
   - id: "x-netpol-additive"
     type: multiple_choice
@@ -57,7 +62,8 @@ cards:
       - "Additive"
       - "First rule wins"
       - "They cancel out"
-    answer: "Additive"
+    answer:
+      - "Additive"
 
   - id: "x-netpol-default-deny"
     type: multiple_choice
@@ -67,7 +73,8 @@ cards:
       - "Ingress allows all namespaces"
       - "Empty selector, both policyTypes"
       - "Only an ipBlock rule"
-    answer: "Empty selector, both policyTypes"
+    answer:
+      - "Empty selector, both policyTypes"
 
   - id: "x-netpol-cni"
     type: multiple_choice
@@ -77,7 +84,8 @@ cards:
       - "NetworkPolicy enforcement"
       - "Service mesh sidecars"
       - "Ingress TLS"
-    answer: "NetworkPolicy enforcement"
+    answer:
+      - "NetworkPolicy enforcement"
 
   - id: "x-ingress-layer"
     type: multiple_choice
@@ -87,7 +95,8 @@ cards:
       - "Layer 7"
       - "Layer 3"
       - "Layer 2"
-    answer: "Layer 7"
+    answer:
+      - "Layer 7"
 
   - id: "x-gateway-api-objects"
     type: multiple_choice
@@ -97,7 +106,8 @@ cards:
       - "NetworkPolicy"
       - "Gateway API"
       - "CNI"
-    answer: "Gateway API"
+    answer:
+      - "Gateway API"
 
   - id: "x-kube-proxy-role"
     type: multiple_choice
@@ -107,7 +117,8 @@ cards:
       - "Pod IP allocation"
       - "DNS resolution"
       - Pod IP address allocation
-    answer: "Service VIP and load balancing"
+    answer:
+      - "Service VIP and load balancing"
 
   - id: "x-headless-dns"
     type: multiple_choice
@@ -117,7 +128,8 @@ cards:
       - "A single virtual IP"
       - "An external CNAME"
       - "A NodePort"
-    answer: "Pod IPs"
+    answer:
+      - "Pod IPs"
 
   - id: "x-hostnetwork"
     type: multiple_choice
@@ -127,7 +139,8 @@ cards:
       - "Creates a new overlay network"
       - "Disables DNS"
       - "Assigns a LoadBalancer"
-    answer: "Uses the node's network namespace"
+    answer:
+      - "Uses the node's network namespace"
 
   - id: "x-service-selector"
     type: multiple_choice
@@ -137,7 +150,8 @@ cards:
       - "No resource limits"
       - "Node cordoned"
       - "Latest image tag"
-    answer: "Selector mismatch"
+    answer:
+      - "Selector mismatch"
 
   - id: "x-istio"
     type: multiple_choice
@@ -147,7 +161,8 @@ cards:
       - "Istio"
       - "Flannel"
       - "Calico"
-    answer: "Istio"
+    answer:
+      - "Istio"
 
   - id: "x-cni-failure"
     type: multiple_choice
@@ -157,7 +172,8 @@ cards:
       - "CSI"
       - "CRI"
       - "CoreDNS"
-    answer: "CNI"
+    answer:
+      - "CNI"
 
   - id: "x-networkpolicy-egress"
     type: multiple_choice
@@ -167,7 +183,8 @@ cards:
       - "Both"
       - "Egress"
       - "None"
-    answer: "Egress"
+    answer:
+      - "Egress"
 
   - id: "x-pod-shared-netns"
     type: multiple_choice
@@ -177,7 +194,8 @@ cards:
       - "Over localhost"
       - "Through an Ingress"
       - "Through a headless Service"
-    answer: "Over localhost"
+    answer:
+      - "Over localhost"
 
   - id: "x-pod-ip-model"
     type: multiple_choice
@@ -187,7 +205,8 @@ cards:
       - "Pods share the node IP via NAT"
       - "Only Services have IPs"
       - "Each Pod gets a cluster-unique IP"
-    answer: "Each Pod gets a cluster-unique IP"
+    answer:
+      - "Each Pod gets a cluster-unique IP"
 
   - id: "x-pause-container-f05"
     type: multiple_choice
@@ -197,7 +216,8 @@ cards:
       - "sidecar"
       - "pause"
       - "ephemeral"
-    answer: "pause"
+    answer:
+      - "pause"
 
   - id: "x-cni-config-dir"
     type: multiple_choice
@@ -207,7 +227,8 @@ cards:
       - "/var/lib/kubelet"
       - "/opt/cni/bin"
       - "/etc/cni/net.d"
-    answer: "/etc/cni/net.d"
+    answer:
+      - "/etc/cni/net.d"
 
   - id: "x-cni-caller"
     type: multiple_choice
@@ -217,7 +238,8 @@ cards:
       - "Container runtime"
       - "kube-proxy"
       - "CoreDNS"
-    answer: "Container runtime"
+    answer:
+      - "Container runtime"
 
   - id: "x-calico"
     type: multiple_choice
@@ -227,7 +249,8 @@ cards:
       - "CoreDNS"
       - "Calico"
       - "MetalLB"
-    answer: "Calico"
+    answer:
+      - "Calico"
 
   - id: "x-flannel-netpol"
     type: multiple_choice
@@ -237,7 +260,8 @@ cards:
       - "Policies need a ClusterRole"
       - "Policies need a restart"
       - "CoreDNS is down"
-    answer: "Flannel does not enforce policy"
+    answer:
+      - "Flannel does not enforce policy"
 
   - id: "x-cilium-ebpf"
     type: multiple_choice
@@ -247,7 +271,8 @@ cards:
       - "Weave Net"
       - "Multus"
       - "Cilium"
-    answer: "Cilium"
+    answer:
+      - "Cilium"
 
   - id: "x-multus"
     type: multiple_choice
@@ -257,7 +282,8 @@ cards:
       - "CoreDNS"
       - "Multus"
       - "kube-proxy"
-    answer: "Multus"
+    answer:
+      - "Multus"
 
   - id: "x-vxlan"
     type: multiple_choice
@@ -267,7 +293,8 @@ cards:
       - "VXLAN encapsulation"
       - "DNS round robin"
       - "Port forwarding"
-    answer: "VXLAN encapsulation"
+    answer:
+      - "VXLAN encapsulation"
 
   - id: "x-svc-default-type"
     type: multiple_choice
@@ -277,7 +304,8 @@ cards:
       - "NodePort"
       - "LoadBalancer"
       - "ExternalName"
-    answer: "ClusterIP"
+    answer:
+      - "ClusterIP"
 
   - id: "x-svc-nodeport-use"
     type: multiple_choice
@@ -287,7 +315,8 @@ cards:
       - "ExternalName"
       - "Headless"
       - "NodePort"
-    answer: "NodePort"
+    answer:
+      - "NodePort"
 
   - id: "x-svc-lb-use"
     type: multiple_choice
@@ -297,7 +326,8 @@ cards:
       - "NodePort"
       - "ClusterIP"
       - "ExternalName"
-    answer: "LoadBalancer"
+    answer:
+      - "LoadBalancer"
 
   - id: "x-svc-externalname"
     type: multiple_choice
@@ -307,7 +337,8 @@ cards:
       - "NodePort"
       - "ExternalName"
       - "LoadBalancer"
-    answer: "ExternalName"
+    answer:
+      - "ExternalName"
 
   - id: "x-headless-use"
     type: multiple_choice
@@ -317,7 +348,8 @@ cards:
       - "Headless Service"
       - "ExternalName Service"
       - "LoadBalancer Service"
-    answer: "Headless Service"
+    answer:
+      - "Headless Service"
 
   - id: "x-headless-field"
     type: multiple_choice
@@ -327,7 +359,8 @@ cards:
       - "selector: {}"
       - "port: 0"
       - "clusterIP: None"
-    answer: "clusterIP: None"
+    answer:
+      - "clusterIP: None"
 
   - id: "x-targetport-f05"
     type: multiple_choice
@@ -337,7 +370,8 @@ cards:
       - "targetPort"
       - "nodePort"
       - "hostPort"
-    answer: "targetPort"
+    answer:
+      - "targetPort"
 
   - id: "x-nodeport-range-f05"
     type: multiple_choice
@@ -347,7 +381,8 @@ cards:
       - "443"
       - "30080"
       - "40000"
-    answer: "30080"
+    answer:
+      - "30080"
 
   - id: "x-session-affinity-f05"
     type: multiple_choice
@@ -357,7 +392,8 @@ cards:
       - "externalTrafficPolicy: Local"
       - "clusterIP: None"
       - "type: NodePort"
-    answer: "sessionAffinity: ClientIP"
+    answer:
+      - "sessionAffinity: ClientIP"
 
   - id: "x-ext-traffic-local"
     type: multiple_choice
@@ -367,7 +403,8 @@ cards:
       - "internalTrafficPolicy: Cluster"
       - "clusterIP: None"
       - "externalTrafficPolicy: Local"
-    answer: "externalTrafficPolicy: Local"
+    answer:
+      - "externalTrafficPolicy: Local"
 
   - id: "x-metallb"
     type: multiple_choice
@@ -377,7 +414,8 @@ cards:
       - "Flannel"
       - "MetalLB"
       - "kube-proxy"
-    answer: "MetalLB"
+    answer:
+      - "MetalLB"
 
   - id: "x-lb-pending"
     type: multiple_choice
@@ -387,7 +425,8 @@ cards:
       - "cloud-controller-manager"
       - CoreDNS
       - "kubelet"
-    answer: "cloud-controller-manager"
+    answer:
+      - "cloud-controller-manager"
 
   - id: "x-svc-sctp"
     type: multiple_choice
@@ -397,7 +436,8 @@ cards:
       - "TCP"
       - "UDP"
       - "SCTP"
-    answer: "ICMP"
+    answer:
+      - "ICMP"
 
   - id: "x-svc-no-selector"
     type: multiple_choice
@@ -407,7 +447,8 @@ cards:
       - "NetworkPolicy"
       - "IngressClass"
       - "EndpointSlice"
-    answer: "EndpointSlice"
+    answer:
+      - "EndpointSlice"
 
   - id: "x-readiness-endpoints"
     type: multiple_choice
@@ -417,7 +458,8 @@ cards:
       - The Pod is restarted by kubelet
       - "Pod is rescheduled"
       - "Service is deleted"
-    answer: "Pod is removed from endpoints"
+    answer:
+      - "Pod is removed from endpoints"
 
   - id: "x-kube-proxy-ipvs"
     type: multiple_choice
@@ -427,7 +469,8 @@ cards:
       - "userspace"
       - "ipvs"
       - "nftables"
-    answer: "ipvs"
+    answer:
+      - "ipvs"
 
   - id: "x-kube-proxy-runs"
     type: multiple_choice
@@ -437,7 +480,8 @@ cards:
       - "DaemonSet on each node"
       - "StatefulSet"
       - Single cluster-wide Deployment
-    answer: "DaemonSet on each node"
+    answer:
+      - "DaemonSet on each node"
 
   - id: "x-clusterip-ping"
     type: multiple_choice
@@ -447,7 +491,8 @@ cards:
       - "CNI is missing"
       - "The Pod is not ready"
       - "It is a virtual IP"
-    answer: "It is a virtual IP"
+    answer:
+      - "It is a virtual IP"
 
   - id: "x-service-cidr"
     type: multiple_choice
@@ -457,7 +502,8 @@ cards:
       - "--service-cluster-ip-range"
       - "--cluster-dns"
       - "--node-cidr-mask-size"
-    answer: "--service-cluster-ip-range"
+    answer:
+      - "--service-cluster-ip-range"
 
   - id: "x-expose-cmd"
     type: multiple_choice
@@ -467,7 +513,8 @@ cards:
       - "kubectl port-forward deployment/web 80"
       - "kubectl expose deployment web --port=80"
       - "kubectl run web --port=80"
-    answer: "kubectl expose deployment web --port=80"
+    answer:
+      - "kubectl expose deployment web --port=80"
 
   - id: "x-port-forward-f05"
     type: multiple_choice
@@ -477,7 +524,8 @@ cards:
       - "kubectl expose"
       - kubectl attach -it
       - "kubectl attach"
-    answer: "kubectl port-forward"
+    answer:
+      - "kubectl port-forward"
 
   - id: "x-dual-stack"
     type: multiple_choice
@@ -487,7 +535,8 @@ cards:
       - "ipFamilies: IPv6"
       - "ipFamilyPolicy: SingleStack"
       - "ipFamilyPolicy: PreferDualStack"
-    answer: "ipFamilyPolicy: PreferDualStack"
+    answer:
+      - "ipFamilyPolicy: PreferDualStack"
 
   - id: "x-dns-cluster-domain"
     type: multiple_choice
@@ -497,7 +546,8 @@ cards:
       - "k8s.local"
       - "cluster.local"
       - "kube.internal"
-    answer: "cluster.local"
+    answer:
+      - "cluster.local"
 
   - id: "x-kube-dns-svc"
     type: multiple_choice
@@ -507,7 +557,8 @@ cards:
       - "kube-dns"
       - "cluster-dns"
       - "dns-server"
-    answer: "kube-dns"
+    answer:
+      - "kube-dns"
 
   - id: "x-corefile"
     type: multiple_choice
@@ -517,7 +568,8 @@ cards:
       - "The kubelet config"
       - "/etc/hosts on each node"
       - "The kube-proxy ConfigMap"
-    answer: "The Corefile in its ConfigMap"
+    answer:
+      - "The Corefile in its ConfigMap"
 
   - id: "x-dnspolicy-default"
     type: multiple_choice
@@ -527,7 +579,8 @@ cards:
       - "None"
       - "ClusterFirstWithHostNet"
       - "ClusterFirst"
-    answer: "ClusterFirst"
+    answer:
+      - "ClusterFirst"
 
   - id: "x-dnspolicy-none"
     type: multiple_choice
@@ -537,7 +590,8 @@ cards:
       - "Default with hostAliases"
       - "ClusterFirst with dnsConfig"
       - "None with hostAliases"
-    answer: "None with dnsConfig"
+    answer:
+      - "None with dnsConfig"
 
   - id: "x-dnspolicy-hostnet"
     type: multiple_choice
@@ -547,7 +601,8 @@ cards:
       - None with nameservers
       - "ClusterFirstWithHostNet"
       - "ClusterFirst"
-    answer: "ClusterFirstWithHostNet"
+    answer:
+      - "ClusterFirstWithHostNet"
 
   - id: "x-statefulset-dns"
     type: multiple_choice
@@ -557,7 +612,8 @@ cards:
       - "db-1.db.data.svc.cluster.local"
       - "db-1.data.pod.cluster.local"
       - "db-1.db.svc.data.cluster.local"
-    answer: "db-1.db.data.svc.cluster.local"
+    answer:
+      - "db-1.db.data.svc.cluster.local"
 
   - id: "x-srv-records"
     type: multiple_choice
@@ -567,7 +623,8 @@ cards:
       - "TXT"
       - "PTR"
       - "SRV"
-    answer: "SRV"
+    answer:
+      - "SRV"
 
   - id: "x-dns-port-53"
     type: multiple_choice
@@ -577,7 +634,8 @@ cards:
       - "53"
       - "6443"
       - "10250"
-    answer: "53"
+    answer:
+      - "53"
 
   - id: "x-ingress-controller-f05"
     type: multiple_choice
@@ -587,7 +645,8 @@ cards:
       - "A headless Service"
       - "An Ingress controller"
       - "A NetworkPolicy"
-    answer: "An Ingress controller"
+    answer:
+      - "An Ingress controller"
 
   - id: "x-ingressclass"
     type: multiple_choice
@@ -597,7 +656,8 @@ cards:
       - "spec.controller"
       - "metadata.namespace"
       - "spec.selector"
-    answer: "spec.ingressClassName"
+    answer:
+      - "spec.ingressClassName"
 
   - id: "x-pathtype-prefix"
     type: multiple_choice
@@ -607,7 +667,8 @@ cards:
       - "Regex"
       - "Wildcard"
       - "Prefix"
-    answer: "Prefix"
+    answer:
+      - "Prefix"
 
   - id: "x-ingress-host"
     type: multiple_choice
@@ -617,7 +678,8 @@ cards:
       - "Headless Services"
       - "Host-based rules"
       - "ipBlock rules"
-    answer: "Host-based rules"
+    answer:
+      - "Host-based rules"
 
   - id: "x-ingress-tls"
     type: multiple_choice
@@ -627,7 +689,8 @@ cards:
       - "A TLS Secret in spec.tls"
       - "A ServiceAccount token"
       - "A NodePort annotation"
-    answer: "A TLS Secret in spec.tls"
+    answer:
+      - "A TLS Secret in spec.tls"
 
   - id: "x-ingress-tcp"
     type: multiple_choice
@@ -637,7 +700,8 @@ cards:
       - "Ingress Prefix path"
       - "ExternalName Service"
       - "Headless Service"
-    answer: "Gateway API TCPRoute"
+    answer:
+      - "Gateway API TCPRoute"
 
   - id: "x-gw-roles"
     type: multiple_choice
@@ -647,7 +711,8 @@ cards:
       - "GatewayClass"
       - "ReferenceGrant"
       - "Gateway"
-    answer: "Gateway"
+    answer:
+      - "Gateway"
 
   - id: "x-gw-class"
     type: multiple_choice
@@ -657,7 +722,8 @@ cards:
       - "Gateway"
       - "HTTPRoute"
       - "IngressClass"
-    answer: "GatewayClass"
+    answer:
+      - "GatewayClass"
 
   - id: "x-gw-httproute"
     type: multiple_choice
@@ -667,7 +733,8 @@ cards:
       - "GatewayClass"
       - "HTTPRoute"
       - "EndpointSlice"
-    answer: "HTTPRoute"
+    answer:
+      - "HTTPRoute"
 
   - id: "x-gw-weights"
     type: multiple_choice
@@ -677,7 +744,8 @@ cards:
       - "backendRefs weights"
       - "A NetworkPolicy"
       - "A readiness gate"
-    answer: "backendRefs weights"
+    answer:
+      - "backendRefs weights"
 
   - id: "x-gw-refgrant"
     type: multiple_choice
@@ -687,7 +755,8 @@ cards:
       - "NetworkPolicy"
       - "ExternalName Service"
       - "ReferenceGrant"
-    answer: "ReferenceGrant"
+    answer:
+      - "ReferenceGrant"
 
   - id: "x-gw-install"
     type: multiple_choice
@@ -697,7 +766,8 @@ cards:
       - "Installing its CRDs"
       - "Upgrading CoreDNS"
       - "Switching kube-proxy mode"
-    answer: "Installing its CRDs"
+    answer:
+      - "Installing its CRDs"
 
   - id: "x-netpol-and"
     type: multiple_choice
@@ -707,7 +777,8 @@ cards:
       - "All app=web Pods anywhere"
       - "app=web Pods in team=a namespaces"
       - "No Pods"
-    answer: "app=web Pods in team=a namespaces"
+    answer:
+      - "app=web Pods in team=a namespaces"
 
   - id: "x-netpol-ipblock"
     type: multiple_choice
@@ -717,7 +788,8 @@ cards:
       - "podSelector"
       - "namespaceSelector"
       - "serviceSelector"
-    answer: "ipBlock"
+    answer:
+      - "ipBlock"
 
   - id: "x-netpol-deny-rules"
     type: multiple_choice
@@ -727,7 +799,8 @@ cards:
       - "Set action: Drop"
       - "Use priority: 0"
       - "Select it and allow nothing"
-    answer: "Select it and allow nothing"
+    answer:
+      - "Select it and allow nothing"
 
   - id: "x-netpol-allow-dns"
     type: multiple_choice
@@ -737,7 +810,8 @@ cards:
       - "Add a headless Service"
       - "Allow egress to port 53"
       - "Set hostNetwork"
-    answer: "Allow egress to port 53"
+    answer:
+      - "Allow egress to port 53"
 
   - id: "x-netpol-ns-label"
     type: multiple_choice
@@ -747,7 +821,8 @@ cards:
       - "kubernetes.io/metadata.name"
       - "k8s.io/ns-name"
       - "metadata.namespace"
-    answer: "kubernetes.io/metadata.name"
+    answer:
+      - "kubernetes.io/metadata.name"
 
   - id: "x-netpol-l7"
     type: multiple_choice
@@ -757,7 +832,8 @@ cards:
       - "Use ipBlock with a path"
       - "Use podSelector with verbs"
       - Use ipBlock rules with an HTTP path
-    answer: "Standard NetworkPolicy is L3/L4 only"
+    answer:
+      - "Standard NetworkPolicy is L3/L4 only"
 
   - id: "x-netpol-stateful"
     type: multiple_choice
@@ -767,7 +843,8 @@ cards:
       - "Yes, add an ipBlock"
       - "Only for UDP"
       - "No, replies are allowed"
-    answer: "No, replies are allowed"
+    answer:
+      - "No, replies are allowed"
 
   - id: "x-mesh-sidecar"
     type: multiple_choice
@@ -777,7 +854,8 @@ cards:
       - "A CNI plugin per node only"
       - "A modified kubelet"
       - "An ExternalName Service"
-    answer: "Sidecar proxy in each Pod"
+    answer:
+      - "Sidecar proxy in each Pod"
 
   - id: "x-mesh-envoy"
     type: multiple_choice
@@ -787,7 +865,8 @@ cards:
       - "HAProxy"
       - "Envoy"
       - "Traefik"
-    answer: "Envoy"
+    answer:
+      - "Envoy"
 
   - id: "x-mesh-ambient"
     type: multiple_choice
@@ -797,7 +876,8 @@ cards:
       - "ztunnel"
       - "istiod"
       - "pilot-agent"
-    answer: "ztunnel"
+    answer:
+      - "ztunnel"
 
   - id: "x-mesh-peerauth"
     type: multiple_choice
@@ -807,7 +887,8 @@ cards:
       - "DestinationRule"
       - "Gateway"
       - "PeerAuthentication"
-    answer: "PeerAuthentication"
+    answer:
+      - "PeerAuthentication"
 
   - id: "x-mesh-east-west"
     type: multiple_choice
@@ -817,7 +898,8 @@ cards:
       - "East-west traffic"
       - "Ingress traffic"
       - "Egress traffic"
-    answer: "East-west traffic"
+    answer:
+      - "East-west traffic"
 
   - id: "x-mesh-features"
     type: multiple_choice
@@ -827,7 +909,8 @@ cards:
       - "Retries and timeouts"
       - "Persistent volume provisioning"
       - "Traffic splitting"
-    answer: "Persistent volume provisioning"
+    answer:
+      - "Persistent volume provisioning"
 
   - id: "x-linkerd"
     type: multiple_choice
@@ -837,7 +920,8 @@ cards:
       - "Istio"
       - "Consul"
       - "Kuma"
-    answer: "Linkerd"
+    answer:
+      - "Linkerd"
 
   - id: "x-apiserver-port-f05"
     type: multiple_choice
@@ -847,7 +931,8 @@ cards:
       - "10250"
       - "8080"
       - "6443"
-    answer: "6443"
+    answer:
+      - "6443"
 
   - id: "x-kubelet-port-f05"
     type: multiple_choice
@@ -857,7 +942,8 @@ cards:
       - "2380"
       - "10250"
       - "10256"
-    answer: "10250"
+    answer:
+      - "10250"
 
   - id: "x-mtu"
     type: multiple_choice
@@ -867,7 +953,8 @@ cards:
       - "MTU mismatch"
       - "Missing IngressClass"
       - "Bad readiness probe"
-    answer: "MTU mismatch"
+    answer:
+      - "MTU mismatch"
 
   - id: "x-hostaliases"
     type: multiple_choice
@@ -877,7 +964,8 @@ cards:
       - "dnsConfig"
       - "hostNetwork"
       - "subdomain"
-    answer: "hostAliases"
+    answer:
+      - "hostAliases"
 
   - id: v2-tf-netpol-kubeproxy
     type: multiple_choice
@@ -885,10 +973,11 @@ cards:
     options:
     - 'True'
     - 'False'
-    answer: 'False'
+    answer:
+    - 'False'
 
   - id: v2-ma-service-types
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which are Kubernetes Service types? (Choose four.)
     options:
     - HostPort
@@ -904,7 +993,7 @@ cards:
     - ClusterIP
 
   - id: v2-ma-mesh
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which are typical service mesh features? (Choose three.)
     options:
     - Container image builds

@@ -7,7 +7,8 @@ cards:
       - "Store cluster state"
       - "Program Service rules"
       - "Bind Pods to suitable nodes"
-    answer: "Bind Pods to suitable nodes"
+    answer:
+      - "Bind Pods to suitable nodes"
 
   - id: "x-requests-scheduling"
     type: multiple_choice
@@ -17,7 +18,8 @@ cards:
       - "limits"
       - "restartPolicy"
       - "imagePullPolicy"
-    answer: "requests"
+    answer:
+      - "requests"
 
   - id: "x-limits-runtime"
     type: multiple_choice
@@ -27,7 +29,8 @@ cards:
       - "Pod priority"
       - "Runtime maximum"
       - "Node zone"
-    answer: "Runtime maximum"
+    answer:
+      - "Runtime maximum"
 
   - id: "x-guaranteed-qos"
     type: multiple_choice
@@ -37,7 +40,8 @@ cards:
       - "Guaranteed"
       - "BestEffort"
       - "Preemptible"
-    answer: "Guaranteed"
+    answer:
+      - "Guaranteed"
 
   - id: "x-besteffort-qos"
     type: multiple_choice
@@ -47,7 +51,8 @@ cards:
       - "Burstable"
       - "Critical"
       - "BestEffort"
-    answer: "BestEffort"
+    answer:
+      - "BestEffort"
 
   - id: "x-noexecute"
     type: multiple_choice
@@ -57,7 +62,8 @@ cards:
       - "NoExecute"
       - "PreferNoSchedule"
       - "Cordon"
-    answer: "NoExecute"
+    answer:
+      - "NoExecute"
 
   - id: "x-toleration-guarantee"
     type: multiple_choice
@@ -67,7 +73,8 @@ cards:
       - "Yes, it removes the taint"
       - "No, it only permits scheduling"
       - "No, it evicts the Pod"
-    answer: "No, it only permits scheduling"
+    answer:
+      - "No, it only permits scheduling"
 
   - id: "x-nodeselector"
     type: multiple_choice
@@ -77,7 +84,8 @@ cards:
       - "Tolerates a taint"
       - "Spreads across zones"
       - "Sets Pod priority"
-    answer: "Requires matching label"
+    answer:
+      - "Requires matching label"
 
   - id: "x-pod-antiaffinity"
     type: multiple_choice
@@ -87,7 +95,8 @@ cards:
       - "Keeping labeled Pods apart"
       - "Choosing a container runtime"
       - "Setting memory limits"
-    answer: "Keeping labeled Pods apart"
+    answer:
+      - "Keeping labeled Pods apart"
 
   - id: "x-pdb-scope-f03"
     type: multiple_choice
@@ -97,7 +106,8 @@ cards:
       - "Kernel panics"
       - "Image pull failures"
       - "Voluntary disruptions"
-    answer: "Voluntary disruptions"
+    answer:
+      - "Voluntary disruptions"
 
   - id: "x-hpa-scales"
     type: multiple_choice
@@ -107,7 +117,8 @@ cards:
       - "Container requests"
       - "Persistent volumes"
       - "Pod replicas"
-    answer: "Pod replicas"
+    answer:
+      - "Pod replicas"
 
   - id: "x-hpa-metrics-server"
     type: multiple_choice
@@ -117,7 +128,8 @@ cards:
       - "metrics-server"
       - "kube-proxy"
       - "CSI driver"
-    answer: "metrics-server"
+    answer:
+      - "metrics-server"
 
   - id: "x-vpa-target"
     type: multiple_choice
@@ -127,7 +139,8 @@ cards:
       - Number of nodes in the pool
       - "Container requests and limits"
       - "Service endpoints"
-    answer: "Container requests and limits"
+    answer:
+      - "Container requests and limits"
 
   - id: "x-pending-taint"
     type: multiple_choice
@@ -137,7 +150,8 @@ cards:
       - "Failing readiness"
       - "Untolerated taint"
       - "OOM kill"
-    answer: "Untolerated taint"
+    answer:
+      - "Untolerated taint"
 
   - id: "x-priorityclass"
     type: multiple_choice
@@ -147,7 +161,8 @@ cards:
       - "Faster image pulls"
       - "Cross-namespace DNS"
       - Cross-namespace DNS lookups
-    answer: "Preemption of lower-priority Pods"
+    answer:
+      - "Preemption of lower-priority Pods"
 
   - id: "x-daemonset-placement"
     type: multiple_choice
@@ -157,7 +172,8 @@ cards:
       - "Two"
       - "Zero"
       - "One per namespace"
-    answer: "One"
+    answer:
+      - "One"
 
 
   - id: "x-scheduler-component"
@@ -168,7 +184,8 @@ cards:
       - "kube-scheduler"
       - "kubelet"
       - "kube-proxy"
-    answer: "kube-scheduler"
+    answer:
+      - "kube-scheduler"
 
   - id: "x-scheduler-watch-field"
     type: multiple_choice
@@ -178,7 +195,8 @@ cards:
       - "schedulerName"
       - "nodeSelector"
       - "nodeName"
-    answer: "nodeName"
+    answer:
+      - "nodeName"
 
   - id: "x-scheduler-phases-order"
     type: multiple_choice
@@ -188,7 +206,8 @@ cards:
       - "Score, then filter"
       - "Bind, then filter"
       - "Preempt, then score"
-    answer: "Filter, then score"
+    answer:
+      - "Filter, then score"
 
   - id: "x-filter-meaning"
     type: multiple_choice
@@ -198,7 +217,8 @@ cards:
       - "A list of evicted Pods"
       - "The set of feasible nodes"
       - "A new ReplicaSet"
-    answer: "The set of feasible nodes"
+    answer:
+      - "The set of feasible nodes"
 
   - id: "x-score-meaning"
     type: multiple_choice
@@ -208,7 +228,8 @@ cards:
       - "Images are pulled"
       - "Nodes are cordoned"
       - "Feasible nodes are ranked"
-    answer: "Feasible nodes are ranked"
+    answer:
+      - "Feasible nodes are ranked"
 
   - id: "x-failed-scheduling-event"
     type: multiple_choice
@@ -218,7 +239,8 @@ cards:
       - BackOff
       - "FailedScheduling"
       - "Unhealthy"
-    answer: "FailedScheduling"
+    answer:
+      - "FailedScheduling"
 
   - id: "x-insufficient-cpu"
     type: multiple_choice
@@ -228,7 +250,8 @@ cards:
       - "Lower the Pod's CPU requests"
       - "Add a liveness probe"
       - "Change imagePullPolicy"
-    answer: "Lower the Pod's CPU requests"
+    answer:
+      - "Lower the Pod's CPU requests"
 
   - id: "x-nodename-bypass"
     type: multiple_choice
@@ -238,7 +261,8 @@ cards:
       - "The Pod is rejected"
       - "The scheduler scores worker-2 first"
       - "The Pod becomes a static Pod"
-    answer: "The scheduler is bypassed"
+    answer:
+      - "The scheduler is bypassed"
 
   - id: "x-custom-scheduler"
     type: multiple_choice
@@ -248,7 +272,8 @@ cards:
       - "spec.priorityClassName"
       - "spec.runtimeClassName"
       - "spec.nodeName"
-    answer: "spec.schedulerName"
+    answer:
+      - "spec.schedulerName"
 
   - id: "x-default-scheduler-name"
     type: multiple_choice
@@ -258,7 +283,8 @@ cards:
       - "scheduler"
       - "primary"
       - "default-scheduler"
-    answer: "default-scheduler"
+    answer:
+      - "default-scheduler"
 
   - id: "x-scheduler-config"
     type: multiple_choice
@@ -268,7 +294,8 @@ cards:
       - "KubeSchedulerConfiguration"
       - "SchedulerPolicy"
       - PriorityClass
-    answer: "KubeSchedulerConfiguration"
+    answer:
+      - "KubeSchedulerConfiguration"
 
   - id: "x-scheduler-actual-usage"
     type: multiple_choice
@@ -278,7 +305,8 @@ cards:
       - "As tainted"
       - "As having free capacity"
       - "As NotReady"
-    answer: "As having free capacity"
+    answer:
+      - "As having free capacity"
 
   - id: "x-allocatable"
     type: multiple_choice
@@ -288,7 +316,8 @@ cards:
       - "Current usage"
       - "Limits total"
       - "Allocatable"
-    answer: "Allocatable"
+    answer:
+      - "Allocatable"
 
   - id: "x-imagelocality"
     type: multiple_choice
@@ -298,7 +327,8 @@ cards:
       - "ImageLocality"
       - "VolumeBinding"
       - "NodePorts"
-    answer: "ImageLocality"
+    answer:
+      - "ImageLocality"
 
   - id: "x-binpacking"
     type: multiple_choice
@@ -308,7 +338,8 @@ cards:
       - "BalancedAllocation"
       - "MostAllocated"
       - "ImageLocality"
-    answer: "MostAllocated"
+    answer:
+      - "MostAllocated"
 
   - id: "x-wait-for-first-consumer"
     type: multiple_choice
@@ -318,7 +349,8 @@ cards:
       - "Immediate"
       - Retain
       - "ReadWriteOnce"
-    answer: "WaitForFirstConsumer"
+    answer:
+      - "WaitForFirstConsumer"
 
   - id: "x-scheduling-gates"
     type: multiple_choice
@@ -328,7 +360,8 @@ cards:
       - "schedulingGates"
       - "readinessGates"
       - "finalizers"
-    answer: "schedulingGates"
+    answer:
+      - "schedulingGates"
 
   - id: "x-scheduler-ha"
     type: multiple_choice
@@ -338,7 +371,8 @@ cards:
       - "Two"
       - "None"
       - "One"
-    answer: "One"
+    answer:
+      - "One"
 
   - id: "x-scheduler-port"
     type: multiple_choice
@@ -348,7 +382,8 @@ cards:
       - "10250"
       - "6443"
       - "2379"
-    answer: "10259"
+    answer:
+      - "10259"
 
   - id: "x-cpu-units"
     type: multiple_choice
@@ -358,7 +393,8 @@ cards:
       - 250 megahertz of CPU time
       - "A quarter of a core"
       - "25% of the node"
-    answer: "A quarter of a core"
+    answer:
+      - "A quarter of a core"
 
   - id: "x-memory-units"
     type: multiple_choice
@@ -368,7 +404,8 @@ cards:
       - "1000Mi"
       - "1Mi"
       - "1Gi"
-    answer: "1Gi"
+    answer:
+      - "1Gi"
 
   - id: "x-request-default"
     type: multiple_choice
@@ -378,7 +415,8 @@ cards:
       - Zero, so it is BestEffort
       - "Half the limits"
       - "Unbounded"
-    answer: "Equal to the limits"
+    answer:
+      - "Equal to the limits"
 
   - id: "x-cpu-over-limit"
     type: multiple_choice
@@ -388,7 +426,8 @@ cards:
       - "It is evicted"
       - "It is throttled"
       - "It is rescheduled"
-    answer: "It is throttled"
+    answer:
+      - "It is throttled"
 
   - id: "x-memory-over-limit"
     type: multiple_choice
@@ -398,7 +437,8 @@ cards:
       - "It is OOMKilled"
       - "It is cordoned"
       - "It is paused"
-    answer: "It is OOMKilled"
+    answer:
+      - "It is OOMKilled"
 
   - id: "x-burstable-qos"
     type: multiple_choice
@@ -408,7 +448,8 @@ cards:
       - "BestEffort"
       - "Critical"
       - "Burstable"
-    answer: "Burstable"
+    answer:
+      - "Burstable"
 
   - id: "x-qos-eviction-order"
     type: multiple_choice
@@ -418,7 +459,8 @@ cards:
       - "Burstable"
       - "Guaranteed"
       - "System"
-    answer: "BestEffort"
+    answer:
+      - "BestEffort"
 
   - id: "x-eviction-actor"
     type: multiple_choice
@@ -428,7 +470,8 @@ cards:
       - "kube-proxy"
       - "kubelet"
       - "etcd"
-    answer: "kubelet"
+    answer:
+      - "kubelet"
 
   - id: "x-memorypressure"
     type: multiple_choice
@@ -438,7 +481,8 @@ cards:
       - "MemoryPressure"
       - "PIDPressure"
       - "NetworkUnavailable"
-    answer: "MemoryPressure"
+    answer:
+      - "MemoryPressure"
 
   - id: "x-gpu-request"
     type: multiple_choice
@@ -448,7 +492,8 @@ cards:
       - "runtimeClassName: gpu"
       - "A GPU toleration only"
       - "nvidia.com/gpu: 1 in limits"
-    answer: "nvidia.com/gpu: 1 in limits"
+    answer:
+      - "nvidia.com/gpu: 1 in limits"
 
   - id: "x-device-plugin"
     type: multiple_choice
@@ -458,7 +503,8 @@ cards:
       - "A device plugin advertises them"
       - "etcd discovers them"
       - "kube-proxy registers them"
-    answer: "A device plugin advertises them"
+    answer:
+      - "A device plugin advertises them"
 
   - id: "x-affinity-hard"
     type: multiple_choice
@@ -468,7 +514,8 @@ cards:
       - "PreferNoSchedule taint"
       - "requiredDuringSchedulingIgnoredDuringExecution"
       - "topologySpreadConstraints"
-    answer: "requiredDuringSchedulingIgnoredDuringExecution"
+    answer:
+      - "requiredDuringSchedulingIgnoredDuringExecution"
 
   - id: "x-affinity-soft"
     type: multiple_choice
@@ -478,7 +525,8 @@ cards:
       - "requiredDuringSchedulingIgnoredDuringExecution"
       - "nodeSelector"
       - "NoSchedule taint"
-    answer: "preferredDuringSchedulingIgnoredDuringExecution"
+    answer:
+      - "preferredDuringSchedulingIgnoredDuringExecution"
 
   - id: "x-ignored-during-execution"
     type: multiple_choice
@@ -488,7 +536,8 @@ cards:
       - "The Pod keeps running"
       - "The Pod restarts"
       - "The node is cordoned"
-    answer: "The Pod keeps running"
+    answer:
+      - "The Pod keeps running"
 
   - id: "x-affinity-operators"
     type: multiple_choice
@@ -498,7 +547,8 @@ cards:
       - "In"
       - "Exists"
       - "NotIn"
-    answer: "Gt"
+    answer:
+      - "Gt"
 
   - id: "x-node-selector-terms"
     type: multiple_choice
@@ -508,7 +558,8 @@ cards:
       - "Only if it matches neither"
       - "If it has no taints"
       - "If it matches either term"
-    answer: "If it matches either term"
+    answer:
+      - "If it matches either term"
 
   - id: "x-pod-affinity-cache"
     type: multiple_choice
@@ -518,7 +569,8 @@ cards:
       - "Taints"
       - "Pod affinity"
       - "PodDisruptionBudget"
-    answer: "Pod affinity"
+    answer:
+      - "Pod affinity"
 
   - id: "x-antiaffinity-zones"
     type: multiple_choice
@@ -528,7 +580,8 @@ cards:
       - "topology.kubernetes.io/zone"
       - "kubernetes.io/os"
       - "kubernetes.io/arch"
-    answer: "topology.kubernetes.io/zone"
+    answer:
+      - "topology.kubernetes.io/zone"
 
   - id: "x-topology-spread-even"
     type: multiple_choice
@@ -538,7 +591,8 @@ cards:
       - podAntiAffinity on hostname
       - "priorityClassName"
       - "topologySpreadConstraints"
-    answer: "topologySpreadConstraints"
+    answer:
+      - "topologySpreadConstraints"
 
   - id: "x-maxskew"
     type: multiple_choice
@@ -548,7 +602,8 @@ cards:
       - Restart count per Pod
       - "Imbalance between domains"
       - "Restart count"
-    answer: "Imbalance between domains"
+    answer:
+      - "Imbalance between domains"
 
   - id: "x-whenunsatisfiable"
     type: multiple_choice
@@ -558,7 +613,8 @@ cards:
       - "DoNotSchedule"
       - "NoExecute"
       - "IgnoreSkew"
-    answer: "ScheduleAnyway"
+    answer:
+      - "ScheduleAnyway"
 
   - id: "x-taint-location"
     type: multiple_choice
@@ -568,7 +624,8 @@ cards:
       - "On Services"
       - "On nodes"
       - "On namespaces"
-    answer: "On nodes"
+    answer:
+      - "On nodes"
 
   - id: "x-taint-command"
     type: multiple_choice
@@ -578,7 +635,8 @@ cards:
       - "kubectl label nodes node1 key=value"
       - "kubectl cordon node1 key=value"
       - "kubectl annotate nodes node1 key=value"
-    answer: "kubectl taint nodes node1 key=value:NoSchedule"
+    answer:
+      - "kubectl taint nodes node1 key=value:NoSchedule"
 
   - id: "x-taint-remove"
     type: multiple_choice
@@ -588,7 +646,8 @@ cards:
       - "kubectl taint nodes node1 key=value:NoSchedule-"
       - "kubectl delete taint node1 key"
       - kubectl taint nodes node1 key=value:NoSchedule
-    answer: "kubectl taint nodes node1 key=value:NoSchedule-"
+    answer:
+      - "kubectl taint nodes node1 key=value:NoSchedule-"
 
   - id: "x-exists-operator"
     type: multiple_choice
@@ -598,7 +657,8 @@ cards:
       - "Only NoSchedule taints"
       - "Only control plane taints"
       - "Every taint"
-    answer: "Every taint"
+    answer:
+      - "Every taint"
 
   - id: "x-tolerationseconds"
     type: multiple_choice
@@ -608,7 +668,8 @@ cards:
       - "activeDeadlineSeconds"
       - "periodSeconds"
       - "tolerationSeconds"
-    answer: "tolerationSeconds"
+    answer:
+      - "tolerationSeconds"
 
   - id: "x-default-unreachable-seconds"
     type: multiple_choice
@@ -618,7 +679,8 @@ cards:
       - "30 seconds"
       - "60 seconds"
       - "600 seconds"
-    answer: "300 seconds"
+    answer:
+      - "300 seconds"
 
   - id: "x-control-plane-taint-f03"
     type: multiple_choice
@@ -628,7 +690,8 @@ cards:
       - "A NoSchedule taint"
       - "A ResourceQuota"
       - "A NetworkPolicy"
-    answer: "A NoSchedule taint"
+    answer:
+      - "A NoSchedule taint"
 
   - id: "x-dedicated-nodes"
     type: multiple_choice
@@ -638,7 +701,8 @@ cards:
       - "Pod anti-affinity only"
       - "Taint plus toleration and node affinity"
       - "PodDisruptionBudget plus HPA"
-    answer: "Taint plus toleration and node affinity"
+    answer:
+      - "Taint plus toleration and node affinity"
 
   - id: "x-cordon-effect-f03"
     type: multiple_choice
@@ -648,7 +712,8 @@ cards:
       - "Marks a node unschedulable"
       - "Deletes the node"
       - "Restarts the kubelet"
-    answer: "Marks a node unschedulable"
+    answer:
+      - "Marks a node unschedulable"
 
   - id: "x-drain-pdb"
     type: multiple_choice
@@ -658,7 +723,8 @@ cards:
       - A NetworkPolicy on the Pods
       - "A LimitRange default"
       - "An unused PriorityClass"
-    answer: "A PodDisruptionBudget blocks eviction"
+    answer:
+      - "A PodDisruptionBudget blocks eviction"
 
   - id: "x-pdb-voluntary"
     type: multiple_choice
@@ -668,7 +734,8 @@ cards:
       - "A kernel panic"
       - "A hardware failure"
       - "A node drain"
-    answer: "A node drain"
+    answer:
+      - "A node drain"
 
   - id: "x-priorityclass-scope"
     type: multiple_choice
@@ -678,7 +745,8 @@ cards:
       - "Node-scoped"
       - "Cluster-scoped"
       - "Deployment-scoped"
-    answer: "Cluster-scoped"
+    answer:
+      - "Cluster-scoped"
 
   - id: "x-preemption-never"
     type: multiple_choice
@@ -688,7 +756,8 @@ cards:
       - "globalDefault: true"
       - "value: 0"
       - "PreemptLowerPriority"
-    answer: "preemptionPolicy: Never"
+    answer:
+      - "preemptionPolicy: Never"
 
   - id: "x-system-critical"
     type: multiple_choice
@@ -698,7 +767,8 @@ cards:
       - "high-priority"
       - "system-node-critical"
       - "default"
-    answer: "system-node-critical"
+    answer:
+      - "system-node-critical"
 
   - id: "x-nominated-node"
     type: multiple_choice
@@ -708,7 +778,8 @@ cards:
       - "status.nominatedNodeName"
       - "metadata.annotations"
       - "status.hostIP"
-    answer: "status.nominatedNodeName"
+    answer:
+      - "status.nominatedNodeName"
 
   - id: "x-hpa-api"
     type: multiple_choice
@@ -718,7 +789,8 @@ cards:
       - "apps/v1"
       - "policy/v1"
       - "autoscaling/v2"
-    answer: "autoscaling/v2"
+    answer:
+      - "autoscaling/v2"
 
   - id: "x-hpa-formula"
     type: multiple_choice
@@ -728,7 +800,8 @@ cards:
       - "4"
       - "5"
       - "6"
-    answer: "5"
+    answer:
+      - "5"
 
   - id: "x-hpa-requests-missing"
     type: multiple_choice
@@ -738,7 +811,8 @@ cards:
       - "Liveness probes"
       - "Node labels"
       - "CPU requests"
-    answer: "CPU requests"
+    answer:
+      - "CPU requests"
 
   - id: "x-hpa-daemonset"
     type: multiple_choice
@@ -748,7 +822,8 @@ cards:
       - "DaemonSet"
       - "StatefulSet"
       - "ReplicaSet"
-    answer: "DaemonSet"
+    answer:
+      - "DaemonSet"
 
   - id: "x-hpa-flapping"
     type: multiple_choice
@@ -758,7 +833,8 @@ cards:
       - "terminationGracePeriodSeconds"
       - "progressDeadlineSeconds"
       - "minReadySeconds"
-    answer: "stabilizationWindowSeconds"
+    answer:
+      - "stabilizationWindowSeconds"
 
   - id: "x-cluster-autoscaler-f03"
     type: multiple_choice
@@ -768,7 +844,8 @@ cards:
       - "Cluster Autoscaler"
       - "VerticalPodAutoscaler"
       - "kube-scheduler"
-    answer: "Cluster Autoscaler"
+    answer:
+      - "Cluster Autoscaler"
 
   - id: "x-vpa-off"
     type: multiple_choice
@@ -778,7 +855,8 @@ cards:
       - "Recreate"
       - "Off"
       - "Initial"
-    answer: "Off"
+    answer:
+      - "Off"
 
   - id: "x-keda-scale-zero"
     type: multiple_choice
@@ -788,7 +866,8 @@ cards:
       - "metrics-server"
       - "Descheduler"
       - "Cluster Autoscaler"
-    answer: "KEDA"
+    answer:
+      - "KEDA"
 
   - id: "x-kubectl-top"
     type: multiple_choice
@@ -798,7 +877,8 @@ cards:
       - "kubectl describe pods"
       - "kubectl logs pods"
       - "kubectl top pods"
-    answer: "kubectl top pods"
+    answer:
+      - "kubectl top pods"
 
   - id: "x-static-pod-scheduler"
     type: multiple_choice
@@ -808,7 +888,8 @@ cards:
       - "The DaemonSet controller"
       - "The API server"
       - "The kubelet"
-    answer: "The kubelet"
+    answer:
+      - "The kubelet"
 
   - id: "x-daemonset-cordoned"
     type: multiple_choice
@@ -818,7 +899,8 @@ cards:
       - "They are blocked"
       - "They move to another node"
       - "They are deleted"
-    answer: "They can still be placed"
+    answer:
+      - "They can still be placed"
 
   - id: "x-descheduler"
     type: multiple_choice
@@ -828,10 +910,11 @@ cards:
       - "kube-proxy"
       - "Descheduler"
       - "metrics-server"
-    answer: "Descheduler"
+    answer:
+      - "Descheduler"
 
   - id: v2-ma-autoscalers
-    type: multiple_choice_multiple_answer
+    type: multiple_choice
     prompt: Which are Kubernetes autoscalers? (Choose three.)
     options:
     - LimitRange
@@ -852,7 +935,8 @@ cards:
     - Pod Security Admission
     - Dynamic Resource Allocation
     - Topology Spread
-    answer: Dynamic Resource Allocation
+    answer:
+    - Dynamic Resource Allocation
 
   - id: v2-mc-dra-class
     type: multiple_choice
@@ -862,4 +946,5 @@ cards:
     - PriorityClass
     - StorageClass
     - DeviceClass
-    answer: DeviceClass
+    answer:
+    - DeviceClass
